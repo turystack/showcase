@@ -14,8 +14,8 @@ function Page() {
 					@turystack/nestjs-logger
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Structured logging for NestJS on pluggable transport adapters. Pino +
-					Elasticsearch built-in.
+					Structured logging for NestJS on pluggable transport adapters.
+					Elasticsearch and CloudWatch built-in, every line masked first.
 				</p>
 			</div>
 
@@ -52,7 +52,15 @@ function Page() {
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
-						<span>Pluggable transports — Pino + Elasticsearch built-in</span>
+						<span>Elasticsearch (Pino) and CloudWatch (stdout) adapters</span>
+					</li>
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>Global redact before any adapter</span>
+					</li>
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>Context fields on every line</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>

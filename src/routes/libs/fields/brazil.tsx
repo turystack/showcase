@@ -25,22 +25,20 @@ function Page() {
 					A regex is not a validation
 				</h2>
 				<p className="text-muted-foreground">
-					<code>111.111.111-11</code> matches every CPF pattern ever written and
-					is invalid. Each schema here checks the actual check digits, accepts
-					the value masked or bare, and returns one canonical form so the same
-					person cannot be stored twice under two spellings.
+					<code>111.111.111-11</code> fits every CPF mask and is invalid. These
+					schemas check the digits, accept masked or bare, return one form.
 				</p>
 				<CodeBlock
 					code={`import { CpfSchema, CnpjSchema, PhoneSchema } from '@turystack/fields/br'
 
 CpfSchema().parse('529.982.247-25')        // '52998224725'
-CpfSchema().safeParse('111.111.111-11')    // invalidCpf
+CpfSchema().safeParse('111.111.111-11')    // invalid_cpf
 
 // Alphanumeric CNPJ, issued from 2026 — a digits-only validator rejects it
 CnpjSchema().parse('12.ABC.345/01DE-35')   // '12ABC34501DE35'
 
 PhoneSchema().parse('(11) 98765-4321')     // '+5511987654321'
-PhoneSchema().safeParse('(20) 98765-4321') // invalidPhone — no such area code`}
+PhoneSchema().safeParse('(20) 98765-4321') // invalid_phone — no such area code`}
 					filename="documents.ts"
 					language="ts"
 				/>
@@ -52,19 +50,19 @@ PhoneSchema().safeParse('(20) 98765-4321') // invalidPhone — no such area code
 					props={[
 						{
 							description:
-								'Both check digits, mask optional, repeated sequences rejected.',
+								'Both check digits; mask optional; repeats rejected.',
 							name: 'CpfSchema',
 							type: '(options?: DocumentOptions) => ZodType<string>',
 						},
 						{
 							description:
-								'Numeric and alphanumeric. Each character weighs its ASCII code minus 48, so A counts as 17.',
+								'Numeric or alphanumeric; a letter weighs ASCII code − 48.',
 							name: 'CnpjSchema',
 							type: '(options?: DocumentOptions) => ZodType<string>',
 						},
 						{
 							description:
-								'One field for both, discriminated by length. The error names the document that failed.',
+								'CPF or CNPJ by length; the error names which failed.',
 							name: 'CpfOrCnpjSchema',
 							type: '(options?: DocumentOptions) => ZodType<string>',
 						},
@@ -75,7 +73,7 @@ PhoneSchema().safeParse('(20) 98765-4321') // invalidPhone — no such area code
 						},
 						{
 							description:
-								'Area code checked against the ones ANATEL assigned, ninth digit required on mobile, 2-5 range on landline. Returns E.164.',
+								'ANATEL area codes, mobile ninth digit; returns E.164.',
 							name: 'PhoneSchema',
 							type: '(options?: PhoneOptions) => ZodType<string>',
 						},
@@ -86,25 +84,24 @@ PhoneSchema().safeParse('(20) 98765-4321') // invalidPhone — no such area code
 						},
 						{
 							description:
-								'Health card number, covering the definitive and provisional families, which follow different rules.',
+								'Health card number, definitive and provisional families.',
 							name: 'CnsSchema',
 							type: '(options?: DocumentOptions) => ZodType<string>',
 						},
 						{
 							description:
-								'Voter registration, whose check digits depend on the embedded state code and differ for São Paulo and Minas Gerais.',
+								'Voter ID; check digits depend on the state (SP, MG differ).',
 							name: 'VoterIdSchema',
 							type: '(options?: DocumentOptions) => ZodType<string>',
 						},
 						{
 							description:
-								'Vehicle registration, padded to eleven digits before its check digit is verified.',
+								'Vehicle registration, padded to 11 digits, then checked.',
 							name: 'RenavamSchema',
 							type: '() => ZodType<string>',
 						},
 						{
-							description:
-								'Legacy AAA0000 and Mercosul AAA0A00 layouts, which differ only in the position of one letter.',
+							description: 'Legacy AAA0000 and Mercosul AAA0A00 layouts.',
 							name: 'PlateSchema',
 							type: '(options?: PlateOptions) => ZodType<string>',
 						},

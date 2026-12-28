@@ -14,7 +14,7 @@ export function MainLayout({ children }: PropsWithChildren) {
 				<div className="container flex h-16 items-center justify-between">
 					<Link
 						className="flex items-center gap-2"
-						to="/"
+						to="/showcase"
 					>
 						<TuryMark size={24} />
 						<span className="font-bold font-display text-lg tracking-tight">
@@ -24,12 +24,6 @@ export function MainLayout({ children }: PropsWithChildren) {
 
 					<nav className="hidden items-center gap-6 md:flex">
 						<SpotlightTrigger className="w-56" />
-						<a
-							className="text-muted-foreground text-sm transition-colors hover:text-foreground"
-							href="#libraries"
-						>
-							Libraries
-						</a>
 						<div className="flex items-center gap-1">
 							<a
 								className="cursor-pointer rounded-lg p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
@@ -66,8 +60,8 @@ export function MainLayout({ children }: PropsWithChildren) {
 						</div>
 
 						<p className="text-center text-muted-foreground text-sm">
-							Open-source tools for the modern JavaScript ecosystem. Built with
-							TypeScript.
+							Open-source tools for web, mobile and backend. Built with
+							TypeScript, Swift and Kotlin.
 						</p>
 
 						<div className="flex gap-6">

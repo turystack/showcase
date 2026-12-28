@@ -14,8 +14,7 @@ function Page() {
 					Audit stamping
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Records who performed a write, without the principal being passed down
-					through every signature.
+					Records who performed a write, without passing the principal down.
 				</p>
 			</div>
 
@@ -24,9 +23,8 @@ function Page() {
 					Opting in is declaring the column
 				</h2>
 				<p className="text-muted-foreground">
-					There is no configuration. A table that declares{' '}
-					<code>created_by</code> or <code>updated_by</code> gets them stamped;
-					a table that does not is untouched.
+					No configuration. A table that declares <code>created_by</code> or{' '}
+					<code>updated_by</code> gets them stamped.
 				</p>
 				<CodeBlock
 					filename="database.schema.ts"
@@ -37,16 +35,16 @@ function Page() {
 
 export const databaseSchema = defineDatabaseSchema((schema) => ({
   // stamped
-  orders: schema.table({
-    id: schema.uuid('id').primaryKey(),
+  order: schema.table({
+    order_id: schema.id('ord'),
     status: schema.text('status').notNull(),
-    created_by: schema.text('created_by'),  // filled on create / createMany
-    updated_by: schema.text('updated_by'),  // filled on update / updateById
+    created_by: schema.text('created_by'),  // insert, insertMany, upsert, upsertMany
+    updated_by: schema.text('updated_by'),  // updateById, updateMany, upsert, upsertMany
   }),
 
   // not stamped — nothing changes
-  countries: schema.table({
-    id: schema.uuid('id').primaryKey(),
+  country: schema.table({
+    country_id: schema.id('cty'),
     name: schema.text('name').notNull(),
   }),
 }))`,
@@ -57,19 +55,19 @@ export const databaseSchema = defineDatabaseSchema((schema) => ({
 
 export const databaseSchema = defineDynamoDatabaseSchema((t) => ({
   // stamped
-  orders: t.table({
+  order: t.table({
     attributes: {
       user_id: t.string(),
-      order_id: t.string(),
+      order_id: t.id('ord'),
       status: t.string(),
-      created_by: t.string().optional(),  // filled on create / createMany / upsert
-      updated_by: t.string().optional(),  // filled on updateById
+      created_by: t.string().optional(),  // insert, insertMany, upsert
+      updated_by: t.string().optional(),  // updateById, upsert
     },
     key: { partition: 'user_id', sort: 'order_id' },
   }),
 
   // not stamped — nothing changes
-  countries: t.table({
+  country: t.table({
     attributes: { code: t.string(), name: t.string() },
     key: { partition: 'code' },
   }),
@@ -79,15 +77,12 @@ export const databaseSchema = defineDynamoDatabaseSchema((t) => ({
 					]}
 				/>
 				<p className="text-muted-foreground text-sm">
-					The rule is the same on both engines, because the stamping is record
-					work rather than engine work: a table that declared the attribute gets
-					it filled, a table that did not is untouched, and an explicit value
-					always wins.
+					On DynamoDB, upsert keeps the first created_by and stamps updated_by.
+					Soft delete and restore stamp <code>updated_by</code> too.
 				</p>
 				<p className="text-muted-foreground text-sm">
-					Only these two columns are supported. Anything else — a{' '}
-					<code>deleted_by</code>, a reason, a source — is domain data and is
-					passed explicitly from the edge, like any other field.
+					Only these two columns. A <code>deleted_by</code> or a reason is
+					domain data, passed explicitly.
 				</p>
 			</div>
 
@@ -98,16 +93,15 @@ export const databaseSchema = defineDynamoDatabaseSchema((t) => ({
 				<CodeBlock
 					code={`AuthGuard verifies the JWT
       ↓
-publishes the profile into the operation's context   (@turystack/nestjs-iam)
+publishes the profile into the operation's context   (@turystack/nestjs-access)
       ↓
 created_by / updated_by = context.actor.id             (this package)`}
 					filename="chain"
 					language="bash"
 				/>
 				<p className="text-muted-foreground text-sm">
-					This package never imports @turystack/nestjs-context: it exposes{' '}
-					<code>registerAuditActor</code> and the context package pushes the
-					reader in. A direct dependency either way would be a cycle.
+					@turystack/nestjs-context pushes the reader in through{' '}
+					<code>registerAuditActor</code>. This package never imports it.
 				</p>
 			</div>
 
@@ -115,17 +109,14 @@ created_by / updated_by = context.actor.id             (this package)`}
 				<h2 className="font-display font-semibold text-xl">
 					Overriding a single write
 				</h2>
-				<p className="text-muted-foreground">
-					An explicit value always wins — the caller is more specific than the
-					ambient one.
-				</p>
+				<p className="text-muted-foreground">An explicit value always wins.</p>
 				<CodeBlock
 					code={`// stamped with the authenticated actor
-await this.db.orders.create({ status: 'new' })
+await this.orderRepository.insert({ status: 'new' })
 
 // stamped with what you passed
-await this.db.orders.create({ status: 'new', created_by: 'system' })`}
-					filename="orders.service.ts"
+await this.orderRepository.insert({ status: 'new', created_by: 'system' })`}
+					filename="create-order.ts"
 					language="ts"
 				/>
 			</div>
@@ -152,17 +143,9 @@ await this.db.orders.create({ status: 'new', created_by: 'system' })`}
 							@turystack/nestjs-context is not registered in the application
 						</span>
 					</li>
-					<li className="flex items-start gap-2">
-						<span className="mt-1 text-lib">→</span>
-						<span>
-							The write is an <code>upsert</code> — it lands as an insert or an
-							update depending on the conflict, so neither column is stamped
-						</span>
-					</li>
 				</ul>
 				<p className="text-muted-foreground text-sm">
-					In each of these the write proceeds normally; the column is simply
-					left alone.
+					The write proceeds; the column is left alone.
 				</p>
 			</div>
 
@@ -171,14 +154,102 @@ await this.db.orders.create({ status: 'new', created_by: 'system' })`}
 					registerAuditActor
 				</h2>
 				<p className="text-muted-foreground">
-					The seam, for an application that resolves the principal some other
-					way.
+					The seam, for an app that resolves the principal another way.
 				</p>
 				<CodeBlock
-					code={`import { registerAuditActor } from '@turystack/nestjs-database'
+					code={`import {
+  type AuditActorReader,
+  currentAuditActor,
+  registerAuditActor,
+} from '@turystack/nestjs-database'
 
-registerAuditActor(() => myOwnRequestScope()?.userId)`}
+const reader: AuditActorReader = () => myOwnRequestScope()?.userId
+registerAuditActor(reader) // undefined unregisters it
+
+currentAuditActor() // the id stamped right now, or undefined`}
 					filename="bootstrap.ts"
+					language="ts"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					Test rows: is_test
+				</h2>
+				<p className="text-muted-foreground">
+					Every table gets an <code>is_test</code> column from the schema
+					builder. Nobody declares it.
+				</p>
+				<ul className="space-y-2 text-muted-foreground">
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>
+							PostgreSQL: <code>boolean not null default false</code>, last
+							column.
+						</span>
+					</li>
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>
+							DynamoDB: a required boolean attribute. An item without it reads
+							as false.
+						</span>
+					</li>
+				</ul>
+				<CodeBlock
+					code={`import { runInTestContext } from '@turystack/nestjs-database'
+
+await orderRepository.insert({ status: 'new' })  // is_test = false
+
+await runInTestContext(() =>
+  orderRepository.insert({ status: 'new' }),     // is_test = true
+)
+
+await orderRepository.insert({ status: 'new', is_test: true })
+// throws: "order" was given is_test, which no caller writes`}
+					filename="create-order.ts"
+					language="ts"
+				/>
+				<ul className="space-y-2 text-muted-foreground">
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>Stamped on insert, insertMany, upsert and upsertMany.</span>
+					</li>
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>
+							Never changed after. An upsert conflict keeps the first mark.
+						</span>
+					</li>
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>A caller value in data or set throws, before any query.</span>
+					</li>
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>
+							Declaring <code>is_test</code> by hand fails to compile and to
+							boot.
+						</span>
+					</li>
+				</ul>
+				<p className="text-muted-foreground text-sm">
+					DynamoDB insertMany is a batch put. It overwrites the item, the mark
+					included.
+				</p>
+				<CodeBlock
+					code={`import {
+  IS_TEST_COLUMN,             // 'is_test'
+  isInTestContext,
+  registerTestContextReader,
+  runInTestContext,
+  type TestContextReader,
+} from '@turystack/nestjs-database'
+
+runInTestContext(() => next())       // a middleware that validated the run
+isInTestContext()                    // what the repository reads
+registerTestContextReader(reader)    // a second source; undefined removes it`}
+					filename="test-context.ts"
 					language="ts"
 				/>
 			</div>

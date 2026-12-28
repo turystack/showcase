@@ -11,8 +11,7 @@ export const Route = createFileRoute(
 
 const controllerOptionsProps = [
 	{
-		description:
-			'Route path for all endpoints in the controller. Inherited from NestJS ControllerOptions.',
+		description: 'Route path for every endpoint (NestJS ControllerOptions).',
 		name: 'path',
 		required: false,
 		type: 'string | string[]',
@@ -24,15 +23,13 @@ const controllerOptionsProps = [
 		type: 'string',
 	},
 	{
-		description:
-			"Route prefix prepended to all routes (e.g. 'ops' → api/v1/ops/...). Core controllers omit it.",
+		description: "Prefix for all routes (e.g. 'ops' → api/v1/ops/...).",
 		name: 'prefix',
 		required: false,
 		type: 'string',
 	},
 	{
-		description:
-			'Extra Zod schemas to register as Swagger models (key = model name).',
+		description: 'Extra Zod schemas as Swagger models (key = name).',
 		name: 'schemas',
 		required: false,
 		type: 'Record<string, { schema: ZodSchema }>',
@@ -71,11 +68,12 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
-					code={`import { Controller } from '@turystack/nestjs-server'
+					code={`import { PrefixedIdSchema } from '@turystack/fields'
+import { Controller } from '@turystack/nestjs-server'
 import { z } from 'zod'
 
 const UserSchema = z.object({
-  id: z.string().uuid(),
+  user_id: PrefixedIdSchema('usr'),
   name: z.string(),
 })
 

@@ -12,6 +12,9 @@
  * to be: the two disagreed about README, and the disagreement was the bug.
  */
 
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import process from 'node:process'
 
 import { createServer } from 'vite'
@@ -27,7 +30,7 @@ const EXPECTED = [
 	],
 	[
 		'modeling',
-		'modelingDocs',
+		'modelingPatternDocs',
 	],
 	[
 		'backend',
@@ -42,23 +45,44 @@ const EXPECTED = [
 		'frontendPrimitivesPatternDocs',
 	],
 	[
+		'product-discovery',
+		'productDiscoveryDocs',
+	],
+	[
 		'proof-mode',
 		'proofModeDocs',
 	],
 	[
-		'blueprint-template',
-		'blueprintTemplateDocs',
+		'code-review',
+		'codeReviewDocs',
 	],
 	[
-		'uiux-template',
-		'uiuxTemplateDocs',
+		'blueprint',
+		'blueprintDocs',
+	],
+	[
+		'ux-pattern',
+		'uxPatternDocs',
 	],
 ]
 
+/**
+ * Its own cache directory. The config forces a re-optimise on start, and a
+ * second server on the default `node_modules/.vite` wipes the one `pnpm dev`
+ * is serving from: every open page answered 504 "Outdated Optimize Dep" until
+ * the dev server was restarted.
+ */
+const cacheDir = mkdtempSync(path.join(tmpdir(), 'showcase-skill-docs-'))
+
 const server = await createServer({
+	cacheDir,
 	configFile: 'vite.config.ts',
 	logLevel: 'error',
+	optimizeDeps: {
+		noDiscovery: true,
+	},
 	server: {
+		hmr: false,
 		middlewareMode: true,
 	},
 })
@@ -67,6 +91,12 @@ const problems = []
 
 try {
 	const docs = await server.ssrLoadModule('/src/lib/skill-docs.ts')
+
+	for (const path of docs.untitledSections) {
+		problems.push(
+			`no title for ${path} — add it to the title map, and to its sidebar in search-items.ts, before shipping the section`,
+		)
+	}
 
 	for (const [name, exported] of EXPECTED) {
 		const set = docs[exported]
@@ -81,8 +111,7 @@ try {
 				problems.push(`${name}: README leaked into the section list`)
 			}
 
-			// A nested skill flattens its path into the slug (`guide/task.md` →
-			// `guide-task`); a slash or a dot left in would be a URL segment the
+			// A slash or a dot left in the slug would be a URL segment the
 			// `$section` route never matches.
 			if (!/^[A-Za-z0-9-]+$/.test(doc.slug)) {
 				problems.push(`${name}: '${doc.slug}' is not one URL-safe segment`)
@@ -97,6 +126,10 @@ try {
 	problems.push(`skill-docs threw while loading: ${error.message}`)
 } finally {
 	await server.close()
+	rmSync(cacheDir, {
+		force: true,
+		recursive: true,
+	})
 }
 
 if (problems.length > 0) {

@@ -9,10 +9,28 @@ export const Route = createFileRoute('/libs/nestjs-logger/logger-module')({
 
 const options = [
 	{
-		description: 'The logger adapter to use.',
+		description: 'The transport; picks the block below',
 		name: 'adapter',
 		required: true,
-		type: "'elasticsearch'",
+		type: "'elasticsearch' | 'cloudwatch'",
+	},
+	{
+		description: 'The minimum log level, info by default',
+		name: 'level',
+		required: false,
+		type: "'debug' | 'info' | 'warn' | 'error'",
+	},
+	{
+		description: 'Keys masked on top of the defaults',
+		name: 'redact',
+		required: false,
+		type: 'string[]',
+	},
+	{
+		description: 'Required with cloudwatch; see its page',
+		name: 'cloudwatch',
+		required: false,
+		type: "{ mode: 'stdout'; service?; stage? }",
 	},
 	{
 		description: 'The Elasticsearch node URL.',
@@ -39,17 +57,10 @@ const options = [
 		type: 'string',
 	},
 	{
-		description:
-			'The Elasticsearch API key. Takes precedence over username/password.',
+		description: 'The Elasticsearch API key; wins over username',
 		name: 'elasticsearch.apiKey',
 		required: false,
 		type: 'string',
-	},
-	{
-		description: 'The minimum log level.',
-		name: 'level',
-		required: false,
-		type: "'debug' | 'info' | 'warn' | 'error'",
 	},
 ]
 
@@ -61,8 +72,8 @@ function Page() {
 					LoggerModule
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					A NestJS DynamicModule that registers the logger service and its
-					Elasticsearch connection.
+					A NestJS DynamicModule that registers the logger service and the
+					transport you choose.
 				</p>
 			</div>
 

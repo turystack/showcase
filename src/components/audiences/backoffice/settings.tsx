@@ -1,3 +1,4 @@
+import type { DataOutcome } from '@turystack/react-hooks'
 import {
 	BanknoteIcon,
 	BellIcon,
@@ -7,15 +8,20 @@ import {
 	KeyRoundIcon,
 	LinkIcon,
 	MailIcon,
-	MoreIcon,
 	PaletteIcon,
 	ReceiptIcon,
+	RefreshCwIcon,
+	SendIcon,
 	ShieldCheckIcon,
+	Trash2Icon,
 	UserPlusIcon,
 	UserRoundIcon,
 	UsersIcon,
 } from '@turystack/react-icons'
 import {
+	ActionImpact,
+	type ActionImpactData,
+	ActionMenu,
 	AnchorNav,
 	Avatar,
 	Badge,
@@ -25,7 +31,6 @@ import {
 	Confirm,
 	CopyButton,
 	DateText,
-	DropdownMenu,
 	Flex,
 	Form,
 	Grid,
@@ -39,17 +44,24 @@ import {
 	Switch,
 	Table,
 	type TableColumns,
-	Tabs,
 	Textarea,
 	Typography,
-} from '@turystack/react-web'
-import { type FormEvent, type ReactNode, useState } from 'react'
+} from '@turystack/react-ui'
+import {
+	createContext,
+	type FormEvent,
+	type ReactNode,
+	useContext,
+	useState,
+} from 'react'
 
+import { plural } from './copy'
+import { initialsOf } from './customers-table'
 import { BackofficeShell } from './shell'
 
 /**
  * - `hub`           — every settings page as a link, in three groups
- * - `vertical-tabs` — one area with its pages in a side navigation
+ * - `vertical-tabs` — the settings modal: a tall dialog, its sections in a rail
  * - `anchored`      — one area on a single page, with an index beside it
  */
 export type SettingsVariant = 'hub' | 'vertical-tabs' | 'anchored'
@@ -152,7 +164,7 @@ const HUB: {
 function SettingsHub() {
 	return (
 		<Layout.Content maxWidth="lg">
-			<Page>
+			<Page width="wide">
 				<Page.Header
 					description="Everything that configures this account, grouped by whose it is."
 					title="Settings"
@@ -161,7 +173,7 @@ function SettingsHub() {
 					{HUB.map((group) => (
 						<Flex
 							align="stretch"
-							direction="col"
+							direction="column"
 							gap="sm"
 							key={group.title}
 						>
@@ -173,7 +185,7 @@ function SettingsHub() {
 								{group.title}
 							</Typography>
 							<Grid
-								cols={3}
+								columns={3}
 								gap="md"
 							>
 								{group.links.map((link) => (
@@ -256,8 +268,8 @@ const MEMBERS: Member[] = [
 		role_id: 'role-administrator',
 		status: 'active',
 		user: {
-			email: 'ana.ribeiro@acme.example',
-			name: 'Ana Ribeiro',
+			email: 'alice.ramos@acme.example',
+			name: 'Alice Ramos',
 			user_id: 'u-ana',
 		},
 	},
@@ -312,14 +324,62 @@ type TeamRow =
 			kind: 'invitation'
 	  }
 
-const roleName = (role_id: string) =>
-	ROLES.find((role) => role.role_id === role_id)?.name ?? role_id
+/**
+ * What removing a member reaches, as the membership's impact read answers it:
+ * the sessions it signs out and the API keys it revokes.
+ */
+const removalImpact: DataOutcome<ActionImpactData> = {
+	data: {
+		action: 'remove',
+		blocking: [],
+		impacted: [
+			{
+				count: 2,
+				kind: 'session',
+				sample: [
+					{
+						id: 's1',
+						label: 'Chrome on macOS · São Paulo',
+					},
+					{
+						id: 's2',
+						label: 'Safari on iPhone · São Paulo',
+					},
+				],
+			},
+			{
+				count: 1,
+				kind: 'api_key',
+				sample: [
+					{
+						id: 'k1',
+						label: 'Support macros',
+					},
+				],
+			},
+		],
+		notice: null,
+		reversible: true,
+	},
+	refreshing: false,
+	retry: () => undefined,
+	status: 'success',
+}
 
-/** "Ana Ribeiro" → "AR". */
-const initialsOf = (name: string) => {
-	const words = name.trim().split(/\s+/)
-
-	return `${words[0][0]}${words.length > 1 ? words[words.length - 1][0] : (words[0][1] ?? '')}`.toUpperCase()
+function removalKindLabel(kind: string, count: number): string | undefined {
+	if (kind === 'session') {
+		return plural(count, {
+			one: 'session is signed out',
+			other: 'sessions are signed out',
+		})
+	}
+	if (kind === 'api_key') {
+		return plural(count, {
+			one: 'API key they created is revoked',
+			other: 'API keys they created are revoked',
+		})
+	}
+	return undefined
 }
 
 /** Pending confirmation: removing a member, or revoking an invitation. */
@@ -372,8 +432,10 @@ function TeamTable({
 		{
 			key: 'person',
 			label: 'Member',
-			selector: (row) =>
-				row.kind === 'invitation' ? (
+			selector: (row) => {
+				const ownRow = isMe(row)
+
+				return row.kind === 'invitation' ? (
 					<Identity
 						media={
 							<Avatar
@@ -390,13 +452,13 @@ function TeamTable({
 				) : (
 					<Identity
 						action={
-							isMe(row) ? (
-								<Badge
-									size="sm"
-									variant="secondary"
+							ownRow ? (
+								<Typography
+									size="xs"
+									variant="muted"
 								>
 									You
-								</Badge>
+								</Typography>
 							) : undefined
 						}
 						description={row.member.user.email}
@@ -412,68 +474,72 @@ function TeamTable({
 						title={row.member.user.name}
 						variant="table"
 					/>
-				),
-			width: 240,
+				)
+			},
+			// Who the row is stays in view while the other columns scroll.
+			sticky: 'left',
+			width: 160,
 		},
 		{
 			key: 'role',
 			label: 'Role',
-			selector: (row) =>
-				row.kind === 'member' && !isMe(row) ? (
+			selector: (row) => {
+				// Your own role and a pending invitation's are the same Select,
+				// locked with its reason: it keeps the column's inset in every
+				// theme, so every role in the column starts at the same x, and it
+				// stays focusable to say why it is locked.
+				const lockedReason =
+					row.kind === 'invitation'
+						? 'Revoke and resend the invitation to change its role'
+						: isMe(row)
+							? "You can't change your own role"
+							: undefined
+				const roleId =
+					row.kind === 'member' ? row.member.role_id : row.invitation.role_id
+				const name =
+					row.kind === 'member' ? row.member.user.name : row.invitation.email
+
+				return (
 					<Select
-						ariaLabel={`Role of ${row.member.user.name}`}
+						ariaLabel={`Role of ${name}`}
 						clearable={false}
+						disabledReason={lockedReason}
 						mode="single"
-						onChange={(role_id) =>
-							role_id &&
-							role_id !== row.member.role_id &&
-							onChangeRole(row.member, role_id)
-						}
+						onChange={(role_id) => {
+							if (row.kind === 'member' && role_id && role_id !== roleId) {
+								onChangeRole(row.member, role_id)
+							}
+						}}
 						optionLabel="name"
 						options={ROLES}
 						optionValue="role_id"
 						size="sm"
-						value={row.member.role_id}
+						value={roleId}
 						variant="ghost"
 						width="auto"
 					/>
-				) : (
-					// Inset so the text lines up with the Selects in the column.
-					<Box
-						paddingX="sm"
-						paddingY="sm"
-					>
-						<Typography size="sm">
-							{roleName(
-								row.kind === 'member'
-									? row.member.role_id
-									: row.invitation.role_id,
-							)}
-						</Typography>
-					</Box>
-				),
-			width: 150,
+				)
+			},
+			width: 196,
 		},
 		{
 			key: 'status',
 			label: 'Status',
 			selector: (row) =>
+				// Active is the resting state: text. An invitation waits on
+				// someone, so it is the exception that gets the badge.
 				row.kind === 'member' ? (
-					<Badge
-						size="sm"
-						variant="success"
-					>
-						Active
-					</Badge>
+					<Typography size="sm">Active</Typography>
 				) : (
 					<Flex
 						align="start"
-						direction="col"
+						direction="column"
 						gap="none"
 					>
 						<Badge
+							dot
 							size="sm"
-							variant="info"
+							variant="warning"
 						>
 							Invited
 						</Badge>
@@ -491,7 +557,7 @@ function TeamTable({
 						</Typography>
 					</Flex>
 				),
-			width: 120,
+			width: 128,
 		},
 		{
 			key: 'added',
@@ -513,62 +579,72 @@ function TeamTable({
 					/>
 				</Typography>
 			),
-			width: 110,
+			width: 96,
 		},
 		{
 			align: 'center',
 			fixedWidth: true,
 			key: 'actions',
 			selector: (row) =>
-				isMe(row) ? null : (
-					<DropdownMenu>
-						<DropdownMenu.Trigger asChild>
-							<Button
-								ariaLabel={`Actions for ${row.kind === 'member' ? row.member.user.name : row.invitation.email}`}
-								size="icon-sm"
-								variant="ghost"
-							>
-								<MoreIcon size={16} />
-							</Button>
-						</DropdownMenu.Trigger>
-						<DropdownMenu.Content align="end">
-							{row.kind === 'member' ? (
-								<DropdownMenu.Item
-									onClick={() =>
-										setPending({
-											kind: 'remove',
-											member: row.member,
-										})
-									}
-									variant="destructive"
-								>
-									Remove
-								</DropdownMenu.Item>
-							) : (
-								<>
-									<DropdownMenu.Item>Resend invitation</DropdownMenu.Item>
-									<DropdownMenu.Separator />
-									<DropdownMenu.Item
-										onClick={() =>
-											setPending({
-												invitation: row.invitation,
-												kind: 'revoke',
-											})
-										}
-										variant="destructive"
-									>
-										Revoke invitation
-									</DropdownMenu.Item>
-								</>
-							)}
-						</DropdownMenu.Content>
-					</DropdownMenu>
+				row.kind === 'member' ? (
+					<ActionMenu
+						actions={[
+							{
+								id: 'activity',
+								label: 'View activity',
+								leftSection: <FileTextIcon size={14} />,
+								onSelect: () => undefined,
+							},
+							{
+								disabledReason: isMe(row)
+									? "You can't remove yourself. Ask another administrator."
+									: undefined,
+								divided: true,
+								id: 'remove',
+								label: 'Remove from team',
+								leftSection: <Trash2Icon size={14} />,
+								onSelect: () =>
+									setPending({
+										kind: 'remove',
+										member: row.member,
+									}),
+								variant: 'destructive',
+							},
+						]}
+						ariaLabel={`Options for ${row.member.user.name}`}
+					/>
+				) : (
+					<ActionMenu
+						actions={[
+							{
+								id: 'resend',
+								label: 'Resend invitation',
+								leftSection: <SendIcon size={14} />,
+								onSelect: () => undefined,
+							},
+							{
+								divided: true,
+								id: 'revoke',
+								label: 'Revoke invitation',
+								leftSection: <Trash2Icon size={14} />,
+								onSelect: () =>
+									setPending({
+										invitation: row.invitation,
+										kind: 'revoke',
+									}),
+								variant: 'destructive',
+							},
+						]}
+						ariaLabel={`Options for ${row.invitation.email}`}
+					/>
 				),
 			sticky: 'right',
-			width: 56,
+			width: 52,
 		},
 	]
 
+	// No column gives way to a narrow pane: past these widths the table
+	// scrolls inside its frame, the member pinned on the left.
 	return (
 		<>
 			<Table
@@ -576,15 +652,18 @@ function TeamTable({
 				density="compact"
 				itemKey="key"
 				items={rows}
-				layoutWidth={240 + 150 + 120 + 110 + 56}
+				layoutWidth={160 + 196 + 128 + 96 + 52}
 			/>
 			{pending?.kind === 'remove' ? (
-				<Confirm
+				<ActionImpact
+					action="remove"
 					confirmProps={{
 						variant: 'destructive',
 					}}
-					confirmText="Remove"
-					description="They lose access to this organization at once. You can invite them again later."
+					confirmText="Remove from team"
+					description="They lose access to this account at once. You can invite them again later."
+					impact={removalImpact}
+					kindLabel={removalKindLabel}
 					onClose={() => setPending(null)}
 					onConfirm={() => onRemove(pending.member)}
 					open
@@ -597,7 +676,7 @@ function TeamTable({
 						variant: 'destructive',
 					}}
 					confirmText="Revoke invitation"
-					description="The link in the email stops working."
+					description="The link in the email stops working at once. You can send a new invitation later."
 					onClose={() => setPending(null)}
 					onConfirm={() => onRevoke(pending.invitation)}
 					open
@@ -613,7 +692,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /**
  * Who to invite and with which role. Several addresses go in one field,
- * split on commas, spaces or new lines; each is checked on submit.
+ * split on commas, spaces or new lines; Send names what is missing.
  */
 function InviteForm({
 	onCancel,
@@ -624,36 +703,31 @@ function InviteForm({
 }) {
 	const [emails, setEmails] = useState<string | null>(null)
 	const [roleId, setRoleId] = useState<string | null>(null)
-	const [errors, setErrors] = useState<{
-		emails?: string
-		role?: string
-	}>({})
 	const role = ROLES.find((candidate) => candidate.role_id === roleId)
+	const parsed = [
+		...new Set(
+			(emails ?? '')
+				.split(/[\s,;]+/)
+				.map((email) => email.trim().toLowerCase())
+				.filter(Boolean),
+		),
+	]
+	const refused = parsed.filter((email) => !EMAIL.test(email))
+	// A short form: Send waits, inert, with the reason naming what is still
+	// missing — the same rule as every short create (`UST-8`).
+	const reason =
+		parsed.length === 0
+			? 'Add at least one email address to send invitations'
+			: refused.length > 0
+				? `Not an email address: ${refused.join(', ')}`
+				: roleId
+					? undefined
+					: 'Choose a role to send invitations'
 
 	const submit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
 
-		const parsed = [
-			...new Set(
-				(emails ?? '')
-					.split(/[\s,;]+/)
-					.map((email) => email.trim().toLowerCase())
-					.filter(Boolean),
-			),
-		]
-		const refused = parsed.filter((email) => !EMAIL.test(email))
-		const next = {
-			emails:
-				parsed.length === 0
-					? 'Add at least one email address.'
-					: refused.length > 0
-						? `Not an email address: ${refused.join(', ')}`
-						: undefined,
-			role: roleId ? undefined : 'Choose a role.',
-		}
-
-		setErrors(next)
-		if (!next.emails && roleId) {
+		if (!reason && roleId) {
 			onInvite(parsed, roleId)
 		}
 	}
@@ -662,17 +736,10 @@ function InviteForm({
 		<Form onSubmit={submit}>
 			<Form.Field
 				description="Separate several with commas or new lines."
-				error={errors.emails}
 				label="Email addresses"
 			>
 				<Textarea
-					onChange={(value) => {
-						setEmails(value)
-						setErrors((current) => ({
-							...current,
-							emails: undefined,
-						}))
-					}}
+					onChange={setEmails}
 					placeholder="name@company.com, another@company.com"
 					rows={2}
 					value={emails}
@@ -680,19 +747,12 @@ function InviteForm({
 			</Form.Field>
 			<Form.Field
 				description={role?.description}
-				error={errors.role}
 				label="Role"
 			>
 				<Select
 					clearable={false}
 					mode="single"
-					onChange={(value) => {
-						setRoleId(value)
-						setErrors((current) => ({
-							...current,
-							role: undefined,
-						}))
-					}}
+					onChange={setRoleId}
 					optionLabel="name"
 					options={ROLES}
 					optionValue="role_id"
@@ -712,13 +772,30 @@ function InviteForm({
 				>
 					Cancel
 				</Button>
-				<Button type="submit">Send invitations</Button>
+				<Button
+					disabledReason={reason}
+					type="submit"
+				>
+					Send invitations
+				</Button>
 			</Flex>
 		</Form>
 	)
 }
 
-/** A section with its own Save: nothing on the page is saved by another's button. */
+/**
+ * Whether sections draw as the pane of the settings modal: the modal's header
+ * already names the section, so the card and its title step aside.
+ */
+const InModal = createContext(false)
+
+/**
+ * A section with its own save: nothing on the page is saved by another's
+ * button. Every settings form in the product saves the same way — Cancel as
+ * text, then the filled "Save changes" at the foot on the right — because a
+ * section card is its own context, and a context has one primary: the
+ * anchored page's cards and the modal's pane read the same.
+ */
 function SettingsSection({
 	children,
 	description,
@@ -732,6 +809,44 @@ function SettingsSection({
 	id?: string
 	title: string
 }) {
+	const inModal = useContext(InModal)
+	const actions = footer && (
+		<Flex
+			align="center"
+			block
+			gap="sm"
+			justify="end"
+		>
+			<Button
+				size="sm"
+				variant="ghost"
+			>
+				Cancel
+			</Button>
+			<Button
+				size="sm"
+				type="submit"
+			>
+				Save changes
+			</Button>
+		</Flex>
+	)
+
+	if (inModal) {
+		return (
+			<Form onSubmit={(event) => event.preventDefault()}>
+				<Flex
+					align="stretch"
+					direction="column"
+					gap="md"
+				>
+					{children}
+					{actions}
+				</Flex>
+			</Form>
+		)
+	}
+
 	return (
 		<Form onSubmit={(event) => event.preventDefault()}>
 			<Card
@@ -745,34 +860,13 @@ function SettingsSection({
 				<Card.Content>
 					<Flex
 						align="stretch"
-						direction="col"
+						direction="column"
 						gap="md"
 					>
 						{children}
 					</Flex>
 				</Card.Content>
-				{footer && (
-					<Card.Footer bordered>
-						<Flex
-							align="center"
-							gap="sm"
-							justify="end"
-						>
-							<Button
-								size="sm"
-								variant="ghost"
-							>
-								Cancel
-							</Button>
-							<Button
-								size="sm"
-								type="submit"
-							>
-								Save
-							</Button>
-						</Flex>
-					</Card.Footer>
-				)}
+				{actions && <Card.Footer bordered>{actions}</Card.Footer>}
 			</Card>
 		</Form>
 	)
@@ -785,13 +879,16 @@ function TeamSection() {
 
 	return (
 		<SettingsSection
-			description={`${members.length + invitations.length} of 10 seats used. Roles decide what each person can see and change.`}
+			description={`${plural(members.length + invitations.length, {
+				one: '# of 10 seats used',
+				other: '# of 10 seats used',
+			})}. Roles decide what each person can see and change.`}
 			footer={false}
 			title="Team"
 		>
 			<Flex
 				align="stretch"
-				direction="col"
+				direction="column"
 				gap="sm"
 			>
 				<Flex justify="end">
@@ -870,7 +967,8 @@ function TeamSection() {
 function SecuritySection() {
 	return (
 		<SettingsSection
-			description="Rules every member of the team signs in under."
+			description="Rules every member of the team signs in under. Each change applies at once."
+			footer={false}
 			title="Security"
 		>
 			<Switch
@@ -922,7 +1020,7 @@ function BusinessSection({ id }: { id?: string }) {
 			title="Business details"
 		>
 			<Grid
-				cols={2}
+				columns={2}
 				gap="md"
 			>
 				<Form.Field
@@ -987,6 +1085,12 @@ function PayoutsSection({ id }: { id?: string }) {
 							label: 'Manual',
 							value: 'manual',
 						},
+						{
+							description: 'Minutes after each payment, for a fee.',
+							disabledReason: 'Instant payouts are part of the Scale plan.',
+							label: 'Instant',
+							value: 'instant',
+						},
 					]}
 				/>
 			</Form.Field>
@@ -1002,7 +1106,7 @@ function BrandingSection({ id }: { id?: string }) {
 			title="Branding"
 		>
 			<Grid
-				cols={2}
+				columns={2}
 				gap="md"
 			>
 				<Form.Field
@@ -1029,13 +1133,14 @@ function BrandingSection({ id }: { id?: string }) {
 function EmailsSection({ id }: { id?: string }) {
 	return (
 		<SettingsSection
-			description="Messages Acme sends your customers on your behalf."
+			description="Messages Acme sends your customers on your behalf. Each switch applies at once."
+			footer={false}
 			id={id}
 			title="Customer emails"
 		>
 			<Flex
 				align="stretch"
-				direction="col"
+				direction="column"
 				gap="sm"
 			>
 				<Switch
@@ -1052,6 +1157,37 @@ function EmailsSection({ id }: { id?: string }) {
 	)
 }
 
+/**
+ * Rolling the secret key breaks every integration still using the old one,
+ * so it confirms with the consequence first.
+ */
+function RollKey() {
+	const [open, setOpen] = useState(false)
+
+	return (
+		<>
+			<Button
+				leftSection={<RefreshCwIcon size={14} />}
+				onClick={() => setOpen(true)}
+				size="sm"
+				variant="outline"
+			>
+				Roll key
+			</Button>
+			<Confirm
+				confirmProps={{
+					variant: 'destructive',
+				}}
+				confirmText="Roll secret key"
+				description="A new key is created now and the current one stops working in 12 hours. Integrations still using it then will fail; this cannot be undone."
+				onClose={() => setOpen(false)}
+				open={open}
+				title="Roll the secret key?"
+			/>
+		</>
+	)
+}
+
 function ApiSection({ id }: { id?: string }) {
 	return (
 		<SettingsSection
@@ -1062,7 +1198,7 @@ function ApiSection({ id }: { id?: string }) {
 		>
 			<Flex
 				align="stretch"
-				direction="col"
+				direction="column"
 				gap="sm"
 			>
 				<Flex
@@ -1071,7 +1207,7 @@ function ApiSection({ id }: { id?: string }) {
 				>
 					<Flex
 						align="stretch"
-						direction="col"
+						direction="column"
 						gap="none"
 					>
 						<Typography
@@ -1100,7 +1236,7 @@ function ApiSection({ id }: { id?: string }) {
 				>
 					<Flex
 						align="stretch"
-						direction="col"
+						direction="column"
 						gap="none"
 					>
 						<Typography
@@ -1116,12 +1252,7 @@ function ApiSection({ id }: { id?: string }) {
 							sk_test_•••••••••••••••••••••••0f3a
 						</Typography>
 					</Flex>
-					<Button
-						size="sm"
-						variant="outline"
-					>
-						Roll key
-					</Button>
+					<RollKey />
 				</Flex>
 				<Flex
 					align="center"
@@ -1132,7 +1263,11 @@ function ApiSection({ id }: { id?: string }) {
 						size="xs"
 						variant="muted"
 					>
-						2 webhook endpoints&nbsp;· API version 2026-08-01
+						{plural(2, {
+							one: '# webhook endpoint',
+							other: '# webhook endpoints',
+						})}
+						&nbsp;· API version 2026-08-01
 					</Typography>
 				</Flex>
 			</Flex>
@@ -1140,92 +1275,112 @@ function ApiSection({ id }: { id?: string }) {
 	)
 }
 
-const TEAM_TABS = [
+/** The sections of the settings modal, as its rail lists them. */
+const SECTIONS = [
 	{
-		icon: <Building2Icon size={14} />,
+		description: 'Shown on invoices and receipts, and used for tax.',
+		icon: <Building2Icon size={16} />,
 		label: 'Business details',
 		value: 'business',
 	},
 	{
-		icon: <UsersIcon size={14} />,
+		description: 'Who has access, and with which role.',
+		icon: <UsersIcon size={16} />,
 		label: 'Team',
 		value: 'team',
 	},
 	{
-		icon: <ShieldCheckIcon size={14} />,
+		description: 'Rules every member of the team signs in under.',
+		icon: <ShieldCheckIcon size={16} />,
 		label: 'Security',
 		value: 'security',
 	},
 	{
-		icon: <BanknoteIcon size={14} />,
+		description: 'Where the balance goes, and how often.',
+		icon: <BanknoteIcon size={16} />,
 		label: 'Payouts',
 		value: 'payouts',
 	},
 	{
-		icon: <KeyRoundIcon size={14} />,
+		description: 'Keys for the sandbox. Live keys are shown once.',
+		icon: <KeyRoundIcon size={16} />,
 		label: 'API keys',
 		value: 'api',
 	},
 ]
 
-/** One area, its pages in a side navigation, one page at a time. */
-function VerticalTabs() {
+function SectionPane({ value }: { value: string }) {
+	if (value === 'business') {
+		return <BusinessSection />
+	}
+	if (value === 'security') {
+		return <SecuritySection />
+	}
+	if (value === 'payouts') {
+		return <PayoutsSection />
+	}
+	if (value === 'api') {
+		return <ApiSection />
+	}
+	return <TeamSection />
+}
+
+/**
+ * Settings never take a route: they open in a tall modal over the page the
+ * operator was on. The rail lists the sections as ghost buttons, the open
+ * one marked current; the header names it, and only the body scrolls.
+ */
+function SettingsModal() {
+	const [open, setOpen] = useState(true)
+	const [section, setSection] = useState('team')
+	const current = SECTIONS.find((item) => item.value === section) ?? SECTIONS[1]
+
 	return (
-		<Layout.Content maxWidth="lg">
-			<Page>
-				<Page.Header
-					breadcrumbs={[
-						{
-							href: '#settings',
-							label: 'Settings',
-						},
-						{
-							label: 'Team and security',
-						},
-					]}
-					title="Team and security"
-				/>
-				<Tabs
-					defaultValue="team"
-					justified={false}
-					orientation="vertical"
-				>
-					<Tabs.List ariaLabel="Team and security sections">
-						{TEAM_TABS.map((tab) => (
-							<Tabs.Trigger
-								icon={tab.icon}
-								key={tab.value}
-								value={tab.value}
+		<>
+			<SettingsHub />
+			<Modal
+				height="tall"
+				onChange={setOpen}
+				open={open}
+				size="xl"
+			>
+				<Modal.Rail title="Settings">
+					<Flex
+						align="stretch"
+						direction="column"
+						gap="none"
+					>
+						{SECTIONS.map((item) => (
+							<Button
+								block
+								current={item.value === section && 'page'}
+								key={item.value}
+								leftSection={item.icon}
+								onClick={() => setSection(item.value)}
+								size="sm"
+								variant="ghost"
 							>
-								{tab.label}
-							</Tabs.Trigger>
+								{item.label}
+							</Button>
 						))}
-					</Tabs.List>
-					<Tabs.Content value="business">
-						<BusinessSection />
-					</Tabs.Content>
-					<Tabs.Content value="team">
-						<Flex
-							align="stretch"
-							direction="col"
-							gap="md"
-						>
-							<TeamSection />
-							<SecuritySection />
-						</Flex>
-					</Tabs.Content>
-					<Tabs.Content value="security">
-						<SecuritySection />
-					</Tabs.Content>
-					<Tabs.Content value="payouts">
-						<PayoutsSection />
-					</Tabs.Content>
-					<Tabs.Content value="api">
-						<ApiSection />
-					</Tabs.Content>
-				</Tabs>
-			</Page>
-		</Layout.Content>
+					</Flex>
+				</Modal.Rail>
+				<Modal.Header
+					bordered
+					closable
+				>
+					<Modal.Header.Title>{current.label}</Modal.Header.Title>
+					<Modal.Header.Description>
+						{current.description}
+					</Modal.Header.Description>
+				</Modal.Header>
+				<Modal.Body>
+					<InModal.Provider value>
+						<SectionPane value={current.value} />
+					</InModal.Provider>
+				</Modal.Body>
+			</Modal>
+		</>
 	)
 }
 
@@ -1260,22 +1415,17 @@ const ANCHORS = [
 function Anchored() {
 	return (
 		<Layout.Content maxWidth="lg">
-			<Page>
+			<Page width="wide">
 				<Page.Header
-					breadcrumbs={[
-						{
-							href: '#settings',
-							label: 'Settings',
-						},
-						{
-							label: 'Account',
-						},
-					]}
+					back={{
+						href: '#settings',
+						label: 'Settings',
+					}}
 					description="Each section saves on its own."
 					title="Account"
 				/>
 				<Grid
-					cols={4}
+					columns={4}
 					gap="lg"
 				>
 					<Grid.Item>
@@ -1316,7 +1466,7 @@ export function Settings({ variant }: { variant: SettingsVariant }) {
 	return (
 		<BackofficeShell active="settings">
 			{variant === 'hub' && <SettingsHub />}
-			{variant === 'vertical-tabs' && <VerticalTabs />}
+			{variant === 'vertical-tabs' && <SettingsModal />}
 			{variant === 'anchored' && <Anchored />}
 		</BackofficeShell>
 	)

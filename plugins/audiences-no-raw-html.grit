@@ -1,10 +1,10 @@
-// AUD-1 — an audience screen is composed only of @turystack/react-web.
+// AUD-1 — an audience screen is composed only of @turystack/react-ui.
 //
 // The audiences are the proof that the library covers whole product screens.
 // A `div`, a `span` or a `p` inside one is a piece the library is missing,
 // hidden in the showcase instead of built where every product can use it. So
 // any intrinsic element fails here: the fix is a component or a prop in
-// react-web first, consumed afterwards.
+// react-ui first, consumed afterwards.
 //
 // Scoped in biome.json to src/components/audiences/**, minus the stage chrome
 // (AudienceStage.tsx) and the brand artwork (acme-logo.tsx). Globs there start
@@ -27,6 +27,6 @@ or {
 } as $element where {
   register_diagnostic(
     span = $element,
-    message = "AUD-1: an audience screen uses only @turystack/react-web components — build the missing piece in react-web first, never a raw HTML element."
+    message = "AUD-1: an audience screen uses only @turystack/react-ui components — build the missing piece in react-ui first, never a raw HTML element."
   )
 }

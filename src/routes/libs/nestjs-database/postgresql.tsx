@@ -9,66 +9,65 @@ export const Route = createFileRoute('/libs/nestjs-database/postgresql')({
 
 const options = [
 	{
-		description: 'The connection URL. The pool is opened lazily, at boot.',
+		description: 'Connection URL; the pool opens lazily',
 		name: 'postgresql.url',
 		required: true,
 		type: 'string',
 	},
 	{
-		description:
-			'A function that receives the PostgreSQL schema builder and returns the table definitions.',
+		description: 'Receives the pg builder, returns the tables',
 		name: 'schemaResolver',
 		required: true,
-		type: '(schema: PgSchemaBuilder) => SchemaResolverResult',
+		type: '(schema: PgSchemaBuilder) => Tables',
 	},
 	{
-		description:
-			'Defines Drizzle relations over the materialized tables, which is what makes nested reads possible. No counterpart on the other engine.',
+		description: 'Drizzle relations; what `with` reads',
 		name: 'relationsResolver',
 		required: false,
-		type: '(tables, helpers) => RelationsResolverResult',
+		type: '(tables, helpers) => Relations',
 	},
 ]
 
 const methods = [
 	{
-		description:
-			'The Drizzle relational query API, passed straight through: where, columns, with, orderBy, limit, offset.',
-		name: 'findMany(config?) · findFirst(config?)',
-		type: 'Promise<Row[] | Row | undefined>',
+		description: 'By key, by Drizzle relational config, by many keys',
+		name: 'findById · findFirst · findMany · findManyByIds',
+		type: 'Entity | Entity[]',
 	},
 	{
-		description: 'Lookup by the single-column primary key.',
-		name: 'findById(id, { columns?, with? })',
-		type: 'Promise<Row | undefined>',
+		description: 'Throw the error you pass when nothing matches',
+		name: 'findByIdOrThrow · findFirstOrThrow',
+		type: 'Entity',
 	},
 	{
-		description:
-			'A primary key with no database default is filled with a uuid v7 before the insert.',
-		name: 'create(data, { returning?, with? }) · createMany(data[])',
-		type: 'Promise<Row | Row[]>',
+		description: 'Page or cursor, over query-dsl filters',
+		name: 'findPage',
+		type: 'PaginatedResponse',
 	},
 	{
-		description:
-			'Writes by predicate — one statement over however many rows match. The half a key-value store does not have.',
-		name: 'update({ where, data }) · delete({ where })',
-		type: 'Promise<Row[]>',
+		description: 'Id made on insert; insertMany chunks, upsertMany never',
+		name: 'insert · insertMany · upsert · upsertMany',
+		type: 'Entity | Entity[]',
 	},
 	{
-		description:
-			'Optimistic locking through expectedVersion: the guard is folded into the WHERE, and a zero-row result is re-read to tell "gone" from "someone else won".',
-		name: 'updateById(id, data, { expectedVersion?, versionColumn? })',
-		type: 'Promise<Row>',
+		description: 'By key with optional lock, or by predicate',
+		name: 'updateById · updateMany',
+		type: 'Entity | Entity[]',
 	},
 	{
-		description: 'INSERT … ON CONFLICT DO UPDATE over the target columns.',
-		name: 'upsert({ target, create, update, where? })',
-		type: 'Promise<Row>',
+		description: 'Tables without soft delete',
+		name: 'deleteById · deleteMany · deleteManyByIds',
+		type: 'Entity | Entity[] | number',
 	},
 	{
-		description: 'Aggregates over any predicate.',
-		name: 'count({ where? }) · exists({ where })',
-		type: 'Promise<number | boolean>',
+		description: 'Tables with soft delete',
+		name: 'softDelete* · restoreById · purge*',
+		type: 'Entity | number',
+	},
+	{
+		description: 'Drizzle select and SQL on the current transaction',
+		name: 'query · raw · toEntity · table',
+		type: 'rows',
 	},
 ]
 
@@ -80,39 +79,34 @@ function Page() {
 					PostgreSQL adapter
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Drizzle over node-postgres. You declare columns and query whatever you
-					like — the planner is there to find a way, so the repository can offer
-					the whole relational surface without a call being a trap.
+					Drizzle over node-postgres. You declare columns and the repository
+					offers the whole relational surface.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Registration</h2>
-				<p className="text-muted-foreground text-sm">
-					`adapter` is a discriminated union: each engine brings its own config
-					block and its own schema builder, so choosing one and passing the
-					other's schema does not compile.
-				</p>
 				<CodeBlock
-					code={`DatabaseModule.register((config) => ({
-  adapter: 'postgresql',
-  postgresql: { url: config.get('DATABASE_URL') },
-  relationsResolver: databaseRelations,
-  schemaResolver: databaseSchema,
-}))`}
+					code={`DatabaseModule.register(
+  (config) => ({
+    adapter: 'postgresql',
+    postgresql: { url: config.get('DATABASE_URL') },
+    relationsResolver: databaseRelations,
+    schemaResolver: databaseSchema,
+  }),
+  { tables: { ...orderTables } },
+)`}
 					filename="app.module.ts"
 					language="ts"
 				/>
 				<PropsTable props={options} />
 				<p className="text-muted-foreground text-sm">
-					`drizzle-orm` and `pg` are optional peers, loaded lazily: an app on
-					DynamoDB never installs them. For the same reason the schema builder
-					lives at{' '}
-					<code className="text-lib">
-						@turystack/nestjs-database/postgresql
-					</code>{' '}
-					rather than the package root — everything it exports imports Drizzle
-					at module scope.
+					<code>drizzle-orm</code> and <code>pg</code> are optional peers,
+					loaded only when this adapter is registered.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					<code>TableRepository</code>, from <code>/postgresql</code>, is the
+					runtime class, for instanceof checks.
 				</p>
 			</div>
 
@@ -121,28 +115,36 @@ function Page() {
 					The schema declares columns
 				</h2>
 				<p className="text-muted-foreground text-sm">
-					The builder is the whole `drizzle-orm/pg-core` column set, so an app
-					defines tables without importing Drizzle directly. Relations are
-					declared beside them and are what `with` reads.
+					The builder is the whole <code>pg-core</code> column set, plus{' '}
+					<code>schema.id</code> and <code>schema.idRef</code> for keys.
+					Relations sit beside the tables.
 				</p>
 				<CodeBlock
 					code={`export const databaseSchema = defineDatabaseSchema((schema) => ({
-  users: schema.table({
-    user_id: schema.uuid('user_id').primaryKey(),
-    name: schema.text('name').notNull(),
+  organization: schema.table({
+    organization_id: schema.id('org'),
+    name: schema.text().notNull(),
   }),
-  posts: schema.table({
-    post_id: schema.uuid('post_id').primaryKey(),
-    author_id: schema.uuid('author_id').notNull(),
-    title: schema.text('title').notNull(),
+  order: schema.table({
+    order_id: schema.id('ord'),
+    organization_id: schema.idRef('org').notNull(),
+    status: schema.text().notNull(),
+    total_cents: schema.integer().notNull(),
+    created_at: schema.timestamp().notNull().defaultNow(),
+    deleted_at: schema.timestamp(),
+  }),
+  order_item: schema.table({
+    order_item_id: schema.id('ori'),
+    order_id: schema.idRef('ord').notNull(),
+    sku: schema.text().notNull(),
   }),
 }))
 
 export const databaseRelations = defineDatabaseRelations(
   databaseSchema,
   (tables, { relations }) => ({
-    usersRelations: relations(tables.users, ({ many }) => ({
-      posts: many(tables.posts),
+    orderRelations: relations(tables.order, ({ many }) => ({
+      items: many(tables.order_item),
     })),
   }),
 )
@@ -158,10 +160,12 @@ declare module '@turystack/nestjs-database' {
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Creating the table is a versioned migration the app runs, generated by
-					drizzle-kit from this same declaration — see Schema Definition. That
-					is the other half of what makes this engine different: the schema is
-					both the type source and what creates the table.
+					drizzle-kit generates the migration from the same declaration. See
+					Schema Definition.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Every id column is <code>text COLLATE "C"</code>; see Schema
+					Definition › Ids.
 				</p>
 			</div>
 
@@ -169,43 +173,7 @@ declare module '@turystack/nestjs-database' {
 				<h2 className="font-display font-semibold text-xl">The repository</h2>
 				<PropsTable props={methods} />
 				<p className="text-muted-foreground text-sm">
-					`this.db.raw` exposes the Drizzle client itself, transaction-aware,
-					for the query the repository does not cover. The DynamoDB registry has
-					no `raw`, because there the client is a command bus rather than a
-					query builder.
-				</p>
-			</div>
-
-			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">
-					Pagination is yours to choose
-				</h2>
-				<p className="text-muted-foreground text-sm">
-					Offset and cursor are both expressible, because `findMany` takes
-					`limit`, `offset` and `orderBy`, and `count` answers over any
-					predicate. Neither is built in: you assemble the one the screen needs.
-					Pair it with `PagePaginationSchema` or `CursorPaginationSchema` from
-					@turystack/query-dsl and keep the mode the contract returned.
-				</p>
-				<CodeBlock
-					code={`async listUsers(page: number, limit: number) {
-  const [users, total] = await Promise.all([
-    this.db.users.findMany({
-      limit,
-      offset: (page - 1) * limit,
-      orderBy: (fields, { desc }) => desc(fields.created_at),
-    }),
-    this.db.users.count(),
-  ])
-
-  return { users, meta: { mode: 'page', page, limit, totalItems: total } }
-}`}
-					filename="users.repository.ts"
-					language="ts"
-				/>
-				<p className="text-muted-foreground text-sm">
-					The total is cheap here and is the reason a numbered pager is
-					reasonable on this engine and not on the other one.
+					Signatures and examples are on the Repositories and findPage pages.
 				</p>
 			</div>
 
@@ -214,28 +182,30 @@ declare module '@turystack/nestjs-database' {
 					Transactions are an open handle
 				</h2>
 				<p className="text-muted-foreground text-sm">
-					`@Transactional` opens a real transaction and puts it in
-					AsyncLocalStorage, so every repository call in the tree writes through
-					it without being told. A read inside the operation sees the writes the
-					operation already made, a throw rolls everything back, and a nested
-					decorated call joins the transaction instead of opening a second one.
+					Every repository call in the tree writes through the transaction, and
+					reads see its writes.
 				</p>
 				<CodeBlock
 					code={`@Transactional('serializable')
-async transfer(fromId: string, toId: string, amount: number) {
-  const from = await this.db.accounts.findById(fromId)
+async execute(input: TransferInput) {
+  const from = await this.accountRepository.findByIdOrThrow(input.from_id, notFound)
+  const to = await this.accountRepository.findByIdOrThrow(input.to_id, notFound)
 
-  await this.db.accounts.updateById(fromId, { balance: from.balance - amount })
-  await this.db.accounts.updateById(toId, { balance: to.balance + amount })
+  from.checkIfBelongsToOrganization(input.organization_id)
+  to.checkIfBelongsToOrganization(input.organization_id)
 
-  // Reads inside the transaction see the writes above.
+  await this.accountRepository.updateById(from.account_id, {
+    balance_cents: from.balance_cents - input.amount_cents,
+  })
+  await this.accountRepository.updateById(to.account_id, {
+    balance_cents: to.balance_cents + input.amount_cents,
+  })
 }`}
-					filename="transfer.service.ts"
+					filename="transfer.ts"
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Isolation levels are honoured here and only here — DynamoDB has none,
-					and passing one there throws rather than being ignored.
+					Isolation levels are honoured here only. DynamoDB has none and throws.
 				</p>
 			</div>
 		</div>

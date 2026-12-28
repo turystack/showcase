@@ -17,8 +17,7 @@ const inputProps = [
 		type: "'google' | 'facebook' | 'microsoft' | 'apple'",
 	},
 	{
-		description:
-			'The OAuth token from the frontend (ID token or access token depending on provider).',
+		description: 'Token from the frontend (ID or access, by provider).',
 		name: 'token',
 		required: true,
 		type: 'string',
@@ -39,22 +38,19 @@ const profileProps = [
 		type: 'string',
 	},
 	{
-		description:
-			"User's display name. Typed `null` for Apple — the name never comes in the ID token.",
+		description: 'Display name; `null` for Apple (not in the ID token).',
 		name: 'name',
 		required: true,
 		type: 'string | null (apple: null)',
 	},
 	{
-		description:
-			"User's email address. May be missing (denied scope, phone-only account) or an Apple private-relay address.",
+		description: 'Email; may be missing or an Apple private relay.',
 		name: 'email',
 		required: true,
 		type: 'string | null',
 	},
 	{
-		description:
-			'Profile picture URL. Typed `null` for Microsoft and Apple — their tokens never carry a photo.',
+		description: 'Picture URL; `null` for Microsoft and Apple.',
 		name: 'avatar',
 		required: true,
 		type: 'string | null (microsoft, apple: null)',
@@ -93,6 +89,7 @@ resolveIdentity<P extends SocialAuthProvider>(provider: P, token: string): Promi
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
 					code={`import { Injectable } from '@nestjs/common'
+import { InjectRepository, type Repository } from '@turystack/nestjs-database'
 import {
   SocialAuthService,
   type SocialAuthProfile,
@@ -107,26 +104,29 @@ export type LoginWithSocialInput = {
 @Injectable()
 export class LoginWithSocialUseCase {
   constructor(
-    private readonly socialAuth: SocialAuthService,
-    private readonly users: UserRepository,
-    private readonly tokens: TokenService,
+    private readonly socialAuthService: SocialAuthService,
+    @InjectRepository('user') private readonly userRepository: Repository<'user'>,
+    private readonly tokenService: TokenService,
   ) {}
 
   async execute(input: LoginWithSocialInput) {
     // Invalid, expired, or unconfigured provider → SocialAuthUnauthorizedException
-    const profile = await this.socialAuth.resolveIdentity(
+    const profile = await this.socialAuthService.resolveIdentity(
       input.provider,
       input.token,
     )
 
-    const user = await this.users.findOrCreate({
-      socialId: profile.id,
-      name: profile.name,
-      email: profile.email,
-      avatar: profile.avatar,
+    const user = await this.userRepository.upsert({
+      data: {
+        social_id: profile.id,
+        name: profile.name,
+        email: profile.email,
+        avatar_url: profile.avatar,
+      },
+      target: ['social_id'],
     })
 
-    return this.tokens.issue(user)
+    return this.tokenService.issue(user)
   }
 }
 
@@ -156,16 +156,13 @@ function describe(profile: SocialAuthProfile) {
 					SocialAuthProfile
 				</h2>
 				<p className="text-muted-foreground">
-					A discriminated union — one member per provider, discriminated by{' '}
-					<code className="font-mono text-sm">provider</code>. Fields a provider
-					can never return are typed{' '}
-					<code className="font-mono text-sm">null</code> (not{' '}
-					<code className="font-mono text-sm">string | null</code>), so the
-					compiler knows, e.g., that Apple never has a name. Use{' '}
+					One member per <code className="font-mono text-sm">provider</code>.
+					Fields it never returns are typed{' '}
+					<code className="font-mono text-sm">null</code>. For one provider:{' '}
 					<code className="font-mono text-sm">
 						SocialAuthProfileOf&lt;P&gt;
-					</code>{' '}
-					for a specific provider's shape.
+					</code>
+					.
 				</p>
 				<PropsTable props={profileProps} />
 			</div>
@@ -183,25 +180,25 @@ function describe(profile: SocialAuthProfile) {
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							<strong>Facebook</strong> — calls Graph API{' '}
-							<code className="font-mono text-sm">/me</code> with access token.
-							Returns id, name, email, avatar.
+							<strong>Facebook</strong> — checks the token is your app's with{' '}
+							<code className="font-mono text-sm">debug_token</code>, then reads{' '}
+							<code className="font-mono text-sm">/me</code>. Returns id, name,
+							email, avatar.
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							<strong>Microsoft</strong> — verifies ID token JWT via Azure AD
-							JWKS. Returns id, name, email. No avatar.
+							<strong>Microsoft</strong> — verifies the ID token via Entra JWKS
+							(audience, tenant issuer). Returns id, name, email. No avatar.
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							<strong>Apple</strong> — verifies ID token JWT via Apple JWKS,
-							checking issuer and audience. Returns id and email. Name and
-							avatar are not available in the token — name is only sent on the
-							first sign-in via the frontend.
+							<strong>Apple</strong> — verifies the ID token via Apple JWKS
+							(issuer, audience). Returns id and email; name comes only at first
+							sign-in.
 						</span>
 					</li>
 				</ul>
@@ -214,15 +211,15 @@ function describe(profile: SocialAuthProfile) {
 					<code className="font-mono text-sm">
 						SocialAuthUnauthorizedException
 					</code>{' '}
-					(HTTP 401) when the token is invalid, expired, or the provider is not
-					configured. Extends NestJS{' '}
-					<code className="font-mono text-sm">UnauthorizedException</code>.
+					(401,{' '}
+					<code className="font-mono text-sm">social_auth.unauthorized</code>)
+					on a bad token or provider.
 				</p>
 				<CodeBlock
 					code={`import { SocialAuthUnauthorizedException } from '@turystack/nestjs-social-auth'
 
 try {
-  const profile = await this.socialAuth.resolveIdentity(provider, token)
+  const profile = await this.socialAuthService.resolveIdentity(provider, token)
 } catch (error) {
   if (error instanceof SocialAuthUnauthorizedException) {
     // Token invalid or provider not configured

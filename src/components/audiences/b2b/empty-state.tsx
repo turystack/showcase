@@ -4,7 +4,6 @@ import {
 	FileTextIcon,
 	ListTodoIcon,
 	PlusIcon,
-	RotateCwIcon,
 	SearchIcon,
 	UploadIcon,
 } from '@turystack/react-icons'
@@ -14,33 +13,47 @@ import {
 	Card,
 	Checklist,
 	EmptyState,
-	FilterBar,
-	FilterChip,
-	Flex,
 	Grid,
+	Identity,
 	Layout,
 	List,
 	Page,
-	Table,
-	Typography,
-} from '@turystack/react-web'
+	Unavailable,
+} from '@turystack/react-ui'
 import { useState } from 'react'
 
-import { type Deal, ME } from './crm-data'
+import { count, money } from './copy'
+import {
+	DEAL_STAGE_COUNTS,
+	DEALS,
+	type Deal,
+	initialsOf,
+	ME,
+	ZERO_STAGE_COUNTS,
+} from './crm-data'
 import { CrmShell } from './crm-shell'
-import { SETUP_STEPS } from './dashboard'
-import { DEAL_COLUMNS, DealsHeader, initialsOf } from './main-page'
+import {
+	DEFAULT_DEAL_FILTERS,
+	DealFilters,
+	type DealFilterValues,
+	DealsHeader,
+	DealsTable,
+	StageTabs,
+} from './deals'
+import { useMockOutcome } from './outcome'
 
 /**
- * Nothing to show, at the two sizes it happens.
+ * Nothing to show, at the sizes and for the causes it happens — each cause
+ * its own words and its own way out (UST-10).
  *
- * A page with nothing in it gets the large state, with the icon, the reason
- * and the way out (`empty`, `first-run`). A section of a page that has other
- * things in it gets the small, bordered one inside its card (`in-card`), so
- * the page does not look broken for one empty list. `no-results` is a filter
- * that matched nothing — its way out is clearing the filter, not creating a
- * record. `fetch-error` is not empty at all: the read failed, the table keeps
- * its header, and the way out is Try again.
+ * - `empty`       — no deal exists yet: the table keeps its columns, the card
+ *   says when it fills; New deal stays the header's one filled action
+ * - `first-run`   — a workspace created today: the setup checklist first
+ * - `in-card`     — one section of a record page has nothing; small, dashed
+ * - `no-results`  — a search and filters that matched nothing: tabs at a real
+ *   0, the way out is clearing them, never "create"
+ * - `fetch-error` — the read failed: the frame stays and the body retries
+ * - `denied`      — the reader's role may not see deals: the reason, no retry
  */
 export type EmptyStateVariant =
 	| 'empty'
@@ -48,86 +61,150 @@ export type EmptyStateVariant =
 	| 'in-card'
 	| 'no-results'
 	| 'fetch-error'
+	| 'denied'
 
+/** The workspace's setup, as the onboarding read returns it. */
+const SETUP_STEPS = [
+	{
+		description: 'Bring in the people you already sell to',
+		done: true,
+		id: 'import',
+		label: 'Import your contacts',
+	},
+	{
+		action: (
+			<Button
+				size="sm"
+				variant="outline"
+			>
+				Connect
+			</Button>
+		),
+		description: 'Emails you send and receive are logged on the record',
+		done: false,
+		id: 'inbox',
+		label: 'Connect your inbox',
+	},
+	{
+		action: (
+			<Button
+				size="sm"
+				variant="outline"
+			>
+				Invite
+			</Button>
+		),
+		description: 'Deals can be assigned once they have an account',
+		done: false,
+		id: 'team',
+		label: 'Invite your sales team',
+	},
+	{
+		action: (
+			<Button
+				size="sm"
+				variant="outline"
+			>
+				Customise
+			</Button>
+		),
+		description: 'Match the stages to how your team sells',
+		done: false,
+		id: 'pipeline',
+		label: 'Set up your pipeline stages',
+	},
+	{
+		action: (
+			<Button
+				size="sm"
+				variant="outline"
+			>
+				Connect
+			</Button>
+		),
+		description: 'Put meetings on deals automatically',
+		done: false,
+		id: 'calendar',
+		label: 'Connect your calendar',
+	},
+]
+
+/**
+ * First use: the table keeps its columns, so the reader sees what will be
+ * there; the card says when it fills and offers the other way in. Creating
+ * stays the header's one filled action.
+ */
 function NoDeals() {
+	const read = useMockOutcome<Deal[]>([], 'empty')
+
 	return (
-		<Page>
-			<DealsHeader
-				count={0}
-				display="table"
-			/>
+		<Page width="full">
+			<DealsHeader display="table" />
 			<Page.Content>
-				<Card>
-					<Card.Content>
+				<DealsTable
+					emptySection={
 						<EmptyState
 							action={
-								<Flex
-									align="center"
-									gap="sm"
+								<Button
+									leftSection={<UploadIcon size={14} />}
+									size="sm"
+									variant="outline"
 								>
-									<Button leftSection={<PlusIcon size={16} />}>New deal</Button>
-									<Button
-										leftSection={<UploadIcon size={16} />}
-										variant="outline"
-									>
-										Import from a spreadsheet
-									</Button>
-								</Flex>
+									Import from a spreadsheet
+								</Button>
 							}
-							description="A deal follows one sale from the first call to the signature. Create one, or bring your pipeline in from a spreadsheet."
+							description="A deal appears here when you create one, import a pipeline, or convert a lead."
 							headingLevel={2}
 							icon={<BriefcaseIcon size={28} />}
-							size="lg"
 							title="No deals yet"
 						/>
-					</Card.Content>
-				</Card>
+					}
+					outcome={read}
+				/>
 			</Page.Content>
 		</Page>
 	)
 }
 
+/** A workspace created today: the checklist, and an empty task block. */
 function FirstRun() {
 	return (
-		<Page>
+		<Page width="full">
 			<Page.Header
+				action={
+					<Button
+						leftSection={<PlusIcon size={14} />}
+						size="sm"
+					>
+						New deal
+					</Button>
+				}
 				description="Acme Logistics was created today. Five steps and your team can start selling."
 				title={`Welcome to Acme, ${ME.name.split(' ')[0]}`}
 			/>
 			<Page.Content>
 				<Grid
-					cols={3}
+					columns={3}
 					gap="md"
 				>
 					<Grid.Item span={2}>
 						<Card>
 							<Card.Content>
 								<Checklist
-									items={SETUP_STEPS.map((step, index) => ({
-										...step,
-										action: step.action ?? (
-											<Button
-												size="sm"
-												variant="outline"
-											>
-												Start
-											</Button>
-										),
-										done: index === 0,
-									}))}
+									items={SETUP_STEPS}
 									title="Set up your workspace"
 								/>
 							</Card.Content>
 						</Card>
 					</Grid.Item>
 					<Card>
-						<Card.Header>
-							<Card.Title headingLevel={2}>Your tasks</Card.Title>
+						<Card.Header bordered>
+							<Card.Title headingLevel={2}>My tasks</Card.Title>
 						</Card.Header>
 						<Card.Content>
 							<EmptyState
 								bordered="dashed"
-								description="Tasks you create or are assigned show up here."
+								description="Tasks you create or are assigned appear here."
 								headingLevel={3}
 								icon={<ListTodoIcon size={20} />}
 								size="sm"
@@ -144,7 +221,7 @@ function FirstRun() {
 const CONTACTS = [
 	{
 		name: 'Helena Prado',
-		title: 'Fleet Manager',
+		title: 'Fleet manager',
 	},
 	{
 		name: 'Caio Martins',
@@ -152,30 +229,39 @@ const CONTACTS = [
 	},
 ]
 
+/**
+ * The company's collection counts, as its record read publishes them; the
+ * card titles print them, never the rows a card happened to load.
+ */
+const COMPANY_COLLECTION_COUNTS = {
+	contacts: 2,
+	files: 0,
+	openDeals: 0,
+	quotes: 0,
+}
+
+/** A company with contacts but nothing else yet: each empty block on its own. */
 function InCard() {
 	return (
-		<Page>
+		<Page width="wide">
 			<Page.Header
-				breadcrumbs={[
-					{
-						href: '#companies',
-						label: 'Companies',
-					},
-					{
-						label: 'Globex Tours',
-					},
-				]}
-				description="Tourism · Rio de Janeiro, RJ · customer since 2024"
+				back={{
+					href: '#companies',
+					label: 'Companies',
+				}}
+				description="Tourism · Rio de Janeiro · customer since 2024"
 				title="Globex Tours"
 			/>
 			<Page.Content>
 				<Grid
-					cols={2}
+					columns={2}
 					gap="md"
 				>
 					<Card>
 						<Card.Header bordered>
-							<Card.Title headingLevel={2}>Contacts (2)</Card.Title>
+							<Card.Title headingLevel={2}>
+								{`Contacts · ${count(COMPANY_COLLECTION_COUNTS.contacts)}`}
+							</Card.Title>
 						</Card.Header>
 						<Card.Content>
 							<List
@@ -183,47 +269,35 @@ function InCard() {
 								itemKey="name"
 								items={CONTACTS}
 								renderItem={(contact) => (
-									<Flex
-										align="center"
-										gap="sm"
-									>
-										<Avatar
-											alt=""
-											size="sm"
-										>
-											{initialsOf(contact.name)}
-										</Avatar>
-										<Flex
-											align="stretch"
-											direction="col"
-											gap="none"
-										>
-											<Typography
+									<Identity
+										description={contact.title}
+										media={
+											<Avatar
+												alt=""
 												size="sm"
-												weight="medium"
 											>
-												{contact.name}
-											</Typography>
-											<Typography
-												size="xs"
-												variant="muted"
-											>
-												{contact.title}
-											</Typography>
-										</Flex>
-									</Flex>
+												{initialsOf(contact.name)}
+											</Avatar>
+										}
+										size="sm"
+										title={contact.name}
+										variant="compact"
+									/>
 								)}
 							/>
 						</Card.Content>
 					</Card>
 					<Card>
 						<Card.Header bordered>
-							<Card.Title headingLevel={2}>Open deals (0)</Card.Title>
+							<Card.Title headingLevel={2}>
+								{`Open deals · ${count(COMPANY_COLLECTION_COUNTS.openDeals)}`}
+							</Card.Title>
 						</Card.Header>
 						<Card.Content>
 							<EmptyState
 								action={
 									<Button
+										leftSection={<PlusIcon size={14} />}
 										size="sm"
 										variant="outline"
 									>
@@ -231,7 +305,7 @@ function InCard() {
 									</Button>
 								}
 								bordered="dashed"
-								description="The last one was won in August."
+								description="The last one was won in August. A new deal for Globex appears here."
 								headingLevel={3}
 								size="sm"
 								title="No open deals"
@@ -240,11 +314,14 @@ function InCard() {
 					</Card>
 					<Card>
 						<Card.Header bordered>
-							<Card.Title headingLevel={2}>Quotes (0)</Card.Title>
+							<Card.Title headingLevel={2}>
+								{`Quotes · ${count(COMPANY_COLLECTION_COUNTS.quotes)}`}
+							</Card.Title>
 						</Card.Header>
 						<Card.Content>
 							<EmptyState
 								bordered="dashed"
+								description="Quotes sent from Globex deals appear here."
 								headingLevel={3}
 								icon={<FileTextIcon size={20} />}
 								size="sm"
@@ -254,12 +331,14 @@ function InCard() {
 					</Card>
 					<Card>
 						<Card.Header bordered>
-							<Card.Title headingLevel={2}>Files (0)</Card.Title>
+							<Card.Title headingLevel={2}>
+								{`Files · ${count(COMPANY_COLLECTION_COUNTS.files)}`}
+							</Card.Title>
 						</Card.Header>
 						<Card.Content>
 							<EmptyState
 								bordered="dashed"
-								description="Drop contracts and proposals here."
+								description="Contracts and proposals you attach appear here."
 								headingLevel={3}
 								size="sm"
 								title="No files"
@@ -272,94 +351,144 @@ function InCard() {
 	)
 }
 
+const NO_MATCH_FILTERS: DealFilterValues = {
+	amount: `Over ${money(50_000_000)}`,
+	owner: 'Alice Ramos',
+	query: 'fleet',
+}
+
+/** Filtered to nothing: the way out is the filters, never "create". */
 function NoResults() {
-	const [stage, setStage] = useState<string | undefined>('Negotiation')
-	const [owner, setOwner] = useState<string | undefined>('Paula Moraes')
-	const clear = () => {
-		setStage(undefined)
-		setOwner(undefined)
-	}
+	const read = useMockOutcome<Deal[]>([], 'empty')
+	const [filters, setFilters] = useState(NO_MATCH_FILTERS)
+	const clear = () =>
+		setFilters({
+			query: '',
+		})
 
 	return (
-		<Page>
-			<DealsHeader
-				count={0}
-				display="table"
-				view="My open deals"
-			/>
+		<Page width="full">
+			<DealsHeader display="table" />
 			<Page.Toolbar>
-				<FilterBar onClear={clear}>
-					<FilterChip
-						label="Stage"
-						onRemove={() => setStage(undefined)}
-						value={stage}
-					/>
-					<FilterChip
-						label="Owner"
-						onRemove={() => setOwner(undefined)}
-						value={owner}
-					/>
-					<FilterChip label="Close date" />
-				</FilterBar>
+				<StageTabs counts={ZERO_STAGE_COUNTS} />
+				<DealFilters
+					onChange={setFilters}
+					value={filters}
+				/>
 			</Page.Toolbar>
 			<Page.Content>
-				<Table<Deal>
-					columns={DEAL_COLUMNS}
-					density="compact"
+				<DealsTable
 					emptySection={
 						<EmptyState
 							action={
 								<Button
 									onClick={clear}
+									size="sm"
 									variant="outline"
 								>
 									Clear filters
 								</Button>
 							}
-							description="No deal in this view is in Negotiation and owned by Paula Moraes."
+							description={
+								filters.query
+									? `Nothing matches “${filters.query}” with these filters. Clear them to see every deal.`
+									: 'Adjust or clear the filters to see every deal.'
+							}
 							headingLevel={2}
-							icon={<SearchIcon size={20} />}
-							title="No deals match these filters"
+							icon={<SearchIcon size={24} />}
+							title="No deals found"
 						/>
 					}
-					itemKey="id"
-					items={[]}
+					outcome={read}
 				/>
 			</Page.Content>
 		</Page>
 	)
 }
 
+/**
+ * The read failed. The table keeps its header, the tabs work without
+ * numbers, and the body offers the retry — the only one of these cards that
+ * does, because only a failure can pass.
+ */
 function FetchError() {
+	const read = useMockOutcome(DEALS, 'error')
+	const [filters, setFilters] = useState(DEFAULT_DEAL_FILTERS)
+
 	return (
-		<Page>
+		<Page width="full">
 			<DealsHeader display="table" />
+			<Page.Toolbar>
+				<StageTabs />
+				<DealFilters
+					onChange={setFilters}
+					value={filters}
+				/>
+			</Page.Toolbar>
 			<Page.Content>
-				<Table<Deal>
-					columns={DEAL_COLUMNS}
-					density="compact"
+				<DealsTable
 					errorSection={
 						<EmptyState
 							action={
 								<Button
-									leftSection={<RotateCwIcon size={16} />}
+									onClick={read.retry}
+									size="sm"
 									variant="outline"
 								>
 									Try again
 								</Button>
 							}
-							description="The connection timed out before the list arrived. Nothing you saved was lost."
+							description="The request took too long. Nothing was changed."
 							headingLevel={2}
-							icon={<CloudOffIcon size={20} />}
-							title="We couldn’t load your deals"
+							icon={<CloudOffIcon size={24} />}
+							title="Deals could not be loaded"
 						/>
 					}
-					itemKey="id"
-					outcome={{
-						error: new Error('timeout'),
-						retry: () => undefined,
-						status: 'error',
-					}}
+					outcome={read}
+					total={
+						read.status === 'success' ? DEAL_STAGE_COUNTS.total : undefined
+					}
+				/>
+			</Page.Content>
+		</Page>
+	)
+}
+
+const DENIED_REASON =
+	'Your role, Read only, sees reports but not single deals. An administrator can change your role.'
+
+/**
+ * Denied: the list exists, this role may not read it. The card names what is
+ * missing and who grants it — never a retry, never a glimpse of the rows.
+ */
+function Denied() {
+	const read = useMockOutcome(DEALS, 'denied', DENIED_REASON)
+
+	return (
+		<Page width="full">
+			<DealsHeader
+				display="table"
+				lockReason="Your role, Read only, cannot create deals."
+			/>
+			<Page.Content>
+				<DealsTable
+					deniedSection={
+						<Unavailable
+							action={
+								<Button
+									size="sm"
+									variant="outline"
+								>
+									Request access
+								</Button>
+							}
+							headingLevel={2}
+							reason={DENIED_REASON}
+							title="You don't have access to deals"
+							variant="plain"
+						/>
+					}
+					outcome={read}
 				/>
 			</Page.Content>
 		</Page>
@@ -377,12 +506,13 @@ export function EmptyStates({ variant }: { variant: EmptyStateVariant }) {
 						: 'deals'
 			}
 		>
-			<Layout.Content>
+			<Layout.Content maxWidth="lg">
 				{variant === 'empty' && <NoDeals />}
 				{variant === 'first-run' && <FirstRun />}
 				{variant === 'in-card' && <InCard />}
 				{variant === 'no-results' && <NoResults />}
 				{variant === 'fetch-error' && <FetchError />}
+				{variant === 'denied' && <Denied />}
 			</Layout.Content>
 		</CrmShell>
 	)

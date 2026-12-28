@@ -1,53 +1,40 @@
+import { PlusIcon, UserPlusIcon } from '@turystack/react-icons'
 import {
-	PlusIcon,
-	RotateCcwIcon,
-	Trash2Icon,
-	UserPlusIcon,
-	XIcon,
-} from '@turystack/react-icons'
-import {
-	Alert,
-	Badge,
-	Box,
 	Button,
 	Card,
 	Confirm,
 	CurrencyInput,
 	DateInput,
-	DateText,
 	DescriptionList,
 	Flex,
 	Form,
 	Grid,
 	Input,
 	Layout,
-	MoneyText,
+	Modal,
 	NumberInput,
 	Page,
 	Radio,
 	Select,
-	Separator,
 	Sheet,
 	Stepper,
 	Switch,
-	Table,
 	Textarea,
-	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import { useState } from 'react'
 
-import { CUSTOMERS, type Customer, PAYMENTS } from './data'
+import { money, plural } from './copy'
+import { CustomersTable } from './customers-table'
+import { CUSTOMERS, PAYMENT_STATUS_COUNTS, PAYMENTS } from './data'
 import { PaymentsTable } from './payments-table'
-import { BackofficeShell, SandboxBanner } from './shell'
-
-import { AcmeLogo } from '@/components/audiences/acme-logo'
+import { BackofficeShell } from './shell'
 
 /**
  * - `sheet`         — create in a side sheet, the list still behind it
  * - `sheet-unsaved` — the same sheet, closed with changes in it
  * - `modal`         — a confirmation with one to three fields
- * - `sheet-stepper` — a longer create, in steps, in a wide sheet
- * - `page`          — a full-page editor with a live preview
+ * - `sheet-stepper` — a longer create, in steps, in a tall modal with a step rail
+ * - `page`          — editing on its own page, in a narrow form column
  */
 export type FormsVariant =
 	| 'sheet'
@@ -73,15 +60,15 @@ const COUNTRIES = [
 
 const PLANS = [
 	{
-		label: 'Starter\u00a0· R$ 99,00 / month',
+		label: `Starter\u00a0· ${money(9_900)} / month`,
 		value: 'starter',
 	},
 	{
-		label: 'Growth\u00a0· R$ 349,00 / month',
+		label: `Growth\u00a0· ${money(34_900)} / month`,
 		value: 'growth',
 	},
 	{
-		label: 'Scale\u00a0· R$ 990,00 / month',
+		label: `Scale\u00a0· ${money(99_000)} / month`,
 		value: 'scale',
 	},
 ]
@@ -105,7 +92,7 @@ const REFUND_REASONS = [
 function CustomersBehind({ onCreate }: { onCreate: () => void }) {
 	return (
 		<Layout.Content maxWidth="lg">
-			<Page>
+			<Page width="full">
 				<Page.Header
 					action={
 						<Button
@@ -116,71 +103,58 @@ function CustomersBehind({ onCreate }: { onCreate: () => void }) {
 							Create customer
 						</Button>
 					}
+					description="People and companies you charge or invoice."
 					title="Customers"
 				/>
 				<Page.Content>
-					<Table
-						columns={[
-							{
-								key: 'name',
-								label: 'Name',
-								selector: (row: Customer) => (
-									<Typography
-										size="sm"
-										weight="medium"
-									>
-										{row.name}
-									</Typography>
-								),
-								width: 220,
-							},
-							{
-								key: 'email',
-								label: 'Email',
-								selector: (row: Customer) => (
-									<Typography size="sm">{row.email}</Typography>
-								),
-								width: 260,
-							},
-							{
-								key: 'spent',
-								label: 'Total spent',
-								selector: (row: Customer) => (
-									<MoneyText
-										currency="brl"
-										size="sm"
-										value={row.spent}
-									/>
-								),
-								width: 150,
-							},
-							{
-								key: 'created',
-								label: 'Created',
-								selector: (row: Customer) => (
-									<DateText
-										format="d MMM yyyy"
-										muted
-										size="sm"
-										value={row.createdAt}
-									/>
-								),
-								width: 130,
-							},
-						]}
-						density="compact"
-						itemKey="id"
-						items={CUSTOMERS}
-					/>
+					<CustomersTable items={CUSTOMERS} />
 				</Page.Content>
 			</Page>
 		</Layout.Content>
 	)
 }
 
-function CustomerFields() {
+/** Shaped like an address: something, an @, a domain with a dot. */
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/**
+ * Why Create customer waits, naming what is still missing — a short form's
+ * primary stays inert with its reason until the minimum is valid (`UST-8`).
+ */
+function createReason(name: string, email: string): string | undefined {
+	if (!name.trim() && !email.trim()) {
+		return 'Enter a name and an email to create the customer'
+	}
+	if (!name.trim()) {
+		return 'Enter a name to create the customer'
+	}
+	if (!EMAIL.test(email.trim())) {
+		return 'Enter a valid email, like helena@company.com'
+	}
+
+	return undefined
+}
+
+/**
+ * The create form. Fresh, its fields show the format by example; the sheet
+ * owns the two required values, so its footer knows what is still missing.
+ */
+function CustomerFields({
+	email,
+	name,
+	onEmailChange,
+	onNameChange,
+}: {
+	email: string
+	name: string
+	onEmailChange: (email: string) => void
+	onNameChange: (name: string) => void
+}) {
 	return (
-		<Form onSubmit={(event) => event.preventDefault()}>
+		<Form
+			id="create-customer"
+			onSubmit={(event) => event.preventDefault()}
+		>
 			<Form.Field
 				label={{
 					content: 'Name',
@@ -188,7 +162,12 @@ function CustomerFields() {
 				}}
 				name="name"
 			>
-				<Input defaultValue="Helena Duarte" />
+				<Input
+					autoComplete="name"
+					onChange={(value) => onNameChange(value ?? '')}
+					placeholder="Helena Duarte"
+					value={name}
+				/>
 			</Form.Field>
 			<Form.Field
 				description="Receipts and invoices go here."
@@ -198,7 +177,13 @@ function CustomerFields() {
 				}}
 				name="email"
 			>
-				<Input defaultValue="helena.duarte@" />
+				<Input
+					autoComplete="email"
+					inputMode="email"
+					onChange={(value) => onEmailChange(value ?? '')}
+					placeholder="helena@company.com"
+					value={email}
+				/>
 			</Form.Field>
 			<Form.Field
 				label={{
@@ -229,10 +214,10 @@ function CustomerFields() {
 					label="Address"
 					name="line1"
 				>
-					<Input placeholder="Street and number" />
+					<Input placeholder="Rua Augusta, 1500" />
 				</Form.Field>
 				<Grid
-					cols={2}
+					columns={2}
 					gap="md"
 				>
 					<Form.Field
@@ -263,10 +248,16 @@ function CustomerFields() {
 function CustomerSheet({
 	onOpenChange,
 	open,
+	typed,
 }: {
 	onOpenChange: (open: boolean) => void
 	open: boolean
+	typed: boolean
 }) {
+	// Fresh, the fields are empty; `typed` is what someone already wrote.
+	const [name, setName] = useState(typed ? 'Helena Duarte' : '')
+	const [email, setEmail] = useState(typed ? 'helena.duarte@' : '')
+
 	return (
 		<Sheet
 			onChange={onOpenChange}
@@ -284,7 +275,12 @@ function CustomerSheet({
 				</Sheet.Header.Description>
 			</Sheet.Header>
 			<Sheet.Body>
-				<CustomerFields />
+				<CustomerFields
+					email={email}
+					name={name}
+					onEmailChange={setEmail}
+					onNameChange={setName}
+				/>
 			</Sheet.Body>
 			<Sheet.Footer bordered>
 				<Flex
@@ -294,11 +290,17 @@ function CustomerSheet({
 				>
 					<Button
 						onClick={() => onOpenChange(false)}
-						variant="outline"
+						variant="ghost"
 					>
 						Cancel
 					</Button>
-					<Button>Create customer</Button>
+					<Button
+						disabledReason={createReason(name, email)}
+						form="create-customer"
+						type="submit"
+					>
+						Create customer
+					</Button>
 				</Flex>
 			</Sheet.Footer>
 		</Sheet>
@@ -321,14 +323,15 @@ function SheetForm({ unsaved }: { unsaved: boolean }) {
 					setConfirming(true)
 				}}
 				open={open}
+				typed={unsaved}
 			/>
 			<Confirm
 				cancelText="Keep editing"
 				confirmProps={{
 					variant: 'destructive',
 				}}
-				confirmText="Discard"
-				description="The customer has not been created. What you typed will be lost."
+				confirmText="Discard changes"
+				description="The customer has not been created. What you typed is lost and cannot be recovered."
 				onClose={() => setConfirming(false)}
 				onConfirm={() => {
 					setConfirming(false)
@@ -341,199 +344,295 @@ function SheetForm({ unsaved }: { unsaved: boolean }) {
 	)
 }
 
+/** The steps of the create, as the rail lists them. */
 const STEPS = [
-	'Customer',
-	'Pricing',
-	'Review',
+	{
+		description: 'Who pays',
+		label: 'Customer',
+	},
+	{
+		description: 'Plan and quantity',
+		label: 'Pricing',
+	},
+	{
+		description: 'A coupon or a trial',
+		label: 'Discount',
+		optional: true,
+	},
+	{
+		description: 'Check and confirm',
+		label: 'Review',
+	},
 ]
 
-/** A create that needs steps: progress in the header, Back / Continue below. */
-function StepperSheet() {
+/** Seats the Growth plan holds; a quantity above it fails the step. */
+const GROWTH_SEATS = 10
+
+/** The body of one step: only the pane scrolls, the rail and footer stay. */
+function StepBody({
+	active,
+	onQuantityChange,
+	quantity,
+	quantityError,
+}: {
+	active: number
+	onQuantityChange: (quantity: number) => void
+	quantity: number
+	quantityError?: string
+}) {
+	if (active === 0) {
+		return (
+			<Form.Field
+				label="Customer"
+				name="customer"
+			>
+				<Select
+					clearable={false}
+					defaultValue={CUSTOMERS[1].id}
+					mode="single"
+					optionLabel="name"
+					options={CUSTOMERS}
+					optionValue="id"
+				/>
+			</Form.Field>
+		)
+	}
+
+	if (active === 1) {
+		return (
+			<Form onSubmit={(event) => event.preventDefault()}>
+				<Form.Field
+					label="Plan"
+					name="plan"
+				>
+					<Radio.Group
+						bordered
+						defaultValue="growth"
+						items={PLANS}
+					/>
+				</Form.Field>
+				<Grid
+					columns={2}
+					gap="md"
+				>
+					<Form.Field
+						error={quantityError}
+						label="Quantity"
+						name="quantity"
+					>
+						<NumberInput
+							onChange={(value) => onQuantityChange(value ?? 0)}
+							value={quantity}
+						/>
+					</Form.Field>
+					<Form.Field
+						label="Starts on"
+						name="start"
+					>
+						<DateInput defaultValue={new Date(2026, 9, 1)} />
+					</Form.Field>
+				</Grid>
+			</Form>
+		)
+	}
+
+	if (active === 2) {
+		return (
+			<Form onSubmit={(event) => event.preventDefault()}>
+				<Form.Field
+					label={{
+						content: 'Coupon',
+						optional: true,
+					}}
+					name="coupon"
+				>
+					<Input placeholder="SPRING26" />
+				</Form.Field>
+				<Form.Field
+					description="The first invoice is prorated to the end of the month."
+					name="trial"
+				>
+					<Switch label="Add a 14-day free trial" />
+				</Form.Field>
+			</Form>
+		)
+	}
+
+	return (
+		<DescriptionList
+			dividers
+			items={[
+				{
+					label: 'Customer',
+					value: CUSTOMERS[1].name,
+				},
+				{
+					label: 'Plan',
+					value: `Growth × ${quantity}`,
+				},
+			]}
+			layout="inline"
+		/>
+	)
+}
+
+/**
+ * A create that needs steps: a tall modal with the steps in a rail, the
+ * open step's title over a pane that scrolls, and Back / Continue under a
+ * progress bar. A step that fails validation is marked in the rail, and
+ * Continue says why it waits. Nothing is saved before the last step.
+ */
+function StepperModal() {
 	const [open, setOpen] = useState(true)
 	const [active, setActive] = useState(1)
+	const [quantity, setQuantity] = useState(12)
+	const quantityError =
+		quantity > GROWTH_SEATS
+			? `Growth holds up to ${plural(GROWTH_SEATS, {
+					one: '# seat',
+					other: '# seats',
+				})}. Lower it or pick Scale.`
+			: undefined
+	const step = STEPS[active]
+	const last = active === STEPS.length - 1
 
 	return (
 		<BackofficeShell active="subscriptions">
 			<CustomersBehind onCreate={() => setOpen(true)} />
-			<Sheet
+			<Modal
+				height="tall"
 				onChange={setOpen}
 				open={open}
-				side="right"
 				size="xl"
 			>
-				<Sheet.Header
+				<Modal.Rail title="New subscription">
+					<Stepper
+						active={active}
+						onActiveChange={setActive}
+						orientation="vertical"
+						size="sm"
+					>
+						{STEPS.map((item, index) => (
+							<Stepper.Step
+								description={item.description}
+								error={index === 1 && quantityError !== undefined}
+								key={item.label}
+								label={item.label}
+								optional={item.optional}
+							/>
+						))}
+					</Stepper>
+				</Modal.Rail>
+				<Modal.Header
 					bordered
 					closable
 				>
-					<Sheet.Header.Title>Create a subscription</Sheet.Header.Title>
-				</Sheet.Header>
-				<Sheet.Body>
-					<Stepper
+					<Modal.Header.Title>{step.label}</Modal.Header.Title>
+					<Modal.Header.Description>
+						Step {active + 1} of {STEPS.length}&nbsp;· {step.description}
+					</Modal.Header.Description>
+				</Modal.Header>
+				<Modal.Body>
+					<StepBody
 						active={active}
-						allowNextStepsSelect={false}
-						onActiveChange={setActive}
-						size="sm"
-					>
-						<Stepper.Step
-							description="Who pays"
-							label={STEPS[0]}
-						>
-							<Form.Field
-								label="Customer"
-								name="customer"
-							>
-								<Select
-									clearable={false}
-									defaultValue={CUSTOMERS[1].id}
-									mode="single"
-									optionLabel="name"
-									options={CUSTOMERS}
-									optionValue="id"
-								/>
-							</Form.Field>
-						</Stepper.Step>
-						<Stepper.Step
-							description="Plan and billing"
-							label={STEPS[1]}
-						>
-							<Form onSubmit={(event) => event.preventDefault()}>
-								<Form.Field
-									label="Plan"
-									name="plan"
-								>
-									<Radio.Group
-										bordered
-										defaultValue="growth"
-										items={PLANS}
-									/>
-								</Form.Field>
-								<Grid
-									cols={2}
-									gap="md"
-								>
-									<Form.Field
-										label="Quantity"
-										name="quantity"
-									>
-										<NumberInput defaultValue={12} />
-									</Form.Field>
-									<Form.Field
-										label="Starts on"
-										name="start"
-									>
-										<DateInput defaultValue={new Date(2026, 9, 1)} />
-									</Form.Field>
-								</Grid>
-								<Form.Field
-									description="The first invoice is prorated to the end of the month."
-									name="trial"
-								>
-									<Switch label="Add a 14-day free trial" />
-								</Form.Field>
-							</Form>
-						</Stepper.Step>
-						<Stepper.Step
-							description="Check and confirm"
-							label={STEPS[2]}
-						>
-							<DescriptionList
-								dividers
-								items={[
-									{
-										label: 'Customer',
-										value: CUSTOMERS[1].name,
-									},
-									{
-										label: 'Plan',
-										value: 'Growth × 12',
-									},
-								]}
-								layout="inline"
-							/>
-						</Stepper.Step>
-					</Stepper>
-				</Sheet.Body>
-				<Sheet.Footer bordered>
+						onQuantityChange={setQuantity}
+						quantity={quantity}
+						quantityError={quantityError}
+					/>
+				</Modal.Body>
+				<Modal.Footer
+					bordered
+					progress={(active + 1) / STEPS.length}
+				>
 					<Flex
 						align="center"
 						gap="sm"
-						justify="between"
+						justify="end"
 					>
-						<Typography
-							size="sm"
-							variant="muted"
+						{/* On the first step, going back is leaving: the same
+						    button closes the flow instead of sitting inert. */}
+						<Button
+							onClick={() =>
+								active === 0 ? setOpen(false) : setActive(active - 1)
+							}
+							variant="outline"
 						>
-							Step {active + 1} of {STEPS.length}
-						</Typography>
-						<Flex
-							align="center"
-							gap="sm"
-						>
-							<Button
-								disabled={active === 0}
-								onClick={() => setActive(active - 1)}
-								variant="outline"
-							>
-								Back
-							</Button>
-							<Button
-								onClick={() =>
-									setActive(Math.min(active + 1, STEPS.length - 1))
+							{active === 0 ? 'Cancel' : 'Back'}
+						</Button>
+						<Button
+							disabledReason={
+								active === 1 && quantityError
+									? 'Fix the quantity to continue.'
+									: undefined
+							}
+							onClick={() => {
+								if (last) {
+									setOpen(false)
+									return
 								}
-							>
-								{active === STEPS.length - 1
-									? 'Create subscription'
-									: 'Continue'}
-							</Button>
-						</Flex>
+								setActive(active + 1)
+							}}
+						>
+							{last ? 'Create subscription' : 'Continue'}
+						</Button>
 					</Flex>
-				</Sheet.Footer>
-			</Sheet>
+				</Modal.Footer>
+			</Modal>
 		</BackofficeShell>
 	)
 }
 
-/** A modal earns its place only for a confirmation with a field or three. */
+/** The payment the refund confirmation was opened from. */
+const REFUNDED = PAYMENTS[0]
+
+/**
+ * A modal earns its place only for a confirmation with a field or three: a
+ * refund's amount and reason. It is destructive, so it says what happens and
+ * that it cannot be undone, and its button names the verb and the amount.
+ */
 function RefundModal() {
 	const [open, setOpen] = useState(true)
 
 	return (
 		<BackofficeShell active="payments">
 			<Layout.Content maxWidth="lg">
-				<Page>
+				<Page width="full">
 					<Page.Header
 						action={
 							<Button
-								leftSection={<RotateCcwIcon size={14} />}
-								onClick={() => setOpen(true)}
+								leftSection={<PlusIcon size={14} />}
 								size="sm"
-								variant="outline"
 							>
-								Refund
+								Create payment
 							</Button>
 						}
+						description="Every charge on this account, newest first."
 						title="Payments"
 					/>
 					<Page.Content>
 						<PaymentsTable
-							activeKey={PAYMENTS[0].id}
+							activeKey={REFUNDED.id}
 							items={PAYMENTS}
+							total={PAYMENT_STATUS_COUNTS.total}
 						/>
 					</Page.Content>
 				</Page>
 			</Layout.Content>
 			<Confirm
 				cancelText="Cancel"
-				confirmText="Refund R$ 4.899,00"
+				confirmProps={{
+					variant: 'destructive',
+				}}
+				confirmText={`Refund ${money(REFUNDED.amount)}`}
 				content={
 					<Form onSubmit={(event) => event.preventDefault()}>
 						<Form.Field
-							description="Up to R$ 4.899,00. A partial refund leaves the rest captured."
+							description={`Up to ${money(REFUNDED.amount)}. A partial refund leaves the rest captured.`}
 							label="Amount"
 							name="amount"
 						>
 							<CurrencyInput
-								defaultValue={PAYMENTS[0].amount}
+								defaultValue={REFUNDED.amount}
 								variant="brl"
 							/>
 						</Form.Field>
@@ -551,355 +650,144 @@ function RefundModal() {
 						</Form.Field>
 					</Form>
 				}
-				description="Refunds take 5–10 days to reach the customer's statement. Fees are not returned."
+				description={`The money goes back to ${REFUNDED.customer} in 5 to 10 days. A refund cannot be undone, and fees are not returned.`}
 				onClose={() => setOpen(false)}
 				open={open}
-				title="Refund payment"
+				title={`Refund ${REFUNDED.description}?`}
 			/>
 		</BackofficeShell>
 	)
 }
 
-type Line = {
-	amount: number
-	description: string
-	id: string
-	quantity: number
-}
-
-const LINES: Line[] = [
-	{
-		amount: 34_900,
-		description: 'Growth plan — October 2026',
-		id: 'li_1',
-		quantity: 12,
-	},
-	{
-		amount: 150_000,
-		description: 'Onboarding session',
-		id: 'li_2',
-		quantity: 1,
-	},
-]
-
-const SUBTOTAL = LINES.reduce(
-	(total, line) => total + line.amount * line.quantity,
-	0,
-)
+/** The customer the form page edits. */
+const EDITED = CUSTOMERS[1]
 
 /**
- * Invoices and subscriptions get a full-page editor: the app chrome
- * steps aside for a close control, the form on the left and the document it
- * produces on the right, updating as it is typed.
+ * Editing a record on its own page, in a narrow column: the way back to the
+ * list above the title, the fields in one card, and Cancel + Save at its
+ * foot on the right. There is no sticky save bar; Save waits until something
+ * changed and says so.
  */
-function InvoiceEditor() {
+function CustomerEditPage() {
+	const [dirty, setDirty] = useState(false)
+	const touch = () => setDirty(true)
+
 	return (
-		<Layout
-			banner={<SandboxBanner />}
-			height="fill"
-		>
-			<Layout.Header
-				bordered
-				leftSection={
-					<Flex
-						align="center"
-						gap="sm"
-					>
-						<Button
-							ariaLabel="Close editor"
-							size="icon-sm"
-							variant="ghost"
-						>
-							<XIcon size={16} />
-						</Button>
-						<Typography
-							component="h1"
-							size="sm"
-							weight="semibold"
-						>
-							Create invoice
-						</Typography>
-						<Badge
-							size="sm"
-							variant="secondary"
-						>
-							Draft
-						</Badge>
-					</Flex>
-				}
-				rightSection={
-					<Flex
-						align="center"
-						gap="sm"
-					>
-						<Typography
-							size="xs"
-							variant="muted"
-						>
-							Saved 10:52
-						</Typography>
-						<Button
-							size="sm"
-							variant="outline"
-						>
-							Save draft
-						</Button>
-						<Button size="sm">Review invoice</Button>
-					</Flex>
-				}
-				size="md"
-			/>
-			<Layout.Main>
-				<Layout.Content span={2}>
-					<Form onSubmit={(event) => event.preventDefault()}>
-						<Form.Field
-							label="Customer"
-							name="customer"
-						>
-							<Select
-								clearable={false}
-								defaultValue={CUSTOMERS[1].id}
-								mode="single"
-								optionLabel="name"
-								options={CUSTOMERS}
-								optionValue="id"
-							/>
-						</Form.Field>
-						<Grid
-							cols={2}
-							gap="md"
-						>
-							<Form.Field
-								label="Currency"
-								name="currency"
-							>
-								<Input
-									defaultValue="BRL — Brazilian real"
-									readOnly
-								/>
-							</Form.Field>
-							<Form.Field
-								label="Due date"
-								name="due"
-							>
-								<DateInput defaultValue={new Date(2026, 9, 10)} />
-							</Form.Field>
-						</Grid>
-						<Form.FieldSet legend="Items">
-							{LINES.map((line) => (
-								<Grid
-									cols={3}
-									gap="sm"
-									key={line.id}
-								>
-									<Form.Field
-										label="Description"
-										name={`${line.id}-description`}
-									>
-										<Input defaultValue={line.description} />
-									</Form.Field>
-									<Form.Field
-										label="Qty"
-										name={`${line.id}-quantity`}
-									>
-										<NumberInput defaultValue={line.quantity} />
-									</Form.Field>
-									<Form.Field
-										label="Unit price"
-										name={`${line.id}-amount`}
-									>
-										<CurrencyInput
-											defaultValue={line.amount}
-											rightSection={
-												<Button
-													ariaLabel={`Remove ${line.description}`}
-													size="icon-xs"
-													variant="ghost"
-												>
-													<Trash2Icon size={14} />
-												</Button>
-											}
-											variant="brl"
-										/>
-									</Form.Field>
-								</Grid>
-							))}
-							<Box>
-								<Button
-									leftSection={<PlusIcon size={14} />}
-									size="sm"
-									variant="dashed"
-								>
-									Add item
-								</Button>
-							</Box>
-						</Form.FieldSet>
-						<Form.Field
-							label={{
-								content: 'Memo',
-								optional: true,
-							}}
-							name="memo"
-						>
-							<Textarea
-								defaultValue="Thank you for travelling with Acme."
-								rows={2}
-							/>
-						</Form.Field>
-					</Form>
-				</Layout.Content>
-				<Layout.Content
-					bg="muted"
-					span={2}
-				>
-					<Flex
-						align="stretch"
-						direction="col"
-						gap="sm"
-					>
-						<Typography
-							component="h2"
-							size="xs"
-							variant="muted"
-							weight="medium"
-						>
-							PREVIEW
-						</Typography>
-						<Card>
-							<Card.Content>
-								<Flex
-									align="stretch"
-									direction="col"
-									gap="lg"
-								>
+		<BackofficeShell active="customers">
+			<Layout.Content maxWidth="lg">
+				<Page width="form">
+					<Page.Header
+						back={{
+							href: '#customers',
+							label: 'Customers',
+						}}
+						description="Changes reach the next invoice and receipt."
+						title={`Edit ${EDITED.name}`}
+					/>
+					<Page.Content>
+						<Form onSubmit={(event) => event.preventDefault()}>
+							<Card>
+								<Card.Content>
 									<Flex
-										align="start"
-										justify="between"
-									>
-										<AcmeLogo />
-										<Flex
-											align="end"
-											direction="col"
-											gap="none"
-										>
-											<Typography
-												size="lg"
-												weight="semibold"
-											>
-												Invoice
-											</Typography>
-											<Typography
-												size="xs"
-												variant="muted"
-											>
-												INV-2026-0934&nbsp;· due 10 Oct 2026
-											</Typography>
-										</Flex>
-									</Flex>
-									<Grid
-										cols={2}
+										align="stretch"
+										direction="column"
 										gap="md"
 									>
-										<DescriptionList
-											items={[
-												{
-													label: 'Billed to',
-													value: CUSTOMERS[1].name,
-												},
-												{
-													label: 'Email',
-													value: CUSTOMERS[1].email,
-												},
-											]}
-										/>
-										<DescriptionList
-											items={[
-												{
-													label: 'From',
-													value: 'Acme Serviços Ltda.',
-												},
-												{
-													label: 'Tax ID',
-													value: '12.345.678/0001-90',
-												},
-											]}
-										/>
-									</Grid>
-									<Table
-										columns={[
-											{
-												key: 'description',
-												label: 'Description',
-												selector: (row: Line) => (
-													<Typography size="sm">{row.description}</Typography>
-												),
-												width: 240,
-											},
-											{
-												align: 'right',
-												key: 'quantity',
-												label: 'Qty',
-												selector: (row: Line) => (
-													<Typography size="sm">{row.quantity}</Typography>
-												),
-												width: 60,
-											},
-											{
-												align: 'right',
-												key: 'amount',
-												label: 'Amount',
-												selector: (row: Line) => (
-													<MoneyText
-														currency="brl"
-														size="sm"
-														value={row.amount * row.quantity}
-													/>
-												),
-												width: 120,
-											},
-										]}
-										density="compact"
-										itemKey="id"
-										items={LINES}
-									/>
-									<Separator />
+										<Grid
+											columns={2}
+											gap="md"
+										>
+											<Form.Field
+												label={{
+													content: 'Name',
+													required: true,
+												}}
+												name="name"
+											>
+												<Input
+													defaultValue={EDITED.name}
+													onChange={touch}
+												/>
+											</Form.Field>
+											<Form.Field
+												label={{
+													content: 'Email',
+													required: true,
+												}}
+												name="email"
+											>
+												<Input
+													defaultValue={EDITED.email}
+													onChange={touch}
+												/>
+											</Form.Field>
+											<Form.Field
+												label="Country"
+												name="country"
+											>
+												<Select
+													defaultValue="BR"
+													mode="single"
+													onChange={touch}
+													optionLabel="label"
+													options={COUNTRIES}
+													optionValue="value"
+												/>
+											</Form.Field>
+											<Form.Field
+												label="Tax ID"
+												name="tax"
+											>
+												<Input
+													onChange={touch}
+													placeholder="00.000.000/0000-00"
+												/>
+											</Form.Field>
+										</Grid>
+										<Form.Field
+											label={{
+												content: 'Description',
+												optional: true,
+											}}
+											name="description"
+										>
+											<Textarea
+												onChange={touch}
+												placeholder="Something only your team sees"
+												rows={2}
+											/>
+										</Form.Field>
+									</Flex>
+								</Card.Content>
+								<Card.Footer bordered>
 									<Flex
 										align="center"
-										justify="between"
+										block
+										gap="sm"
+										justify="end"
 									>
-										<Typography
-											size="sm"
-											weight="semibold"
+										<Button
+											href="#customers"
+											variant="ghost"
 										>
-											Amount due
-										</Typography>
-										<MoneyText
-											currency="brl"
-											size="lg"
-											value={SUBTOTAL}
-											weight="semibold"
-										/>
+											Cancel
+										</Button>
+										<Button
+											disabledReason={
+												dirty ? undefined : 'Nothing has changed yet.'
+											}
+											type="submit"
+										>
+											Save changes
+										</Button>
 									</Flex>
-									<Typography
-										size="xs"
-										variant="muted"
-									>
-										Thank you for travelling with Acme.
-									</Typography>
-								</Flex>
-							</Card.Content>
-						</Card>
-						<Alert variant="info">
-							<Alert.Title>Pix and boleto are on</Alert.Title>
-							<Alert.Description>
-								The customer can pay this invoice either way from the hosted
-								page.
-							</Alert.Description>
-						</Alert>
-					</Flex>
-				</Layout.Content>
-			</Layout.Main>
-		</Layout>
+								</Card.Footer>
+							</Card>
+						</Form>
+					</Page.Content>
+				</Page>
+			</Layout.Content>
+		</BackofficeShell>
 	)
 }
 
@@ -909,12 +797,12 @@ function InvoiceEditor() {
  * The side sheet is the default: the list stays behind it and the place is not
  * lost. Closing it with changes in it asks first. A modal is kept for a
  * confirmation that needs a field or three — a refund's amount and reason.
- * A create with several decisions gets steps inside a wide sheet, and a
- * document the customer will read gets the full-page editor with its preview.
+ * A create with several decisions gets steps in a tall modal with a rail, and
+ * an edit that deserves its own address gets a narrow form page.
  */
 export function Forms({ variant }: { variant: FormsVariant }) {
 	if (variant === 'page') {
-		return <InvoiceEditor />
+		return <CustomerEditPage />
 	}
 
 	if (variant === 'modal') {
@@ -922,7 +810,7 @@ export function Forms({ variant }: { variant: FormsVariant }) {
 	}
 
 	if (variant === 'sheet-stepper') {
-		return <StepperSheet />
+		return <StepperModal />
 	}
 
 	return <SheetForm unsaved={variant === 'sheet-unsaved'} />

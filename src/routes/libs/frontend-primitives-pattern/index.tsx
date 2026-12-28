@@ -17,9 +17,8 @@ function Page() {
 					@turystack/frontend-primitives-pattern
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Skill that encodes how primitive components are written — semantic
-					props, internal tv() variants, no className. 8 sections, browsable
-					below.
+					How one primitive component is written, on the web and on the phone —
+					semantic props, internal variants, no className.
 				</p>
 			</div>
 

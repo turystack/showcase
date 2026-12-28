@@ -73,8 +73,9 @@ function Page() {
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Facebook Graph API verification using native{' '}
-							<code className="font-mono text-sm">fetch</code>
+							Every token checked against your app: audience for JWTs,{' '}
+							<code className="font-mono text-sm">debug_token</code> for
+							Facebook
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
@@ -107,7 +108,10 @@ import { configSchema } from './config.schema'
     ConfigModule.register({ schema: configSchema }),
     SocialAuthModule.register((config) => ({
       google: { clientId: config.get('GOOGLE_CLIENT_ID') },
-      facebook: {},
+      facebook: {
+        appId: config.get('FACEBOOK_APP_ID'),
+        appSecret: config.get('FACEBOOK_APP_SECRET'),
+      },
       apple: { clientId: config.get('APPLE_CLIENT_ID') },
     })),
   ],

@@ -1,12 +1,12 @@
-import { ArrowRightIcon } from '@turystack/react-icons'
 import {
-	Badge,
 	Button,
 	Container,
 	Flex,
 	Grid,
+	NumberText,
+	Rating,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 
 import { ProductShot } from '@/components/audiences/landing-page/product-shot'
 import {
@@ -19,47 +19,93 @@ import {
 /**
  * The first screen: the promise and the primary action.
  *
- * Anatomy, in every variant: badge, a 7-word H1, one sentence, one primary and
- * one secondary action, the reassurance line. No third action, no carousel,
- * no logos inside the hero — the logo strip is the next section.
+ * Anatomy, in every variant: a headline of one idea, one or two short
+ * support sentences, the primary action filled and one secondary outlined,
+ * then the quick proof — the rating and how many teams gave it — and the
+ * trial terms. No third action, no carousel, no announcement badge competing
+ * with the headline.
  *
- * - `centered-with-screenshot` — the SaaS default: copy
- *   centred, the product underneath it
+ * Mobile-first: the headline is `4xl` on a phone, three lines at 390px, and
+ * grows from `md`; the buttons are 44px (`size="lg"`) and wrap under each
+ * other when the row runs out.
+ *
+ * - `centered-with-screenshot` — the SaaS default: copy centred, the product
+ *   underneath it
  * - `centered` — copy only, for a product that is hard to show in one frame
  * - `split` — copy beside the product, which keeps the action above the fold
  *   on a short screen; below 1024px the product drops under the copy
  */
 export type HeroVariant = 'centered-with-screenshot' | 'centered' | 'split'
 
-const HEADLINE = 'Every order, customer and payment in one place'
+const HEADLINE = 'Your whole back office in one place'
 
 const DESCRIPTION =
-	'Acme brings sales, billing and support into one workspace, so your team stops copying numbers between spreadsheets.'
+	'Orders, invoices and customers in one workspace. No more copying numbers between spreadsheets.'
 
-function Announcement() {
+/**
+ * The quick proof: five stars, the score and the number of teams, written by
+ * the formatter (`TXT-8`), then the trial terms.
+ */
+function Proof({ center }: { center: boolean }) {
 	return (
-		<Badge variant="outline">
+		<Flex
+			align={center ? 'center' : 'start'}
+			direction="column"
+			gap="sm"
+		>
 			<Flex
 				align="center"
-				gap="xs"
-				inline
+				gap="sm"
+				justify={center ? 'center' : 'start'}
+				wrap="wrap"
 			>
-				New: recurring orders on autopilot
-				<ArrowRightIcon size={12} />
+				<Rating
+					ariaLabel="Rated 4.8 out of 5"
+					readOnly
+					size={16}
+					value={5}
+				/>
+				<Typography
+					component="p"
+					size="sm"
+				>
+					<NumberText
+						inheritColor
+						size="inherit"
+						value={4.8}
+						weight="semibold"
+					/>{' '}
+					from{' '}
+					<NumberText
+						inheritColor
+						size="inherit"
+						value={2140}
+						weight="inherit"
+					/>{' '}
+					operations teams
+				</Typography>
 			</Flex>
-		</Badge>
+			<Typography
+				align={center ? 'center' : 'left'}
+				component="p"
+				size="sm"
+				variant="muted"
+			>
+				14 days free · No card required · Cancel anytime
+			</Typography>
+		</Flex>
 	)
 }
 
-function Actions({ justify }: { justify: 'start' | 'center' }) {
+function Actions({ center }: { center: boolean }) {
 	return (
 		<Flex
-			direction="col"
-			gap="md"
+			direction="column"
+			gap="lg"
 		>
 			<Flex
 				gap="sm"
-				justify={justify}
+				justify={center ? 'center' : 'start'}
 				wrap="wrap"
 			>
 				<Button
@@ -76,14 +122,7 @@ function Actions({ justify }: { justify: 'start' | 'center' }) {
 					{SECONDARY_CTA}
 				</Button>
 			</Flex>
-			<Typography
-				align={justify === 'center' ? 'center' : 'left'}
-				component="p"
-				size="sm"
-				variant="muted"
-			>
-				14 days free · No card required · Cancel anytime
-			</Typography>
+			<Proof center={center} />
 		</Flex>
 	)
 }
@@ -96,27 +135,34 @@ function CenteredCopy() {
 		>
 			<Flex
 				align="center"
-				direction="col"
+				direction="column"
 				gap="lg"
 			>
-				<Announcement />
 				<Typography
 					align="center"
 					component="h1"
-					size="6xl"
+					size={{
+						base: '4xl',
+						md: '6xl',
+					}}
 					weight="bold"
 				>
 					{HEADLINE}
 				</Typography>
 				<Typography
 					align="center"
+					centered
 					component="p"
-					size="xl"
+					maxWidth="lg"
+					size={{
+						base: 'lg',
+						md: 'xl',
+					}}
 					variant="muted"
 				>
 					{DESCRIPTION}
 				</Typography>
-				<Actions justify="center" />
+				<Actions center />
 			</Flex>
 		</Container>
 	)
@@ -128,7 +174,7 @@ export function Hero({ variant }: { variant: HeroVariant }) {
 			<Section spacing="xl">
 				<Grid
 					align="center"
-					cols={{
+					columns={{
 						base: 1,
 						lg: 2,
 					}}
@@ -136,25 +182,30 @@ export function Hero({ variant }: { variant: HeroVariant }) {
 				>
 					<Flex
 						align="start"
-						direction="col"
+						direction="column"
 						gap="lg"
 					>
-						<Announcement />
 						<Typography
 							component="h1"
-							size="5xl"
+							size={{
+								base: '4xl',
+								lg: '5xl',
+							}}
 							weight="bold"
 						>
 							{HEADLINE}
 						</Typography>
 						<Typography
 							component="p"
-							size="lg"
+							size={{
+								base: 'lg',
+								md: 'xl',
+							}}
 							variant="muted"
 						>
 							{DESCRIPTION}
 						</Typography>
-						<Actions justify="start" />
+						<Actions center={false} />
 					</Flex>
 					<ProductShot compact />
 				</Grid>
@@ -165,7 +216,7 @@ export function Hero({ variant }: { variant: HeroVariant }) {
 	return (
 		<Section spacing="xl">
 			<Flex
-				direction="col"
+				direction="column"
 				gap="xl"
 			>
 				<CenteredCopy />

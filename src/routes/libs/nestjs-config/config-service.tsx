@@ -29,9 +29,12 @@ get<K extends keyof ConfigValues & string>(key: K): ConfigValues[K]`}
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Values were parsed against the schema at boot, so required variables
-					are guaranteed to exist by the time any provider runs. Once the
-					ConfigSchemaRegistry is augmented, an unknown key is a compile error.
+					Values were parsed at boot, so required variables exist before any
+					provider runs.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Once ConfigSchemaRegistry is augmented, an unknown key is a compile
+					error.
 				</p>
 			</div>
 
@@ -43,11 +46,11 @@ import { ConfigService } from '@turystack/nestjs-config'
 
 @Injectable()
 export class CreateReportUseCase {
-  constructor(private readonly config: ConfigService) {}
+  constructor(private readonly configService: ConfigService) {}
 
   async execute() {
-    const port = this.config.get('PORT') // number — validated at boot
-    const dsn = this.config.get('SENTRY_DSN') // string | null
+    const port = this.configService.get('PORT') // number — validated at boot
+    const dsn = this.configService.get('SENTRY_DSN') // string | null
 
     if (dsn) {
       this.enableErrorReporting(dsn) // this call site decides what null means
@@ -64,30 +67,32 @@ export class CreateReportUseCase {
 					In Module Factories
 				</h2>
 				<p className="text-muted-foreground">
-					Every turystack lib module accepts a (config) =&gt; options factory
-					that injects this ConfigService — register the modules once at the
-					root and no domain code ever reads process.env:
+					Every turystack module accepts a (config) =&gt; options factory, so no
+					domain code reads process.env:
 				</p>
 				<CodeBlock
 					code={`import { Module } from '@nestjs/common'
 import { CacheModule } from '@turystack/nestjs-cache'
 import { ConfigModule } from '@turystack/nestjs-config'
 import { DatabaseModule } from '@turystack/nestjs-database'
+import { databaseSchema } from '@repo/database'
+import { orderTables } from '@repo/orders'
 
 import { configSchema } from './config.schema'
-import { databaseSchema } from './database.schema'
 
 @Module({
   imports: [
     ConfigModule.register({ schema: configSchema }),
-    DatabaseModule.register((config) => ({
-      adapter: 'postgresql',
-      postgresql: { url: config.get('DATABASE_URL') },
-      schemaResolver: databaseSchema,
-    })),
+    DatabaseModule.register(
+      (config) => ({
+        adapter: 'postgresql',
+        postgresql: { url: config.get('DATABASE_URL') },
+        schemaResolver: databaseSchema,
+      }),
+      { tables: { ...orderTables } },
+    ),
     CacheModule.register((config) => ({
-      adapter: 'redis',
-      redis: { url: config.get('REDIS_URL') },
+      dynamodb: { tablePrefix: config.get('DYNAMODB_TABLE_PREFIX') },
     })),
   ],
 })
@@ -110,25 +115,22 @@ export class AppModule {}`}
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							There is no get(key, default) either — defaults live in the schema
-							(.default(...)), not at the call site, so every consumer sees the
-							same value
+							No get(key, default) either — defaults live in the schema, so
+							every consumer sees the same value
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Optionals are | null by schema design (.nullable().default(null))
-							— each call site handles its own null instead of guessing about
-							undefined
+							Optionals are | null by schema (.nullable().default(null)); each
+							call site handles its own null
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Without the registry augmentation, ConfigValues falls back to
-							Record&lt;string, unknown&gt; — augment it to get exact types and
-							compile errors on typos
+							Without the registry augmentation, ConfigValues is
+							Record&lt;string, unknown&gt; — augment it for exact types
 						</span>
 					</li>
 				</ul>

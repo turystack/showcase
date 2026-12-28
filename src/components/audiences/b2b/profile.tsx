@@ -2,11 +2,15 @@ import {
 	CameraIcon,
 	KeyRoundIcon,
 	LaptopIcon,
+	LogOutIcon,
+	SettingsIcon,
 	SmartphoneIcon,
+	UserRoundIcon,
 } from '@turystack/react-icons'
 import {
+	AccountMenu,
+	ActionMenu,
 	Avatar,
-	Badge,
 	Button,
 	Card,
 	Confirm,
@@ -22,23 +26,24 @@ import {
 	Table,
 	type TableColumns,
 	Typography,
-} from '@turystack/react-web'
-import { type FormEvent, useState } from 'react'
+} from '@turystack/react-ui'
+import { type FormEvent, useEffect, useState } from 'react'
 
 import { HomeOverview } from './app-shell'
-import { ME } from './crm-data'
-import { AccountMenu, CrmShell } from './crm-shell'
-import { SettingsNav } from './settings'
+import { phoneNumber, TIME_ZONE_OPTIONS } from './copy'
+import { ALLOWED, ME, reasonOf, refused, type Verdict } from './crm-data'
+import { CrmShell } from './crm-shell'
 
 /**
  * The signed-in person.
  *
- * `page` is My profile inside Setup's navigation, because in a CRM the
- * profile is one more area of settings, not a place of its own: details
+ * `page` is My profile: one narrow column, the width of a form, reached from
+ * the account menu and left by the link back above its title — details
  * (a Form in a Grid), password and two-step verification, and the sessions
  * signed in right now (a Table).
  * `account-menu` is how people get there — the avatar at the end of the
- * header opens who you are, the settings, the workspace, and the way out.
+ * header, open: who you are, Profile and Settings, and the way out. The
+ * theme is not there: it is in Settings.
  */
 export type ProfileVariant = 'page' | 'account-menu'
 
@@ -53,6 +58,10 @@ type Session = {
 	last_used_at: string
 	location: string
 	session_id: string
+	/** The session's verdict on signing it out, as the sessions read returns it. */
+	can: {
+		revoke: Verdict
+	}
 }
 
 /** The session the access token carries: "This device". */
@@ -60,24 +69,35 @@ const CURRENT_SESSION = 's1'
 
 const SESSIONS: Session[] = [
 	{
+		can: {
+			revoke: refused(
+				'This is the device you are using. Sign out from the account menu instead.',
+			),
+		},
 		device: 'Chrome on macOS',
 		ip_address: '189.40.12.77',
 		last_used_at: hoursAgo(0),
-		location: 'São Paulo, Brasil',
+		location: 'São Paulo, Brazil',
 		session_id: 's1',
 	},
 	{
+		can: {
+			revoke: ALLOWED,
+		},
 		device: 'Safari on iOS',
 		ip_address: '177.92.4.18',
 		last_used_at: hoursAgo(2),
-		location: 'São Paulo, Brasil',
+		location: 'São Paulo, Brazil',
 		session_id: 's2',
 	},
 	{
+		can: {
+			revoke: ALLOWED,
+		},
 		device: 'Edge on Windows',
 		ip_address: '200.155.3.9',
 		last_used_at: hoursAgo(15 * 24),
-		location: 'Campinas, Brasil',
+		location: 'Campinas, Brazil',
 		session_id: 's3',
 	},
 ]
@@ -98,17 +118,8 @@ const LANGUAGES = [
 	},
 ]
 
-/** "America/Sao_Paulo" → "America/Sao Paulo (GMT-3)". */
-function zoneLabel(zone: string) {
-	const offset = new Intl.DateTimeFormat('en-US', {
-		timeZone: zone,
-		timeZoneName: 'shortOffset',
-	})
-		.formatToParts(new Date())
-		.find((part) => part.type === 'timeZoneName')?.value
-
-	return `${zone.replace(/_/g, ' ')}${offset ? ` (${offset})` : ''}`
-}
+/** The phone on file, written as a person reads it: "+55 11 98765-4321". */
+const STORED_PHONE = phoneNumber('+5511987654321')
 
 /** A phone as `user.phone` stores it: `+` and digits, or nothing. */
 const E164 = /^\+[1-9]\d{7,14}$/
@@ -119,7 +130,7 @@ const E164 = /^\+[1-9]\d{7,14}$/
  */
 function PersonalDetails() {
 	const [name, setName] = useState<string | null>(ME.name)
-	const [phone, setPhone] = useState<string | null>('+5511987654321')
+	const [phone, setPhone] = useState<string | null>(STORED_PHONE)
 	const [language, setLanguage] = useState<string | null>('en')
 	const [zone, setZone] = useState<string | null>('America/Sao_Paulo')
 	const [errors, setErrors] = useState<{
@@ -131,11 +142,13 @@ function PersonalDetails() {
 		event.preventDefault()
 
 		const typed = (phone ?? '').replace(/[\s().-]/g, '')
+		const trimmedName = name?.trim()
+		const internationalPhone = E164.test(typed)
 
 		setErrors({
-			name: name?.trim() ? undefined : 'Enter your name.',
+			name: trimmedName ? undefined : 'Enter your name.',
 			phone:
-				typed && !E164.test(typed)
+				typed && !internationalPhone
 					? 'Use the international format, starting with +.'
 					: undefined,
 		})
@@ -162,15 +175,15 @@ function PersonalDetails() {
 				</Button>
 			</Flex>
 			<Grid
-				cols={{
-					base: 1,
-					sm: 2,
-				}}
+				columns={2}
 				gap="md"
 			>
 				<Form.Field
 					error={errors.name}
-					label="Name"
+					label={{
+						content: 'Name',
+						required: true,
+					}}
 				>
 					<Input
 						autoComplete="name"
@@ -230,10 +243,7 @@ function PersonalDetails() {
 						mode="single"
 						onChange={setZone}
 						optionLabel="label"
-						options={TIME_ZONES.map((value) => ({
-							label: zoneLabel(value),
-							value,
-						}))}
+						options={TIME_ZONE_OPTIONS}
 						optionValue="value"
 						searchable
 						value={zone}
@@ -246,6 +256,18 @@ function PersonalDetails() {
 				justify="end"
 				wrap="wrap"
 			>
+				<Button
+					onClick={() => {
+						setName(ME.name)
+						setPhone(STORED_PHONE)
+						setLanguage('en')
+						setZone('America/Sao_Paulo')
+						setErrors({})
+					}}
+					variant="ghost"
+				>
+					Cancel
+				</Button>
 				<Button type="submit">Save changes</Button>
 			</Flex>
 		</Form>
@@ -255,111 +277,110 @@ function PersonalDetails() {
 /** Where you're signed in: each device, where it was, when it was last used. */
 function Sessions() {
 	const [sessions, setSessions] = useState(SESSIONS)
-	const [confirming, setConfirming] = useState(false)
+	const [revoking, setRevoking] = useState<Session | null>(null)
+	const [confirmingAll, setConfirmingAll] = useState(false)
 	const isCurrent = (session: Session) => session.session_id === CURRENT_SESSION
-	const signOut = (session: Session) =>
-		setSessions((current) =>
-			current.filter((row) => row.session_id !== session.session_id),
-		)
 
 	const columns: TableColumns<Session> = [
 		{
 			key: 'device',
 			label: 'Device',
-			selector: (session) => (
-				<Flex
-					align="center"
-					gap="sm"
-				>
-					<Avatar
-						alt=""
-						size="sm"
-						variant="square"
+			selector: (session) => {
+				const mobile = /iOS|Android/.test(session.device)
+
+				return (
+					<Flex
+						align="center"
+						gap="sm"
 					>
-						{/iOS|Android/.test(session.device) ? (
-							<SmartphoneIcon size={14} />
-						) : (
-							<LaptopIcon size={14} />
-						)}
-					</Avatar>
-					<Typography
-						size="sm"
-						truncate
-						weight="medium"
-					>
-						{session.device}
-					</Typography>
-					{isCurrent(session) ? (
-						<Badge
+						<Avatar
+							alt=""
 							size="sm"
-							variant="success"
+							variant="square"
 						>
-							This device
-						</Badge>
-					) : null}
-				</Flex>
-			),
-			width: 300,
-		},
-		{
-			key: 'location',
-			label: 'Location',
-			selector: (session) => (
-				<Typography
-					size="sm"
-					variant="muted"
-				>
-					{session.location} · {session.ip_address}
-				</Typography>
-			),
-			width: 220,
+							{mobile ? <SmartphoneIcon size={14} /> : <LaptopIcon size={14} />}
+						</Avatar>
+						<Flex
+							align="stretch"
+							direction="column"
+							gap="none"
+						>
+							<Typography
+								size="sm"
+								truncate
+								weight="medium"
+							>
+								{session.device}
+							</Typography>
+							<Typography
+								size="xs"
+								tabular
+								truncate
+								variant="muted"
+							>
+								{isCurrent(session)
+									? `This device · ${session.location}`
+									: `${session.location} · ${session.ip_address}`}
+							</Typography>
+						</Flex>
+					</Flex>
+				)
+			},
+			// Which device the row is stays in view while the rest scrolls.
+			sticky: 'left',
+			width: 280,
 		},
 		{
 			key: 'last_used_at',
 			label: 'Last active',
-			selector: (session) => (
-				<Typography
-					size="sm"
-					variant="muted"
-				>
-					{isCurrent(session) ? (
-						'Active now'
-					) : (
-						<DateText
-							inheritColor
-							live
-							size="inherit"
-							value={session.last_used_at}
-							variant="relative"
-						/>
-					)}
-				</Typography>
-			),
-			width: 180,
+			selector: (session) =>
+				isCurrent(session) ? (
+					<Typography
+						size="sm"
+						variant="muted"
+					>
+						Active now
+					</Typography>
+				) : (
+					<DateText
+						live
+						muted
+						size="sm"
+						value={session.last_used_at}
+						variant="relative"
+					/>
+				),
+			width: 140,
 		},
 		{
-			align: 'right',
+			align: 'center',
 			fixedWidth: true,
-			key: 'action',
-			selector: (session) =>
-				isCurrent(session) ? null : (
-					<Button
-						ariaLabel={`Sign out ${session.device}`}
-						onClick={() => signOut(session)}
-						size="sm"
-						variant="ghost"
-					>
-						Sign out
-					</Button>
-				),
-			width: 112,
+			key: 'actions',
+			selector: (session) => (
+				<ActionMenu
+					actions={[
+						{
+							disabledReason: reasonOf(session.can.revoke),
+							id: 'sign-out',
+							label: 'Sign out of this device',
+							leftSection: <LogOutIcon size={14} />,
+							onSelect: () => setRevoking(session),
+							variant: 'destructive',
+						},
+					]}
+					ariaLabel={`Options for ${session.device}`}
+				/>
+			),
+			sticky: 'right',
+			width: 52,
 		},
 	]
+	const hasOtherSessions = sessions.some((session) => !isCurrent(session))
 
 	return (
 		<Flex
 			align="stretch"
-			direction="col"
+			direction="column"
 			gap="md"
 		>
 			<Table
@@ -367,29 +388,47 @@ function Sessions() {
 				density="compact"
 				itemKey="session_id"
 				items={sessions}
-				layoutWidth={812}
+				layoutWidth={280 + 140 + 52}
 				rowName={(session) => session.device}
 			/>
-			{sessions.some((session) => !isCurrent(session)) ? (
-				<Flex justify="end">
-					<Button
-						onClick={() => setConfirming(true)}
-						size="sm"
-						variant="outline"
-					>
-						Sign out everywhere else
-					</Button>
-				</Flex>
-			) : null}
+			<Flex justify="end">
+				<Button
+					disabledReason={
+						hasOtherSessions
+							? undefined
+							: 'You are signed in on this device only.'
+					}
+					onClick={() => setConfirmingAll(true)}
+					size="sm"
+					variant="outline"
+				>
+					Sign out everywhere else
+				</Button>
+			</Flex>
+			<Confirm
+				confirmProps={{
+					variant: 'destructive',
+				}}
+				confirmText="Sign out"
+				description={`${revoking?.device ?? 'That device'} is signed out at its next request and has to sign in again. This device stays signed in.`}
+				onClose={() => setRevoking(null)}
+				onConfirm={() =>
+					setSessions((current) =>
+						current.filter((row) => row.session_id !== revoking?.session_id),
+					)
+				}
+				open={revoking !== null}
+				title={`Sign out of ${revoking?.device ?? 'this device'}?`}
+			/>
 			<Confirm
 				confirmProps={{
 					variant: 'destructive',
 				}}
 				confirmText="Sign out everywhere else"
-				description="Every other device is signed out at its next refresh. This one stays signed in."
-				onClose={() => setConfirming(false)}
+				description="Every other device is signed out at its next request and has to sign in again. This one stays signed in."
+				onClose={() => setConfirmingAll(false)}
 				onConfirm={() => setSessions((current) => current.filter(isCurrent))}
-				open={confirming}
+				open={confirmingAll}
 				title="Sign out of every other device?"
 			/>
 		</Flex>
@@ -398,24 +437,19 @@ function Sessions() {
 
 function MyProfile() {
 	return (
-		<Page>
+		<Page width="form">
 			<Page.Header
-				breadcrumbs={[
-					{
-						href: '#setup',
-						label: 'Setup',
-					},
-					{
-						label: 'Profile',
-					},
-				]}
-				description="How you appear to your team, and how you sign in"
+				back={{
+					href: '#home',
+					label: 'Home',
+				}}
+				description="How you appear to your team, and how you sign in."
 				title="My profile"
 			/>
 			<Page.Content>
 				<Flex
 					align="stretch"
-					direction="col"
+					direction="column"
 					gap="md"
 				>
 					<Card>
@@ -433,7 +467,7 @@ function MyProfile() {
 						<Card.Content>
 							<Flex
 								align="stretch"
-								direction="col"
+								direction="column"
 								gap="md"
 							>
 								<Flex
@@ -443,7 +477,7 @@ function MyProfile() {
 								>
 									<Flex
 										align="stretch"
-										direction="col"
+										direction="column"
 										gap="none"
 									>
 										<Typography
@@ -452,12 +486,23 @@ function MyProfile() {
 										>
 											Password
 										</Typography>
-										<Typography
-											size="sm"
-											variant="muted"
+										<Flex
+											align="center"
+											gap="xs"
 										>
-											Last changed on 3 June 2026
-										</Typography>
+											<Typography
+												size="sm"
+												variant="muted"
+											>
+												Last changed
+											</Typography>
+											<DateText
+												format="d MMMM yyyy"
+												muted
+												size="sm"
+												value={new Date(2026, 5, 3)}
+											/>
+										</Flex>
 									</Flex>
 									<Button
 										leftSection={<KeyRoundIcon size={16} />}
@@ -490,21 +535,52 @@ function MyProfile() {
 	)
 }
 
-/** The zones this CRM's customers work in; the full IANA list is the default. */
-const TIME_ZONES = [
-	'America/Sao_Paulo',
-	'America/Manaus',
-	'America/Recife',
-	'America/New_York',
-	'Europe/Lisbon',
-	'UTC',
-]
+/**
+ * The avatar's menu, open. It opens once mounted rather than while mounting:
+ * the scenario click that showed this screen is still on its way to the
+ * document, and a menu open in the first render would close on it.
+ */
+function OpenAccountMenu() {
+	const [open, setOpen] = useState(false)
+	useEffect(() => {
+		setOpen(true)
+	}, [])
+
+	return (
+		<AccountMenu
+			greeting
+			items={[
+				{
+					id: 'profile',
+					label: 'My profile',
+					leftSection: <UserRoundIcon size={16} />,
+					onSelect: () => undefined,
+				},
+				{
+					id: 'settings',
+					label: 'Settings',
+					leftSection: <SettingsIcon size={16} />,
+					onSelect: () => undefined,
+				},
+			]}
+			onEditAvatar={() => undefined}
+			onOpenChange={setOpen}
+			onSignOut={() => undefined}
+			open={open}
+			trigger="avatar"
+			user={{
+				email: ME.email,
+				name: ME.name,
+			}}
+		/>
+	)
+}
 
 export function Profile({ variant }: { variant: ProfileVariant }) {
 	if (variant === 'account-menu') {
 		return (
 			<CrmShell
-				account={<AccountMenu defaultOpen />}
+				account={<OpenAccountMenu />}
 				active="home"
 			>
 				<HomeOverview />
@@ -513,15 +589,8 @@ export function Profile({ variant }: { variant: ProfileVariant }) {
 	}
 
 	return (
-		<CrmShell active="setup">
-			<Layout.Content
-				bg="muted"
-				padding="sm"
-				span={1}
-			>
-				<SettingsNav active="Profile" />
-			</Layout.Content>
-			<Layout.Content span={4}>
+		<CrmShell active="home">
+			<Layout.Content maxWidth="lg">
 				<MyProfile />
 			</Layout.Content>
 		</CrmShell>

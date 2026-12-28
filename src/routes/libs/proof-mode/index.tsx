@@ -17,10 +17,9 @@ function Page() {
 					@turystack/proof-mode
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					The delivery harness: it takes one task, resolves its context, routes
-					to the pattern skills, runs the gate ladder per slice, and closes with
-					an evidence-backed report attached to the board task it came from.
-					What decides the session — and which task this is — is{' '}
+					How one task is built and proved: its context, slices that each climb
+					the gate ladder, and a report whose verdict is computed. The path
+					comes from{' '}
 					<Link
 						className="underline underline-offset-4"
 						to="/libs/harness"

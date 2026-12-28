@@ -46,12 +46,13 @@ function Page() {
 			<div className="space-y-3">
 				<h2 className="font-display font-semibold text-xl">Quick Usage</h2>
 				<CodeBlock
-					code={`import { defineConfigSchema } from '@turystack/nestjs-config'
+					code={`import { defineConfigSchema, envSchema } from '@turystack/nestjs-config'
 import { z } from 'zod'
 
 export const configSchema = defineConfigSchema({
-  DATABASE_URL: z.string(),
-  PORT: z.coerce.number().default(3000),
+  // catalogued keys: spelling and validator come from the catalog
+  ...envSchema('DATABASE_URL', 'PORT'),
+  // a key the project owns keeps its own validator
   SENTRY_DSN: z.string().nullable().default(null),
 })
 
@@ -99,33 +100,29 @@ config.get('TYPO')        // compile error — key is not in the schema`}
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							register({'{'} schema {'}'}) is global — once at the app root. At
-							boot it parses process.env (with .env merged underneath) and fails
-							fast listing every missing/invalid variable at once
+							register({'{'} schema {'}'}) is global, once at the root. Boot
+							parses process.env and lists every bad variable
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							No getOrThrow: required vars are guaranteed by the boot
-							validation; optional vars are typed | null in the schema
-							(.nullable().default(null)) and each scenario handles its own
+							No getOrThrow: boot validation guarantees required vars; optional
+							ones are typed | null
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Typing flows through the ConfigSchemaRegistry augmentation — the
-							same declare module pattern as the database and publisher
-							registries — so get() is typed in any file of the project
+							The ConfigSchemaRegistry augmentation types get() in any file —
+							same pattern as the database registry
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Every turystack lib module injects this ConfigService in its
-							(config) =&gt; options factory form — register the modules once at
-							the root and no domain code ever reads process.env
+							Every turystack lib module takes this ConfigService in its factory
+							form — no domain code reads process.env
 						</span>
 					</li>
 				</ul>

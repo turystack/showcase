@@ -9,10 +9,11 @@ export const Route = createFileRoute('/libs/nestjs-events/publisher')({
 
 const options = [
 	{
-		default: '—',
-		description: 'Publishes every event to EventBridge.',
+		default: "'aws'",
+		description:
+			'Always the bus (EventBridge). No in-memory transport in a running app; tests use PublisherTestingModule.',
 		name: 'adapter',
-		required: true,
+		required: false,
 		type: "'aws'",
 	},
 	{
@@ -43,6 +44,22 @@ const options = [
 		required: false,
 		type: '{ accessKeyId, secretAccessKey }',
 	},
+	{
+		default: 'process.env',
+		description:
+			"EVENT_BUS_NAME read through ConfigService, when it comes from a .env file that isn't process.env.",
+		name: 'aws.busName',
+		required: false,
+		type: 'string',
+	},
+	{
+		default: '—',
+		description:
+			"A local AWS emulator (nestjs-events local). Signs with the emulator's test keys; a non-local host fails the boot. Unset on AWS.",
+		name: 'aws.emulator',
+		required: false,
+		type: 'string',
+	},
 ]
 
 const publishArgs = [
@@ -53,10 +70,31 @@ const publishArgs = [
 		type: 'EventContract',
 	},
 	{
-		description: 'Payload, typed as z.input of the schema.',
+		description: 'A row or entity: only declared fields are sent.',
 		name: 'data',
 		required: true,
-		type: 'z.input<typeof event.schema>',
+		type: 'PublishInput<typeof event>',
+	},
+]
+
+const filled = [
+	{
+		description: "From the operation's context; system without one.",
+		name: 'actor',
+		required: false,
+		type: '{ kind, user_id, … }',
+	},
+	{
+		description: "Now, by the app's ClockService.",
+		name: 'occurred_at',
+		required: false,
+		type: 'Date',
+	},
+	{
+		description: 'When the event declares how to derive it.',
+		name: 'identifier',
+		required: false,
+		type: 'string',
 	},
 ]
 
@@ -98,7 +136,7 @@ export class AppModule {}`}
 				<h2 className="font-display font-semibold text-xl">The bus</h2>
 				<p className="text-muted-foreground">
 					Not an option. The workers stack owns it, named{' '}
-					<code>&lt;stage&gt;-&lt;project&gt;-events</code>.
+					<code>&lt;stage&gt;-&lt;project&gt;-bus</code>.
 				</p>
 				<ul className="space-y-2 text-muted-foreground">
 					<li className="flex items-start gap-2">
@@ -117,10 +155,77 @@ export class AppModule {}`}
 					</li>
 				</ul>
 				<CodeBlock
-					code={`EVENT_BUS_NAME=dev-acme-events   # SSM /dev/acme/EVENT_BUS_NAME`}
+					code={`EVENT_BUS_NAME=dev-acme-bus   # SSM /dev/acme/EVENT_BUS_NAME`}
 					filename="apps/api environment"
 					language="bash"
 				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					On a developer machine: the local AWS
+				</h2>
+				<p className="text-muted-foreground">
+					A running app always publishes to a bus. Locally that is the emulator{' '}
+					<code>nestjs-events local</code> provisioned; there is no in-memory
+					fallback.
+				</p>
+				<CodeBlock
+					code={`PublisherModule.registerAsync({
+  inject: [ConfigService],
+  useFactory: (configService: ConfigService) => {
+    const localEndpoint = configService.get('AWS_ENDPOINT_URL')
+
+    return {
+      aws: {
+        busName: configService.get('EVENT_BUS_NAME'),
+        ...(localEndpoint && {
+          emulator: localEndpoint,
+          region: configService.get('AWS_REGION'),
+        }),
+      },
+      project: 'acme',
+    }
+  },
+})`}
+					filename="apps/api/src/app.module.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground text-sm">
+					The boot fails, naming <code>pnpm docker:up</code> and{' '}
+					<code>pnpm infra:local</code>, without <code>EVENT_BUS_NAME</code> or
+					when the emulator does not answer for the bus.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					In unit tests: PublisherTestingModule
+				</h2>
+				<p className="text-muted-foreground">
+					<code>PublisherTestingModule</code> (<code>/testing</code>) records
+					every publication, in order. It never reaches a bus and never sends
+					one twice. Only a test imports it; nothing in the environment selects
+					it.
+				</p>
+				<CodeBlock
+					code={`PublisherTestingModule.register({ project: 'acme' }) // @turystack/nestjs-events/testing
+
+const published = publishedEvents(app)
+beforeEach(() => published.clear())
+
+await signUp.execute(input)
+expect(published.names()).toEqual(['iam.user_signed_up'])
+expect(published.of(UserSignedUp)).toEqual([
+  expect.objectContaining({ identifier: eventIdentifier(user.user_id) }),
+])`}
+					filename="sign-up.test.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground text-sm">
+					A unit test proves the call: event, payload, order. The emulator and a
+					deployed stage prove the async path, bus to handler.
+				</p>
 			</div>
 
 			<div className="space-y-4">
@@ -128,7 +233,7 @@ export class AppModule {}`}
 				<CodeBlock
 					code={`import { PublisherService } from '@turystack/nestjs-events/publisher'
 
-publish(event: EventContract, data: z.input<typeof event.schema>): void
+publish(event: EventContract, data: PublishInput<typeof event>): void
 flush(): Promise<void> // awaits everything in flight`}
 					filename="publisher-service.d.ts"
 					language="ts"
@@ -143,23 +248,21 @@ flush(): Promise<void> // awaits everything in flight`}
 					<code>void</code>; delivery failures are logged, never thrown.
 				</p>
 				<CodeBlock
-					code={`import { PublisherService } from '@turystack/nestjs-events/publisher'
+					code={`import { InjectRepository, type Repository } from '@turystack/nestjs-database'
+import { PublisherService } from '@turystack/nestjs-events/publisher'
 import { OrderCreated } from '@repo/events'
 
 @Injectable()
 export class CreateOrderUseCase {
   constructor(
-    private readonly orders: OrderRepository,
-    private readonly publisher: PublisherService,
+    @InjectRepository('order') private readonly orderRepository: Repository<'order'>,
+    private readonly publisherService: PublisherService,
   ) {}
 
   async execute(input: CreateOrderInput) {
-    const order = await this.orders.create(input) // committed before the event
+    const order = await this.orderRepository.insert(input) // the write first, then the event
 
-    this.publisher.publish(OrderCreated, {
-      identifier: order.order_id,
-      total: order.total, // currency defaults to 'BRL'
-    })
+    this.publisherService.publish(OrderCreated, order)
 
     return order
   }
@@ -170,14 +273,29 @@ export class CreateOrderUseCase {
 			</div>
 
 			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					What the publisher fills
+				</h2>
+				<p className="text-muted-foreground">
+					A field the event requires and the caller leaves out. The payload
+					still carries it; a field passed is never replaced.
+				</p>
+				<PropsTable props={filled} />
+			</div>
+
+			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Validation</h2>
 				<p className="text-muted-foreground">
 					<code>publish()</code> parses <code>data</code> synchronously and
 					throws on invalid input, before anything is sent.
 				</p>
 				<p className="text-muted-foreground">
-					The original <code>data</code> is sent. The consumer parses it once,
-					so transforms never run twice.
+					The values sent are the caller's. The consumer parses them once, so
+					transforms never run twice.
+				</p>
+				<p className="text-muted-foreground">
+					An event above the bus limit throws <code>EventTooLargeError</code>{' '}
+					here, before the commit.
 				</p>
 				<p className="text-muted-foreground text-sm">
 					An entry EventBridge refuses (<code>FailedEntryCount</code>) counts as
@@ -187,22 +305,42 @@ export class CreateOrderUseCase {
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">
-					Publish after the commit
+					Inside a transaction: the outbox
 				</h2>
 				<p className="text-muted-foreground">
-					Inside a transaction, an event announces a write that may still roll
-					back. Publish once the commit succeeded.
+					Call <code>publish()</code> right after the write, inside the
+					transaction. On PostgreSQL the publisher writes the event to{' '}
+					<code>outbox_event</code> in that same transaction, then sends it
+					after the outermost commit.
 				</p>
 				<CodeBlock
-					code={`import { onAfterCommit } from '@turystack/nestjs-database'
+					code={`@Transactional()
+async execute(input: CancelOrderInput) {
+  const saved = await this.orderRepository.update(order)
 
-onAfterCommit(() => this.publisher.publish(OrderCreated, payload))`}
-					filename="usage"
+  // Never wrapped in onAfterCommit: that would publish outside the
+  // transaction and skip the outbox.
+  this.publisherService.publish(OrderCancelled, {
+    identifier: eventIdentifier(saved.order_id, 'cancelled'),
+    order_id: saved.order_id,
+  })
+}`}
+					filename="cancel-order.use-case.ts"
 					language="ts"
 				/>
+				<p className="text-muted-foreground">
+					A rollback drops the event with the write. A crash after the commit
+					leaves the row unsent, and the relay (every minute) resends it.
+				</p>
 				<p className="text-muted-foreground text-sm">
-					Delivery is at-most-once: a crash between commit and publish loses the
-					event.
+					The project writes one line: <code>...eventOutboxTables(schema)</code>{' '}
+					in its schema. Outside a transaction the event is sent at once.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Each row keys on <code>outbox_event_id</code>, a prefixed id (
+					<code>obx_…</code>). The <code>obx</code> prefix is reserved for this
+					table; the event's <code>identifier</code> stays derived from the
+					fact.
 				</p>
 			</div>
 
@@ -229,7 +367,7 @@ onAfterCommit(() => this.publisher.publish(OrderCreated, payload))`}
 					code={`import { Handler } from '@turystack/nestjs-events/workers'
 import { OrderCreated } from '@repo/events'
 
-@Handler('EVENTBRIDGE-SQS', { event: OrderCreated }, { queue: { /* … */ } })
+@Handler('eventbridge-sqs', { event: OrderCreated }, { queue: { /* … */ } })
 export class ReserveStockHandler {
   async execute(event: OrderCreated) {
     // …

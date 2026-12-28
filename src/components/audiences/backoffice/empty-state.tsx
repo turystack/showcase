@@ -1,5 +1,6 @@
 import {
 	CloudOffIcon,
+	PlusIcon,
 	RepeatIcon,
 	SearchIcon,
 	UploadIcon,
@@ -19,20 +20,27 @@ import {
 	Layout,
 	MoneyText,
 	Page,
-	Table,
-} from '@turystack/react-web'
+	Unavailable,
+} from '@turystack/react-ui'
 import { useState } from 'react'
 
-import { CUSTOMERS } from './data'
-import { PaymentsTable, paymentColumns } from './payments-table'
+import { money } from './copy'
+import { CustomersTable } from './customers-table'
+import { CUSTOMERS, PAYMENTS } from './data'
+import { useMockOutcome } from './outcome'
+import { PaymentsTable } from './payments-table'
 import { BackofficeShell, DocsLink } from './shell'
 
 /**
  * - `first-run`  — a new account: the setup checklist, before any data
- * - `empty`      — a collection with nothing in it yet
+ * - `empty`      — a collection with nothing in it yet, columns kept
  * - `no-results` — filters that matched nothing
  * - `section`    — one empty block inside a page that has content
  * - `error`      — the read failed, and how to try again
+ * - `denied`     — the reader may not see the list: the reason, no retry
+ *
+ * Four different facts — nothing here, nothing matches, could not read, may
+ * not see — so four different cards, each in the frame of its table.
  */
 export type EmptyStateVariant =
 	| 'first-run'
@@ -40,6 +48,7 @@ export type EmptyStateVariant =
 	| 'no-results'
 	| 'section'
 	| 'error'
+	| 'denied'
 
 /** A new account's home: the steps before anything else is worth showing. */
 function FirstRun() {
@@ -47,10 +56,10 @@ function FirstRun() {
 
 	return (
 		<Layout.Content maxWidth="md">
-			<Page>
+			<Page width="full">
 				<Page.Header
 					description="A few steps and you can take your first real payment."
-					title="Welcome to Acme, Ana"
+					title="Welcome to Acme, Alice"
 				/>
 				<Page.Content>
 					{!dismissed && (
@@ -113,7 +122,7 @@ function FirstRun() {
 						</Card>
 					)}
 					<Grid
-						cols={2}
+						columns={2}
 						gap="md"
 					>
 						<EmptyState
@@ -137,41 +146,67 @@ function FirstRun() {
 	)
 }
 
-/** The title names what is missing; the action echoes it. */
+/** The list's header, the same in every state of the list below it. */
+function PaymentsHeader() {
+	return (
+		<Page.Header
+			action={
+				<Button
+					leftSection={<PlusIcon size={14} />}
+					size="sm"
+				>
+					Create payment
+				</Button>
+			}
+			description="Every charge on this account, newest first."
+			title="Payments"
+		/>
+	)
+}
+
+/**
+ * First use: the table keeps its columns, so the reader sees what will be
+ * there; the card says when it fills and offers the other way in. Creating
+ * stays the header's one primary action.
+ */
 function Empty() {
 	return (
 		<Layout.Content maxWidth="lg">
-			<Page>
-				<Page.Header title="Customers" />
+			<Page width="full">
+				<Page.Header
+					action={
+						<Button
+							leftSection={<UserPlusIcon size={14} />}
+							size="sm"
+						>
+							Create customer
+						</Button>
+					}
+					description="People and companies you charge or invoice."
+					title="Customers"
+				/>
 				<Page.Content>
-					<Card>
-						<Card.Content>
+					<CustomersTable
+						emptySection={
 							<EmptyState
 								action={
-									<Flex
-										align="center"
-										gap="sm"
-										justify="center"
+									<Button
+										leftSection={<UploadIcon size={14} />}
+										size="sm"
+										variant="outline"
 									>
-										<Button leftSection={<UserPlusIcon size={14} />}>
-											Create customer
-										</Button>
-										<Button
-											leftSection={<UploadIcon size={14} />}
-											variant="outline"
-										>
-											Import customers
-										</Button>
-									</Flex>
+										Import customers
+									</Button>
 								}
-								description="Customers are the people and companies you charge or invoice."
+								description="A customer appears here when you create one, import a list, or someone pays at checkout."
 								headingLevel={2}
 								icon={<UsersIcon size={28} />}
-								size="lg"
 								title="No customers yet"
 							/>
-						</Card.Content>
-					</Card>
+						}
+						items={[]}
+						total={0}
+					/>
 					<Flex justify="center">
 						<DocsLink>Read how customers work</DocsLink>
 					</Flex>
@@ -183,18 +218,20 @@ function Empty() {
 
 /** Filtered to nothing: the way out is the filters, never "create". */
 function NoResults() {
-	const [amount, setAmount] = useState<string | undefined>('over R$ 50.000,00')
-	const [status, setStatus] = useState<string | undefined>('Disputed')
+	const [amount, setAmount] = useState<string | undefined>(
+		`Over ${money(5_000_000)}`,
+	)
+	const [method, setMethod] = useState<string | undefined>('Pix')
 
 	const clear = () => {
 		setAmount(undefined)
-		setStatus(undefined)
+		setMethod(undefined)
 	}
 
 	return (
 		<Layout.Content maxWidth="lg">
-			<Page>
-				<Page.Header title="Payments" />
+			<Page width="full">
+				<PaymentsHeader />
 				<Page.Toolbar>
 					<FilterBar onClear={clear}>
 						<FilterChip label="Date" />
@@ -204,11 +241,11 @@ function NoResults() {
 							value={amount}
 						/>
 						<FilterChip
-							label="Status"
-							onRemove={() => setStatus(undefined)}
-							value={status}
+							label="Payment method"
+							onRemove={() => setMethod(undefined)}
+							value={method}
 						/>
-						<FilterChip label="Payment method" />
+						<FilterChip label="Customer" />
 					</FilterBar>
 				</Page.Toolbar>
 				<Page.Content>
@@ -224,10 +261,10 @@ function NoResults() {
 										Clear filters
 									</Button>
 								}
-								description="Try a wider amount, or another status."
+								description="Adjust or clear the filters to see every payment."
 								headingLevel={2}
 								icon={<SearchIcon size={24} />}
-								title="No payments match these filters"
+								title="No payments found"
 							/>
 						}
 						items={[]}
@@ -244,28 +281,24 @@ function Section() {
 
 	return (
 		<Layout.Content maxWidth="lg">
-			<Page>
+			<Page width="wide">
 				<Page.Header
-					breadcrumbs={[
-						{
-							href: '#customers',
-							label: 'Customers',
-						},
-						{
-							label: customer.id,
-						},
-					]}
+					back={{
+						href: '#customers',
+						label: 'Customers',
+					}}
+					description={customer.email}
 					title={customer.name}
 				/>
 				<Page.Content>
 					<Grid
-						cols={3}
+						columns={3}
 						gap="lg"
 					>
 						<Grid.Item span={2}>
 							<Flex
 								align="stretch"
-								direction="col"
+								direction="column"
 								gap="md"
 							>
 								<Card size="sm">
@@ -327,7 +360,6 @@ function Section() {
 											label: 'Total spent',
 											value: (
 												<MoneyText
-													currency="brl"
 													size="sm"
 													value={customer.spent}
 												/>
@@ -346,39 +378,36 @@ function Section() {
 
 /**
  * The read failed. The table keeps its header, so the reader still knows
- * which page this is; the body says what went wrong and offers the retry.
+ * which page this is; the body says what went wrong and offers the retry —
+ * the only one of these cards that does, because only a failure can pass.
  */
 function Failed() {
+	const read = useMockOutcome(PAYMENTS, 'error')
+
 	return (
 		<Layout.Content maxWidth="lg">
-			<Page>
-				<Page.Header title="Payments" />
+			<Page width="full">
+				<PaymentsHeader />
 				<Page.Content>
-					<Table
-						columns={paymentColumns()}
-						density="compact"
+					<PaymentsTable
 						errorSection={
 							<EmptyState
 								action={
 									<Button
+										onClick={read.retry}
 										size="sm"
 										variant="outline"
 									>
 										Try again
 									</Button>
 								}
-								description="The request timed out. Nothing was changed."
+								description="The request took too long. Nothing was changed."
 								headingLevel={2}
 								icon={<CloudOffIcon size={24} />}
 								title="Payments could not be loaded"
 							/>
 						}
-						itemKey="id"
-						outcome={{
-							error: new Error('Request timed out'),
-							retry: () => undefined,
-							status: 'error',
-						}}
+						outcome={read}
 					/>
 				</Page.Content>
 			</Page>
@@ -387,11 +416,53 @@ function Failed() {
 }
 
 /**
- * Empty states: a title that says what is missing, a line under 14
- * words, an action that echoes the title and never "Get started". A first run
- * gets the setup checklist; a filtered list offers the filters back, not a
- * create button; an empty section inside a page is a dashed box; a failed read
- * keeps the table and offers a retry.
+ * Denied: the list exists, this role may not read it. The card names the
+ * permission that is missing and who grants it — never a retry, never a
+ * glimpse of the rows.
+ */
+function Denied() {
+	const read = useMockOutcome(
+		PAYMENTS,
+		'denied',
+		'Your role, Analyst, sees reports but not single payments.',
+	)
+
+	return (
+		<Layout.Content maxWidth="lg">
+			<Page width="full">
+				<PaymentsHeader />
+				<Page.Content>
+					<PaymentsTable
+						deniedSection={
+							<Unavailable
+								action={
+									<Button
+										size="sm"
+										variant="outline"
+									>
+										Request access
+									</Button>
+								}
+								headingLevel={2}
+								reason="Your role, Analyst, sees reports but not single payments. An administrator can change your role."
+								title="You don't have access to payments"
+								variant="plain"
+							/>
+						}
+						outcome={read}
+					/>
+				</Page.Content>
+			</Page>
+		</Layout.Content>
+	)
+}
+
+/**
+ * Empty states: a title that says what is missing, a line on when it fills,
+ * an action that echoes the title and never "Get started". A first run gets
+ * the setup checklist; a filtered list offers the filters back, not a create
+ * button; an empty section inside a page is a dashed box; a failed read keeps
+ * the table and offers a retry; a denied one says why and offers no retry.
  */
 export function EmptyStates({ variant }: { variant: EmptyStateVariant }) {
 	return (
@@ -409,6 +480,7 @@ export function EmptyStates({ variant }: { variant: EmptyStateVariant }) {
 			{variant === 'no-results' && <NoResults />}
 			{variant === 'section' && <Section />}
 			{variant === 'error' && <Failed />}
+			{variant === 'denied' && <Denied />}
 		</BackofficeShell>
 	)
 }

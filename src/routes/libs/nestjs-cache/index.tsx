@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { CodeBlock } from '@/components/docs/CodeBlock'
+import { StorageBullets } from '@/components/docs/StorageSection'
 
 export const Route = createFileRoute('/libs/nestjs-cache/')({
 	component: Page,
@@ -14,8 +15,8 @@ function Page() {
 					@turystack/nestjs-cache
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					An adapter-based caching module for NestJS with superjson
-					serialization and method-level decorators.
+					Keeps an answer ready, shared by several processes: on DynamoDB, the
+					default, or on Redis.
 				</p>
 			</div>
 
@@ -41,30 +42,25 @@ function Page() {
 						},
 					]}
 				/>
+				<p className="text-muted-foreground text-sm">
+					Plus the package of the adapter: <code>@aws-sdk/client-dynamodb</code>{' '}
+					for DynamoDB, <code>ioredis</code> for Redis.
+				</p>
 			</div>
 
 			<div className="space-y-3">
 				<h2 className="font-display font-semibold text-xl">Features</h2>
-				<ul className="space-y-2 text-muted-foreground">
-					<li className="flex items-start gap-2">
-						<span className="mt-1 text-lib">→</span>
-						<span>
-							Pluggable storage adapters — Redis included out of the box
-						</span>
-					</li>
-					<li className="flex items-start gap-2">
-						<span className="mt-1 text-lib">→</span>
-						<span>NX/XX set modes for conditional writes</span>
-					</li>
-					<li className="flex items-start gap-2">
-						<span className="mt-1 text-lib">→</span>
-						<span>Method-level decorators (@Cache.Get, @Cache.Del)</span>
-					</li>
-					<li className="flex items-start gap-2">
-						<span className="mt-1 text-lib">→</span>
-						<span>NestJS DynamicModule pattern</span>
-					</li>
-				</ul>
+				<StorageBullets
+					items={[
+						<>
+							A table of its own,{' '}
+							<code>&lt;stage&gt;-&lt;project&gt;-cache</code>, or Redis by name
+						</>,
+						'Groups: name what the entries have in common and drop them all with one call, on both adapters',
+						'Method-level decorators: @Cache.Get, @Cache.Delete, @Cache.DeleteGroups',
+						'NX and XX writes, atomic counters, superjson values',
+					]}
+				/>
 			</div>
 
 			<div className="space-y-3">
@@ -74,16 +70,19 @@ function Page() {
 
 @Module({
   imports: [
-    CacheModule.register({
-      adapter: 'redis',
-      redis: { url: 'redis://localhost:6379' },
-    }),
+    CacheModule.register((config) => ({
+      dynamodb: { tablePrefix: config.get('DYNAMODB_TABLE_PREFIX') }, // dev-acme- → dev-acme-cache
+    })),
   ],
 })
 export class AppModule {}`}
 					filename="app.module.ts"
 					language="ts"
 				/>
+				<p className="text-muted-foreground text-sm">
+					Before adding it: a slow read is answered first by its index, then by
+					a table a routine refreshes.
+				</p>
 			</div>
 		</div>
 	)

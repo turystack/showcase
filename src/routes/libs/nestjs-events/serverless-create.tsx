@@ -86,18 +86,19 @@ export const handler = Serverless.create(HandlerModule)`}
 				<h2 className="font-display font-semibold text-xl">Failed records</h2>
 				<p className="text-muted-foreground">
 					A record fails when it throws or its body does not match the schema.
-					The rest of the batch still runs.
+					The rest of the batch still runs, except on a stream.
 				</p>
 				<CodeBlock
-					code={`EVENTBRIDGE-SQS   batchItemFailures   only the failed records are redelivered, then the DLQ
-S3                batchItemFailures   only the failed records are redelivered, then the DLQ
-EVENTBRIDGE       invocation throws   Lambda retries the event twice, then the DLQ
-SCHEDULE          invocation throws   Lambda retries the event twice, then the DLQ`}
+					code={`eventbridge-sqs   batchItemFailures   only the failed records are redelivered, then the DLQ
+s3                batchItemFailures   only the failed records are redelivered, then the DLQ
+eventbridge       invocation throws   Lambda retries the event twice, then the DLQ
+schedule          invocation throws   Lambda retries the event twice, then the DLQ
+dynamodb-stream   batchItemFailures   from the first failed record on, then the on-failure queue`}
 					filename="per source"
 					language="text"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Queued sources report per record. EVENTBRIDGE and SCHEDULE learn of a
+					Queued sources report per record. eventbridge and schedule learn of a
 					failure only from a failed invocation.
 				</p>
 				<p className="text-muted-foreground text-sm">

@@ -11,9 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as MainRouteImport } from './routes/_main'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as LibsUiuxTemplateRouteImport } from './routes/libs/uiux-template'
+import { Route as LibsUxPatternRouteImport } from './routes/libs/ux-pattern'
+import { Route as LibsUtilsRouteImport } from './routes/libs/utils'
+import { Route as LibsUnitsRouteImport } from './routes/libs/units'
 import { Route as LibsSagaRouteImport } from './routes/libs/saga'
-import { Route as LibsReactWebRouteImport } from './routes/libs/react-web'
+import { Route as LibsReactUiRouteImport } from './routes/libs/react-ui'
+import { Route as LibsReactTestingRouteImport } from './routes/libs/react-testing'
+import { Route as LibsReactReviewerRouteImport } from './routes/libs/react-reviewer'
+import { Route as LibsReactQuerySdkRouteImport } from './routes/libs/react-query-sdk'
 import { Route as LibsReactIconsRouteImport } from './routes/libs/react-icons'
 import { Route as LibsReactI18nRouteImport } from './routes/libs/react-i18n'
 import { Route as LibsReactHooksRouteImport } from './routes/libs/react-hooks'
@@ -21,23 +26,43 @@ import { Route as LibsReactChartsRouteImport } from './routes/libs/react-charts'
 import { Route as LibsQueryDslRouteImport } from './routes/libs/query-dsl'
 import { Route as LibsProofModeGatesRouteImport } from './routes/libs/proof-mode-gates'
 import { Route as LibsProofModeRouteImport } from './routes/libs/proof-mode'
+import { Route as LibsProductDiscoveryRouteImport } from './routes/libs/product-discovery'
+import { Route as LibsPipelineRouteImport } from './routes/libs/pipeline'
 import { Route as LibsOpenapiSdkRouteImport } from './routes/libs/openapi-sdk'
+import { Route as LibsNestjsTestingRouteImport } from './routes/libs/nestjs-testing'
 import { Route as LibsNestjsStorageRouteImport } from './routes/libs/nestjs-storage'
 import { Route as LibsNestjsSocialAuthRouteImport } from './routes/libs/nestjs-social-auth'
+import { Route as LibsNestjsServerlessRouteImport } from './routes/libs/nestjs-serverless'
 import { Route as LibsNestjsServerRouteImport } from './routes/libs/nestjs-server'
+import { Route as LibsNestjsSearchRouteImport } from './routes/libs/nestjs-search'
 import { Route as LibsNestjsResilienceRouteImport } from './routes/libs/nestjs-resilience'
 import { Route as LibsNestjsRateLimitRouteImport } from './routes/libs/nestjs-rate-limit'
+import { Route as LibsNestjsPostalAddressRouteImport } from './routes/libs/nestjs-postal-address'
 import { Route as LibsNestjsObservabilityRouteImport } from './routes/libs/nestjs-observability'
+import { Route as LibsNestjsOauthRouteImport } from './routes/libs/nestjs-oauth'
+import { Route as LibsNestjsNotificationsRouteImport } from './routes/libs/nestjs-notifications'
 import { Route as LibsNestjsLoggerRouteImport } from './routes/libs/nestjs-logger'
 import { Route as LibsNestjsLockRouteImport } from './routes/libs/nestjs-lock'
 import { Route as LibsNestjsIdempotencyRouteImport } from './routes/libs/nestjs-idempotency'
-import { Route as LibsNestjsIamRouteImport } from './routes/libs/nestjs-iam'
+import { Route as LibsNestjsI18nRouteImport } from './routes/libs/nestjs-i18n'
+import { Route as LibsNestjsHttpRouteImport } from './routes/libs/nestjs-http'
+import { Route as LibsNestjsFileTransferRouteImport } from './routes/libs/nestjs-file-transfer'
 import { Route as LibsNestjsEventsRouteImport } from './routes/libs/nestjs-events'
 import { Route as LibsNestjsDatabaseRouteImport } from './routes/libs/nestjs-database'
 import { Route as LibsNestjsContextRouteImport } from './routes/libs/nestjs-context'
 import { Route as LibsNestjsConfigRouteImport } from './routes/libs/nestjs-config'
 import { Route as LibsNestjsCacheRouteImport } from './routes/libs/nestjs-cache'
-import { Route as LibsModelingRouteImport } from './routes/libs/modeling'
+import { Route as LibsNestjsAuditRouteImport } from './routes/libs/nestjs-audit'
+import { Route as LibsNestjsAiRouteImport } from './routes/libs/nestjs-ai'
+import { Route as LibsNestjsAccessRouteImport } from './routes/libs/nestjs-access'
+import { Route as LibsNativeUiRouteImport } from './routes/libs/native-ui'
+import { Route as LibsNativeTestingRouteImport } from './routes/libs/native-testing'
+import { Route as LibsNativeReviewerRouteImport } from './routes/libs/native-reviewer'
+import { Route as LibsNativeMoldaRouteImport } from './routes/libs/native-molda'
+import { Route as LibsNativeI18nRouteImport } from './routes/libs/native-i18n'
+import { Route as LibsModelingPatternRouteImport } from './routes/libs/modeling-pattern'
+import { Route as LibsInfraRouteImport } from './routes/libs/infra'
+import { Route as LibsI18nRouteImport } from './routes/libs/i18n'
 import { Route as LibsHarnessRouteImport } from './routes/libs/harness'
 import { Route as LibsFrontendPrimitivesPatternRouteImport } from './routes/libs/frontend-primitives-pattern'
 import { Route as LibsFrontendPatternRouteImport } from './routes/libs/frontend-pattern'
@@ -45,38 +70,64 @@ import { Route as LibsFrontendConfigRouteImport } from './routes/libs/frontend-c
 import { Route as LibsFieldsRouteImport } from './routes/libs/fields'
 import { Route as LibsExceptionsRouteImport } from './routes/libs/exceptions'
 import { Route as LibsEntityRouteImport } from './routes/libs/entity'
+import { Route as LibsCodeReviewRouteImport } from './routes/libs/code-review'
 import { Route as LibsCliRouteImport } from './routes/libs/cli'
-import { Route as LibsBlueprintTemplateRouteImport } from './routes/libs/blueprint-template'
+import { Route as LibsBlueprintRouteImport } from './routes/libs/blueprint'
 import { Route as LibsBackendPatternRouteImport } from './routes/libs/backend-pattern'
 import { Route as LibsBackendConfigRouteImport } from './routes/libs/backend-config'
+import { Route as LibsAwsAppsyncEventsEmulatorRouteImport } from './routes/libs/aws-appsync-events-emulator'
 import { Route as LibsArchitecturePatternRouteImport } from './routes/libs/architecture-pattern'
-import { Route as MainShowcaseRouteImport } from './routes/_main/showcase'
-import { Route as LibsUiuxTemplateIndexRouteImport } from './routes/libs/uiux-template/index'
+import { Route as LibsUxPatternIndexRouteImport } from './routes/libs/ux-pattern/index'
+import { Route as LibsUtilsIndexRouteImport } from './routes/libs/utils/index'
+import { Route as LibsUnitsIndexRouteImport } from './routes/libs/units/index'
 import { Route as LibsSagaIndexRouteImport } from './routes/libs/saga/index'
-import { Route as LibsReactWebIndexRouteImport } from './routes/libs/react-web/index'
+import { Route as LibsReactUiIndexRouteImport } from './routes/libs/react-ui/index'
+import { Route as LibsReactTestingIndexRouteImport } from './routes/libs/react-testing/index'
+import { Route as LibsReactReviewerIndexRouteImport } from './routes/libs/react-reviewer/index'
+import { Route as LibsReactQuerySdkIndexRouteImport } from './routes/libs/react-query-sdk/index'
 import { Route as LibsReactIconsIndexRouteImport } from './routes/libs/react-icons/index'
 import { Route as LibsReactI18nIndexRouteImport } from './routes/libs/react-i18n/index'
 import { Route as LibsReactHooksIndexRouteImport } from './routes/libs/react-hooks/index'
 import { Route as LibsReactChartsIndexRouteImport } from './routes/libs/react-charts/index'
 import { Route as LibsQueryDslIndexRouteImport } from './routes/libs/query-dsl/index'
 import { Route as LibsProofModeIndexRouteImport } from './routes/libs/proof-mode/index'
+import { Route as LibsProductDiscoveryIndexRouteImport } from './routes/libs/product-discovery/index'
+import { Route as LibsPipelineIndexRouteImport } from './routes/libs/pipeline/index'
 import { Route as LibsOpenapiSdkIndexRouteImport } from './routes/libs/openapi-sdk/index'
+import { Route as LibsNestjsTestingIndexRouteImport } from './routes/libs/nestjs-testing/index'
 import { Route as LibsNestjsStorageIndexRouteImport } from './routes/libs/nestjs-storage/index'
 import { Route as LibsNestjsSocialAuthIndexRouteImport } from './routes/libs/nestjs-social-auth/index'
+import { Route as LibsNestjsServerlessIndexRouteImport } from './routes/libs/nestjs-serverless/index'
 import { Route as LibsNestjsServerIndexRouteImport } from './routes/libs/nestjs-server/index'
+import { Route as LibsNestjsSearchIndexRouteImport } from './routes/libs/nestjs-search/index'
 import { Route as LibsNestjsResilienceIndexRouteImport } from './routes/libs/nestjs-resilience/index'
 import { Route as LibsNestjsRateLimitIndexRouteImport } from './routes/libs/nestjs-rate-limit/index'
+import { Route as LibsNestjsPostalAddressIndexRouteImport } from './routes/libs/nestjs-postal-address/index'
 import { Route as LibsNestjsObservabilityIndexRouteImport } from './routes/libs/nestjs-observability/index'
+import { Route as LibsNestjsOauthIndexRouteImport } from './routes/libs/nestjs-oauth/index'
+import { Route as LibsNestjsNotificationsIndexRouteImport } from './routes/libs/nestjs-notifications/index'
 import { Route as LibsNestjsLoggerIndexRouteImport } from './routes/libs/nestjs-logger/index'
 import { Route as LibsNestjsLockIndexRouteImport } from './routes/libs/nestjs-lock/index'
 import { Route as LibsNestjsIdempotencyIndexRouteImport } from './routes/libs/nestjs-idempotency/index'
-import { Route as LibsNestjsIamIndexRouteImport } from './routes/libs/nestjs-iam/index'
+import { Route as LibsNestjsI18nIndexRouteImport } from './routes/libs/nestjs-i18n/index'
+import { Route as LibsNestjsHttpIndexRouteImport } from './routes/libs/nestjs-http/index'
+import { Route as LibsNestjsFileTransferIndexRouteImport } from './routes/libs/nestjs-file-transfer/index'
 import { Route as LibsNestjsEventsIndexRouteImport } from './routes/libs/nestjs-events/index'
 import { Route as LibsNestjsDatabaseIndexRouteImport } from './routes/libs/nestjs-database/index'
 import { Route as LibsNestjsContextIndexRouteImport } from './routes/libs/nestjs-context/index'
 import { Route as LibsNestjsConfigIndexRouteImport } from './routes/libs/nestjs-config/index'
 import { Route as LibsNestjsCacheIndexRouteImport } from './routes/libs/nestjs-cache/index'
-import { Route as LibsModelingIndexRouteImport } from './routes/libs/modeling/index'
+import { Route as LibsNestjsAuditIndexRouteImport } from './routes/libs/nestjs-audit/index'
+import { Route as LibsNestjsAiIndexRouteImport } from './routes/libs/nestjs-ai/index'
+import { Route as LibsNestjsAccessIndexRouteImport } from './routes/libs/nestjs-access/index'
+import { Route as LibsNativeUiIndexRouteImport } from './routes/libs/native-ui/index'
+import { Route as LibsNativeTestingIndexRouteImport } from './routes/libs/native-testing/index'
+import { Route as LibsNativeReviewerIndexRouteImport } from './routes/libs/native-reviewer/index'
+import { Route as LibsNativeMoldaIndexRouteImport } from './routes/libs/native-molda/index'
+import { Route as LibsNativeI18nIndexRouteImport } from './routes/libs/native-i18n/index'
+import { Route as LibsModelingPatternIndexRouteImport } from './routes/libs/modeling-pattern/index'
+import { Route as LibsInfraIndexRouteImport } from './routes/libs/infra/index'
+import { Route as LibsI18nIndexRouteImport } from './routes/libs/i18n/index'
 import { Route as LibsHarnessIndexRouteImport } from './routes/libs/harness/index'
 import { Route as LibsFrontendPrimitivesPatternIndexRouteImport } from './routes/libs/frontend-primitives-pattern/index'
 import { Route as LibsFrontendPatternIndexRouteImport } from './routes/libs/frontend-pattern/index'
@@ -84,92 +135,228 @@ import { Route as LibsFrontendConfigIndexRouteImport } from './routes/libs/front
 import { Route as LibsFieldsIndexRouteImport } from './routes/libs/fields/index'
 import { Route as LibsExceptionsIndexRouteImport } from './routes/libs/exceptions/index'
 import { Route as LibsEntityIndexRouteImport } from './routes/libs/entity/index'
+import { Route as LibsCodeReviewIndexRouteImport } from './routes/libs/code-review/index'
 import { Route as LibsCliIndexRouteImport } from './routes/libs/cli/index'
-import { Route as LibsBlueprintTemplateIndexRouteImport } from './routes/libs/blueprint-template/index'
+import { Route as LibsBlueprintIndexRouteImport } from './routes/libs/blueprint/index'
 import { Route as LibsBackendPatternIndexRouteImport } from './routes/libs/backend-pattern/index'
 import { Route as LibsBackendConfigIndexRouteImport } from './routes/libs/backend-config/index'
+import { Route as LibsAwsAppsyncEventsEmulatorIndexRouteImport } from './routes/libs/aws-appsync-events-emulator/index'
 import { Route as LibsArchitecturePatternIndexRouteImport } from './routes/libs/architecture-pattern/index'
-import { Route as LibsUiuxTemplateThemeRouteImport } from './routes/libs/uiux-template/theme'
-import { Route as LibsUiuxTemplateSectionRouteImport } from './routes/libs/uiux-template/$section'
+import { Route as MainShowcaseIndexRouteImport } from './routes/_main/showcase/index'
+import { Route as LibsUxPatternSectionRouteImport } from './routes/libs/ux-pattern/$section'
+import { Route as LibsUtilsFunctionsRouteImport } from './routes/libs/utils/functions'
+import { Route as LibsUtilsEdgeCasesRouteImport } from './routes/libs/utils/edge-cases'
+import { Route as LibsUnitsSizeRouteImport } from './routes/libs/units/size'
+import { Route as LibsUnitsMoneyRouteImport } from './routes/libs/units/money'
+import { Route as LibsUnitsGeoRouteImport } from './routes/libs/units/geo'
+import { Route as LibsUnitsDurationRouteImport } from './routes/libs/units/duration'
 import { Route as LibsSagaSagaRouteImport } from './routes/libs/saga/saga'
+import { Route as LibsReactTestingE2eRouteImport } from './routes/libs/react-testing/e2e'
+import { Route as LibsReactReviewerRecordsRouteImport } from './routes/libs/react-reviewer/records'
+import { Route as LibsReactReviewerCasesRouteImport } from './routes/libs/react-reviewer/cases'
+import { Route as LibsReactQuerySdkRuntimeRouteImport } from './routes/libs/react-query-sdk/runtime'
+import { Route as LibsReactQuerySdkOperationsRouteImport } from './routes/libs/react-query-sdk/operations'
+import { Route as LibsReactQuerySdkInvalidationRouteImport } from './routes/libs/react-query-sdk/invalidation'
+import { Route as LibsReactQuerySdkConfigurationRouteImport } from './routes/libs/react-query-sdk/configuration'
 import { Route as LibsReactIconsPlaygroundRouteImport } from './routes/libs/react-icons/playground'
-import { Route as LibsReactI18nUiLabelsRouteImport } from './routes/libs/react-i18n/ui-labels'
 import { Route as LibsReactI18nProviderRouteImport } from './routes/libs/react-i18n/provider'
-import { Route as LibsReactI18nDictionaryRouteImport } from './routes/libs/react-i18n/dictionary'
+import { Route as LibsReactI18nErrorTextRouteImport } from './routes/libs/react-i18n/error-text'
+import { Route as LibsReactI18nComponentMessagesRouteImport } from './routes/libs/react-i18n/component-messages'
+import { Route as LibsReactI18nAppTranslationsRouteImport } from './routes/libs/react-i18n/app-translations'
 import { Route as LibsReactI18nApiRouteImport } from './routes/libs/react-i18n/api'
+import { Route as LibsReactI18nActionOutcomeRouteImport } from './routes/libs/react-i18n/action-outcome'
 import { Route as LibsReactHooksHookRouteImport } from './routes/libs/react-hooks/$hook'
 import { Route as LibsReactChartsSparklineRouteImport } from './routes/libs/react-charts/sparkline'
 import { Route as LibsReactChartsChartRouteImport } from './routes/libs/react-charts/chart'
+import { Route as LibsQueryDslTimezoneSchemaRouteImport } from './routes/libs/query-dsl/timezone-schema'
+import { Route as LibsQueryDslTagsSchemaRouteImport } from './routes/libs/query-dsl/tags-schema'
 import { Route as LibsQueryDslSortSchemaRouteImport } from './routes/libs/query-dsl/sort-schema'
+import { Route as LibsQueryDslSearchSchemaRouteImport } from './routes/libs/query-dsl/search-schema'
 import { Route as LibsQueryDslRangeSchemaRouteImport } from './routes/libs/query-dsl/range-schema'
+import { Route as LibsQueryDslQuerySchemaRouteImport } from './routes/libs/query-dsl/query-schema'
 import { Route as LibsQueryDslPaginationSchemaRouteImport } from './routes/libs/query-dsl/pagination-schema'
+import { Route as LibsQueryDslMoneyRangeSchemaRouteImport } from './routes/libs/query-dsl/money-range-schema'
 import { Route as LibsQueryDslListSchemaRouteImport } from './routes/libs/query-dsl/list-schema'
-import { Route as LibsQueryDslFilterSchemaRouteImport } from './routes/libs/query-dsl/filter-schema'
+import { Route as LibsQueryDslIdsSchemaRouteImport } from './routes/libs/query-dsl/ids-schema'
 import { Route as LibsQueryDslDateRangeSchemaRouteImport } from './routes/libs/query-dsl/date-range-schema'
 import { Route as LibsQueryDslBooleanSchemaRouteImport } from './routes/libs/query-dsl/boolean-schema'
 import { Route as LibsProofModeSectionRouteImport } from './routes/libs/proof-mode/$section'
+import { Route as LibsProductDiscoverySectionRouteImport } from './routes/libs/product-discovery/$section'
+import { Route as LibsPipelineWorkflowsRouteImport } from './routes/libs/pipeline/workflows'
+import { Route as LibsPipelinePullRequestRouteImport } from './routes/libs/pipeline/pull-request'
+import { Route as LibsPipelineNativeAppsRouteImport } from './routes/libs/pipeline/native-apps'
+import { Route as LibsPipelineArchitectureRouteImport } from './routes/libs/pipeline/architecture'
 import { Route as LibsOpenapiSdkNamingRouteImport } from './routes/libs/openapi-sdk/naming'
+import { Route as LibsOpenapiSdkGeneratedSdkRouteImport } from './routes/libs/openapi-sdk/generated-sdk'
 import { Route as LibsOpenapiSdkConfigRouteImport } from './routes/libs/openapi-sdk/config'
-import { Route as LibsOpenapiSdkClientRouteImport } from './routes/libs/openapi-sdk/client'
+import { Route as LibsNestjsTestingTestInboxRouteImport } from './routes/libs/nestjs-testing/test-inbox'
+import { Route as LibsNestjsTestingTestAudienceRouteImport } from './routes/libs/nestjs-testing/test-audience'
+import { Route as LibsNestjsTestingSafetyRouteImport } from './routes/libs/nestjs-testing/safety'
+import { Route as LibsNestjsTestingE2eConfigRouteImport } from './routes/libs/nestjs-testing/e2e-config'
+import { Route as LibsNestjsTestingE2eRouteImport } from './routes/libs/nestjs-testing/e2e'
+import { Route as LibsNestjsTestingDatabaseCasesRouteImport } from './routes/libs/nestjs-testing/database-cases'
+import { Route as LibsNestjsTestingCleanersRouteImport } from './routes/libs/nestjs-testing/cleaners'
 import { Route as LibsNestjsStorageStorageServiceRouteImport } from './routes/libs/nestjs-storage/storage-service'
 import { Route as LibsNestjsStorageStorageModuleRouteImport } from './routes/libs/nestjs-storage/storage-module'
+import { Route as LibsNestjsStorageMultipartRouteImport } from './routes/libs/nestjs-storage/multipart'
+import { Route as LibsNestjsStorageArchitectureRouteImport } from './routes/libs/nestjs-storage/architecture'
+import { Route as LibsNestjsStorageAdapterRouteImport } from './routes/libs/nestjs-storage/adapter'
 import { Route as LibsNestjsSocialAuthSocialAuthServiceRouteImport } from './routes/libs/nestjs-social-auth/social-auth-service'
 import { Route as LibsNestjsSocialAuthSocialAuthModuleRouteImport } from './routes/libs/nestjs-social-auth/social-auth-module'
+import { Route as LibsNestjsServerlessLimitsRouteImport } from './routes/libs/nestjs-serverless/limits'
+import { Route as LibsNestjsServerlessDeployRouteImport } from './routes/libs/nestjs-serverless/deploy'
+import { Route as LibsNestjsServerlessDefineServerlessRouteImport } from './routes/libs/nestjs-serverless/define-serverless'
+import { Route as LibsNestjsServerlessBuildRouteImport } from './routes/libs/nestjs-serverless/build'
+import { Route as LibsNestjsServerShutdownRouteImport } from './routes/libs/nestjs-server/shutdown'
 import { Route as LibsNestjsServerServerCreateRouteImport } from './routes/libs/nestjs-server/server-create'
 import { Route as LibsNestjsServerRouteDecoratorRouteImport } from './routes/libs/nestjs-server/route-decorator'
 import { Route as LibsNestjsServerRequestDecoratorRouteImport } from './routes/libs/nestjs-server/request-decorator'
 import { Route as LibsNestjsServerControllerDecoratorRouteImport } from './routes/libs/nestjs-server/controller-decorator'
+import { Route as LibsNestjsServerArchitectureRouteImport } from './routes/libs/nestjs-server/architecture'
+import { Route as LibsNestjsSearchReindexRouteImport } from './routes/libs/nestjs-search/reindex'
+import { Route as LibsNestjsSearchQueryingRouteImport } from './routes/libs/nestjs-search/querying'
+import { Route as LibsNestjsSearchIndexesRouteImport } from './routes/libs/nestjs-search/indexes'
+import { Route as LibsNestjsSearchArchitectureRouteImport } from './routes/libs/nestjs-search/architecture'
+import { Route as LibsNestjsSearchAdaptersRouteImport } from './routes/libs/nestjs-search/adapters'
 import { Route as LibsNestjsResilienceTimeoutRouteImport } from './routes/libs/nestjs-resilience/timeout'
 import { Route as LibsNestjsResilienceRetryRouteImport } from './routes/libs/nestjs-resilience/retry'
 import { Route as LibsNestjsResilienceCircuitBreakerRouteImport } from './routes/libs/nestjs-resilience/circuit-breaker'
+import { Route as LibsNestjsRateLimitStorageRouteImport } from './routes/libs/nestjs-rate-limit/storage'
 import { Route as LibsNestjsRateLimitRateLimitServiceRouteImport } from './routes/libs/nestjs-rate-limit/rate-limit-service'
 import { Route as LibsNestjsRateLimitRateLimitModuleRouteImport } from './routes/libs/nestjs-rate-limit/rate-limit-module'
 import { Route as LibsNestjsRateLimitRateLimitDecoratorRouteImport } from './routes/libs/nestjs-rate-limit/rate-limit-decorator'
+import { Route as LibsNestjsPostalAddressPostalAddressServiceRouteImport } from './routes/libs/nestjs-postal-address/postal-address-service'
+import { Route as LibsNestjsPostalAddressPostalAddressModuleRouteImport } from './routes/libs/nestjs-postal-address/postal-address-module'
+import { Route as LibsNestjsPostalAddressAdapterRouteImport } from './routes/libs/nestjs-postal-address/adapter'
 import { Route as LibsNestjsObservabilityTracingRouteImport } from './routes/libs/nestjs-observability/tracing'
 import { Route as LibsNestjsObservabilityObservabilityModuleRouteImport } from './routes/libs/nestjs-observability/observability-module'
 import { Route as LibsNestjsObservabilityMetricsServiceRouteImport } from './routes/libs/nestjs-observability/metrics-service'
 import { Route as LibsNestjsObservabilityMeasureDecoratorRouteImport } from './routes/libs/nestjs-observability/measure-decorator'
+import { Route as LibsNestjsOauthStoreRouteImport } from './routes/libs/nestjs-oauth/store'
+import { Route as LibsNestjsOauthContractRouteImport } from './routes/libs/nestjs-oauth/contract'
+import { Route as LibsNestjsNotificationsTopicsRouteImport } from './routes/libs/nestjs-notifications/topics'
+import { Route as LibsNestjsNotificationsRealtimeRouteImport } from './routes/libs/nestjs-notifications/realtime'
+import { Route as LibsNestjsNotificationsPersistenceRouteImport } from './routes/libs/nestjs-notifications/persistence'
+import { Route as LibsNestjsNotificationsEnvironmentRouteImport } from './routes/libs/nestjs-notifications/environment'
+import { Route as LibsNestjsNotificationsChannelsRouteImport } from './routes/libs/nestjs-notifications/channels'
+import { Route as LibsNestjsNotificationsAlertsRouteImport } from './routes/libs/nestjs-notifications/alerts'
+import { Route as LibsNestjsLoggerRedactRouteImport } from './routes/libs/nestjs-logger/redact'
 import { Route as LibsNestjsLoggerLoggerServiceRouteImport } from './routes/libs/nestjs-logger/logger-service'
 import { Route as LibsNestjsLoggerLoggerModuleRouteImport } from './routes/libs/nestjs-logger/logger-module'
+import { Route as LibsNestjsLoggerCloudwatchRouteImport } from './routes/libs/nestjs-logger/cloudwatch'
+import { Route as LibsNestjsLockStorageRouteImport } from './routes/libs/nestjs-lock/storage'
 import { Route as LibsNestjsLockLockServiceRouteImport } from './routes/libs/nestjs-lock/lock-service'
 import { Route as LibsNestjsLockLockModuleRouteImport } from './routes/libs/nestjs-lock/lock-module'
 import { Route as LibsNestjsLockLockDecoratorRouteImport } from './routes/libs/nestjs-lock/lock-decorator'
+import { Route as LibsNestjsIdempotencyStoresRouteImport } from './routes/libs/nestjs-idempotency/stores'
 import { Route as LibsNestjsIdempotencyIdempotentDecoratorRouteImport } from './routes/libs/nestjs-idempotency/idempotent-decorator'
 import { Route as LibsNestjsIdempotencyIdempotencyServiceRouteImport } from './routes/libs/nestjs-idempotency/idempotency-service'
 import { Route as LibsNestjsIdempotencyIdempotencyModuleRouteImport } from './routes/libs/nestjs-idempotency/idempotency-module'
-import { Route as LibsNestjsIamTokenServiceRouteImport } from './routes/libs/nestjs-iam/token-service'
-import { Route as LibsNestjsIamIamModuleRouteImport } from './routes/libs/nestjs-iam/iam-module'
-import { Route as LibsNestjsIamAuthenticatedProfileDecoratorRouteImport } from './routes/libs/nestjs-iam/authenticated-profile-decorator'
-import { Route as LibsNestjsIamAuthDecoratorRouteImport } from './routes/libs/nestjs-iam/auth-decorator'
-import { Route as LibsNestjsIamAclServiceRouteImport } from './routes/libs/nestjs-iam/acl-service'
-import { Route as LibsNestjsIamAclDecoratorRouteImport } from './routes/libs/nestjs-iam/acl-decorator'
+import { Route as LibsNestjsIdempotencyEventDeduplicationRouteImport } from './routes/libs/nestjs-idempotency/event-deduplication'
+import { Route as LibsNestjsI18nI18nServiceRouteImport } from './routes/libs/nestjs-i18n/i18n-service'
+import { Route as LibsNestjsI18nI18nModuleRouteImport } from './routes/libs/nestjs-i18n/i18n-module'
+import { Route as LibsNestjsI18nArchitectureRouteImport } from './routes/libs/nestjs-i18n/architecture'
+import { Route as LibsNestjsHttpTestingRouteImport } from './routes/libs/nestjs-http/testing'
+import { Route as LibsNestjsHttpStreamRouteImport } from './routes/libs/nestjs-http/stream'
+import { Route as LibsNestjsHttpRetryRouteImport } from './routes/libs/nestjs-http/retry'
+import { Route as LibsNestjsHttpLogsAndMetricsRouteImport } from './routes/libs/nestjs-http/logs-and-metrics'
+import { Route as LibsNestjsHttpHttpModuleRouteImport } from './routes/libs/nestjs-http/http-module'
+import { Route as LibsNestjsHttpHttpClientRouteImport } from './routes/libs/nestjs-http/http-client'
+import { Route as LibsNestjsHttpErrorsRouteImport } from './routes/libs/nestjs-http/errors'
+import { Route as LibsNestjsHttpAbsoluteUrlsRouteImport } from './routes/libs/nestjs-http/absolute-urls'
+import { Route as LibsNestjsFileTransferTestingRouteImport } from './routes/libs/nestjs-file-transfer/testing'
+import { Route as LibsNestjsFileTransferSplittingRouteImport } from './routes/libs/nestjs-file-transfer/splitting'
+import { Route as LibsNestjsFileTransferResumingRouteImport } from './routes/libs/nestjs-file-transfer/resuming'
+import { Route as LibsNestjsFileTransferReferenceWorkerRouteImport } from './routes/libs/nestjs-file-transfer/reference-worker'
+import { Route as LibsNestjsFileTransferReaderAndWriterRouteImport } from './routes/libs/nestjs-file-transfer/reader-and-writer'
+import { Route as LibsNestjsFileTransferImportingRouteImport } from './routes/libs/nestjs-file-transfer/importing'
+import { Route as LibsNestjsFileTransferFormatsRouteImport } from './routes/libs/nestjs-file-transfer/formats'
+import { Route as LibsNestjsFileTransferFileTransferModuleRouteImport } from './routes/libs/nestjs-file-transfer/file-transfer-module'
+import { Route as LibsNestjsFileTransferExportingRouteImport } from './routes/libs/nestjs-file-transfer/exporting'
+import { Route as LibsNestjsFileTransferErrorsRouteImport } from './routes/libs/nestjs-file-transfer/errors'
+import { Route as LibsNestjsFileTransferContractRouteImport } from './routes/libs/nestjs-file-transfer/contract'
 import { Route as LibsNestjsEventsWorkersModuleRouteImport } from './routes/libs/nestjs-events/workers-module'
+import { Route as LibsNestjsEventsTestingRouteImport } from './routes/libs/nestjs-events/testing'
 import { Route as LibsNestjsEventsServerlessCreateRouteImport } from './routes/libs/nestjs-events/serverless-create'
 import { Route as LibsNestjsEventsPublisherRouteImport } from './routes/libs/nestjs-events/publisher'
 import { Route as LibsNestjsEventsInfraRouteImport } from './routes/libs/nestjs-events/infra'
 import { Route as LibsNestjsEventsHandlerDecoratorRouteImport } from './routes/libs/nestjs-events/handler-decorator'
+import { Route as LibsNestjsEventsDynamodbStreamsRouteImport } from './routes/libs/nestjs-events/dynamodb-streams'
 import { Route as LibsNestjsEventsContractsRouteImport } from './routes/libs/nestjs-events/contracts'
+import { Route as LibsNestjsEventsArchitectureRouteImport } from './routes/libs/nestjs-events/architecture'
 import { Route as LibsNestjsDatabaseTypesAndErrorsRouteImport } from './routes/libs/nestjs-database/types-and-errors'
+import { Route as LibsNestjsDatabaseTranslationRouteImport } from './routes/libs/nestjs-database/translation'
 import { Route as LibsNestjsDatabaseTransactionalRouteImport } from './routes/libs/nestjs-database/transactional'
 import { Route as LibsNestjsDatabaseTransactionHooksRouteImport } from './routes/libs/nestjs-database/transaction-hooks'
+import { Route as LibsNestjsDatabaseTestingRouteImport } from './routes/libs/nestjs-database/testing'
 import { Route as LibsNestjsDatabaseSchemaDefinitionRouteImport } from './routes/libs/nestjs-database/schema-definition'
+import { Route as LibsNestjsDatabaseRepositoriesRouteImport } from './routes/libs/nestjs-database/repositories'
+import { Route as LibsNestjsDatabaseReadersRouteImport } from './routes/libs/nestjs-database/readers'
 import { Route as LibsNestjsDatabasePostgresqlRouteImport } from './routes/libs/nestjs-database/postgresql'
+import { Route as LibsNestjsDatabaseFindPageRouteImport } from './routes/libs/nestjs-database/find-page'
+import { Route as LibsNestjsDatabaseEntitiesRouteImport } from './routes/libs/nestjs-database/entities'
 import { Route as LibsNestjsDatabaseDynamodbRouteImport } from './routes/libs/nestjs-database/dynamodb'
 import { Route as LibsNestjsDatabaseDatabaseServiceRouteImport } from './routes/libs/nestjs-database/database-service'
 import { Route as LibsNestjsDatabaseDatabaseModuleRouteImport } from './routes/libs/nestjs-database/database-module'
 import { Route as LibsNestjsDatabaseAuditRouteImport } from './routes/libs/nestjs-database/audit'
+import { Route as LibsNestjsDatabaseArchitectureRouteImport } from './routes/libs/nestjs-database/architecture'
 import { Route as LibsNestjsContextWithContextRouteImport } from './routes/libs/nestjs-context/with-context'
+import { Route as LibsNestjsContextTestingRouteImport } from './routes/libs/nestjs-context/testing'
+import { Route as LibsNestjsContextReaderRouteImport } from './routes/libs/nestjs-context/reader'
 import { Route as LibsNestjsContextContextServiceRouteImport } from './routes/libs/nestjs-context/context-service'
 import { Route as LibsNestjsContextContextModuleRouteImport } from './routes/libs/nestjs-context/context-module'
 import { Route as LibsNestjsConfigSchemaAndTypingRouteImport } from './routes/libs/nestjs-config/schema-and-typing'
+import { Route as LibsNestjsConfigReadEnvironmentRouteImport } from './routes/libs/nestjs-config/read-environment'
+import { Route as LibsNestjsConfigEnvCatalogRouteImport } from './routes/libs/nestjs-config/env-catalog'
 import { Route as LibsNestjsConfigConfigServiceRouteImport } from './routes/libs/nestjs-config/config-service'
 import { Route as LibsNestjsConfigConfigModuleRouteImport } from './routes/libs/nestjs-config/config-module'
+import { Route as LibsNestjsConfigArchitectureRouteImport } from './routes/libs/nestjs-config/architecture'
+import { Route as LibsNestjsCacheStorageRouteImport } from './routes/libs/nestjs-cache/storage'
 import { Route as LibsNestjsCacheCacheServiceRouteImport } from './routes/libs/nestjs-cache/cache-service'
 import { Route as LibsNestjsCacheCacheModuleRouteImport } from './routes/libs/nestjs-cache/cache-module'
 import { Route as LibsNestjsCacheCacheGetRouteImport } from './routes/libs/nestjs-cache/cache-get'
-import { Route as LibsNestjsCacheCacheDelRouteImport } from './routes/libs/nestjs-cache/cache-del'
-import { Route as LibsModelingSectionRouteImport } from './routes/libs/modeling/$section'
+import { Route as LibsNestjsCacheCacheDeleteGroupsRouteImport } from './routes/libs/nestjs-cache/cache-delete-groups'
+import { Route as LibsNestjsCacheCacheDeleteRouteImport } from './routes/libs/nestjs-cache/cache-delete'
+import { Route as LibsNestjsAuditWorkerRouteImport } from './routes/libs/nestjs-audit/worker'
+import { Route as LibsNestjsAuditTableRouteImport } from './routes/libs/nestjs-audit/table'
+import { Route as LibsNestjsAuditHistoryRouteImport } from './routes/libs/nestjs-audit/history'
+import { Route as LibsNestjsAuditCatalogueRouteImport } from './routes/libs/nestjs-audit/catalogue'
+import { Route as LibsNestjsAuditArchitectureRouteImport } from './routes/libs/nestjs-audit/architecture'
+import { Route as LibsNestjsAuditActorRouteImport } from './routes/libs/nestjs-audit/actor'
+import { Route as LibsNestjsAiTestingRouteImport } from './routes/libs/nestjs-ai/testing'
+import { Route as LibsNestjsAiAiServiceRouteImport } from './routes/libs/nestjs-ai/ai-service'
+import { Route as LibsNestjsAiAiModuleRouteImport } from './routes/libs/nestjs-ai/ai-module'
+import { Route as LibsNestjsAccessTokenServiceRouteImport } from './routes/libs/nestjs-access/token-service'
+import { Route as LibsNestjsAccessRequiredActionsRouteImport } from './routes/libs/nestjs-access/required-actions'
+import { Route as LibsNestjsAccessAuthenticatedProfileDecoratorRouteImport } from './routes/libs/nestjs-access/authenticated-profile-decorator'
+import { Route as LibsNestjsAccessAuthDecoratorRouteImport } from './routes/libs/nestjs-access/auth-decorator'
+import { Route as LibsNestjsAccessAclServiceRouteImport } from './routes/libs/nestjs-access/acl-service'
+import { Route as LibsNestjsAccessAclDecoratorRouteImport } from './routes/libs/nestjs-access/acl-decorator'
+import { Route as LibsNestjsAccessAccessModuleRouteImport } from './routes/libs/nestjs-access/access-module'
+import { Route as LibsNativeUiTokensRouteImport } from './routes/libs/native-ui/tokens'
+import { Route as LibsNativeUiIconsRouteImport } from './routes/libs/native-ui/icons'
+import { Route as LibsNativeTestingE2eRouteImport } from './routes/libs/native-testing/e2e'
+import { Route as LibsNativeMoldaValidationRouteImport } from './routes/libs/native-molda/validation'
+import { Route as LibsNativeMoldaStatusRouteImport } from './routes/libs/native-molda/status'
+import { Route as LibsNativeMoldaLoggingRouteImport } from './routes/libs/native-molda/logging'
+import { Route as LibsNativeMoldaConfigurationRouteImport } from './routes/libs/native-molda/configuration'
+import { Route as LibsNativeMoldaClientRouteImport } from './routes/libs/native-molda/client'
+import { Route as LibsNativeI18nLabelsRouteImport } from './routes/libs/native-i18n/labels'
+import { Route as LibsNativeI18nKeysRouteImport } from './routes/libs/native-i18n/keys'
+import { Route as LibsNativeI18nGeneratorRouteImport } from './routes/libs/native-i18n/generator'
+import { Route as LibsNativeI18nErrorTextRouteImport } from './routes/libs/native-i18n/error-text'
+import { Route as LibsModelingPatternSectionRouteImport } from './routes/libs/modeling-pattern/$section'
+import { Route as LibsInfraTestInboxRouteImport } from './routes/libs/infra/test-inbox'
+import { Route as LibsInfraRolesRouteImport } from './routes/libs/infra/roles'
+import { Route as LibsInfraCommandsRouteImport } from './routes/libs/infra/commands'
+import { Route as LibsInfraBlueprintRouteImport } from './routes/libs/infra/blueprint'
+import { Route as LibsInfraArtifactsRouteImport } from './routes/libs/infra/artifacts'
+import { Route as LibsInfraArchitectureRouteImport } from './routes/libs/infra/architecture'
+import { Route as LibsI18nResolutionRouteImport } from './routes/libs/i18n/resolution'
+import { Route as LibsI18nMessagesRouteImport } from './routes/libs/i18n/messages'
+import { Route as LibsI18nApiRouteImport } from './routes/libs/i18n/api'
 import { Route as LibsHarnessFlowRouteImport } from './routes/libs/harness/flow'
+import { Route as LibsHarnessCatalogRouteImport } from './routes/libs/harness/catalog'
 import { Route as LibsHarnessSectionRouteImport } from './routes/libs/harness/$section'
 import { Route as LibsFrontendPrimitivesPatternSectionRouteImport } from './routes/libs/frontend-primitives-pattern/$section'
 import { Route as LibsFrontendPatternSectionRouteImport } from './routes/libs/frontend-pattern/$section'
@@ -182,141 +369,172 @@ import { Route as LibsFieldsFilesRouteImport } from './routes/libs/fields/files'
 import { Route as LibsFieldsErrorCodesRouteImport } from './routes/libs/fields/error-codes'
 import { Route as LibsFieldsDatesRouteImport } from './routes/libs/fields/dates'
 import { Route as LibsFieldsCrossFieldRouteImport } from './routes/libs/fields/cross-field'
+import { Route as LibsFieldsCoordinatesRouteImport } from './routes/libs/fields/coordinates'
 import { Route as LibsFieldsCollectionsRouteImport } from './routes/libs/fields/collections'
 import { Route as LibsFieldsBrazilRouteImport } from './routes/libs/fields/brazil'
 import { Route as LibsFieldsBooleansRouteImport } from './routes/libs/fields/booleans'
+import { Route as LibsFieldsActionOutcomesRouteImport } from './routes/libs/fields/action-outcomes'
 import { Route as LibsExceptionsExceptionsRouteImport } from './routes/libs/exceptions/exceptions'
 import { Route as LibsEntityEntityRouteImport } from './routes/libs/entity/entity'
+import { Route as LibsCodeReviewSectionRouteImport } from './routes/libs/code-review/$section'
 import { Route as LibsCliWebRouteImport } from './routes/libs/cli/web'
 import { Route as LibsCliMonorepoRouteImport } from './routes/libs/cli/monorepo'
-import { Route as LibsCliHandlerRouteImport } from './routes/libs/cli/handler'
 import { Route as LibsCliApiRouteImport } from './routes/libs/cli/api'
-import { Route as LibsBlueprintTemplateBoardRouteImport } from './routes/libs/blueprint-template/board'
-import { Route as LibsBlueprintTemplateSectionRouteImport } from './routes/libs/blueprint-template/$section'
+import { Route as LibsBlueprintSectionRouteImport } from './routes/libs/blueprint/$section'
 import { Route as LibsBackendPatternSectionRouteImport } from './routes/libs/backend-pattern/$section'
 import { Route as LibsBackendConfigTypescriptRouteImport } from './routes/libs/backend-config/typescript'
 import { Route as LibsBackendConfigBiomeRouteImport } from './routes/libs/backend-config/biome'
+import { Route as LibsAwsAppsyncEventsEmulatorProtocolRouteImport } from './routes/libs/aws-appsync-events-emulator/protocol'
+import { Route as LibsAwsAppsyncEventsEmulatorDockerComposeRouteImport } from './routes/libs/aws-appsync-events-emulator/docker-compose'
+import { Route as LibsAwsAppsyncEventsEmulatorDifferencesRouteImport } from './routes/libs/aws-appsync-events-emulator/differences'
+import { Route as LibsAwsAppsyncEventsEmulatorConnectingAppsRouteImport } from './routes/libs/aws-appsync-events-emulator/connecting-apps'
+import { Route as LibsAwsAppsyncEventsEmulatorConfigurationRouteImport } from './routes/libs/aws-appsync-events-emulator/configuration'
+import { Route as LibsAwsAppsyncEventsEmulatorAuthorizerRouteImport } from './routes/libs/aws-appsync-events-emulator/authorizer'
 import { Route as LibsArchitecturePatternSectionRouteImport } from './routes/libs/architecture-pattern/$section'
-import { Route as LibsReactWebHooksIndexRouteImport } from './routes/libs/react-web/hooks/index'
-import { Route as LibsReactWebComponentsIndexRouteImport } from './routes/libs/react-web/components/index'
-import { Route as LibsReactWebAudiencesIndexRouteImport } from './routes/libs/react-web/audiences/index'
-import { Route as LibsReactWebHooksHookRouteImport } from './routes/libs/react-web/hooks/$hook'
-import { Route as LibsReactWebComponentsUploaderRouteImport } from './routes/libs/react-web/components/uploader'
-import { Route as LibsReactWebComponentsTypographyRouteImport } from './routes/libs/react-web/components/typography'
-import { Route as LibsReactWebComponentsTuryProviderRouteImport } from './routes/libs/react-web/components/tury-provider'
-import { Route as LibsReactWebComponentsTruncatedTextRouteImport } from './routes/libs/react-web/components/truncated-text'
-import { Route as LibsReactWebComponentsTreeRouteImport } from './routes/libs/react-web/components/tree'
-import { Route as LibsReactWebComponentsTooltipRouteImport } from './routes/libs/react-web/components/tooltip'
-import { Route as LibsReactWebComponentsToggleRouteImport } from './routes/libs/react-web/components/toggle'
-import { Route as LibsReactWebComponentsToastRouteImport } from './routes/libs/react-web/components/toast'
-import { Route as LibsReactWebComponentsTimelineRouteImport } from './routes/libs/react-web/components/timeline'
-import { Route as LibsReactWebComponentsTimeInputRouteImport } from './routes/libs/react-web/components/time-input'
-import { Route as LibsReactWebComponentsTextareaRouteImport } from './routes/libs/react-web/components/textarea'
-import { Route as LibsReactWebComponentsTagsInputRouteImport } from './routes/libs/react-web/components/tags-input'
-import { Route as LibsReactWebComponentsTagRouteImport } from './routes/libs/react-web/components/tag'
-import { Route as LibsReactWebComponentsTabsRouteImport } from './routes/libs/react-web/components/tabs'
-import { Route as LibsReactWebComponentsTableRouteImport } from './routes/libs/react-web/components/table'
-import { Route as LibsReactWebComponentsSwitchRouteImport } from './routes/libs/react-web/components/switch'
-import { Route as LibsReactWebComponentsStepperRouteImport } from './routes/libs/react-web/components/stepper'
-import { Route as LibsReactWebComponentsStatRouteImport } from './routes/libs/react-web/components/stat'
-import { Route as LibsReactWebComponentsSpotlightSearchRouteImport } from './routes/libs/react-web/components/spotlight-search'
-import { Route as LibsReactWebComponentsSliderRouteImport } from './routes/libs/react-web/components/slider'
-import { Route as LibsReactWebComponentsSkeletonRouteImport } from './routes/libs/react-web/components/skeleton'
-import { Route as LibsReactWebComponentsSheetRouteImport } from './routes/libs/react-web/components/sheet'
-import { Route as LibsReactWebComponentsSeparatorRouteImport } from './routes/libs/react-web/components/separator'
-import { Route as LibsReactWebComponentsSelectRouteImport } from './routes/libs/react-web/components/select'
-import { Route as LibsReactWebComponentsSegmentedControlRouteImport } from './routes/libs/react-web/components/segmented-control'
-import { Route as LibsReactWebComponentsSearchRouteImport } from './routes/libs/react-web/components/search'
-import { Route as LibsReactWebComponentsScrollAreaRouteImport } from './routes/libs/react-web/components/scroll-area'
-import { Route as LibsReactWebComponentsResizableRouteImport } from './routes/libs/react-web/components/resizable'
-import { Route as LibsReactWebComponentsRatingRouteImport } from './routes/libs/react-web/components/rating'
-import { Route as LibsReactWebComponentsRadioRouteImport } from './routes/libs/react-web/components/radio'
-import { Route as LibsReactWebComponentsQrCodeRouteImport } from './routes/libs/react-web/components/qr-code'
-import { Route as LibsReactWebComponentsProtectedProviderRouteImport } from './routes/libs/react-web/components/protected-provider'
-import { Route as LibsReactWebComponentsProtectedRouteImport } from './routes/libs/react-web/components/protected'
-import { Route as LibsReactWebComponentsProgressRouteImport } from './routes/libs/react-web/components/progress'
-import { Route as LibsReactWebComponentsPortalProviderRouteImport } from './routes/libs/react-web/components/portal-provider'
-import { Route as LibsReactWebComponentsPopoverRouteImport } from './routes/libs/react-web/components/popover'
-import { Route as LibsReactWebComponentsPopconfirmRouteImport } from './routes/libs/react-web/components/popconfirm'
-import { Route as LibsReactWebComponentsPhoneTextRouteImport } from './routes/libs/react-web/components/phone-text'
-import { Route as LibsReactWebComponentsPhoneInputRouteImport } from './routes/libs/react-web/components/phone-input'
-import { Route as LibsReactWebComponentsPasswordInputRouteImport } from './routes/libs/react-web/components/password-input'
-import { Route as LibsReactWebComponentsPaginationRouteImport } from './routes/libs/react-web/components/pagination'
-import { Route as LibsReactWebComponentsPageRouteImport } from './routes/libs/react-web/components/page'
-import { Route as LibsReactWebComponentsOtpInputRouteImport } from './routes/libs/react-web/components/otp-input'
-import { Route as LibsReactWebComponentsNumberTextRouteImport } from './routes/libs/react-web/components/number-text'
-import { Route as LibsReactWebComponentsNumberInputRouteImport } from './routes/libs/react-web/components/number-input'
-import { Route as LibsReactWebComponentsNotificationListRouteImport } from './routes/libs/react-web/components/notification-list'
-import { Route as LibsReactWebComponentsNotificationFilterRouteImport } from './routes/libs/react-web/components/notification-filter'
-import { Route as LibsReactWebComponentsNotificationCenterRouteImport } from './routes/libs/react-web/components/notification-center'
-import { Route as LibsReactWebComponentsNotificationCardRouteImport } from './routes/libs/react-web/components/notification-card'
-import { Route as LibsReactWebComponentsMoneyTextRouteImport } from './routes/libs/react-web/components/money-text'
-import { Route as LibsReactWebComponentsModalRouteImport } from './routes/libs/react-web/components/modal'
-import { Route as LibsReactWebComponentsMaskInputRouteImport } from './routes/libs/react-web/components/mask-input'
-import { Route as LibsReactWebComponentsLoadingOverlayRouteImport } from './routes/libs/react-web/components/loading-overlay'
-import { Route as LibsReactWebComponentsLoadingBarRouteImport } from './routes/libs/react-web/components/loading-bar'
-import { Route as LibsReactWebComponentsLoadedRouteImport } from './routes/libs/react-web/components/loaded'
-import { Route as LibsReactWebComponentsListRouteImport } from './routes/libs/react-web/components/list'
-import { Route as LibsReactWebComponentsLayoutRouteImport } from './routes/libs/react-web/components/layout'
-import { Route as LibsReactWebComponentsLabelsProviderRouteImport } from './routes/libs/react-web/components/labels-provider'
-import { Route as LibsReactWebComponentsLabelRouteImport } from './routes/libs/react-web/components/label'
-import { Route as LibsReactWebComponentsInputRouteImport } from './routes/libs/react-web/components/input'
-import { Route as LibsReactWebComponentsIndicatorRouteImport } from './routes/libs/react-web/components/indicator'
-import { Route as LibsReactWebComponentsImageRouteImport } from './routes/libs/react-web/components/image'
-import { Route as LibsReactWebComponentsIdentityRouteImport } from './routes/libs/react-web/components/identity'
-import { Route as LibsReactWebComponentsGridRouteImport } from './routes/libs/react-web/components/grid'
-import { Route as LibsReactWebComponentsFormatProviderRouteImport } from './routes/libs/react-web/components/format-provider'
-import { Route as LibsReactWebComponentsFormRouteImport } from './routes/libs/react-web/components/form'
-import { Route as LibsReactWebComponentsFlexRouteImport } from './routes/libs/react-web/components/flex'
-import { Route as LibsReactWebComponentsFilterChipRouteImport } from './routes/libs/react-web/components/filter-chip'
-import { Route as LibsReactWebComponentsFilterBarRouteImport } from './routes/libs/react-web/components/filter-bar'
-import { Route as LibsReactWebComponentsFileSizeTextRouteImport } from './routes/libs/react-web/components/file-size-text'
-import { Route as LibsReactWebComponentsEmptyStateRouteImport } from './routes/libs/react-web/components/empty-state'
-import { Route as LibsReactWebComponentsEditableTextRouteImport } from './routes/libs/react-web/components/editable-text'
-import { Route as LibsReactWebComponentsDurationTextRouteImport } from './routes/libs/react-web/components/duration-text'
-import { Route as LibsReactWebComponentsDropdownMenuRouteImport } from './routes/libs/react-web/components/dropdown-menu'
-import { Route as LibsReactWebComponentsDocumentTextRouteImport } from './routes/libs/react-web/components/document-text'
-import { Route as LibsReactWebComponentsDocumentInputRouteImport } from './routes/libs/react-web/components/document-input'
-import { Route as LibsReactWebComponentsDescriptionListRouteImport } from './routes/libs/react-web/components/description-list'
-import { Route as LibsReactWebComponentsDateTimeInputRouteImport } from './routes/libs/react-web/components/date-time-input'
-import { Route as LibsReactWebComponentsDateTextRouteImport } from './routes/libs/react-web/components/date-text'
-import { Route as LibsReactWebComponentsDateRangeInputRouteImport } from './routes/libs/react-web/components/date-range-input'
-import { Route as LibsReactWebComponentsDateInputRouteImport } from './routes/libs/react-web/components/date-input'
-import { Route as LibsReactWebComponentsDataTransferImportRouteImport } from './routes/libs/react-web/components/data-transfer-import'
-import { Route as LibsReactWebComponentsDataTransferExportRouteImport } from './routes/libs/react-web/components/data-transfer-export'
-import { Route as LibsReactWebComponentsCurrencyInputRouteImport } from './routes/libs/react-web/components/currency-input'
-import { Route as LibsReactWebComponentsCopyButtonRouteImport } from './routes/libs/react-web/components/copy-button'
-import { Route as LibsReactWebComponentsContainerRouteImport } from './routes/libs/react-web/components/container'
-import { Route as LibsReactWebComponentsConfirmRouteImport } from './routes/libs/react-web/components/confirm'
-import { Route as LibsReactWebComponentsColorSchemeSwitcherRouteImport } from './routes/libs/react-web/components/color-scheme-switcher'
-import { Route as LibsReactWebComponentsColorSchemeProviderRouteImport } from './routes/libs/react-web/components/color-scheme-provider'
-import { Route as LibsReactWebComponentsColorPickerRouteImport } from './routes/libs/react-web/components/color-picker'
-import { Route as LibsReactWebComponentsCollapsibleRouteImport } from './routes/libs/react-web/components/collapsible'
-import { Route as LibsReactWebComponentsCodeBlockRouteImport } from './routes/libs/react-web/components/code-block'
-import { Route as LibsReactWebComponentsChecklistRouteImport } from './routes/libs/react-web/components/checklist'
-import { Route as LibsReactWebComponentsCheckboxRouteImport } from './routes/libs/react-web/components/checkbox'
-import { Route as LibsReactWebComponentsCarouselRouteImport } from './routes/libs/react-web/components/carousel'
-import { Route as LibsReactWebComponentsCardRouteImport } from './routes/libs/react-web/components/card'
-import { Route as LibsReactWebComponentsCalendarRouteImport } from './routes/libs/react-web/components/calendar'
-import { Route as LibsReactWebComponentsButtonRouteImport } from './routes/libs/react-web/components/button'
-import { Route as LibsReactWebComponentsBulkActionsRouteImport } from './routes/libs/react-web/components/bulk-actions'
-import { Route as LibsReactWebComponentsBreadcrumbRouteImport } from './routes/libs/react-web/components/breadcrumb'
-import { Route as LibsReactWebComponentsBoxRouteImport } from './routes/libs/react-web/components/box'
-import { Route as LibsReactWebComponentsBooleanTextRouteImport } from './routes/libs/react-web/components/boolean-text'
-import { Route as LibsReactWebComponentsBoardRouteImport } from './routes/libs/react-web/components/board'
-import { Route as LibsReactWebComponentsBadgeRouteImport } from './routes/libs/react-web/components/badge'
-import { Route as LibsReactWebComponentsAvatarRouteImport } from './routes/libs/react-web/components/avatar'
-import { Route as LibsReactWebComponentsAnchorNavRouteImport } from './routes/libs/react-web/components/anchor-nav'
-import { Route as LibsReactWebComponentsAlertRouteImport } from './routes/libs/react-web/components/alert'
-import { Route as LibsReactWebComponentsAccordionRouteImport } from './routes/libs/react-web/components/accordion'
-import { Route as LibsReactWebComponentsComponentRouteImport } from './routes/libs/react-web/components/$component'
-import { Route as LibsReactWebAudiencesLandingPageRouteImport } from './routes/libs/react-web/audiences/landing-page'
-import { Route as LibsReactWebAudiencesCheckoutRouteImport } from './routes/libs/react-web/audiences/checkout'
-import { Route as LibsReactWebAudiencesBackofficeRouteImport } from './routes/libs/react-web/audiences/backoffice'
-import { Route as LibsReactWebAudiencesB2cRouteImport } from './routes/libs/react-web/audiences/b2c'
-import { Route as LibsReactWebAudiencesB2bRouteImport } from './routes/libs/react-web/audiences/b2b'
-import { Route as LibsReactWebAudiencesAuthRouteImport } from './routes/libs/react-web/audiences/auth'
-import { Route as LibsReactWebComponentsLoaderRouteRouteImport } from './routes/libs/react-web/components/loader/route'
+import { Route as LibsReactUiHooksIndexRouteImport } from './routes/libs/react-ui/hooks/index'
+import { Route as LibsReactUiComponentsIndexRouteImport } from './routes/libs/react-ui/components/index'
+import { Route as LibsReactUiAudiencesIndexRouteImport } from './routes/libs/react-ui/audiences/index'
+import { Route as LibsNativeUiComponentsIndexRouteImport } from './routes/libs/native-ui/components/index'
+import { Route as LibsNativeUiAudiencesIndexRouteImport } from './routes/libs/native-ui/audiences/index'
+import { Route as LibsReactUiHooksHookRouteImport } from './routes/libs/react-ui/hooks/$hook'
+import { Route as LibsReactUiComponentsUploaderRouteImport } from './routes/libs/react-ui/components/uploader'
+import { Route as LibsReactUiComponentsUnavailableRouteImport } from './routes/libs/react-ui/components/unavailable'
+import { Route as LibsReactUiComponentsTypographyRouteImport } from './routes/libs/react-ui/components/typography'
+import { Route as LibsReactUiComponentsTuryProviderRouteImport } from './routes/libs/react-ui/components/tury-provider'
+import { Route as LibsReactUiComponentsTuryMessagesProviderRouteImport } from './routes/libs/react-ui/components/tury-messages-provider'
+import { Route as LibsReactUiComponentsTruncatedTextRouteImport } from './routes/libs/react-ui/components/truncated-text'
+import { Route as LibsReactUiComponentsTreeRouteImport } from './routes/libs/react-ui/components/tree'
+import { Route as LibsReactUiComponentsTooltipRouteImport } from './routes/libs/react-ui/components/tooltip'
+import { Route as LibsReactUiComponentsToggleRouteImport } from './routes/libs/react-ui/components/toggle'
+import { Route as LibsReactUiComponentsToastRouteImport } from './routes/libs/react-ui/components/toast'
+import { Route as LibsReactUiComponentsTimelineRouteImport } from './routes/libs/react-ui/components/timeline'
+import { Route as LibsReactUiComponentsTimeInputRouteImport } from './routes/libs/react-ui/components/time-input'
+import { Route as LibsReactUiComponentsTextareaRouteImport } from './routes/libs/react-ui/components/textarea'
+import { Route as LibsReactUiComponentsTagsInputRouteImport } from './routes/libs/react-ui/components/tags-input'
+import { Route as LibsReactUiComponentsTagRouteImport } from './routes/libs/react-ui/components/tag'
+import { Route as LibsReactUiComponentsTabsRouteImport } from './routes/libs/react-ui/components/tabs'
+import { Route as LibsReactUiComponentsTableRouteImport } from './routes/libs/react-ui/components/table'
+import { Route as LibsReactUiComponentsSwitchRouteImport } from './routes/libs/react-ui/components/switch'
+import { Route as LibsReactUiComponentsStepperRouteImport } from './routes/libs/react-ui/components/stepper'
+import { Route as LibsReactUiComponentsStatRouteImport } from './routes/libs/react-ui/components/stat'
+import { Route as LibsReactUiComponentsSpotlightSearchRouteImport } from './routes/libs/react-ui/components/spotlight-search'
+import { Route as LibsReactUiComponentsSliderRouteImport } from './routes/libs/react-ui/components/slider'
+import { Route as LibsReactUiComponentsSkeletonRouteImport } from './routes/libs/react-ui/components/skeleton'
+import { Route as LibsReactUiComponentsSignaturePadRouteImport } from './routes/libs/react-ui/components/signature-pad'
+import { Route as LibsReactUiComponentsSheetRouteImport } from './routes/libs/react-ui/components/sheet'
+import { Route as LibsReactUiComponentsSeparatorRouteImport } from './routes/libs/react-ui/components/separator'
+import { Route as LibsReactUiComponentsSelectRouteImport } from './routes/libs/react-ui/components/select'
+import { Route as LibsReactUiComponentsSegmentedControlRouteImport } from './routes/libs/react-ui/components/segmented-control'
+import { Route as LibsReactUiComponentsSearchRouteImport } from './routes/libs/react-ui/components/search'
+import { Route as LibsReactUiComponentsScrollAreaRouteImport } from './routes/libs/react-ui/components/scroll-area'
+import { Route as LibsReactUiComponentsScopeSwitcherRouteImport } from './routes/libs/react-ui/components/scope-switcher'
+import { Route as LibsReactUiComponentsSchedulerRouteImport } from './routes/libs/react-ui/components/scheduler'
+import { Route as LibsReactUiComponentsRichTextInputRouteImport } from './routes/libs/react-ui/components/rich-text-input'
+import { Route as LibsReactUiComponentsRichTextRouteImport } from './routes/libs/react-ui/components/rich-text'
+import { Route as LibsReactUiComponentsResizableRouteImport } from './routes/libs/react-ui/components/resizable'
+import { Route as LibsReactUiComponentsRatingRouteImport } from './routes/libs/react-ui/components/rating'
+import { Route as LibsReactUiComponentsRadioRouteImport } from './routes/libs/react-ui/components/radio'
+import { Route as LibsReactUiComponentsQrScannerRouteImport } from './routes/libs/react-ui/components/qr-scanner'
+import { Route as LibsReactUiComponentsQrCodeRouteImport } from './routes/libs/react-ui/components/qr-code'
+import { Route as LibsReactUiComponentsProtectedProviderRouteImport } from './routes/libs/react-ui/components/protected-provider'
+import { Route as LibsReactUiComponentsProtectedRouteImport } from './routes/libs/react-ui/components/protected'
+import { Route as LibsReactUiComponentsProgressRouteImport } from './routes/libs/react-ui/components/progress'
+import { Route as LibsReactUiComponentsPortalProviderRouteImport } from './routes/libs/react-ui/components/portal-provider'
+import { Route as LibsReactUiComponentsPopoverRouteImport } from './routes/libs/react-ui/components/popover'
+import { Route as LibsReactUiComponentsPopconfirmRouteImport } from './routes/libs/react-ui/components/popconfirm'
+import { Route as LibsReactUiComponentsPhoneTextRouteImport } from './routes/libs/react-ui/components/phone-text'
+import { Route as LibsReactUiComponentsPhoneInputRouteImport } from './routes/libs/react-ui/components/phone-input'
+import { Route as LibsReactUiComponentsPhoneFrameRouteImport } from './routes/libs/react-ui/components/phone-frame'
+import { Route as LibsReactUiComponentsPasswordInputRouteImport } from './routes/libs/react-ui/components/password-input'
+import { Route as LibsReactUiComponentsPaginationRouteImport } from './routes/libs/react-ui/components/pagination'
+import { Route as LibsReactUiComponentsPageRouteImport } from './routes/libs/react-ui/components/page'
+import { Route as LibsReactUiComponentsOtpInputRouteImport } from './routes/libs/react-ui/components/otp-input'
+import { Route as LibsReactUiComponentsNumberTextRouteImport } from './routes/libs/react-ui/components/number-text'
+import { Route as LibsReactUiComponentsNumberInputRouteImport } from './routes/libs/react-ui/components/number-input'
+import { Route as LibsReactUiComponentsNotificationListRouteImport } from './routes/libs/react-ui/components/notification-list'
+import { Route as LibsReactUiComponentsNotificationFilterRouteImport } from './routes/libs/react-ui/components/notification-filter'
+import { Route as LibsReactUiComponentsNotificationCenterRouteImport } from './routes/libs/react-ui/components/notification-center'
+import { Route as LibsReactUiComponentsNotificationCardRouteImport } from './routes/libs/react-ui/components/notification-card'
+import { Route as LibsReactUiComponentsNotificationAlertCardRouteImport } from './routes/libs/react-ui/components/notification-alert-card'
+import { Route as LibsReactUiComponentsNavigationProviderRouteImport } from './routes/libs/react-ui/components/navigation-provider'
+import { Route as LibsReactUiComponentsMoneyTextRouteImport } from './routes/libs/react-ui/components/money-text'
+import { Route as LibsReactUiComponentsModalRouteImport } from './routes/libs/react-ui/components/modal'
+import { Route as LibsReactUiComponentsMaskInputRouteImport } from './routes/libs/react-ui/components/mask-input'
+import { Route as LibsReactUiComponentsMapViewRouteImport } from './routes/libs/react-ui/components/map-view'
+import { Route as LibsReactUiComponentsLoadingOverlayRouteImport } from './routes/libs/react-ui/components/loading-overlay'
+import { Route as LibsReactUiComponentsLoadingBarRouteImport } from './routes/libs/react-ui/components/loading-bar'
+import { Route as LibsReactUiComponentsLoadedRouteImport } from './routes/libs/react-ui/components/loaded'
+import { Route as LibsReactUiComponentsListRouteImport } from './routes/libs/react-ui/components/list'
+import { Route as LibsReactUiComponentsLightboxRouteImport } from './routes/libs/react-ui/components/lightbox'
+import { Route as LibsReactUiComponentsLayoutSkeletonRouteImport } from './routes/libs/react-ui/components/layout-skeleton'
+import { Route as LibsReactUiComponentsLayoutRouteImport } from './routes/libs/react-ui/components/layout'
+import { Route as LibsReactUiComponentsLabelRouteImport } from './routes/libs/react-ui/components/label'
+import { Route as LibsReactUiComponentsInputRouteImport } from './routes/libs/react-ui/components/input'
+import { Route as LibsReactUiComponentsIndicatorRouteImport } from './routes/libs/react-ui/components/indicator'
+import { Route as LibsReactUiComponentsImageRouteImport } from './routes/libs/react-ui/components/image'
+import { Route as LibsReactUiComponentsIdentityRouteImport } from './routes/libs/react-ui/components/identity'
+import { Route as LibsReactUiComponentsGridRouteImport } from './routes/libs/react-ui/components/grid'
+import { Route as LibsReactUiComponentsFormatProviderRouteImport } from './routes/libs/react-ui/components/format-provider'
+import { Route as LibsReactUiComponentsFormRouteImport } from './routes/libs/react-ui/components/form'
+import { Route as LibsReactUiComponentsFloatingBarRouteImport } from './routes/libs/react-ui/components/floating-bar'
+import { Route as LibsReactUiComponentsFlexRouteImport } from './routes/libs/react-ui/components/flex'
+import { Route as LibsReactUiComponentsFilterChipRouteImport } from './routes/libs/react-ui/components/filter-chip'
+import { Route as LibsReactUiComponentsFilterBarRouteImport } from './routes/libs/react-ui/components/filter-bar'
+import { Route as LibsReactUiComponentsFileSizeTextRouteImport } from './routes/libs/react-ui/components/file-size-text'
+import { Route as LibsReactUiComponentsEmptyStateRouteImport } from './routes/libs/react-ui/components/empty-state'
+import { Route as LibsReactUiComponentsEditableTextRouteImport } from './routes/libs/react-ui/components/editable-text'
+import { Route as LibsReactUiComponentsDurationTextRouteImport } from './routes/libs/react-ui/components/duration-text'
+import { Route as LibsReactUiComponentsDropdownMenuRouteImport } from './routes/libs/react-ui/components/dropdown-menu'
+import { Route as LibsReactUiComponentsDocumentTextRouteImport } from './routes/libs/react-ui/components/document-text'
+import { Route as LibsReactUiComponentsDocumentInputRouteImport } from './routes/libs/react-ui/components/document-input'
+import { Route as LibsReactUiComponentsDescriptionListRouteImport } from './routes/libs/react-ui/components/description-list'
+import { Route as LibsReactUiComponentsDateTimeInputRouteImport } from './routes/libs/react-ui/components/date-time-input'
+import { Route as LibsReactUiComponentsDateTextRouteImport } from './routes/libs/react-ui/components/date-text'
+import { Route as LibsReactUiComponentsDateRangeInputRouteImport } from './routes/libs/react-ui/components/date-range-input'
+import { Route as LibsReactUiComponentsDateInputRouteImport } from './routes/libs/react-ui/components/date-input'
+import { Route as LibsReactUiComponentsDataTransferImportRouteImport } from './routes/libs/react-ui/components/data-transfer-import'
+import { Route as LibsReactUiComponentsDataTransferExportRouteImport } from './routes/libs/react-ui/components/data-transfer-export'
+import { Route as LibsReactUiComponentsCurrencyInputRouteImport } from './routes/libs/react-ui/components/currency-input'
+import { Route as LibsReactUiComponentsCopyButtonRouteImport } from './routes/libs/react-ui/components/copy-button'
+import { Route as LibsReactUiComponentsContainerRouteImport } from './routes/libs/react-ui/components/container'
+import { Route as LibsReactUiComponentsConfirmRouteImport } from './routes/libs/react-ui/components/confirm'
+import { Route as LibsReactUiComponentsComponentDefaultsProviderRouteImport } from './routes/libs/react-ui/components/component-defaults-provider'
+import { Route as LibsReactUiComponentsColorSchemeSwitcherRouteImport } from './routes/libs/react-ui/components/color-scheme-switcher'
+import { Route as LibsReactUiComponentsColorSchemeProviderRouteImport } from './routes/libs/react-ui/components/color-scheme-provider'
+import { Route as LibsReactUiComponentsColorPickerRouteImport } from './routes/libs/react-ui/components/color-picker'
+import { Route as LibsReactUiComponentsCollapsibleRouteImport } from './routes/libs/react-ui/components/collapsible'
+import { Route as LibsReactUiComponentsCodeBlockRouteImport } from './routes/libs/react-ui/components/code-block'
+import { Route as LibsReactUiComponentsChecklistRouteImport } from './routes/libs/react-ui/components/checklist'
+import { Route as LibsReactUiComponentsCheckboxRouteImport } from './routes/libs/react-ui/components/checkbox'
+import { Route as LibsReactUiComponentsCarouselRouteImport } from './routes/libs/react-ui/components/carousel'
+import { Route as LibsReactUiComponentsCardRouteImport } from './routes/libs/react-ui/components/card'
+import { Route as LibsReactUiComponentsCalendarRouteImport } from './routes/libs/react-ui/components/calendar'
+import { Route as LibsReactUiComponentsButtonRouteImport } from './routes/libs/react-ui/components/button'
+import { Route as LibsReactUiComponentsBulkActionsRouteImport } from './routes/libs/react-ui/components/bulk-actions'
+import { Route as LibsReactUiComponentsBreadcrumbRouteImport } from './routes/libs/react-ui/components/breadcrumb'
+import { Route as LibsReactUiComponentsBoxRouteImport } from './routes/libs/react-ui/components/box'
+import { Route as LibsReactUiComponentsBooleanTextRouteImport } from './routes/libs/react-ui/components/boolean-text'
+import { Route as LibsReactUiComponentsBoardRouteImport } from './routes/libs/react-ui/components/board'
+import { Route as LibsReactUiComponentsBadgeRouteImport } from './routes/libs/react-ui/components/badge'
+import { Route as LibsReactUiComponentsAvatarRouteImport } from './routes/libs/react-ui/components/avatar'
+import { Route as LibsReactUiComponentsAttentionStripRouteImport } from './routes/libs/react-ui/components/attention-strip'
+import { Route as LibsReactUiComponentsAnchorNavRouteImport } from './routes/libs/react-ui/components/anchor-nav'
+import { Route as LibsReactUiComponentsAlertRouteImport } from './routes/libs/react-ui/components/alert'
+import { Route as LibsReactUiComponentsActionMenuRouteImport } from './routes/libs/react-ui/components/action-menu'
+import { Route as LibsReactUiComponentsActionImpactRouteImport } from './routes/libs/react-ui/components/action-impact'
+import { Route as LibsReactUiComponentsAccountMenuRouteImport } from './routes/libs/react-ui/components/account-menu'
+import { Route as LibsReactUiComponentsAccordionRouteImport } from './routes/libs/react-ui/components/accordion'
+import { Route as LibsReactUiComponentsComponentRouteImport } from './routes/libs/react-ui/components/$component'
+import { Route as LibsReactUiAudiencesLandingPageRouteImport } from './routes/libs/react-ui/audiences/landing-page'
+import { Route as LibsReactUiAudiencesCustomerRouteImport } from './routes/libs/react-ui/audiences/customer'
+import { Route as LibsReactUiAudiencesCheckoutRouteImport } from './routes/libs/react-ui/audiences/checkout'
+import { Route as LibsReactUiAudiencesBackofficeRouteImport } from './routes/libs/react-ui/audiences/backoffice'
+import { Route as LibsReactUiAudiencesB2bRouteImport } from './routes/libs/react-ui/audiences/b2b'
+import { Route as LibsReactUiAudiencesAuthRouteImport } from './routes/libs/react-ui/audiences/auth'
+import { Route as LibsNativeUiComponentsComponentRouteImport } from './routes/libs/native-ui/components/$component'
+import { Route as LibsNativeUiAudiencesAudienceRouteImport } from './routes/libs/native-ui/audiences/$audience'
+import { Route as LibsReactUiComponentsLoaderRouteRouteImport } from './routes/libs/react-ui/components/loader/route'
+import { Route as EmbedAudienceAudienceLayoutVariantRouteImport } from './routes/embed/audience/$audience/$layout/$variant'
 
 const MainRoute = MainRouteImport.update({
   id: '/_main',
@@ -327,9 +545,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LibsUiuxTemplateRoute = LibsUiuxTemplateRouteImport.update({
-  id: '/libs/uiux-template',
-  path: '/libs/uiux-template',
+const LibsUxPatternRoute = LibsUxPatternRouteImport.update({
+  id: '/libs/ux-pattern',
+  path: '/libs/ux-pattern',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsUtilsRoute = LibsUtilsRouteImport.update({
+  id: '/libs/utils',
+  path: '/libs/utils',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsUnitsRoute = LibsUnitsRouteImport.update({
+  id: '/libs/units',
+  path: '/libs/units',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibsSagaRoute = LibsSagaRouteImport.update({
@@ -337,9 +565,24 @@ const LibsSagaRoute = LibsSagaRouteImport.update({
   path: '/libs/saga',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LibsReactWebRoute = LibsReactWebRouteImport.update({
-  id: '/libs/react-web',
-  path: '/libs/react-web',
+const LibsReactUiRoute = LibsReactUiRouteImport.update({
+  id: '/libs/react-ui',
+  path: '/libs/react-ui',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsReactTestingRoute = LibsReactTestingRouteImport.update({
+  id: '/libs/react-testing',
+  path: '/libs/react-testing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsReactReviewerRoute = LibsReactReviewerRouteImport.update({
+  id: '/libs/react-reviewer',
+  path: '/libs/react-reviewer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsReactQuerySdkRoute = LibsReactQuerySdkRouteImport.update({
+  id: '/libs/react-query-sdk',
+  path: '/libs/react-query-sdk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibsReactIconsRoute = LibsReactIconsRouteImport.update({
@@ -377,9 +620,24 @@ const LibsProofModeRoute = LibsProofModeRouteImport.update({
   path: '/libs/proof-mode',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibsProductDiscoveryRoute = LibsProductDiscoveryRouteImport.update({
+  id: '/libs/product-discovery',
+  path: '/libs/product-discovery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsPipelineRoute = LibsPipelineRouteImport.update({
+  id: '/libs/pipeline',
+  path: '/libs/pipeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibsOpenapiSdkRoute = LibsOpenapiSdkRouteImport.update({
   id: '/libs/openapi-sdk',
   path: '/libs/openapi-sdk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNestjsTestingRoute = LibsNestjsTestingRouteImport.update({
+  id: '/libs/nestjs-testing',
+  path: '/libs/nestjs-testing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibsNestjsStorageRoute = LibsNestjsStorageRouteImport.update({
@@ -392,9 +650,19 @@ const LibsNestjsSocialAuthRoute = LibsNestjsSocialAuthRouteImport.update({
   path: '/libs/nestjs-social-auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibsNestjsServerlessRoute = LibsNestjsServerlessRouteImport.update({
+  id: '/libs/nestjs-serverless',
+  path: '/libs/nestjs-serverless',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibsNestjsServerRoute = LibsNestjsServerRouteImport.update({
   id: '/libs/nestjs-server',
   path: '/libs/nestjs-server',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNestjsSearchRoute = LibsNestjsSearchRouteImport.update({
+  id: '/libs/nestjs-search',
+  path: '/libs/nestjs-search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibsNestjsResilienceRoute = LibsNestjsResilienceRouteImport.update({
@@ -407,9 +675,24 @@ const LibsNestjsRateLimitRoute = LibsNestjsRateLimitRouteImport.update({
   path: '/libs/nestjs-rate-limit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibsNestjsPostalAddressRoute = LibsNestjsPostalAddressRouteImport.update({
+  id: '/libs/nestjs-postal-address',
+  path: '/libs/nestjs-postal-address',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibsNestjsObservabilityRoute = LibsNestjsObservabilityRouteImport.update({
   id: '/libs/nestjs-observability',
   path: '/libs/nestjs-observability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNestjsOauthRoute = LibsNestjsOauthRouteImport.update({
+  id: '/libs/nestjs-oauth',
+  path: '/libs/nestjs-oauth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNestjsNotificationsRoute = LibsNestjsNotificationsRouteImport.update({
+  id: '/libs/nestjs-notifications',
+  path: '/libs/nestjs-notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibsNestjsLoggerRoute = LibsNestjsLoggerRouteImport.update({
@@ -427,9 +710,19 @@ const LibsNestjsIdempotencyRoute = LibsNestjsIdempotencyRouteImport.update({
   path: '/libs/nestjs-idempotency',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LibsNestjsIamRoute = LibsNestjsIamRouteImport.update({
-  id: '/libs/nestjs-iam',
-  path: '/libs/nestjs-iam',
+const LibsNestjsI18nRoute = LibsNestjsI18nRouteImport.update({
+  id: '/libs/nestjs-i18n',
+  path: '/libs/nestjs-i18n',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNestjsHttpRoute = LibsNestjsHttpRouteImport.update({
+  id: '/libs/nestjs-http',
+  path: '/libs/nestjs-http',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNestjsFileTransferRoute = LibsNestjsFileTransferRouteImport.update({
+  id: '/libs/nestjs-file-transfer',
+  path: '/libs/nestjs-file-transfer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibsNestjsEventsRoute = LibsNestjsEventsRouteImport.update({
@@ -457,9 +750,59 @@ const LibsNestjsCacheRoute = LibsNestjsCacheRouteImport.update({
   path: '/libs/nestjs-cache',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LibsModelingRoute = LibsModelingRouteImport.update({
-  id: '/libs/modeling',
-  path: '/libs/modeling',
+const LibsNestjsAuditRoute = LibsNestjsAuditRouteImport.update({
+  id: '/libs/nestjs-audit',
+  path: '/libs/nestjs-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNestjsAiRoute = LibsNestjsAiRouteImport.update({
+  id: '/libs/nestjs-ai',
+  path: '/libs/nestjs-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNestjsAccessRoute = LibsNestjsAccessRouteImport.update({
+  id: '/libs/nestjs-access',
+  path: '/libs/nestjs-access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNativeUiRoute = LibsNativeUiRouteImport.update({
+  id: '/libs/native-ui',
+  path: '/libs/native-ui',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNativeTestingRoute = LibsNativeTestingRouteImport.update({
+  id: '/libs/native-testing',
+  path: '/libs/native-testing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNativeReviewerRoute = LibsNativeReviewerRouteImport.update({
+  id: '/libs/native-reviewer',
+  path: '/libs/native-reviewer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNativeMoldaRoute = LibsNativeMoldaRouteImport.update({
+  id: '/libs/native-molda',
+  path: '/libs/native-molda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsNativeI18nRoute = LibsNativeI18nRouteImport.update({
+  id: '/libs/native-i18n',
+  path: '/libs/native-i18n',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsModelingPatternRoute = LibsModelingPatternRouteImport.update({
+  id: '/libs/modeling-pattern',
+  path: '/libs/modeling-pattern',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsInfraRoute = LibsInfraRouteImport.update({
+  id: '/libs/infra',
+  path: '/libs/infra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibsI18nRoute = LibsI18nRouteImport.update({
+  id: '/libs/i18n',
+  path: '/libs/i18n',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibsHarnessRoute = LibsHarnessRouteImport.update({
@@ -498,14 +841,19 @@ const LibsEntityRoute = LibsEntityRouteImport.update({
   path: '/libs/entity',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibsCodeReviewRoute = LibsCodeReviewRouteImport.update({
+  id: '/libs/code-review',
+  path: '/libs/code-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibsCliRoute = LibsCliRouteImport.update({
   id: '/libs/cli',
   path: '/libs/cli',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LibsBlueprintTemplateRoute = LibsBlueprintTemplateRouteImport.update({
-  id: '/libs/blueprint-template',
-  path: '/libs/blueprint-template',
+const LibsBlueprintRoute = LibsBlueprintRouteImport.update({
+  id: '/libs/blueprint',
+  path: '/libs/blueprint',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibsBackendPatternRoute = LibsBackendPatternRouteImport.update({
@@ -518,30 +866,56 @@ const LibsBackendConfigRoute = LibsBackendConfigRouteImport.update({
   path: '/libs/backend-config',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibsAwsAppsyncEventsEmulatorRoute =
+  LibsAwsAppsyncEventsEmulatorRouteImport.update({
+    id: '/libs/aws-appsync-events-emulator',
+    path: '/libs/aws-appsync-events-emulator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LibsArchitecturePatternRoute = LibsArchitecturePatternRouteImport.update({
   id: '/libs/architecture-pattern',
   path: '/libs/architecture-pattern',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MainShowcaseRoute = MainShowcaseRouteImport.update({
-  id: '/showcase',
-  path: '/showcase',
-  getParentRoute: () => MainRoute,
-} as any)
-const LibsUiuxTemplateIndexRoute = LibsUiuxTemplateIndexRouteImport.update({
+const LibsUxPatternIndexRoute = LibsUxPatternIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => LibsUiuxTemplateRoute,
+  getParentRoute: () => LibsUxPatternRoute,
+} as any)
+const LibsUtilsIndexRoute = LibsUtilsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsUtilsRoute,
+} as any)
+const LibsUnitsIndexRoute = LibsUnitsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsUnitsRoute,
 } as any)
 const LibsSagaIndexRoute = LibsSagaIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => LibsSagaRoute,
 } as any)
-const LibsReactWebIndexRoute = LibsReactWebIndexRouteImport.update({
+const LibsReactUiIndexRoute = LibsReactUiIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => LibsReactWebRoute,
+  getParentRoute: () => LibsReactUiRoute,
+} as any)
+const LibsReactTestingIndexRoute = LibsReactTestingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsReactTestingRoute,
+} as any)
+const LibsReactReviewerIndexRoute = LibsReactReviewerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsReactReviewerRoute,
+} as any)
+const LibsReactQuerySdkIndexRoute = LibsReactQuerySdkIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsReactQuerySdkRoute,
 } as any)
 const LibsReactIconsIndexRoute = LibsReactIconsIndexRouteImport.update({
   id: '/',
@@ -573,10 +947,26 @@ const LibsProofModeIndexRoute = LibsProofModeIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LibsProofModeRoute,
 } as any)
+const LibsProductDiscoveryIndexRoute =
+  LibsProductDiscoveryIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LibsProductDiscoveryRoute,
+  } as any)
+const LibsPipelineIndexRoute = LibsPipelineIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsPipelineRoute,
+} as any)
 const LibsOpenapiSdkIndexRoute = LibsOpenapiSdkIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => LibsOpenapiSdkRoute,
+} as any)
+const LibsNestjsTestingIndexRoute = LibsNestjsTestingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNestjsTestingRoute,
 } as any)
 const LibsNestjsStorageIndexRoute = LibsNestjsStorageIndexRouteImport.update({
   id: '/',
@@ -589,10 +979,21 @@ const LibsNestjsSocialAuthIndexRoute =
     path: '/',
     getParentRoute: () => LibsNestjsSocialAuthRoute,
   } as any)
+const LibsNestjsServerlessIndexRoute =
+  LibsNestjsServerlessIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LibsNestjsServerlessRoute,
+  } as any)
 const LibsNestjsServerIndexRoute = LibsNestjsServerIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => LibsNestjsServerRoute,
+} as any)
+const LibsNestjsSearchIndexRoute = LibsNestjsSearchIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNestjsSearchRoute,
 } as any)
 const LibsNestjsResilienceIndexRoute =
   LibsNestjsResilienceIndexRouteImport.update({
@@ -606,11 +1007,28 @@ const LibsNestjsRateLimitIndexRoute =
     path: '/',
     getParentRoute: () => LibsNestjsRateLimitRoute,
   } as any)
+const LibsNestjsPostalAddressIndexRoute =
+  LibsNestjsPostalAddressIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LibsNestjsPostalAddressRoute,
+  } as any)
 const LibsNestjsObservabilityIndexRoute =
   LibsNestjsObservabilityIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => LibsNestjsObservabilityRoute,
+  } as any)
+const LibsNestjsOauthIndexRoute = LibsNestjsOauthIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNestjsOauthRoute,
+} as any)
+const LibsNestjsNotificationsIndexRoute =
+  LibsNestjsNotificationsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LibsNestjsNotificationsRoute,
   } as any)
 const LibsNestjsLoggerIndexRoute = LibsNestjsLoggerIndexRouteImport.update({
   id: '/',
@@ -628,11 +1046,22 @@ const LibsNestjsIdempotencyIndexRoute =
     path: '/',
     getParentRoute: () => LibsNestjsIdempotencyRoute,
   } as any)
-const LibsNestjsIamIndexRoute = LibsNestjsIamIndexRouteImport.update({
+const LibsNestjsI18nIndexRoute = LibsNestjsI18nIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => LibsNestjsIamRoute,
+  getParentRoute: () => LibsNestjsI18nRoute,
 } as any)
+const LibsNestjsHttpIndexRoute = LibsNestjsHttpIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNestjsHttpRoute,
+} as any)
+const LibsNestjsFileTransferIndexRoute =
+  LibsNestjsFileTransferIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
 const LibsNestjsEventsIndexRoute = LibsNestjsEventsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -658,10 +1087,61 @@ const LibsNestjsCacheIndexRoute = LibsNestjsCacheIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LibsNestjsCacheRoute,
 } as any)
-const LibsModelingIndexRoute = LibsModelingIndexRouteImport.update({
+const LibsNestjsAuditIndexRoute = LibsNestjsAuditIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => LibsModelingRoute,
+  getParentRoute: () => LibsNestjsAuditRoute,
+} as any)
+const LibsNestjsAiIndexRoute = LibsNestjsAiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNestjsAiRoute,
+} as any)
+const LibsNestjsAccessIndexRoute = LibsNestjsAccessIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNestjsAccessRoute,
+} as any)
+const LibsNativeUiIndexRoute = LibsNativeUiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNativeUiRoute,
+} as any)
+const LibsNativeTestingIndexRoute = LibsNativeTestingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNativeTestingRoute,
+} as any)
+const LibsNativeReviewerIndexRoute = LibsNativeReviewerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNativeReviewerRoute,
+} as any)
+const LibsNativeMoldaIndexRoute = LibsNativeMoldaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNativeMoldaRoute,
+} as any)
+const LibsNativeI18nIndexRoute = LibsNativeI18nIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNativeI18nRoute,
+} as any)
+const LibsModelingPatternIndexRoute =
+  LibsModelingPatternIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LibsModelingPatternRoute,
+  } as any)
+const LibsInfraIndexRoute = LibsInfraIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsInfraRoute,
+} as any)
+const LibsI18nIndexRoute = LibsI18nIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsI18nRoute,
 } as any)
 const LibsHarnessIndexRoute = LibsHarnessIndexRouteImport.update({
   id: '/',
@@ -700,17 +1180,21 @@ const LibsEntityIndexRoute = LibsEntityIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LibsEntityRoute,
 } as any)
+const LibsCodeReviewIndexRoute = LibsCodeReviewIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsCodeReviewRoute,
+} as any)
 const LibsCliIndexRoute = LibsCliIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => LibsCliRoute,
 } as any)
-const LibsBlueprintTemplateIndexRoute =
-  LibsBlueprintTemplateIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => LibsBlueprintTemplateRoute,
-  } as any)
+const LibsBlueprintIndexRoute = LibsBlueprintIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsBlueprintRoute,
+} as any)
 const LibsBackendPatternIndexRoute = LibsBackendPatternIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -721,53 +1205,142 @@ const LibsBackendConfigIndexRoute = LibsBackendConfigIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LibsBackendConfigRoute,
 } as any)
+const LibsAwsAppsyncEventsEmulatorIndexRoute =
+  LibsAwsAppsyncEventsEmulatorIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LibsAwsAppsyncEventsEmulatorRoute,
+  } as any)
 const LibsArchitecturePatternIndexRoute =
   LibsArchitecturePatternIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => LibsArchitecturePatternRoute,
   } as any)
-const LibsUiuxTemplateThemeRoute = LibsUiuxTemplateThemeRouteImport.update({
-  id: '/theme',
-  path: '/theme',
-  getParentRoute: () => LibsUiuxTemplateRoute,
+const MainShowcaseIndexRoute = MainShowcaseIndexRouteImport.update({
+  id: '/showcase/',
+  path: '/showcase/',
+  getParentRoute: () => MainRoute,
 } as any)
-const LibsUiuxTemplateSectionRoute = LibsUiuxTemplateSectionRouteImport.update({
+const LibsUxPatternSectionRoute = LibsUxPatternSectionRouteImport.update({
   id: '/$section',
   path: '/$section',
-  getParentRoute: () => LibsUiuxTemplateRoute,
+  getParentRoute: () => LibsUxPatternRoute,
+} as any)
+const LibsUtilsFunctionsRoute = LibsUtilsFunctionsRouteImport.update({
+  id: '/functions',
+  path: '/functions',
+  getParentRoute: () => LibsUtilsRoute,
+} as any)
+const LibsUtilsEdgeCasesRoute = LibsUtilsEdgeCasesRouteImport.update({
+  id: '/edge-cases',
+  path: '/edge-cases',
+  getParentRoute: () => LibsUtilsRoute,
+} as any)
+const LibsUnitsSizeRoute = LibsUnitsSizeRouteImport.update({
+  id: '/size',
+  path: '/size',
+  getParentRoute: () => LibsUnitsRoute,
+} as any)
+const LibsUnitsMoneyRoute = LibsUnitsMoneyRouteImport.update({
+  id: '/money',
+  path: '/money',
+  getParentRoute: () => LibsUnitsRoute,
+} as any)
+const LibsUnitsGeoRoute = LibsUnitsGeoRouteImport.update({
+  id: '/geo',
+  path: '/geo',
+  getParentRoute: () => LibsUnitsRoute,
+} as any)
+const LibsUnitsDurationRoute = LibsUnitsDurationRouteImport.update({
+  id: '/duration',
+  path: '/duration',
+  getParentRoute: () => LibsUnitsRoute,
 } as any)
 const LibsSagaSagaRoute = LibsSagaSagaRouteImport.update({
   id: '/saga',
   path: '/saga',
   getParentRoute: () => LibsSagaRoute,
 } as any)
+const LibsReactTestingE2eRoute = LibsReactTestingE2eRouteImport.update({
+  id: '/e2e',
+  path: '/e2e',
+  getParentRoute: () => LibsReactTestingRoute,
+} as any)
+const LibsReactReviewerRecordsRoute =
+  LibsReactReviewerRecordsRouteImport.update({
+    id: '/records',
+    path: '/records',
+    getParentRoute: () => LibsReactReviewerRoute,
+  } as any)
+const LibsReactReviewerCasesRoute = LibsReactReviewerCasesRouteImport.update({
+  id: '/cases',
+  path: '/cases',
+  getParentRoute: () => LibsReactReviewerRoute,
+} as any)
+const LibsReactQuerySdkRuntimeRoute =
+  LibsReactQuerySdkRuntimeRouteImport.update({
+    id: '/runtime',
+    path: '/runtime',
+    getParentRoute: () => LibsReactQuerySdkRoute,
+  } as any)
+const LibsReactQuerySdkOperationsRoute =
+  LibsReactQuerySdkOperationsRouteImport.update({
+    id: '/operations',
+    path: '/operations',
+    getParentRoute: () => LibsReactQuerySdkRoute,
+  } as any)
+const LibsReactQuerySdkInvalidationRoute =
+  LibsReactQuerySdkInvalidationRouteImport.update({
+    id: '/invalidation',
+    path: '/invalidation',
+    getParentRoute: () => LibsReactQuerySdkRoute,
+  } as any)
+const LibsReactQuerySdkConfigurationRoute =
+  LibsReactQuerySdkConfigurationRouteImport.update({
+    id: '/configuration',
+    path: '/configuration',
+    getParentRoute: () => LibsReactQuerySdkRoute,
+  } as any)
 const LibsReactIconsPlaygroundRoute =
   LibsReactIconsPlaygroundRouteImport.update({
     id: '/playground',
     path: '/playground',
     getParentRoute: () => LibsReactIconsRoute,
   } as any)
-const LibsReactI18nUiLabelsRoute = LibsReactI18nUiLabelsRouteImport.update({
-  id: '/ui-labels',
-  path: '/ui-labels',
-  getParentRoute: () => LibsReactI18nRoute,
-} as any)
 const LibsReactI18nProviderRoute = LibsReactI18nProviderRouteImport.update({
   id: '/provider',
   path: '/provider',
   getParentRoute: () => LibsReactI18nRoute,
 } as any)
-const LibsReactI18nDictionaryRoute = LibsReactI18nDictionaryRouteImport.update({
-  id: '/dictionary',
-  path: '/dictionary',
+const LibsReactI18nErrorTextRoute = LibsReactI18nErrorTextRouteImport.update({
+  id: '/error-text',
+  path: '/error-text',
   getParentRoute: () => LibsReactI18nRoute,
 } as any)
+const LibsReactI18nComponentMessagesRoute =
+  LibsReactI18nComponentMessagesRouteImport.update({
+    id: '/component-messages',
+    path: '/component-messages',
+    getParentRoute: () => LibsReactI18nRoute,
+  } as any)
+const LibsReactI18nAppTranslationsRoute =
+  LibsReactI18nAppTranslationsRouteImport.update({
+    id: '/app-translations',
+    path: '/app-translations',
+    getParentRoute: () => LibsReactI18nRoute,
+  } as any)
 const LibsReactI18nApiRoute = LibsReactI18nApiRouteImport.update({
   id: '/api',
   path: '/api',
   getParentRoute: () => LibsReactI18nRoute,
 } as any)
+const LibsReactI18nActionOutcomeRoute =
+  LibsReactI18nActionOutcomeRouteImport.update({
+    id: '/action-outcome',
+    path: '/action-outcome',
+    getParentRoute: () => LibsReactI18nRoute,
+  } as any)
 const LibsReactHooksHookRoute = LibsReactHooksHookRouteImport.update({
   id: '/$hook',
   path: '/$hook',
@@ -784,14 +1357,36 @@ const LibsReactChartsChartRoute = LibsReactChartsChartRouteImport.update({
   path: '/chart',
   getParentRoute: () => LibsReactChartsRoute,
 } as any)
+const LibsQueryDslTimezoneSchemaRoute =
+  LibsQueryDslTimezoneSchemaRouteImport.update({
+    id: '/timezone-schema',
+    path: '/timezone-schema',
+    getParentRoute: () => LibsQueryDslRoute,
+  } as any)
+const LibsQueryDslTagsSchemaRoute = LibsQueryDslTagsSchemaRouteImport.update({
+  id: '/tags-schema',
+  path: '/tags-schema',
+  getParentRoute: () => LibsQueryDslRoute,
+} as any)
 const LibsQueryDslSortSchemaRoute = LibsQueryDslSortSchemaRouteImport.update({
   id: '/sort-schema',
   path: '/sort-schema',
   getParentRoute: () => LibsQueryDslRoute,
 } as any)
+const LibsQueryDslSearchSchemaRoute =
+  LibsQueryDslSearchSchemaRouteImport.update({
+    id: '/search-schema',
+    path: '/search-schema',
+    getParentRoute: () => LibsQueryDslRoute,
+  } as any)
 const LibsQueryDslRangeSchemaRoute = LibsQueryDslRangeSchemaRouteImport.update({
   id: '/range-schema',
   path: '/range-schema',
+  getParentRoute: () => LibsQueryDslRoute,
+} as any)
+const LibsQueryDslQuerySchemaRoute = LibsQueryDslQuerySchemaRouteImport.update({
+  id: '/query-schema',
+  path: '/query-schema',
   getParentRoute: () => LibsQueryDslRoute,
 } as any)
 const LibsQueryDslPaginationSchemaRoute =
@@ -800,17 +1395,22 @@ const LibsQueryDslPaginationSchemaRoute =
     path: '/pagination-schema',
     getParentRoute: () => LibsQueryDslRoute,
   } as any)
+const LibsQueryDslMoneyRangeSchemaRoute =
+  LibsQueryDslMoneyRangeSchemaRouteImport.update({
+    id: '/money-range-schema',
+    path: '/money-range-schema',
+    getParentRoute: () => LibsQueryDslRoute,
+  } as any)
 const LibsQueryDslListSchemaRoute = LibsQueryDslListSchemaRouteImport.update({
   id: '/list-schema',
   path: '/list-schema',
   getParentRoute: () => LibsQueryDslRoute,
 } as any)
-const LibsQueryDslFilterSchemaRoute =
-  LibsQueryDslFilterSchemaRouteImport.update({
-    id: '/filter-schema',
-    path: '/filter-schema',
-    getParentRoute: () => LibsQueryDslRoute,
-  } as any)
+const LibsQueryDslIdsSchemaRoute = LibsQueryDslIdsSchemaRouteImport.update({
+  id: '/ids-schema',
+  path: '/ids-schema',
+  getParentRoute: () => LibsQueryDslRoute,
+} as any)
 const LibsQueryDslDateRangeSchemaRoute =
   LibsQueryDslDateRangeSchemaRouteImport.update({
     id: '/date-range-schema',
@@ -828,21 +1428,89 @@ const LibsProofModeSectionRoute = LibsProofModeSectionRouteImport.update({
   path: '/$section',
   getParentRoute: () => LibsProofModeRoute,
 } as any)
+const LibsProductDiscoverySectionRoute =
+  LibsProductDiscoverySectionRouteImport.update({
+    id: '/$section',
+    path: '/$section',
+    getParentRoute: () => LibsProductDiscoveryRoute,
+  } as any)
+const LibsPipelineWorkflowsRoute = LibsPipelineWorkflowsRouteImport.update({
+  id: '/workflows',
+  path: '/workflows',
+  getParentRoute: () => LibsPipelineRoute,
+} as any)
+const LibsPipelinePullRequestRoute = LibsPipelinePullRequestRouteImport.update({
+  id: '/pull-request',
+  path: '/pull-request',
+  getParentRoute: () => LibsPipelineRoute,
+} as any)
+const LibsPipelineNativeAppsRoute = LibsPipelineNativeAppsRouteImport.update({
+  id: '/native-apps',
+  path: '/native-apps',
+  getParentRoute: () => LibsPipelineRoute,
+} as any)
+const LibsPipelineArchitectureRoute =
+  LibsPipelineArchitectureRouteImport.update({
+    id: '/architecture',
+    path: '/architecture',
+    getParentRoute: () => LibsPipelineRoute,
+  } as any)
 const LibsOpenapiSdkNamingRoute = LibsOpenapiSdkNamingRouteImport.update({
   id: '/naming',
   path: '/naming',
   getParentRoute: () => LibsOpenapiSdkRoute,
 } as any)
+const LibsOpenapiSdkGeneratedSdkRoute =
+  LibsOpenapiSdkGeneratedSdkRouteImport.update({
+    id: '/generated-sdk',
+    path: '/generated-sdk',
+    getParentRoute: () => LibsOpenapiSdkRoute,
+  } as any)
 const LibsOpenapiSdkConfigRoute = LibsOpenapiSdkConfigRouteImport.update({
   id: '/config',
   path: '/config',
   getParentRoute: () => LibsOpenapiSdkRoute,
 } as any)
-const LibsOpenapiSdkClientRoute = LibsOpenapiSdkClientRouteImport.update({
-  id: '/client',
-  path: '/client',
-  getParentRoute: () => LibsOpenapiSdkRoute,
+const LibsNestjsTestingTestInboxRoute =
+  LibsNestjsTestingTestInboxRouteImport.update({
+    id: '/test-inbox',
+    path: '/test-inbox',
+    getParentRoute: () => LibsNestjsTestingRoute,
+  } as any)
+const LibsNestjsTestingTestAudienceRoute =
+  LibsNestjsTestingTestAudienceRouteImport.update({
+    id: '/test-audience',
+    path: '/test-audience',
+    getParentRoute: () => LibsNestjsTestingRoute,
+  } as any)
+const LibsNestjsTestingSafetyRoute = LibsNestjsTestingSafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
+  getParentRoute: () => LibsNestjsTestingRoute,
 } as any)
+const LibsNestjsTestingE2eConfigRoute =
+  LibsNestjsTestingE2eConfigRouteImport.update({
+    id: '/e2e-config',
+    path: '/e2e-config',
+    getParentRoute: () => LibsNestjsTestingRoute,
+  } as any)
+const LibsNestjsTestingE2eRoute = LibsNestjsTestingE2eRouteImport.update({
+  id: '/e2e',
+  path: '/e2e',
+  getParentRoute: () => LibsNestjsTestingRoute,
+} as any)
+const LibsNestjsTestingDatabaseCasesRoute =
+  LibsNestjsTestingDatabaseCasesRouteImport.update({
+    id: '/database-cases',
+    path: '/database-cases',
+    getParentRoute: () => LibsNestjsTestingRoute,
+  } as any)
+const LibsNestjsTestingCleanersRoute =
+  LibsNestjsTestingCleanersRouteImport.update({
+    id: '/cleaners',
+    path: '/cleaners',
+    getParentRoute: () => LibsNestjsTestingRoute,
+  } as any)
 const LibsNestjsStorageStorageServiceRoute =
   LibsNestjsStorageStorageServiceRouteImport.update({
     id: '/storage-service',
@@ -853,6 +1521,24 @@ const LibsNestjsStorageStorageModuleRoute =
   LibsNestjsStorageStorageModuleRouteImport.update({
     id: '/storage-module',
     path: '/storage-module',
+    getParentRoute: () => LibsNestjsStorageRoute,
+  } as any)
+const LibsNestjsStorageMultipartRoute =
+  LibsNestjsStorageMultipartRouteImport.update({
+    id: '/multipart',
+    path: '/multipart',
+    getParentRoute: () => LibsNestjsStorageRoute,
+  } as any)
+const LibsNestjsStorageArchitectureRoute =
+  LibsNestjsStorageArchitectureRouteImport.update({
+    id: '/architecture',
+    path: '/architecture',
+    getParentRoute: () => LibsNestjsStorageRoute,
+  } as any)
+const LibsNestjsStorageAdapterRoute =
+  LibsNestjsStorageAdapterRouteImport.update({
+    id: '/adapter',
+    path: '/adapter',
     getParentRoute: () => LibsNestjsStorageRoute,
   } as any)
 const LibsNestjsSocialAuthSocialAuthServiceRoute =
@@ -866,6 +1552,36 @@ const LibsNestjsSocialAuthSocialAuthModuleRoute =
     id: '/social-auth-module',
     path: '/social-auth-module',
     getParentRoute: () => LibsNestjsSocialAuthRoute,
+  } as any)
+const LibsNestjsServerlessLimitsRoute =
+  LibsNestjsServerlessLimitsRouteImport.update({
+    id: '/limits',
+    path: '/limits',
+    getParentRoute: () => LibsNestjsServerlessRoute,
+  } as any)
+const LibsNestjsServerlessDeployRoute =
+  LibsNestjsServerlessDeployRouteImport.update({
+    id: '/deploy',
+    path: '/deploy',
+    getParentRoute: () => LibsNestjsServerlessRoute,
+  } as any)
+const LibsNestjsServerlessDefineServerlessRoute =
+  LibsNestjsServerlessDefineServerlessRouteImport.update({
+    id: '/define-serverless',
+    path: '/define-serverless',
+    getParentRoute: () => LibsNestjsServerlessRoute,
+  } as any)
+const LibsNestjsServerlessBuildRoute =
+  LibsNestjsServerlessBuildRouteImport.update({
+    id: '/build',
+    path: '/build',
+    getParentRoute: () => LibsNestjsServerlessRoute,
+  } as any)
+const LibsNestjsServerShutdownRoute =
+  LibsNestjsServerShutdownRouteImport.update({
+    id: '/shutdown',
+    path: '/shutdown',
+    getParentRoute: () => LibsNestjsServerRoute,
   } as any)
 const LibsNestjsServerServerCreateRoute =
   LibsNestjsServerServerCreateRouteImport.update({
@@ -891,6 +1607,40 @@ const LibsNestjsServerControllerDecoratorRoute =
     path: '/controller-decorator',
     getParentRoute: () => LibsNestjsServerRoute,
   } as any)
+const LibsNestjsServerArchitectureRoute =
+  LibsNestjsServerArchitectureRouteImport.update({
+    id: '/architecture',
+    path: '/architecture',
+    getParentRoute: () => LibsNestjsServerRoute,
+  } as any)
+const LibsNestjsSearchReindexRoute = LibsNestjsSearchReindexRouteImport.update({
+  id: '/reindex',
+  path: '/reindex',
+  getParentRoute: () => LibsNestjsSearchRoute,
+} as any)
+const LibsNestjsSearchQueryingRoute =
+  LibsNestjsSearchQueryingRouteImport.update({
+    id: '/querying',
+    path: '/querying',
+    getParentRoute: () => LibsNestjsSearchRoute,
+  } as any)
+const LibsNestjsSearchIndexesRoute = LibsNestjsSearchIndexesRouteImport.update({
+  id: '/indexes',
+  path: '/indexes',
+  getParentRoute: () => LibsNestjsSearchRoute,
+} as any)
+const LibsNestjsSearchArchitectureRoute =
+  LibsNestjsSearchArchitectureRouteImport.update({
+    id: '/architecture',
+    path: '/architecture',
+    getParentRoute: () => LibsNestjsSearchRoute,
+  } as any)
+const LibsNestjsSearchAdaptersRoute =
+  LibsNestjsSearchAdaptersRouteImport.update({
+    id: '/adapters',
+    path: '/adapters',
+    getParentRoute: () => LibsNestjsSearchRoute,
+  } as any)
 const LibsNestjsResilienceTimeoutRoute =
   LibsNestjsResilienceTimeoutRouteImport.update({
     id: '/timeout',
@@ -909,6 +1659,12 @@ const LibsNestjsResilienceCircuitBreakerRoute =
     path: '/circuit-breaker',
     getParentRoute: () => LibsNestjsResilienceRoute,
   } as any)
+const LibsNestjsRateLimitStorageRoute =
+  LibsNestjsRateLimitStorageRouteImport.update({
+    id: '/storage',
+    path: '/storage',
+    getParentRoute: () => LibsNestjsRateLimitRoute,
+  } as any)
 const LibsNestjsRateLimitRateLimitServiceRoute =
   LibsNestjsRateLimitRateLimitServiceRouteImport.update({
     id: '/rate-limit-service',
@@ -926,6 +1682,24 @@ const LibsNestjsRateLimitRateLimitDecoratorRoute =
     id: '/rate-limit-decorator',
     path: '/rate-limit-decorator',
     getParentRoute: () => LibsNestjsRateLimitRoute,
+  } as any)
+const LibsNestjsPostalAddressPostalAddressServiceRoute =
+  LibsNestjsPostalAddressPostalAddressServiceRouteImport.update({
+    id: '/postal-address-service',
+    path: '/postal-address-service',
+    getParentRoute: () => LibsNestjsPostalAddressRoute,
+  } as any)
+const LibsNestjsPostalAddressPostalAddressModuleRoute =
+  LibsNestjsPostalAddressPostalAddressModuleRouteImport.update({
+    id: '/postal-address-module',
+    path: '/postal-address-module',
+    getParentRoute: () => LibsNestjsPostalAddressRoute,
+  } as any)
+const LibsNestjsPostalAddressAdapterRoute =
+  LibsNestjsPostalAddressAdapterRouteImport.update({
+    id: '/adapter',
+    path: '/adapter',
+    getParentRoute: () => LibsNestjsPostalAddressRoute,
   } as any)
 const LibsNestjsObservabilityTracingRoute =
   LibsNestjsObservabilityTracingRouteImport.update({
@@ -951,6 +1725,57 @@ const LibsNestjsObservabilityMeasureDecoratorRoute =
     path: '/measure-decorator',
     getParentRoute: () => LibsNestjsObservabilityRoute,
   } as any)
+const LibsNestjsOauthStoreRoute = LibsNestjsOauthStoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => LibsNestjsOauthRoute,
+} as any)
+const LibsNestjsOauthContractRoute = LibsNestjsOauthContractRouteImport.update({
+  id: '/contract',
+  path: '/contract',
+  getParentRoute: () => LibsNestjsOauthRoute,
+} as any)
+const LibsNestjsNotificationsTopicsRoute =
+  LibsNestjsNotificationsTopicsRouteImport.update({
+    id: '/topics',
+    path: '/topics',
+    getParentRoute: () => LibsNestjsNotificationsRoute,
+  } as any)
+const LibsNestjsNotificationsRealtimeRoute =
+  LibsNestjsNotificationsRealtimeRouteImport.update({
+    id: '/realtime',
+    path: '/realtime',
+    getParentRoute: () => LibsNestjsNotificationsRoute,
+  } as any)
+const LibsNestjsNotificationsPersistenceRoute =
+  LibsNestjsNotificationsPersistenceRouteImport.update({
+    id: '/persistence',
+    path: '/persistence',
+    getParentRoute: () => LibsNestjsNotificationsRoute,
+  } as any)
+const LibsNestjsNotificationsEnvironmentRoute =
+  LibsNestjsNotificationsEnvironmentRouteImport.update({
+    id: '/environment',
+    path: '/environment',
+    getParentRoute: () => LibsNestjsNotificationsRoute,
+  } as any)
+const LibsNestjsNotificationsChannelsRoute =
+  LibsNestjsNotificationsChannelsRouteImport.update({
+    id: '/channels',
+    path: '/channels',
+    getParentRoute: () => LibsNestjsNotificationsRoute,
+  } as any)
+const LibsNestjsNotificationsAlertsRoute =
+  LibsNestjsNotificationsAlertsRouteImport.update({
+    id: '/alerts',
+    path: '/alerts',
+    getParentRoute: () => LibsNestjsNotificationsRoute,
+  } as any)
+const LibsNestjsLoggerRedactRoute = LibsNestjsLoggerRedactRouteImport.update({
+  id: '/redact',
+  path: '/redact',
+  getParentRoute: () => LibsNestjsLoggerRoute,
+} as any)
 const LibsNestjsLoggerLoggerServiceRoute =
   LibsNestjsLoggerLoggerServiceRouteImport.update({
     id: '/logger-service',
@@ -963,6 +1788,17 @@ const LibsNestjsLoggerLoggerModuleRoute =
     path: '/logger-module',
     getParentRoute: () => LibsNestjsLoggerRoute,
   } as any)
+const LibsNestjsLoggerCloudwatchRoute =
+  LibsNestjsLoggerCloudwatchRouteImport.update({
+    id: '/cloudwatch',
+    path: '/cloudwatch',
+    getParentRoute: () => LibsNestjsLoggerRoute,
+  } as any)
+const LibsNestjsLockStorageRoute = LibsNestjsLockStorageRouteImport.update({
+  id: '/storage',
+  path: '/storage',
+  getParentRoute: () => LibsNestjsLockRoute,
+} as any)
 const LibsNestjsLockLockServiceRoute =
   LibsNestjsLockLockServiceRouteImport.update({
     id: '/lock-service',
@@ -980,6 +1816,12 @@ const LibsNestjsLockLockDecoratorRoute =
     id: '/lock-decorator',
     path: '/lock-decorator',
     getParentRoute: () => LibsNestjsLockRoute,
+  } as any)
+const LibsNestjsIdempotencyStoresRoute =
+  LibsNestjsIdempotencyStoresRouteImport.update({
+    id: '/stores',
+    path: '/stores',
+    getParentRoute: () => LibsNestjsIdempotencyRoute,
   } as any)
 const LibsNestjsIdempotencyIdempotentDecoratorRoute =
   LibsNestjsIdempotencyIdempotentDecoratorRouteImport.update({
@@ -999,39 +1841,139 @@ const LibsNestjsIdempotencyIdempotencyModuleRoute =
     path: '/idempotency-module',
     getParentRoute: () => LibsNestjsIdempotencyRoute,
   } as any)
-const LibsNestjsIamTokenServiceRoute =
-  LibsNestjsIamTokenServiceRouteImport.update({
-    id: '/token-service',
-    path: '/token-service',
-    getParentRoute: () => LibsNestjsIamRoute,
+const LibsNestjsIdempotencyEventDeduplicationRoute =
+  LibsNestjsIdempotencyEventDeduplicationRouteImport.update({
+    id: '/event-deduplication',
+    path: '/event-deduplication',
+    getParentRoute: () => LibsNestjsIdempotencyRoute,
   } as any)
-const LibsNestjsIamIamModuleRoute = LibsNestjsIamIamModuleRouteImport.update({
-  id: '/iam-module',
-  path: '/iam-module',
-  getParentRoute: () => LibsNestjsIamRoute,
+const LibsNestjsI18nI18nServiceRoute =
+  LibsNestjsI18nI18nServiceRouteImport.update({
+    id: '/i18n-service',
+    path: '/i18n-service',
+    getParentRoute: () => LibsNestjsI18nRoute,
+  } as any)
+const LibsNestjsI18nI18nModuleRoute =
+  LibsNestjsI18nI18nModuleRouteImport.update({
+    id: '/i18n-module',
+    path: '/i18n-module',
+    getParentRoute: () => LibsNestjsI18nRoute,
+  } as any)
+const LibsNestjsI18nArchitectureRoute =
+  LibsNestjsI18nArchitectureRouteImport.update({
+    id: '/architecture',
+    path: '/architecture',
+    getParentRoute: () => LibsNestjsI18nRoute,
+  } as any)
+const LibsNestjsHttpTestingRoute = LibsNestjsHttpTestingRouteImport.update({
+  id: '/testing',
+  path: '/testing',
+  getParentRoute: () => LibsNestjsHttpRoute,
 } as any)
-const LibsNestjsIamAuthenticatedProfileDecoratorRoute =
-  LibsNestjsIamAuthenticatedProfileDecoratorRouteImport.update({
-    id: '/authenticated-profile-decorator',
-    path: '/authenticated-profile-decorator',
-    getParentRoute: () => LibsNestjsIamRoute,
-  } as any)
-const LibsNestjsIamAuthDecoratorRoute =
-  LibsNestjsIamAuthDecoratorRouteImport.update({
-    id: '/auth-decorator',
-    path: '/auth-decorator',
-    getParentRoute: () => LibsNestjsIamRoute,
-  } as any)
-const LibsNestjsIamAclServiceRoute = LibsNestjsIamAclServiceRouteImport.update({
-  id: '/acl-service',
-  path: '/acl-service',
-  getParentRoute: () => LibsNestjsIamRoute,
+const LibsNestjsHttpStreamRoute = LibsNestjsHttpStreamRouteImport.update({
+  id: '/stream',
+  path: '/stream',
+  getParentRoute: () => LibsNestjsHttpRoute,
 } as any)
-const LibsNestjsIamAclDecoratorRoute =
-  LibsNestjsIamAclDecoratorRouteImport.update({
-    id: '/acl-decorator',
-    path: '/acl-decorator',
-    getParentRoute: () => LibsNestjsIamRoute,
+const LibsNestjsHttpRetryRoute = LibsNestjsHttpRetryRouteImport.update({
+  id: '/retry',
+  path: '/retry',
+  getParentRoute: () => LibsNestjsHttpRoute,
+} as any)
+const LibsNestjsHttpLogsAndMetricsRoute =
+  LibsNestjsHttpLogsAndMetricsRouteImport.update({
+    id: '/logs-and-metrics',
+    path: '/logs-and-metrics',
+    getParentRoute: () => LibsNestjsHttpRoute,
+  } as any)
+const LibsNestjsHttpHttpModuleRoute =
+  LibsNestjsHttpHttpModuleRouteImport.update({
+    id: '/http-module',
+    path: '/http-module',
+    getParentRoute: () => LibsNestjsHttpRoute,
+  } as any)
+const LibsNestjsHttpHttpClientRoute =
+  LibsNestjsHttpHttpClientRouteImport.update({
+    id: '/http-client',
+    path: '/http-client',
+    getParentRoute: () => LibsNestjsHttpRoute,
+  } as any)
+const LibsNestjsHttpErrorsRoute = LibsNestjsHttpErrorsRouteImport.update({
+  id: '/errors',
+  path: '/errors',
+  getParentRoute: () => LibsNestjsHttpRoute,
+} as any)
+const LibsNestjsHttpAbsoluteUrlsRoute =
+  LibsNestjsHttpAbsoluteUrlsRouteImport.update({
+    id: '/absolute-urls',
+    path: '/absolute-urls',
+    getParentRoute: () => LibsNestjsHttpRoute,
+  } as any)
+const LibsNestjsFileTransferTestingRoute =
+  LibsNestjsFileTransferTestingRouteImport.update({
+    id: '/testing',
+    path: '/testing',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferSplittingRoute =
+  LibsNestjsFileTransferSplittingRouteImport.update({
+    id: '/splitting',
+    path: '/splitting',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferResumingRoute =
+  LibsNestjsFileTransferResumingRouteImport.update({
+    id: '/resuming',
+    path: '/resuming',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferReferenceWorkerRoute =
+  LibsNestjsFileTransferReferenceWorkerRouteImport.update({
+    id: '/reference-worker',
+    path: '/reference-worker',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferReaderAndWriterRoute =
+  LibsNestjsFileTransferReaderAndWriterRouteImport.update({
+    id: '/reader-and-writer',
+    path: '/reader-and-writer',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferImportingRoute =
+  LibsNestjsFileTransferImportingRouteImport.update({
+    id: '/importing',
+    path: '/importing',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferFormatsRoute =
+  LibsNestjsFileTransferFormatsRouteImport.update({
+    id: '/formats',
+    path: '/formats',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferFileTransferModuleRoute =
+  LibsNestjsFileTransferFileTransferModuleRouteImport.update({
+    id: '/file-transfer-module',
+    path: '/file-transfer-module',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferExportingRoute =
+  LibsNestjsFileTransferExportingRouteImport.update({
+    id: '/exporting',
+    path: '/exporting',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferErrorsRoute =
+  LibsNestjsFileTransferErrorsRouteImport.update({
+    id: '/errors',
+    path: '/errors',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
+  } as any)
+const LibsNestjsFileTransferContractRoute =
+  LibsNestjsFileTransferContractRouteImport.update({
+    id: '/contract',
+    path: '/contract',
+    getParentRoute: () => LibsNestjsFileTransferRoute,
   } as any)
 const LibsNestjsEventsWorkersModuleRoute =
   LibsNestjsEventsWorkersModuleRouteImport.update({
@@ -1039,6 +1981,11 @@ const LibsNestjsEventsWorkersModuleRoute =
     path: '/workers-module',
     getParentRoute: () => LibsNestjsEventsRoute,
   } as any)
+const LibsNestjsEventsTestingRoute = LibsNestjsEventsTestingRouteImport.update({
+  id: '/testing',
+  path: '/testing',
+  getParentRoute: () => LibsNestjsEventsRoute,
+} as any)
 const LibsNestjsEventsServerlessCreateRoute =
   LibsNestjsEventsServerlessCreateRouteImport.update({
     id: '/serverless-create',
@@ -1062,16 +2009,34 @@ const LibsNestjsEventsHandlerDecoratorRoute =
     path: '/handler-decorator',
     getParentRoute: () => LibsNestjsEventsRoute,
   } as any)
+const LibsNestjsEventsDynamodbStreamsRoute =
+  LibsNestjsEventsDynamodbStreamsRouteImport.update({
+    id: '/dynamodb-streams',
+    path: '/dynamodb-streams',
+    getParentRoute: () => LibsNestjsEventsRoute,
+  } as any)
 const LibsNestjsEventsContractsRoute =
   LibsNestjsEventsContractsRouteImport.update({
     id: '/contracts',
     path: '/contracts',
     getParentRoute: () => LibsNestjsEventsRoute,
   } as any)
+const LibsNestjsEventsArchitectureRoute =
+  LibsNestjsEventsArchitectureRouteImport.update({
+    id: '/architecture',
+    path: '/architecture',
+    getParentRoute: () => LibsNestjsEventsRoute,
+  } as any)
 const LibsNestjsDatabaseTypesAndErrorsRoute =
   LibsNestjsDatabaseTypesAndErrorsRouteImport.update({
     id: '/types-and-errors',
     path: '/types-and-errors',
+    getParentRoute: () => LibsNestjsDatabaseRoute,
+  } as any)
+const LibsNestjsDatabaseTranslationRoute =
+  LibsNestjsDatabaseTranslationRouteImport.update({
+    id: '/translation',
+    path: '/translation',
     getParentRoute: () => LibsNestjsDatabaseRoute,
   } as any)
 const LibsNestjsDatabaseTransactionalRoute =
@@ -1086,16 +2051,46 @@ const LibsNestjsDatabaseTransactionHooksRoute =
     path: '/transaction-hooks',
     getParentRoute: () => LibsNestjsDatabaseRoute,
   } as any)
+const LibsNestjsDatabaseTestingRoute =
+  LibsNestjsDatabaseTestingRouteImport.update({
+    id: '/testing',
+    path: '/testing',
+    getParentRoute: () => LibsNestjsDatabaseRoute,
+  } as any)
 const LibsNestjsDatabaseSchemaDefinitionRoute =
   LibsNestjsDatabaseSchemaDefinitionRouteImport.update({
     id: '/schema-definition',
     path: '/schema-definition',
     getParentRoute: () => LibsNestjsDatabaseRoute,
   } as any)
+const LibsNestjsDatabaseRepositoriesRoute =
+  LibsNestjsDatabaseRepositoriesRouteImport.update({
+    id: '/repositories',
+    path: '/repositories',
+    getParentRoute: () => LibsNestjsDatabaseRoute,
+  } as any)
+const LibsNestjsDatabaseReadersRoute =
+  LibsNestjsDatabaseReadersRouteImport.update({
+    id: '/readers',
+    path: '/readers',
+    getParentRoute: () => LibsNestjsDatabaseRoute,
+  } as any)
 const LibsNestjsDatabasePostgresqlRoute =
   LibsNestjsDatabasePostgresqlRouteImport.update({
     id: '/postgresql',
     path: '/postgresql',
+    getParentRoute: () => LibsNestjsDatabaseRoute,
+  } as any)
+const LibsNestjsDatabaseFindPageRoute =
+  LibsNestjsDatabaseFindPageRouteImport.update({
+    id: '/find-page',
+    path: '/find-page',
+    getParentRoute: () => LibsNestjsDatabaseRoute,
+  } as any)
+const LibsNestjsDatabaseEntitiesRoute =
+  LibsNestjsDatabaseEntitiesRouteImport.update({
+    id: '/entities',
+    path: '/entities',
     getParentRoute: () => LibsNestjsDatabaseRoute,
   } as any)
 const LibsNestjsDatabaseDynamodbRoute =
@@ -1121,12 +2116,29 @@ const LibsNestjsDatabaseAuditRoute = LibsNestjsDatabaseAuditRouteImport.update({
   path: '/audit',
   getParentRoute: () => LibsNestjsDatabaseRoute,
 } as any)
+const LibsNestjsDatabaseArchitectureRoute =
+  LibsNestjsDatabaseArchitectureRouteImport.update({
+    id: '/architecture',
+    path: '/architecture',
+    getParentRoute: () => LibsNestjsDatabaseRoute,
+  } as any)
 const LibsNestjsContextWithContextRoute =
   LibsNestjsContextWithContextRouteImport.update({
     id: '/with-context',
     path: '/with-context',
     getParentRoute: () => LibsNestjsContextRoute,
   } as any)
+const LibsNestjsContextTestingRoute =
+  LibsNestjsContextTestingRouteImport.update({
+    id: '/testing',
+    path: '/testing',
+    getParentRoute: () => LibsNestjsContextRoute,
+  } as any)
+const LibsNestjsContextReaderRoute = LibsNestjsContextReaderRouteImport.update({
+  id: '/reader',
+  path: '/reader',
+  getParentRoute: () => LibsNestjsContextRoute,
+} as any)
 const LibsNestjsContextContextServiceRoute =
   LibsNestjsContextContextServiceRouteImport.update({
     id: '/context-service',
@@ -1145,6 +2157,18 @@ const LibsNestjsConfigSchemaAndTypingRoute =
     path: '/schema-and-typing',
     getParentRoute: () => LibsNestjsConfigRoute,
   } as any)
+const LibsNestjsConfigReadEnvironmentRoute =
+  LibsNestjsConfigReadEnvironmentRouteImport.update({
+    id: '/read-environment',
+    path: '/read-environment',
+    getParentRoute: () => LibsNestjsConfigRoute,
+  } as any)
+const LibsNestjsConfigEnvCatalogRoute =
+  LibsNestjsConfigEnvCatalogRouteImport.update({
+    id: '/env-catalog',
+    path: '/env-catalog',
+    getParentRoute: () => LibsNestjsConfigRoute,
+  } as any)
 const LibsNestjsConfigConfigServiceRoute =
   LibsNestjsConfigConfigServiceRouteImport.update({
     id: '/config-service',
@@ -1157,6 +2181,17 @@ const LibsNestjsConfigConfigModuleRoute =
     path: '/config-module',
     getParentRoute: () => LibsNestjsConfigRoute,
   } as any)
+const LibsNestjsConfigArchitectureRoute =
+  LibsNestjsConfigArchitectureRouteImport.update({
+    id: '/architecture',
+    path: '/architecture',
+    getParentRoute: () => LibsNestjsConfigRoute,
+  } as any)
+const LibsNestjsCacheStorageRoute = LibsNestjsCacheStorageRouteImport.update({
+  id: '/storage',
+  path: '/storage',
+  getParentRoute: () => LibsNestjsCacheRoute,
+} as any)
 const LibsNestjsCacheCacheServiceRoute =
   LibsNestjsCacheCacheServiceRouteImport.update({
     id: '/cache-service',
@@ -1174,19 +2209,228 @@ const LibsNestjsCacheCacheGetRoute = LibsNestjsCacheCacheGetRouteImport.update({
   path: '/cache-get',
   getParentRoute: () => LibsNestjsCacheRoute,
 } as any)
-const LibsNestjsCacheCacheDelRoute = LibsNestjsCacheCacheDelRouteImport.update({
-  id: '/cache-del',
-  path: '/cache-del',
-  getParentRoute: () => LibsNestjsCacheRoute,
+const LibsNestjsCacheCacheDeleteGroupsRoute =
+  LibsNestjsCacheCacheDeleteGroupsRouteImport.update({
+    id: '/cache-delete-groups',
+    path: '/cache-delete-groups',
+    getParentRoute: () => LibsNestjsCacheRoute,
+  } as any)
+const LibsNestjsCacheCacheDeleteRoute =
+  LibsNestjsCacheCacheDeleteRouteImport.update({
+    id: '/cache-delete',
+    path: '/cache-delete',
+    getParentRoute: () => LibsNestjsCacheRoute,
+  } as any)
+const LibsNestjsAuditWorkerRoute = LibsNestjsAuditWorkerRouteImport.update({
+  id: '/worker',
+  path: '/worker',
+  getParentRoute: () => LibsNestjsAuditRoute,
 } as any)
-const LibsModelingSectionRoute = LibsModelingSectionRouteImport.update({
-  id: '/$section',
-  path: '/$section',
-  getParentRoute: () => LibsModelingRoute,
+const LibsNestjsAuditTableRoute = LibsNestjsAuditTableRouteImport.update({
+  id: '/table',
+  path: '/table',
+  getParentRoute: () => LibsNestjsAuditRoute,
+} as any)
+const LibsNestjsAuditHistoryRoute = LibsNestjsAuditHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => LibsNestjsAuditRoute,
+} as any)
+const LibsNestjsAuditCatalogueRoute =
+  LibsNestjsAuditCatalogueRouteImport.update({
+    id: '/catalogue',
+    path: '/catalogue',
+    getParentRoute: () => LibsNestjsAuditRoute,
+  } as any)
+const LibsNestjsAuditArchitectureRoute =
+  LibsNestjsAuditArchitectureRouteImport.update({
+    id: '/architecture',
+    path: '/architecture',
+    getParentRoute: () => LibsNestjsAuditRoute,
+  } as any)
+const LibsNestjsAuditActorRoute = LibsNestjsAuditActorRouteImport.update({
+  id: '/actor',
+  path: '/actor',
+  getParentRoute: () => LibsNestjsAuditRoute,
+} as any)
+const LibsNestjsAiTestingRoute = LibsNestjsAiTestingRouteImport.update({
+  id: '/testing',
+  path: '/testing',
+  getParentRoute: () => LibsNestjsAiRoute,
+} as any)
+const LibsNestjsAiAiServiceRoute = LibsNestjsAiAiServiceRouteImport.update({
+  id: '/ai-service',
+  path: '/ai-service',
+  getParentRoute: () => LibsNestjsAiRoute,
+} as any)
+const LibsNestjsAiAiModuleRoute = LibsNestjsAiAiModuleRouteImport.update({
+  id: '/ai-module',
+  path: '/ai-module',
+  getParentRoute: () => LibsNestjsAiRoute,
+} as any)
+const LibsNestjsAccessTokenServiceRoute =
+  LibsNestjsAccessTokenServiceRouteImport.update({
+    id: '/token-service',
+    path: '/token-service',
+    getParentRoute: () => LibsNestjsAccessRoute,
+  } as any)
+const LibsNestjsAccessRequiredActionsRoute =
+  LibsNestjsAccessRequiredActionsRouteImport.update({
+    id: '/required-actions',
+    path: '/required-actions',
+    getParentRoute: () => LibsNestjsAccessRoute,
+  } as any)
+const LibsNestjsAccessAuthenticatedProfileDecoratorRoute =
+  LibsNestjsAccessAuthenticatedProfileDecoratorRouteImport.update({
+    id: '/authenticated-profile-decorator',
+    path: '/authenticated-profile-decorator',
+    getParentRoute: () => LibsNestjsAccessRoute,
+  } as any)
+const LibsNestjsAccessAuthDecoratorRoute =
+  LibsNestjsAccessAuthDecoratorRouteImport.update({
+    id: '/auth-decorator',
+    path: '/auth-decorator',
+    getParentRoute: () => LibsNestjsAccessRoute,
+  } as any)
+const LibsNestjsAccessAclServiceRoute =
+  LibsNestjsAccessAclServiceRouteImport.update({
+    id: '/acl-service',
+    path: '/acl-service',
+    getParentRoute: () => LibsNestjsAccessRoute,
+  } as any)
+const LibsNestjsAccessAclDecoratorRoute =
+  LibsNestjsAccessAclDecoratorRouteImport.update({
+    id: '/acl-decorator',
+    path: '/acl-decorator',
+    getParentRoute: () => LibsNestjsAccessRoute,
+  } as any)
+const LibsNestjsAccessAccessModuleRoute =
+  LibsNestjsAccessAccessModuleRouteImport.update({
+    id: '/access-module',
+    path: '/access-module',
+    getParentRoute: () => LibsNestjsAccessRoute,
+  } as any)
+const LibsNativeUiTokensRoute = LibsNativeUiTokensRouteImport.update({
+  id: '/tokens',
+  path: '/tokens',
+  getParentRoute: () => LibsNativeUiRoute,
+} as any)
+const LibsNativeUiIconsRoute = LibsNativeUiIconsRouteImport.update({
+  id: '/icons',
+  path: '/icons',
+  getParentRoute: () => LibsNativeUiRoute,
+} as any)
+const LibsNativeTestingE2eRoute = LibsNativeTestingE2eRouteImport.update({
+  id: '/e2e',
+  path: '/e2e',
+  getParentRoute: () => LibsNativeTestingRoute,
+} as any)
+const LibsNativeMoldaValidationRoute =
+  LibsNativeMoldaValidationRouteImport.update({
+    id: '/validation',
+    path: '/validation',
+    getParentRoute: () => LibsNativeMoldaRoute,
+  } as any)
+const LibsNativeMoldaStatusRoute = LibsNativeMoldaStatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => LibsNativeMoldaRoute,
+} as any)
+const LibsNativeMoldaLoggingRoute = LibsNativeMoldaLoggingRouteImport.update({
+  id: '/logging',
+  path: '/logging',
+  getParentRoute: () => LibsNativeMoldaRoute,
+} as any)
+const LibsNativeMoldaConfigurationRoute =
+  LibsNativeMoldaConfigurationRouteImport.update({
+    id: '/configuration',
+    path: '/configuration',
+    getParentRoute: () => LibsNativeMoldaRoute,
+  } as any)
+const LibsNativeMoldaClientRoute = LibsNativeMoldaClientRouteImport.update({
+  id: '/client',
+  path: '/client',
+  getParentRoute: () => LibsNativeMoldaRoute,
+} as any)
+const LibsNativeI18nLabelsRoute = LibsNativeI18nLabelsRouteImport.update({
+  id: '/labels',
+  path: '/labels',
+  getParentRoute: () => LibsNativeI18nRoute,
+} as any)
+const LibsNativeI18nKeysRoute = LibsNativeI18nKeysRouteImport.update({
+  id: '/keys',
+  path: '/keys',
+  getParentRoute: () => LibsNativeI18nRoute,
+} as any)
+const LibsNativeI18nGeneratorRoute = LibsNativeI18nGeneratorRouteImport.update({
+  id: '/generator',
+  path: '/generator',
+  getParentRoute: () => LibsNativeI18nRoute,
+} as any)
+const LibsNativeI18nErrorTextRoute = LibsNativeI18nErrorTextRouteImport.update({
+  id: '/error-text',
+  path: '/error-text',
+  getParentRoute: () => LibsNativeI18nRoute,
+} as any)
+const LibsModelingPatternSectionRoute =
+  LibsModelingPatternSectionRouteImport.update({
+    id: '/$section',
+    path: '/$section',
+    getParentRoute: () => LibsModelingPatternRoute,
+  } as any)
+const LibsInfraTestInboxRoute = LibsInfraTestInboxRouteImport.update({
+  id: '/test-inbox',
+  path: '/test-inbox',
+  getParentRoute: () => LibsInfraRoute,
+} as any)
+const LibsInfraRolesRoute = LibsInfraRolesRouteImport.update({
+  id: '/roles',
+  path: '/roles',
+  getParentRoute: () => LibsInfraRoute,
+} as any)
+const LibsInfraCommandsRoute = LibsInfraCommandsRouteImport.update({
+  id: '/commands',
+  path: '/commands',
+  getParentRoute: () => LibsInfraRoute,
+} as any)
+const LibsInfraBlueprintRoute = LibsInfraBlueprintRouteImport.update({
+  id: '/blueprint',
+  path: '/blueprint',
+  getParentRoute: () => LibsInfraRoute,
+} as any)
+const LibsInfraArtifactsRoute = LibsInfraArtifactsRouteImport.update({
+  id: '/artifacts',
+  path: '/artifacts',
+  getParentRoute: () => LibsInfraRoute,
+} as any)
+const LibsInfraArchitectureRoute = LibsInfraArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
+  getParentRoute: () => LibsInfraRoute,
+} as any)
+const LibsI18nResolutionRoute = LibsI18nResolutionRouteImport.update({
+  id: '/resolution',
+  path: '/resolution',
+  getParentRoute: () => LibsI18nRoute,
+} as any)
+const LibsI18nMessagesRoute = LibsI18nMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => LibsI18nRoute,
+} as any)
+const LibsI18nApiRoute = LibsI18nApiRouteImport.update({
+  id: '/api',
+  path: '/api',
+  getParentRoute: () => LibsI18nRoute,
 } as any)
 const LibsHarnessFlowRoute = LibsHarnessFlowRouteImport.update({
   id: '/flow',
   path: '/flow',
+  getParentRoute: () => LibsHarnessRoute,
+} as any)
+const LibsHarnessCatalogRoute = LibsHarnessCatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
   getParentRoute: () => LibsHarnessRoute,
 } as any)
 const LibsHarnessSectionRoute = LibsHarnessSectionRouteImport.update({
@@ -1252,6 +2496,11 @@ const LibsFieldsCrossFieldRoute = LibsFieldsCrossFieldRouteImport.update({
   path: '/cross-field',
   getParentRoute: () => LibsFieldsRoute,
 } as any)
+const LibsFieldsCoordinatesRoute = LibsFieldsCoordinatesRouteImport.update({
+  id: '/coordinates',
+  path: '/coordinates',
+  getParentRoute: () => LibsFieldsRoute,
+} as any)
 const LibsFieldsCollectionsRoute = LibsFieldsCollectionsRouteImport.update({
   id: '/collections',
   path: '/collections',
@@ -1267,6 +2516,12 @@ const LibsFieldsBooleansRoute = LibsFieldsBooleansRouteImport.update({
   path: '/booleans',
   getParentRoute: () => LibsFieldsRoute,
 } as any)
+const LibsFieldsActionOutcomesRoute =
+  LibsFieldsActionOutcomesRouteImport.update({
+    id: '/action-outcomes',
+    path: '/action-outcomes',
+    getParentRoute: () => LibsFieldsRoute,
+  } as any)
 const LibsExceptionsExceptionsRoute =
   LibsExceptionsExceptionsRouteImport.update({
     id: '/exceptions',
@@ -1278,6 +2533,11 @@ const LibsEntityEntityRoute = LibsEntityEntityRouteImport.update({
   path: '/entity',
   getParentRoute: () => LibsEntityRoute,
 } as any)
+const LibsCodeReviewSectionRoute = LibsCodeReviewSectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => LibsCodeReviewRoute,
+} as any)
 const LibsCliWebRoute = LibsCliWebRouteImport.update({
   id: '/web',
   path: '/web',
@@ -1288,28 +2548,16 @@ const LibsCliMonorepoRoute = LibsCliMonorepoRouteImport.update({
   path: '/monorepo',
   getParentRoute: () => LibsCliRoute,
 } as any)
-const LibsCliHandlerRoute = LibsCliHandlerRouteImport.update({
-  id: '/handler',
-  path: '/handler',
-  getParentRoute: () => LibsCliRoute,
-} as any)
 const LibsCliApiRoute = LibsCliApiRouteImport.update({
   id: '/api',
   path: '/api',
   getParentRoute: () => LibsCliRoute,
 } as any)
-const LibsBlueprintTemplateBoardRoute =
-  LibsBlueprintTemplateBoardRouteImport.update({
-    id: '/board',
-    path: '/board',
-    getParentRoute: () => LibsBlueprintTemplateRoute,
-  } as any)
-const LibsBlueprintTemplateSectionRoute =
-  LibsBlueprintTemplateSectionRouteImport.update({
-    id: '/$section',
-    path: '/$section',
-    getParentRoute: () => LibsBlueprintTemplateRoute,
-  } as any)
+const LibsBlueprintSectionRoute = LibsBlueprintSectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => LibsBlueprintRoute,
+} as any)
 const LibsBackendPatternSectionRoute =
   LibsBackendPatternSectionRouteImport.update({
     id: '/$section',
@@ -1327,739 +2575,919 @@ const LibsBackendConfigBiomeRoute = LibsBackendConfigBiomeRouteImport.update({
   path: '/biome',
   getParentRoute: () => LibsBackendConfigRoute,
 } as any)
+const LibsAwsAppsyncEventsEmulatorProtocolRoute =
+  LibsAwsAppsyncEventsEmulatorProtocolRouteImport.update({
+    id: '/protocol',
+    path: '/protocol',
+    getParentRoute: () => LibsAwsAppsyncEventsEmulatorRoute,
+  } as any)
+const LibsAwsAppsyncEventsEmulatorDockerComposeRoute =
+  LibsAwsAppsyncEventsEmulatorDockerComposeRouteImport.update({
+    id: '/docker-compose',
+    path: '/docker-compose',
+    getParentRoute: () => LibsAwsAppsyncEventsEmulatorRoute,
+  } as any)
+const LibsAwsAppsyncEventsEmulatorDifferencesRoute =
+  LibsAwsAppsyncEventsEmulatorDifferencesRouteImport.update({
+    id: '/differences',
+    path: '/differences',
+    getParentRoute: () => LibsAwsAppsyncEventsEmulatorRoute,
+  } as any)
+const LibsAwsAppsyncEventsEmulatorConnectingAppsRoute =
+  LibsAwsAppsyncEventsEmulatorConnectingAppsRouteImport.update({
+    id: '/connecting-apps',
+    path: '/connecting-apps',
+    getParentRoute: () => LibsAwsAppsyncEventsEmulatorRoute,
+  } as any)
+const LibsAwsAppsyncEventsEmulatorConfigurationRoute =
+  LibsAwsAppsyncEventsEmulatorConfigurationRouteImport.update({
+    id: '/configuration',
+    path: '/configuration',
+    getParentRoute: () => LibsAwsAppsyncEventsEmulatorRoute,
+  } as any)
+const LibsAwsAppsyncEventsEmulatorAuthorizerRoute =
+  LibsAwsAppsyncEventsEmulatorAuthorizerRouteImport.update({
+    id: '/authorizer',
+    path: '/authorizer',
+    getParentRoute: () => LibsAwsAppsyncEventsEmulatorRoute,
+  } as any)
 const LibsArchitecturePatternSectionRoute =
   LibsArchitecturePatternSectionRouteImport.update({
     id: '/$section',
     path: '/$section',
     getParentRoute: () => LibsArchitecturePatternRoute,
   } as any)
-const LibsReactWebHooksIndexRoute = LibsReactWebHooksIndexRouteImport.update({
+const LibsReactUiHooksIndexRoute = LibsReactUiHooksIndexRouteImport.update({
   id: '/hooks/',
   path: '/hooks/',
-  getParentRoute: () => LibsReactWebRoute,
+  getParentRoute: () => LibsReactUiRoute,
 } as any)
-const LibsReactWebComponentsIndexRoute =
-  LibsReactWebComponentsIndexRouteImport.update({
+const LibsReactUiComponentsIndexRoute =
+  LibsReactUiComponentsIndexRouteImport.update({
     id: '/components/',
     path: '/components/',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebAudiencesIndexRoute =
-  LibsReactWebAudiencesIndexRouteImport.update({
+const LibsReactUiAudiencesIndexRoute =
+  LibsReactUiAudiencesIndexRouteImport.update({
     id: '/audiences/',
     path: '/audiences/',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebHooksHookRoute = LibsReactWebHooksHookRouteImport.update({
+const LibsNativeUiComponentsIndexRoute =
+  LibsNativeUiComponentsIndexRouteImport.update({
+    id: '/components/',
+    path: '/components/',
+    getParentRoute: () => LibsNativeUiRoute,
+  } as any)
+const LibsNativeUiAudiencesIndexRoute =
+  LibsNativeUiAudiencesIndexRouteImport.update({
+    id: '/audiences/',
+    path: '/audiences/',
+    getParentRoute: () => LibsNativeUiRoute,
+  } as any)
+const LibsReactUiHooksHookRoute = LibsReactUiHooksHookRouteImport.update({
   id: '/hooks/$hook',
   path: '/hooks/$hook',
-  getParentRoute: () => LibsReactWebRoute,
+  getParentRoute: () => LibsReactUiRoute,
 } as any)
-const LibsReactWebComponentsUploaderRoute =
-  LibsReactWebComponentsUploaderRouteImport.update({
+const LibsReactUiComponentsUploaderRoute =
+  LibsReactUiComponentsUploaderRouteImport.update({
     id: '/components/uploader',
     path: '/components/uploader',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTypographyRoute =
-  LibsReactWebComponentsTypographyRouteImport.update({
+const LibsReactUiComponentsUnavailableRoute =
+  LibsReactUiComponentsUnavailableRouteImport.update({
+    id: '/components/unavailable',
+    path: '/components/unavailable',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsTypographyRoute =
+  LibsReactUiComponentsTypographyRouteImport.update({
     id: '/components/typography',
     path: '/components/typography',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTuryProviderRoute =
-  LibsReactWebComponentsTuryProviderRouteImport.update({
+const LibsReactUiComponentsTuryProviderRoute =
+  LibsReactUiComponentsTuryProviderRouteImport.update({
     id: '/components/tury-provider',
     path: '/components/tury-provider',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTruncatedTextRoute =
-  LibsReactWebComponentsTruncatedTextRouteImport.update({
+const LibsReactUiComponentsTuryMessagesProviderRoute =
+  LibsReactUiComponentsTuryMessagesProviderRouteImport.update({
+    id: '/components/tury-messages-provider',
+    path: '/components/tury-messages-provider',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsTruncatedTextRoute =
+  LibsReactUiComponentsTruncatedTextRouteImport.update({
     id: '/components/truncated-text',
     path: '/components/truncated-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTreeRoute =
-  LibsReactWebComponentsTreeRouteImport.update({
+const LibsReactUiComponentsTreeRoute =
+  LibsReactUiComponentsTreeRouteImport.update({
     id: '/components/tree',
     path: '/components/tree',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTooltipRoute =
-  LibsReactWebComponentsTooltipRouteImport.update({
+const LibsReactUiComponentsTooltipRoute =
+  LibsReactUiComponentsTooltipRouteImport.update({
     id: '/components/tooltip',
     path: '/components/tooltip',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsToggleRoute =
-  LibsReactWebComponentsToggleRouteImport.update({
+const LibsReactUiComponentsToggleRoute =
+  LibsReactUiComponentsToggleRouteImport.update({
     id: '/components/toggle',
     path: '/components/toggle',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsToastRoute =
-  LibsReactWebComponentsToastRouteImport.update({
+const LibsReactUiComponentsToastRoute =
+  LibsReactUiComponentsToastRouteImport.update({
     id: '/components/toast',
     path: '/components/toast',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTimelineRoute =
-  LibsReactWebComponentsTimelineRouteImport.update({
+const LibsReactUiComponentsTimelineRoute =
+  LibsReactUiComponentsTimelineRouteImport.update({
     id: '/components/timeline',
     path: '/components/timeline',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTimeInputRoute =
-  LibsReactWebComponentsTimeInputRouteImport.update({
+const LibsReactUiComponentsTimeInputRoute =
+  LibsReactUiComponentsTimeInputRouteImport.update({
     id: '/components/time-input',
     path: '/components/time-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTextareaRoute =
-  LibsReactWebComponentsTextareaRouteImport.update({
+const LibsReactUiComponentsTextareaRoute =
+  LibsReactUiComponentsTextareaRouteImport.update({
     id: '/components/textarea',
     path: '/components/textarea',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTagsInputRoute =
-  LibsReactWebComponentsTagsInputRouteImport.update({
+const LibsReactUiComponentsTagsInputRoute =
+  LibsReactUiComponentsTagsInputRouteImport.update({
     id: '/components/tags-input',
     path: '/components/tags-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTagRoute =
-  LibsReactWebComponentsTagRouteImport.update({
+const LibsReactUiComponentsTagRoute =
+  LibsReactUiComponentsTagRouteImport.update({
     id: '/components/tag',
     path: '/components/tag',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTabsRoute =
-  LibsReactWebComponentsTabsRouteImport.update({
+const LibsReactUiComponentsTabsRoute =
+  LibsReactUiComponentsTabsRouteImport.update({
     id: '/components/tabs',
     path: '/components/tabs',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsTableRoute =
-  LibsReactWebComponentsTableRouteImport.update({
+const LibsReactUiComponentsTableRoute =
+  LibsReactUiComponentsTableRouteImport.update({
     id: '/components/table',
     path: '/components/table',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsSwitchRoute =
-  LibsReactWebComponentsSwitchRouteImport.update({
+const LibsReactUiComponentsSwitchRoute =
+  LibsReactUiComponentsSwitchRouteImport.update({
     id: '/components/switch',
     path: '/components/switch',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsStepperRoute =
-  LibsReactWebComponentsStepperRouteImport.update({
+const LibsReactUiComponentsStepperRoute =
+  LibsReactUiComponentsStepperRouteImport.update({
     id: '/components/stepper',
     path: '/components/stepper',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsStatRoute =
-  LibsReactWebComponentsStatRouteImport.update({
+const LibsReactUiComponentsStatRoute =
+  LibsReactUiComponentsStatRouteImport.update({
     id: '/components/stat',
     path: '/components/stat',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsSpotlightSearchRoute =
-  LibsReactWebComponentsSpotlightSearchRouteImport.update({
+const LibsReactUiComponentsSpotlightSearchRoute =
+  LibsReactUiComponentsSpotlightSearchRouteImport.update({
     id: '/components/spotlight-search',
     path: '/components/spotlight-search',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsSliderRoute =
-  LibsReactWebComponentsSliderRouteImport.update({
+const LibsReactUiComponentsSliderRoute =
+  LibsReactUiComponentsSliderRouteImport.update({
     id: '/components/slider',
     path: '/components/slider',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsSkeletonRoute =
-  LibsReactWebComponentsSkeletonRouteImport.update({
+const LibsReactUiComponentsSkeletonRoute =
+  LibsReactUiComponentsSkeletonRouteImport.update({
     id: '/components/skeleton',
     path: '/components/skeleton',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsSheetRoute =
-  LibsReactWebComponentsSheetRouteImport.update({
+const LibsReactUiComponentsSignaturePadRoute =
+  LibsReactUiComponentsSignaturePadRouteImport.update({
+    id: '/components/signature-pad',
+    path: '/components/signature-pad',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsSheetRoute =
+  LibsReactUiComponentsSheetRouteImport.update({
     id: '/components/sheet',
     path: '/components/sheet',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsSeparatorRoute =
-  LibsReactWebComponentsSeparatorRouteImport.update({
+const LibsReactUiComponentsSeparatorRoute =
+  LibsReactUiComponentsSeparatorRouteImport.update({
     id: '/components/separator',
     path: '/components/separator',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsSelectRoute =
-  LibsReactWebComponentsSelectRouteImport.update({
+const LibsReactUiComponentsSelectRoute =
+  LibsReactUiComponentsSelectRouteImport.update({
     id: '/components/select',
     path: '/components/select',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsSegmentedControlRoute =
-  LibsReactWebComponentsSegmentedControlRouteImport.update({
+const LibsReactUiComponentsSegmentedControlRoute =
+  LibsReactUiComponentsSegmentedControlRouteImport.update({
     id: '/components/segmented-control',
     path: '/components/segmented-control',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsSearchRoute =
-  LibsReactWebComponentsSearchRouteImport.update({
+const LibsReactUiComponentsSearchRoute =
+  LibsReactUiComponentsSearchRouteImport.update({
     id: '/components/search',
     path: '/components/search',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsScrollAreaRoute =
-  LibsReactWebComponentsScrollAreaRouteImport.update({
+const LibsReactUiComponentsScrollAreaRoute =
+  LibsReactUiComponentsScrollAreaRouteImport.update({
     id: '/components/scroll-area',
     path: '/components/scroll-area',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsResizableRoute =
-  LibsReactWebComponentsResizableRouteImport.update({
+const LibsReactUiComponentsScopeSwitcherRoute =
+  LibsReactUiComponentsScopeSwitcherRouteImport.update({
+    id: '/components/scope-switcher',
+    path: '/components/scope-switcher',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsSchedulerRoute =
+  LibsReactUiComponentsSchedulerRouteImport.update({
+    id: '/components/scheduler',
+    path: '/components/scheduler',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsRichTextInputRoute =
+  LibsReactUiComponentsRichTextInputRouteImport.update({
+    id: '/components/rich-text-input',
+    path: '/components/rich-text-input',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsRichTextRoute =
+  LibsReactUiComponentsRichTextRouteImport.update({
+    id: '/components/rich-text',
+    path: '/components/rich-text',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsResizableRoute =
+  LibsReactUiComponentsResizableRouteImport.update({
     id: '/components/resizable',
     path: '/components/resizable',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsRatingRoute =
-  LibsReactWebComponentsRatingRouteImport.update({
+const LibsReactUiComponentsRatingRoute =
+  LibsReactUiComponentsRatingRouteImport.update({
     id: '/components/rating',
     path: '/components/rating',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsRadioRoute =
-  LibsReactWebComponentsRadioRouteImport.update({
+const LibsReactUiComponentsRadioRoute =
+  LibsReactUiComponentsRadioRouteImport.update({
     id: '/components/radio',
     path: '/components/radio',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsQrCodeRoute =
-  LibsReactWebComponentsQrCodeRouteImport.update({
+const LibsReactUiComponentsQrScannerRoute =
+  LibsReactUiComponentsQrScannerRouteImport.update({
+    id: '/components/qr-scanner',
+    path: '/components/qr-scanner',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsQrCodeRoute =
+  LibsReactUiComponentsQrCodeRouteImport.update({
     id: '/components/qr-code',
     path: '/components/qr-code',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsProtectedProviderRoute =
-  LibsReactWebComponentsProtectedProviderRouteImport.update({
+const LibsReactUiComponentsProtectedProviderRoute =
+  LibsReactUiComponentsProtectedProviderRouteImport.update({
     id: '/components/protected-provider',
     path: '/components/protected-provider',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsProtectedRoute =
-  LibsReactWebComponentsProtectedRouteImport.update({
+const LibsReactUiComponentsProtectedRoute =
+  LibsReactUiComponentsProtectedRouteImport.update({
     id: '/components/protected',
     path: '/components/protected',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsProgressRoute =
-  LibsReactWebComponentsProgressRouteImport.update({
+const LibsReactUiComponentsProgressRoute =
+  LibsReactUiComponentsProgressRouteImport.update({
     id: '/components/progress',
     path: '/components/progress',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsPortalProviderRoute =
-  LibsReactWebComponentsPortalProviderRouteImport.update({
+const LibsReactUiComponentsPortalProviderRoute =
+  LibsReactUiComponentsPortalProviderRouteImport.update({
     id: '/components/portal-provider',
     path: '/components/portal-provider',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsPopoverRoute =
-  LibsReactWebComponentsPopoverRouteImport.update({
+const LibsReactUiComponentsPopoverRoute =
+  LibsReactUiComponentsPopoverRouteImport.update({
     id: '/components/popover',
     path: '/components/popover',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsPopconfirmRoute =
-  LibsReactWebComponentsPopconfirmRouteImport.update({
+const LibsReactUiComponentsPopconfirmRoute =
+  LibsReactUiComponentsPopconfirmRouteImport.update({
     id: '/components/popconfirm',
     path: '/components/popconfirm',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsPhoneTextRoute =
-  LibsReactWebComponentsPhoneTextRouteImport.update({
+const LibsReactUiComponentsPhoneTextRoute =
+  LibsReactUiComponentsPhoneTextRouteImport.update({
     id: '/components/phone-text',
     path: '/components/phone-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsPhoneInputRoute =
-  LibsReactWebComponentsPhoneInputRouteImport.update({
+const LibsReactUiComponentsPhoneInputRoute =
+  LibsReactUiComponentsPhoneInputRouteImport.update({
     id: '/components/phone-input',
     path: '/components/phone-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsPasswordInputRoute =
-  LibsReactWebComponentsPasswordInputRouteImport.update({
+const LibsReactUiComponentsPhoneFrameRoute =
+  LibsReactUiComponentsPhoneFrameRouteImport.update({
+    id: '/components/phone-frame',
+    path: '/components/phone-frame',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsPasswordInputRoute =
+  LibsReactUiComponentsPasswordInputRouteImport.update({
     id: '/components/password-input',
     path: '/components/password-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsPaginationRoute =
-  LibsReactWebComponentsPaginationRouteImport.update({
+const LibsReactUiComponentsPaginationRoute =
+  LibsReactUiComponentsPaginationRouteImport.update({
     id: '/components/pagination',
     path: '/components/pagination',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsPageRoute =
-  LibsReactWebComponentsPageRouteImport.update({
+const LibsReactUiComponentsPageRoute =
+  LibsReactUiComponentsPageRouteImport.update({
     id: '/components/page',
     path: '/components/page',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsOtpInputRoute =
-  LibsReactWebComponentsOtpInputRouteImport.update({
+const LibsReactUiComponentsOtpInputRoute =
+  LibsReactUiComponentsOtpInputRouteImport.update({
     id: '/components/otp-input',
     path: '/components/otp-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsNumberTextRoute =
-  LibsReactWebComponentsNumberTextRouteImport.update({
+const LibsReactUiComponentsNumberTextRoute =
+  LibsReactUiComponentsNumberTextRouteImport.update({
     id: '/components/number-text',
     path: '/components/number-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsNumberInputRoute =
-  LibsReactWebComponentsNumberInputRouteImport.update({
+const LibsReactUiComponentsNumberInputRoute =
+  LibsReactUiComponentsNumberInputRouteImport.update({
     id: '/components/number-input',
     path: '/components/number-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsNotificationListRoute =
-  LibsReactWebComponentsNotificationListRouteImport.update({
+const LibsReactUiComponentsNotificationListRoute =
+  LibsReactUiComponentsNotificationListRouteImport.update({
     id: '/components/notification-list',
     path: '/components/notification-list',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsNotificationFilterRoute =
-  LibsReactWebComponentsNotificationFilterRouteImport.update({
+const LibsReactUiComponentsNotificationFilterRoute =
+  LibsReactUiComponentsNotificationFilterRouteImport.update({
     id: '/components/notification-filter',
     path: '/components/notification-filter',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsNotificationCenterRoute =
-  LibsReactWebComponentsNotificationCenterRouteImport.update({
+const LibsReactUiComponentsNotificationCenterRoute =
+  LibsReactUiComponentsNotificationCenterRouteImport.update({
     id: '/components/notification-center',
     path: '/components/notification-center',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsNotificationCardRoute =
-  LibsReactWebComponentsNotificationCardRouteImport.update({
+const LibsReactUiComponentsNotificationCardRoute =
+  LibsReactUiComponentsNotificationCardRouteImport.update({
     id: '/components/notification-card',
     path: '/components/notification-card',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsMoneyTextRoute =
-  LibsReactWebComponentsMoneyTextRouteImport.update({
+const LibsReactUiComponentsNotificationAlertCardRoute =
+  LibsReactUiComponentsNotificationAlertCardRouteImport.update({
+    id: '/components/notification-alert-card',
+    path: '/components/notification-alert-card',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsNavigationProviderRoute =
+  LibsReactUiComponentsNavigationProviderRouteImport.update({
+    id: '/components/navigation-provider',
+    path: '/components/navigation-provider',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsMoneyTextRoute =
+  LibsReactUiComponentsMoneyTextRouteImport.update({
     id: '/components/money-text',
     path: '/components/money-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsModalRoute =
-  LibsReactWebComponentsModalRouteImport.update({
+const LibsReactUiComponentsModalRoute =
+  LibsReactUiComponentsModalRouteImport.update({
     id: '/components/modal',
     path: '/components/modal',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsMaskInputRoute =
-  LibsReactWebComponentsMaskInputRouteImport.update({
+const LibsReactUiComponentsMaskInputRoute =
+  LibsReactUiComponentsMaskInputRouteImport.update({
     id: '/components/mask-input',
     path: '/components/mask-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsLoadingOverlayRoute =
-  LibsReactWebComponentsLoadingOverlayRouteImport.update({
+const LibsReactUiComponentsMapViewRoute =
+  LibsReactUiComponentsMapViewRouteImport.update({
+    id: '/components/map-view',
+    path: '/components/map-view',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsLoadingOverlayRoute =
+  LibsReactUiComponentsLoadingOverlayRouteImport.update({
     id: '/components/loading-overlay',
     path: '/components/loading-overlay',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsLoadingBarRoute =
-  LibsReactWebComponentsLoadingBarRouteImport.update({
+const LibsReactUiComponentsLoadingBarRoute =
+  LibsReactUiComponentsLoadingBarRouteImport.update({
     id: '/components/loading-bar',
     path: '/components/loading-bar',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsLoadedRoute =
-  LibsReactWebComponentsLoadedRouteImport.update({
+const LibsReactUiComponentsLoadedRoute =
+  LibsReactUiComponentsLoadedRouteImport.update({
     id: '/components/loaded',
     path: '/components/loaded',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsListRoute =
-  LibsReactWebComponentsListRouteImport.update({
+const LibsReactUiComponentsListRoute =
+  LibsReactUiComponentsListRouteImport.update({
     id: '/components/list',
     path: '/components/list',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsLayoutRoute =
-  LibsReactWebComponentsLayoutRouteImport.update({
+const LibsReactUiComponentsLightboxRoute =
+  LibsReactUiComponentsLightboxRouteImport.update({
+    id: '/components/lightbox',
+    path: '/components/lightbox',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsLayoutSkeletonRoute =
+  LibsReactUiComponentsLayoutSkeletonRouteImport.update({
+    id: '/components/layout-skeleton',
+    path: '/components/layout-skeleton',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsLayoutRoute =
+  LibsReactUiComponentsLayoutRouteImport.update({
     id: '/components/layout',
     path: '/components/layout',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsLabelsProviderRoute =
-  LibsReactWebComponentsLabelsProviderRouteImport.update({
-    id: '/components/labels-provider',
-    path: '/components/labels-provider',
-    getParentRoute: () => LibsReactWebRoute,
-  } as any)
-const LibsReactWebComponentsLabelRoute =
-  LibsReactWebComponentsLabelRouteImport.update({
+const LibsReactUiComponentsLabelRoute =
+  LibsReactUiComponentsLabelRouteImport.update({
     id: '/components/label',
     path: '/components/label',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsInputRoute =
-  LibsReactWebComponentsInputRouteImport.update({
+const LibsReactUiComponentsInputRoute =
+  LibsReactUiComponentsInputRouteImport.update({
     id: '/components/input',
     path: '/components/input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsIndicatorRoute =
-  LibsReactWebComponentsIndicatorRouteImport.update({
+const LibsReactUiComponentsIndicatorRoute =
+  LibsReactUiComponentsIndicatorRouteImport.update({
     id: '/components/indicator',
     path: '/components/indicator',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsImageRoute =
-  LibsReactWebComponentsImageRouteImport.update({
+const LibsReactUiComponentsImageRoute =
+  LibsReactUiComponentsImageRouteImport.update({
     id: '/components/image',
     path: '/components/image',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsIdentityRoute =
-  LibsReactWebComponentsIdentityRouteImport.update({
+const LibsReactUiComponentsIdentityRoute =
+  LibsReactUiComponentsIdentityRouteImport.update({
     id: '/components/identity',
     path: '/components/identity',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsGridRoute =
-  LibsReactWebComponentsGridRouteImport.update({
+const LibsReactUiComponentsGridRoute =
+  LibsReactUiComponentsGridRouteImport.update({
     id: '/components/grid',
     path: '/components/grid',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsFormatProviderRoute =
-  LibsReactWebComponentsFormatProviderRouteImport.update({
+const LibsReactUiComponentsFormatProviderRoute =
+  LibsReactUiComponentsFormatProviderRouteImport.update({
     id: '/components/format-provider',
     path: '/components/format-provider',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsFormRoute =
-  LibsReactWebComponentsFormRouteImport.update({
+const LibsReactUiComponentsFormRoute =
+  LibsReactUiComponentsFormRouteImport.update({
     id: '/components/form',
     path: '/components/form',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsFlexRoute =
-  LibsReactWebComponentsFlexRouteImport.update({
+const LibsReactUiComponentsFloatingBarRoute =
+  LibsReactUiComponentsFloatingBarRouteImport.update({
+    id: '/components/floating-bar',
+    path: '/components/floating-bar',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsFlexRoute =
+  LibsReactUiComponentsFlexRouteImport.update({
     id: '/components/flex',
     path: '/components/flex',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsFilterChipRoute =
-  LibsReactWebComponentsFilterChipRouteImport.update({
+const LibsReactUiComponentsFilterChipRoute =
+  LibsReactUiComponentsFilterChipRouteImport.update({
     id: '/components/filter-chip',
     path: '/components/filter-chip',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsFilterBarRoute =
-  LibsReactWebComponentsFilterBarRouteImport.update({
+const LibsReactUiComponentsFilterBarRoute =
+  LibsReactUiComponentsFilterBarRouteImport.update({
     id: '/components/filter-bar',
     path: '/components/filter-bar',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsFileSizeTextRoute =
-  LibsReactWebComponentsFileSizeTextRouteImport.update({
+const LibsReactUiComponentsFileSizeTextRoute =
+  LibsReactUiComponentsFileSizeTextRouteImport.update({
     id: '/components/file-size-text',
     path: '/components/file-size-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsEmptyStateRoute =
-  LibsReactWebComponentsEmptyStateRouteImport.update({
+const LibsReactUiComponentsEmptyStateRoute =
+  LibsReactUiComponentsEmptyStateRouteImport.update({
     id: '/components/empty-state',
     path: '/components/empty-state',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsEditableTextRoute =
-  LibsReactWebComponentsEditableTextRouteImport.update({
+const LibsReactUiComponentsEditableTextRoute =
+  LibsReactUiComponentsEditableTextRouteImport.update({
     id: '/components/editable-text',
     path: '/components/editable-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDurationTextRoute =
-  LibsReactWebComponentsDurationTextRouteImport.update({
+const LibsReactUiComponentsDurationTextRoute =
+  LibsReactUiComponentsDurationTextRouteImport.update({
     id: '/components/duration-text',
     path: '/components/duration-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDropdownMenuRoute =
-  LibsReactWebComponentsDropdownMenuRouteImport.update({
+const LibsReactUiComponentsDropdownMenuRoute =
+  LibsReactUiComponentsDropdownMenuRouteImport.update({
     id: '/components/dropdown-menu',
     path: '/components/dropdown-menu',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDocumentTextRoute =
-  LibsReactWebComponentsDocumentTextRouteImport.update({
+const LibsReactUiComponentsDocumentTextRoute =
+  LibsReactUiComponentsDocumentTextRouteImport.update({
     id: '/components/document-text',
     path: '/components/document-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDocumentInputRoute =
-  LibsReactWebComponentsDocumentInputRouteImport.update({
+const LibsReactUiComponentsDocumentInputRoute =
+  LibsReactUiComponentsDocumentInputRouteImport.update({
     id: '/components/document-input',
     path: '/components/document-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDescriptionListRoute =
-  LibsReactWebComponentsDescriptionListRouteImport.update({
+const LibsReactUiComponentsDescriptionListRoute =
+  LibsReactUiComponentsDescriptionListRouteImport.update({
     id: '/components/description-list',
     path: '/components/description-list',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDateTimeInputRoute =
-  LibsReactWebComponentsDateTimeInputRouteImport.update({
+const LibsReactUiComponentsDateTimeInputRoute =
+  LibsReactUiComponentsDateTimeInputRouteImport.update({
     id: '/components/date-time-input',
     path: '/components/date-time-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDateTextRoute =
-  LibsReactWebComponentsDateTextRouteImport.update({
+const LibsReactUiComponentsDateTextRoute =
+  LibsReactUiComponentsDateTextRouteImport.update({
     id: '/components/date-text',
     path: '/components/date-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDateRangeInputRoute =
-  LibsReactWebComponentsDateRangeInputRouteImport.update({
+const LibsReactUiComponentsDateRangeInputRoute =
+  LibsReactUiComponentsDateRangeInputRouteImport.update({
     id: '/components/date-range-input',
     path: '/components/date-range-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDateInputRoute =
-  LibsReactWebComponentsDateInputRouteImport.update({
+const LibsReactUiComponentsDateInputRoute =
+  LibsReactUiComponentsDateInputRouteImport.update({
     id: '/components/date-input',
     path: '/components/date-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDataTransferImportRoute =
-  LibsReactWebComponentsDataTransferImportRouteImport.update({
+const LibsReactUiComponentsDataTransferImportRoute =
+  LibsReactUiComponentsDataTransferImportRouteImport.update({
     id: '/components/data-transfer-import',
     path: '/components/data-transfer-import',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsDataTransferExportRoute =
-  LibsReactWebComponentsDataTransferExportRouteImport.update({
+const LibsReactUiComponentsDataTransferExportRoute =
+  LibsReactUiComponentsDataTransferExportRouteImport.update({
     id: '/components/data-transfer-export',
     path: '/components/data-transfer-export',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsCurrencyInputRoute =
-  LibsReactWebComponentsCurrencyInputRouteImport.update({
+const LibsReactUiComponentsCurrencyInputRoute =
+  LibsReactUiComponentsCurrencyInputRouteImport.update({
     id: '/components/currency-input',
     path: '/components/currency-input',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsCopyButtonRoute =
-  LibsReactWebComponentsCopyButtonRouteImport.update({
+const LibsReactUiComponentsCopyButtonRoute =
+  LibsReactUiComponentsCopyButtonRouteImport.update({
     id: '/components/copy-button',
     path: '/components/copy-button',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsContainerRoute =
-  LibsReactWebComponentsContainerRouteImport.update({
+const LibsReactUiComponentsContainerRoute =
+  LibsReactUiComponentsContainerRouteImport.update({
     id: '/components/container',
     path: '/components/container',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsConfirmRoute =
-  LibsReactWebComponentsConfirmRouteImport.update({
+const LibsReactUiComponentsConfirmRoute =
+  LibsReactUiComponentsConfirmRouteImport.update({
     id: '/components/confirm',
     path: '/components/confirm',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsColorSchemeSwitcherRoute =
-  LibsReactWebComponentsColorSchemeSwitcherRouteImport.update({
+const LibsReactUiComponentsComponentDefaultsProviderRoute =
+  LibsReactUiComponentsComponentDefaultsProviderRouteImport.update({
+    id: '/components/component-defaults-provider',
+    path: '/components/component-defaults-provider',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsColorSchemeSwitcherRoute =
+  LibsReactUiComponentsColorSchemeSwitcherRouteImport.update({
     id: '/components/color-scheme-switcher',
     path: '/components/color-scheme-switcher',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsColorSchemeProviderRoute =
-  LibsReactWebComponentsColorSchemeProviderRouteImport.update({
+const LibsReactUiComponentsColorSchemeProviderRoute =
+  LibsReactUiComponentsColorSchemeProviderRouteImport.update({
     id: '/components/color-scheme-provider',
     path: '/components/color-scheme-provider',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsColorPickerRoute =
-  LibsReactWebComponentsColorPickerRouteImport.update({
+const LibsReactUiComponentsColorPickerRoute =
+  LibsReactUiComponentsColorPickerRouteImport.update({
     id: '/components/color-picker',
     path: '/components/color-picker',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsCollapsibleRoute =
-  LibsReactWebComponentsCollapsibleRouteImport.update({
+const LibsReactUiComponentsCollapsibleRoute =
+  LibsReactUiComponentsCollapsibleRouteImport.update({
     id: '/components/collapsible',
     path: '/components/collapsible',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsCodeBlockRoute =
-  LibsReactWebComponentsCodeBlockRouteImport.update({
+const LibsReactUiComponentsCodeBlockRoute =
+  LibsReactUiComponentsCodeBlockRouteImport.update({
     id: '/components/code-block',
     path: '/components/code-block',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsChecklistRoute =
-  LibsReactWebComponentsChecklistRouteImport.update({
+const LibsReactUiComponentsChecklistRoute =
+  LibsReactUiComponentsChecklistRouteImport.update({
     id: '/components/checklist',
     path: '/components/checklist',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsCheckboxRoute =
-  LibsReactWebComponentsCheckboxRouteImport.update({
+const LibsReactUiComponentsCheckboxRoute =
+  LibsReactUiComponentsCheckboxRouteImport.update({
     id: '/components/checkbox',
     path: '/components/checkbox',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsCarouselRoute =
-  LibsReactWebComponentsCarouselRouteImport.update({
+const LibsReactUiComponentsCarouselRoute =
+  LibsReactUiComponentsCarouselRouteImport.update({
     id: '/components/carousel',
     path: '/components/carousel',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsCardRoute =
-  LibsReactWebComponentsCardRouteImport.update({
+const LibsReactUiComponentsCardRoute =
+  LibsReactUiComponentsCardRouteImport.update({
     id: '/components/card',
     path: '/components/card',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsCalendarRoute =
-  LibsReactWebComponentsCalendarRouteImport.update({
+const LibsReactUiComponentsCalendarRoute =
+  LibsReactUiComponentsCalendarRouteImport.update({
     id: '/components/calendar',
     path: '/components/calendar',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsButtonRoute =
-  LibsReactWebComponentsButtonRouteImport.update({
+const LibsReactUiComponentsButtonRoute =
+  LibsReactUiComponentsButtonRouteImport.update({
     id: '/components/button',
     path: '/components/button',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsBulkActionsRoute =
-  LibsReactWebComponentsBulkActionsRouteImport.update({
+const LibsReactUiComponentsBulkActionsRoute =
+  LibsReactUiComponentsBulkActionsRouteImport.update({
     id: '/components/bulk-actions',
     path: '/components/bulk-actions',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsBreadcrumbRoute =
-  LibsReactWebComponentsBreadcrumbRouteImport.update({
+const LibsReactUiComponentsBreadcrumbRoute =
+  LibsReactUiComponentsBreadcrumbRouteImport.update({
     id: '/components/breadcrumb',
     path: '/components/breadcrumb',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsBoxRoute =
-  LibsReactWebComponentsBoxRouteImport.update({
+const LibsReactUiComponentsBoxRoute =
+  LibsReactUiComponentsBoxRouteImport.update({
     id: '/components/box',
     path: '/components/box',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsBooleanTextRoute =
-  LibsReactWebComponentsBooleanTextRouteImport.update({
+const LibsReactUiComponentsBooleanTextRoute =
+  LibsReactUiComponentsBooleanTextRouteImport.update({
     id: '/components/boolean-text',
     path: '/components/boolean-text',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsBoardRoute =
-  LibsReactWebComponentsBoardRouteImport.update({
+const LibsReactUiComponentsBoardRoute =
+  LibsReactUiComponentsBoardRouteImport.update({
     id: '/components/board',
     path: '/components/board',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsBadgeRoute =
-  LibsReactWebComponentsBadgeRouteImport.update({
+const LibsReactUiComponentsBadgeRoute =
+  LibsReactUiComponentsBadgeRouteImport.update({
     id: '/components/badge',
     path: '/components/badge',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsAvatarRoute =
-  LibsReactWebComponentsAvatarRouteImport.update({
+const LibsReactUiComponentsAvatarRoute =
+  LibsReactUiComponentsAvatarRouteImport.update({
     id: '/components/avatar',
     path: '/components/avatar',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsAnchorNavRoute =
-  LibsReactWebComponentsAnchorNavRouteImport.update({
+const LibsReactUiComponentsAttentionStripRoute =
+  LibsReactUiComponentsAttentionStripRouteImport.update({
+    id: '/components/attention-strip',
+    path: '/components/attention-strip',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsAnchorNavRoute =
+  LibsReactUiComponentsAnchorNavRouteImport.update({
     id: '/components/anchor-nav',
     path: '/components/anchor-nav',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsAlertRoute =
-  LibsReactWebComponentsAlertRouteImport.update({
+const LibsReactUiComponentsAlertRoute =
+  LibsReactUiComponentsAlertRouteImport.update({
     id: '/components/alert',
     path: '/components/alert',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsAccordionRoute =
-  LibsReactWebComponentsAccordionRouteImport.update({
+const LibsReactUiComponentsActionMenuRoute =
+  LibsReactUiComponentsActionMenuRouteImport.update({
+    id: '/components/action-menu',
+    path: '/components/action-menu',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsActionImpactRoute =
+  LibsReactUiComponentsActionImpactRouteImport.update({
+    id: '/components/action-impact',
+    path: '/components/action-impact',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsAccountMenuRoute =
+  LibsReactUiComponentsAccountMenuRouteImport.update({
+    id: '/components/account-menu',
+    path: '/components/account-menu',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiComponentsAccordionRoute =
+  LibsReactUiComponentsAccordionRouteImport.update({
     id: '/components/accordion',
     path: '/components/accordion',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsComponentRoute =
-  LibsReactWebComponentsComponentRouteImport.update({
+const LibsReactUiComponentsComponentRoute =
+  LibsReactUiComponentsComponentRouteImport.update({
     id: '/components/$component',
     path: '/components/$component',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebAudiencesLandingPageRoute =
-  LibsReactWebAudiencesLandingPageRouteImport.update({
+const LibsReactUiAudiencesLandingPageRoute =
+  LibsReactUiAudiencesLandingPageRouteImport.update({
     id: '/audiences/landing-page',
     path: '/audiences/landing-page',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebAudiencesCheckoutRoute =
-  LibsReactWebAudiencesCheckoutRouteImport.update({
+const LibsReactUiAudiencesCustomerRoute =
+  LibsReactUiAudiencesCustomerRouteImport.update({
+    id: '/audiences/customer',
+    path: '/audiences/customer',
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const LibsReactUiAudiencesCheckoutRoute =
+  LibsReactUiAudiencesCheckoutRouteImport.update({
     id: '/audiences/checkout',
     path: '/audiences/checkout',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebAudiencesBackofficeRoute =
-  LibsReactWebAudiencesBackofficeRouteImport.update({
+const LibsReactUiAudiencesBackofficeRoute =
+  LibsReactUiAudiencesBackofficeRouteImport.update({
     id: '/audiences/backoffice',
     path: '/audiences/backoffice',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebAudiencesB2cRoute =
-  LibsReactWebAudiencesB2cRouteImport.update({
-    id: '/audiences/b2c',
-    path: '/audiences/b2c',
-    getParentRoute: () => LibsReactWebRoute,
-  } as any)
-const LibsReactWebAudiencesB2bRoute =
-  LibsReactWebAudiencesB2bRouteImport.update({
-    id: '/audiences/b2b',
-    path: '/audiences/b2b',
-    getParentRoute: () => LibsReactWebRoute,
-  } as any)
-const LibsReactWebAudiencesAuthRoute =
-  LibsReactWebAudiencesAuthRouteImport.update({
+const LibsReactUiAudiencesB2bRoute = LibsReactUiAudiencesB2bRouteImport.update({
+  id: '/audiences/b2b',
+  path: '/audiences/b2b',
+  getParentRoute: () => LibsReactUiRoute,
+} as any)
+const LibsReactUiAudiencesAuthRoute =
+  LibsReactUiAudiencesAuthRouteImport.update({
     id: '/audiences/auth',
     path: '/audiences/auth',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
   } as any)
-const LibsReactWebComponentsLoaderRouteRoute =
-  LibsReactWebComponentsLoaderRouteRouteImport.update({
+const LibsNativeUiComponentsComponentRoute =
+  LibsNativeUiComponentsComponentRouteImport.update({
+    id: '/components/$component',
+    path: '/components/$component',
+    getParentRoute: () => LibsNativeUiRoute,
+  } as any)
+const LibsNativeUiAudiencesAudienceRoute =
+  LibsNativeUiAudiencesAudienceRouteImport.update({
+    id: '/audiences/$audience',
+    path: '/audiences/$audience',
+    getParentRoute: () => LibsNativeUiRoute,
+  } as any)
+const LibsReactUiComponentsLoaderRouteRoute =
+  LibsReactUiComponentsLoaderRouteRouteImport.update({
     id: '/components/loader',
     path: '/components/loader',
-    getParentRoute: () => LibsReactWebRoute,
+    getParentRoute: () => LibsReactUiRoute,
+  } as any)
+const EmbedAudienceAudienceLayoutVariantRoute =
+  EmbedAudienceAudienceLayoutVariantRouteImport.update({
+    id: '/embed/audience/$audience/$layout/$variant',
+    path: '/embed/audience/$audience/$layout/$variant',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/showcase': typeof MainShowcaseRoute
   '/libs/architecture-pattern': typeof LibsArchitecturePatternRouteWithChildren
+  '/libs/aws-appsync-events-emulator': typeof LibsAwsAppsyncEventsEmulatorRouteWithChildren
   '/libs/backend-config': typeof LibsBackendConfigRouteWithChildren
   '/libs/backend-pattern': typeof LibsBackendPatternRouteWithChildren
-  '/libs/blueprint-template': typeof LibsBlueprintTemplateRouteWithChildren
+  '/libs/blueprint': typeof LibsBlueprintRouteWithChildren
   '/libs/cli': typeof LibsCliRouteWithChildren
+  '/libs/code-review': typeof LibsCodeReviewRouteWithChildren
   '/libs/entity': typeof LibsEntityRouteWithChildren
   '/libs/exceptions': typeof LibsExceptionsRouteWithChildren
   '/libs/fields': typeof LibsFieldsRouteWithChildren
@@ -2067,23 +3495,43 @@ export interface FileRoutesByFullPath {
   '/libs/frontend-pattern': typeof LibsFrontendPatternRouteWithChildren
   '/libs/frontend-primitives-pattern': typeof LibsFrontendPrimitivesPatternRouteWithChildren
   '/libs/harness': typeof LibsHarnessRouteWithChildren
-  '/libs/modeling': typeof LibsModelingRouteWithChildren
+  '/libs/i18n': typeof LibsI18nRouteWithChildren
+  '/libs/infra': typeof LibsInfraRouteWithChildren
+  '/libs/modeling-pattern': typeof LibsModelingPatternRouteWithChildren
+  '/libs/native-i18n': typeof LibsNativeI18nRouteWithChildren
+  '/libs/native-molda': typeof LibsNativeMoldaRouteWithChildren
+  '/libs/native-reviewer': typeof LibsNativeReviewerRouteWithChildren
+  '/libs/native-testing': typeof LibsNativeTestingRouteWithChildren
+  '/libs/native-ui': typeof LibsNativeUiRouteWithChildren
+  '/libs/nestjs-access': typeof LibsNestjsAccessRouteWithChildren
+  '/libs/nestjs-ai': typeof LibsNestjsAiRouteWithChildren
+  '/libs/nestjs-audit': typeof LibsNestjsAuditRouteWithChildren
   '/libs/nestjs-cache': typeof LibsNestjsCacheRouteWithChildren
   '/libs/nestjs-config': typeof LibsNestjsConfigRouteWithChildren
   '/libs/nestjs-context': typeof LibsNestjsContextRouteWithChildren
   '/libs/nestjs-database': typeof LibsNestjsDatabaseRouteWithChildren
   '/libs/nestjs-events': typeof LibsNestjsEventsRouteWithChildren
-  '/libs/nestjs-iam': typeof LibsNestjsIamRouteWithChildren
+  '/libs/nestjs-file-transfer': typeof LibsNestjsFileTransferRouteWithChildren
+  '/libs/nestjs-http': typeof LibsNestjsHttpRouteWithChildren
+  '/libs/nestjs-i18n': typeof LibsNestjsI18nRouteWithChildren
   '/libs/nestjs-idempotency': typeof LibsNestjsIdempotencyRouteWithChildren
   '/libs/nestjs-lock': typeof LibsNestjsLockRouteWithChildren
   '/libs/nestjs-logger': typeof LibsNestjsLoggerRouteWithChildren
+  '/libs/nestjs-notifications': typeof LibsNestjsNotificationsRouteWithChildren
+  '/libs/nestjs-oauth': typeof LibsNestjsOauthRouteWithChildren
   '/libs/nestjs-observability': typeof LibsNestjsObservabilityRouteWithChildren
+  '/libs/nestjs-postal-address': typeof LibsNestjsPostalAddressRouteWithChildren
   '/libs/nestjs-rate-limit': typeof LibsNestjsRateLimitRouteWithChildren
   '/libs/nestjs-resilience': typeof LibsNestjsResilienceRouteWithChildren
+  '/libs/nestjs-search': typeof LibsNestjsSearchRouteWithChildren
   '/libs/nestjs-server': typeof LibsNestjsServerRouteWithChildren
+  '/libs/nestjs-serverless': typeof LibsNestjsServerlessRouteWithChildren
   '/libs/nestjs-social-auth': typeof LibsNestjsSocialAuthRouteWithChildren
   '/libs/nestjs-storage': typeof LibsNestjsStorageRouteWithChildren
+  '/libs/nestjs-testing': typeof LibsNestjsTestingRouteWithChildren
   '/libs/openapi-sdk': typeof LibsOpenapiSdkRouteWithChildren
+  '/libs/pipeline': typeof LibsPipelineRouteWithChildren
+  '/libs/product-discovery': typeof LibsProductDiscoveryRouteWithChildren
   '/libs/proof-mode': typeof LibsProofModeRouteWithChildren
   '/libs/proof-mode-gates': typeof LibsProofModeGatesRoute
   '/libs/query-dsl': typeof LibsQueryDslRouteWithChildren
@@ -2091,24 +3539,36 @@ export interface FileRoutesByFullPath {
   '/libs/react-hooks': typeof LibsReactHooksRouteWithChildren
   '/libs/react-i18n': typeof LibsReactI18nRouteWithChildren
   '/libs/react-icons': typeof LibsReactIconsRouteWithChildren
-  '/libs/react-web': typeof LibsReactWebRouteWithChildren
+  '/libs/react-query-sdk': typeof LibsReactQuerySdkRouteWithChildren
+  '/libs/react-reviewer': typeof LibsReactReviewerRouteWithChildren
+  '/libs/react-testing': typeof LibsReactTestingRouteWithChildren
+  '/libs/react-ui': typeof LibsReactUiRouteWithChildren
   '/libs/saga': typeof LibsSagaRouteWithChildren
-  '/libs/uiux-template': typeof LibsUiuxTemplateRouteWithChildren
+  '/libs/units': typeof LibsUnitsRouteWithChildren
+  '/libs/utils': typeof LibsUtilsRouteWithChildren
+  '/libs/ux-pattern': typeof LibsUxPatternRouteWithChildren
   '/libs/architecture-pattern/$section': typeof LibsArchitecturePatternSectionRoute
+  '/libs/aws-appsync-events-emulator/authorizer': typeof LibsAwsAppsyncEventsEmulatorAuthorizerRoute
+  '/libs/aws-appsync-events-emulator/configuration': typeof LibsAwsAppsyncEventsEmulatorConfigurationRoute
+  '/libs/aws-appsync-events-emulator/connecting-apps': typeof LibsAwsAppsyncEventsEmulatorConnectingAppsRoute
+  '/libs/aws-appsync-events-emulator/differences': typeof LibsAwsAppsyncEventsEmulatorDifferencesRoute
+  '/libs/aws-appsync-events-emulator/docker-compose': typeof LibsAwsAppsyncEventsEmulatorDockerComposeRoute
+  '/libs/aws-appsync-events-emulator/protocol': typeof LibsAwsAppsyncEventsEmulatorProtocolRoute
   '/libs/backend-config/biome': typeof LibsBackendConfigBiomeRoute
   '/libs/backend-config/typescript': typeof LibsBackendConfigTypescriptRoute
   '/libs/backend-pattern/$section': typeof LibsBackendPatternSectionRoute
-  '/libs/blueprint-template/$section': typeof LibsBlueprintTemplateSectionRoute
-  '/libs/blueprint-template/board': typeof LibsBlueprintTemplateBoardRoute
+  '/libs/blueprint/$section': typeof LibsBlueprintSectionRoute
   '/libs/cli/api': typeof LibsCliApiRoute
-  '/libs/cli/handler': typeof LibsCliHandlerRoute
   '/libs/cli/monorepo': typeof LibsCliMonorepoRoute
   '/libs/cli/web': typeof LibsCliWebRoute
+  '/libs/code-review/$section': typeof LibsCodeReviewSectionRoute
   '/libs/entity/entity': typeof LibsEntityEntityRoute
   '/libs/exceptions/exceptions': typeof LibsExceptionsExceptionsRoute
+  '/libs/fields/action-outcomes': typeof LibsFieldsActionOutcomesRoute
   '/libs/fields/booleans': typeof LibsFieldsBooleansRoute
   '/libs/fields/brazil': typeof LibsFieldsBrazilRoute
   '/libs/fields/collections': typeof LibsFieldsCollectionsRoute
+  '/libs/fields/coordinates': typeof LibsFieldsCoordinatesRoute
   '/libs/fields/cross-field': typeof LibsFieldsCrossFieldRoute
   '/libs/fields/dates': typeof LibsFieldsDatesRoute
   '/libs/fields/error-codes': typeof LibsFieldsErrorCodesRoute
@@ -2121,92 +3581,228 @@ export interface FileRoutesByFullPath {
   '/libs/frontend-pattern/$section': typeof LibsFrontendPatternSectionRoute
   '/libs/frontend-primitives-pattern/$section': typeof LibsFrontendPrimitivesPatternSectionRoute
   '/libs/harness/$section': typeof LibsHarnessSectionRoute
+  '/libs/harness/catalog': typeof LibsHarnessCatalogRoute
   '/libs/harness/flow': typeof LibsHarnessFlowRoute
-  '/libs/modeling/$section': typeof LibsModelingSectionRoute
-  '/libs/nestjs-cache/cache-del': typeof LibsNestjsCacheCacheDelRoute
+  '/libs/i18n/api': typeof LibsI18nApiRoute
+  '/libs/i18n/messages': typeof LibsI18nMessagesRoute
+  '/libs/i18n/resolution': typeof LibsI18nResolutionRoute
+  '/libs/infra/architecture': typeof LibsInfraArchitectureRoute
+  '/libs/infra/artifacts': typeof LibsInfraArtifactsRoute
+  '/libs/infra/blueprint': typeof LibsInfraBlueprintRoute
+  '/libs/infra/commands': typeof LibsInfraCommandsRoute
+  '/libs/infra/roles': typeof LibsInfraRolesRoute
+  '/libs/infra/test-inbox': typeof LibsInfraTestInboxRoute
+  '/libs/modeling-pattern/$section': typeof LibsModelingPatternSectionRoute
+  '/libs/native-i18n/error-text': typeof LibsNativeI18nErrorTextRoute
+  '/libs/native-i18n/generator': typeof LibsNativeI18nGeneratorRoute
+  '/libs/native-i18n/keys': typeof LibsNativeI18nKeysRoute
+  '/libs/native-i18n/labels': typeof LibsNativeI18nLabelsRoute
+  '/libs/native-molda/client': typeof LibsNativeMoldaClientRoute
+  '/libs/native-molda/configuration': typeof LibsNativeMoldaConfigurationRoute
+  '/libs/native-molda/logging': typeof LibsNativeMoldaLoggingRoute
+  '/libs/native-molda/status': typeof LibsNativeMoldaStatusRoute
+  '/libs/native-molda/validation': typeof LibsNativeMoldaValidationRoute
+  '/libs/native-testing/e2e': typeof LibsNativeTestingE2eRoute
+  '/libs/native-ui/icons': typeof LibsNativeUiIconsRoute
+  '/libs/native-ui/tokens': typeof LibsNativeUiTokensRoute
+  '/libs/nestjs-access/access-module': typeof LibsNestjsAccessAccessModuleRoute
+  '/libs/nestjs-access/acl-decorator': typeof LibsNestjsAccessAclDecoratorRoute
+  '/libs/nestjs-access/acl-service': typeof LibsNestjsAccessAclServiceRoute
+  '/libs/nestjs-access/auth-decorator': typeof LibsNestjsAccessAuthDecoratorRoute
+  '/libs/nestjs-access/authenticated-profile-decorator': typeof LibsNestjsAccessAuthenticatedProfileDecoratorRoute
+  '/libs/nestjs-access/required-actions': typeof LibsNestjsAccessRequiredActionsRoute
+  '/libs/nestjs-access/token-service': typeof LibsNestjsAccessTokenServiceRoute
+  '/libs/nestjs-ai/ai-module': typeof LibsNestjsAiAiModuleRoute
+  '/libs/nestjs-ai/ai-service': typeof LibsNestjsAiAiServiceRoute
+  '/libs/nestjs-ai/testing': typeof LibsNestjsAiTestingRoute
+  '/libs/nestjs-audit/actor': typeof LibsNestjsAuditActorRoute
+  '/libs/nestjs-audit/architecture': typeof LibsNestjsAuditArchitectureRoute
+  '/libs/nestjs-audit/catalogue': typeof LibsNestjsAuditCatalogueRoute
+  '/libs/nestjs-audit/history': typeof LibsNestjsAuditHistoryRoute
+  '/libs/nestjs-audit/table': typeof LibsNestjsAuditTableRoute
+  '/libs/nestjs-audit/worker': typeof LibsNestjsAuditWorkerRoute
+  '/libs/nestjs-cache/cache-delete': typeof LibsNestjsCacheCacheDeleteRoute
+  '/libs/nestjs-cache/cache-delete-groups': typeof LibsNestjsCacheCacheDeleteGroupsRoute
   '/libs/nestjs-cache/cache-get': typeof LibsNestjsCacheCacheGetRoute
   '/libs/nestjs-cache/cache-module': typeof LibsNestjsCacheCacheModuleRoute
   '/libs/nestjs-cache/cache-service': typeof LibsNestjsCacheCacheServiceRoute
+  '/libs/nestjs-cache/storage': typeof LibsNestjsCacheStorageRoute
+  '/libs/nestjs-config/architecture': typeof LibsNestjsConfigArchitectureRoute
   '/libs/nestjs-config/config-module': typeof LibsNestjsConfigConfigModuleRoute
   '/libs/nestjs-config/config-service': typeof LibsNestjsConfigConfigServiceRoute
+  '/libs/nestjs-config/env-catalog': typeof LibsNestjsConfigEnvCatalogRoute
+  '/libs/nestjs-config/read-environment': typeof LibsNestjsConfigReadEnvironmentRoute
   '/libs/nestjs-config/schema-and-typing': typeof LibsNestjsConfigSchemaAndTypingRoute
   '/libs/nestjs-context/context-module': typeof LibsNestjsContextContextModuleRoute
   '/libs/nestjs-context/context-service': typeof LibsNestjsContextContextServiceRoute
+  '/libs/nestjs-context/reader': typeof LibsNestjsContextReaderRoute
+  '/libs/nestjs-context/testing': typeof LibsNestjsContextTestingRoute
   '/libs/nestjs-context/with-context': typeof LibsNestjsContextWithContextRoute
+  '/libs/nestjs-database/architecture': typeof LibsNestjsDatabaseArchitectureRoute
   '/libs/nestjs-database/audit': typeof LibsNestjsDatabaseAuditRoute
   '/libs/nestjs-database/database-module': typeof LibsNestjsDatabaseDatabaseModuleRoute
   '/libs/nestjs-database/database-service': typeof LibsNestjsDatabaseDatabaseServiceRoute
   '/libs/nestjs-database/dynamodb': typeof LibsNestjsDatabaseDynamodbRoute
+  '/libs/nestjs-database/entities': typeof LibsNestjsDatabaseEntitiesRoute
+  '/libs/nestjs-database/find-page': typeof LibsNestjsDatabaseFindPageRoute
   '/libs/nestjs-database/postgresql': typeof LibsNestjsDatabasePostgresqlRoute
+  '/libs/nestjs-database/readers': typeof LibsNestjsDatabaseReadersRoute
+  '/libs/nestjs-database/repositories': typeof LibsNestjsDatabaseRepositoriesRoute
   '/libs/nestjs-database/schema-definition': typeof LibsNestjsDatabaseSchemaDefinitionRoute
+  '/libs/nestjs-database/testing': typeof LibsNestjsDatabaseTestingRoute
   '/libs/nestjs-database/transaction-hooks': typeof LibsNestjsDatabaseTransactionHooksRoute
   '/libs/nestjs-database/transactional': typeof LibsNestjsDatabaseTransactionalRoute
+  '/libs/nestjs-database/translation': typeof LibsNestjsDatabaseTranslationRoute
   '/libs/nestjs-database/types-and-errors': typeof LibsNestjsDatabaseTypesAndErrorsRoute
+  '/libs/nestjs-events/architecture': typeof LibsNestjsEventsArchitectureRoute
   '/libs/nestjs-events/contracts': typeof LibsNestjsEventsContractsRoute
+  '/libs/nestjs-events/dynamodb-streams': typeof LibsNestjsEventsDynamodbStreamsRoute
   '/libs/nestjs-events/handler-decorator': typeof LibsNestjsEventsHandlerDecoratorRoute
   '/libs/nestjs-events/infra': typeof LibsNestjsEventsInfraRoute
   '/libs/nestjs-events/publisher': typeof LibsNestjsEventsPublisherRoute
   '/libs/nestjs-events/serverless-create': typeof LibsNestjsEventsServerlessCreateRoute
+  '/libs/nestjs-events/testing': typeof LibsNestjsEventsTestingRoute
   '/libs/nestjs-events/workers-module': typeof LibsNestjsEventsWorkersModuleRoute
-  '/libs/nestjs-iam/acl-decorator': typeof LibsNestjsIamAclDecoratorRoute
-  '/libs/nestjs-iam/acl-service': typeof LibsNestjsIamAclServiceRoute
-  '/libs/nestjs-iam/auth-decorator': typeof LibsNestjsIamAuthDecoratorRoute
-  '/libs/nestjs-iam/authenticated-profile-decorator': typeof LibsNestjsIamAuthenticatedProfileDecoratorRoute
-  '/libs/nestjs-iam/iam-module': typeof LibsNestjsIamIamModuleRoute
-  '/libs/nestjs-iam/token-service': typeof LibsNestjsIamTokenServiceRoute
+  '/libs/nestjs-file-transfer/contract': typeof LibsNestjsFileTransferContractRoute
+  '/libs/nestjs-file-transfer/errors': typeof LibsNestjsFileTransferErrorsRoute
+  '/libs/nestjs-file-transfer/exporting': typeof LibsNestjsFileTransferExportingRoute
+  '/libs/nestjs-file-transfer/file-transfer-module': typeof LibsNestjsFileTransferFileTransferModuleRoute
+  '/libs/nestjs-file-transfer/formats': typeof LibsNestjsFileTransferFormatsRoute
+  '/libs/nestjs-file-transfer/importing': typeof LibsNestjsFileTransferImportingRoute
+  '/libs/nestjs-file-transfer/reader-and-writer': typeof LibsNestjsFileTransferReaderAndWriterRoute
+  '/libs/nestjs-file-transfer/reference-worker': typeof LibsNestjsFileTransferReferenceWorkerRoute
+  '/libs/nestjs-file-transfer/resuming': typeof LibsNestjsFileTransferResumingRoute
+  '/libs/nestjs-file-transfer/splitting': typeof LibsNestjsFileTransferSplittingRoute
+  '/libs/nestjs-file-transfer/testing': typeof LibsNestjsFileTransferTestingRoute
+  '/libs/nestjs-http/absolute-urls': typeof LibsNestjsHttpAbsoluteUrlsRoute
+  '/libs/nestjs-http/errors': typeof LibsNestjsHttpErrorsRoute
+  '/libs/nestjs-http/http-client': typeof LibsNestjsHttpHttpClientRoute
+  '/libs/nestjs-http/http-module': typeof LibsNestjsHttpHttpModuleRoute
+  '/libs/nestjs-http/logs-and-metrics': typeof LibsNestjsHttpLogsAndMetricsRoute
+  '/libs/nestjs-http/retry': typeof LibsNestjsHttpRetryRoute
+  '/libs/nestjs-http/stream': typeof LibsNestjsHttpStreamRoute
+  '/libs/nestjs-http/testing': typeof LibsNestjsHttpTestingRoute
+  '/libs/nestjs-i18n/architecture': typeof LibsNestjsI18nArchitectureRoute
+  '/libs/nestjs-i18n/i18n-module': typeof LibsNestjsI18nI18nModuleRoute
+  '/libs/nestjs-i18n/i18n-service': typeof LibsNestjsI18nI18nServiceRoute
+  '/libs/nestjs-idempotency/event-deduplication': typeof LibsNestjsIdempotencyEventDeduplicationRoute
   '/libs/nestjs-idempotency/idempotency-module': typeof LibsNestjsIdempotencyIdempotencyModuleRoute
   '/libs/nestjs-idempotency/idempotency-service': typeof LibsNestjsIdempotencyIdempotencyServiceRoute
   '/libs/nestjs-idempotency/idempotent-decorator': typeof LibsNestjsIdempotencyIdempotentDecoratorRoute
+  '/libs/nestjs-idempotency/stores': typeof LibsNestjsIdempotencyStoresRoute
   '/libs/nestjs-lock/lock-decorator': typeof LibsNestjsLockLockDecoratorRoute
   '/libs/nestjs-lock/lock-module': typeof LibsNestjsLockLockModuleRoute
   '/libs/nestjs-lock/lock-service': typeof LibsNestjsLockLockServiceRoute
+  '/libs/nestjs-lock/storage': typeof LibsNestjsLockStorageRoute
+  '/libs/nestjs-logger/cloudwatch': typeof LibsNestjsLoggerCloudwatchRoute
   '/libs/nestjs-logger/logger-module': typeof LibsNestjsLoggerLoggerModuleRoute
   '/libs/nestjs-logger/logger-service': typeof LibsNestjsLoggerLoggerServiceRoute
+  '/libs/nestjs-logger/redact': typeof LibsNestjsLoggerRedactRoute
+  '/libs/nestjs-notifications/alerts': typeof LibsNestjsNotificationsAlertsRoute
+  '/libs/nestjs-notifications/channels': typeof LibsNestjsNotificationsChannelsRoute
+  '/libs/nestjs-notifications/environment': typeof LibsNestjsNotificationsEnvironmentRoute
+  '/libs/nestjs-notifications/persistence': typeof LibsNestjsNotificationsPersistenceRoute
+  '/libs/nestjs-notifications/realtime': typeof LibsNestjsNotificationsRealtimeRoute
+  '/libs/nestjs-notifications/topics': typeof LibsNestjsNotificationsTopicsRoute
+  '/libs/nestjs-oauth/contract': typeof LibsNestjsOauthContractRoute
+  '/libs/nestjs-oauth/store': typeof LibsNestjsOauthStoreRoute
   '/libs/nestjs-observability/measure-decorator': typeof LibsNestjsObservabilityMeasureDecoratorRoute
   '/libs/nestjs-observability/metrics-service': typeof LibsNestjsObservabilityMetricsServiceRoute
   '/libs/nestjs-observability/observability-module': typeof LibsNestjsObservabilityObservabilityModuleRoute
   '/libs/nestjs-observability/tracing': typeof LibsNestjsObservabilityTracingRoute
+  '/libs/nestjs-postal-address/adapter': typeof LibsNestjsPostalAddressAdapterRoute
+  '/libs/nestjs-postal-address/postal-address-module': typeof LibsNestjsPostalAddressPostalAddressModuleRoute
+  '/libs/nestjs-postal-address/postal-address-service': typeof LibsNestjsPostalAddressPostalAddressServiceRoute
   '/libs/nestjs-rate-limit/rate-limit-decorator': typeof LibsNestjsRateLimitRateLimitDecoratorRoute
   '/libs/nestjs-rate-limit/rate-limit-module': typeof LibsNestjsRateLimitRateLimitModuleRoute
   '/libs/nestjs-rate-limit/rate-limit-service': typeof LibsNestjsRateLimitRateLimitServiceRoute
+  '/libs/nestjs-rate-limit/storage': typeof LibsNestjsRateLimitStorageRoute
   '/libs/nestjs-resilience/circuit-breaker': typeof LibsNestjsResilienceCircuitBreakerRoute
   '/libs/nestjs-resilience/retry': typeof LibsNestjsResilienceRetryRoute
   '/libs/nestjs-resilience/timeout': typeof LibsNestjsResilienceTimeoutRoute
+  '/libs/nestjs-search/adapters': typeof LibsNestjsSearchAdaptersRoute
+  '/libs/nestjs-search/architecture': typeof LibsNestjsSearchArchitectureRoute
+  '/libs/nestjs-search/indexes': typeof LibsNestjsSearchIndexesRoute
+  '/libs/nestjs-search/querying': typeof LibsNestjsSearchQueryingRoute
+  '/libs/nestjs-search/reindex': typeof LibsNestjsSearchReindexRoute
+  '/libs/nestjs-server/architecture': typeof LibsNestjsServerArchitectureRoute
   '/libs/nestjs-server/controller-decorator': typeof LibsNestjsServerControllerDecoratorRoute
   '/libs/nestjs-server/request-decorator': typeof LibsNestjsServerRequestDecoratorRoute
   '/libs/nestjs-server/route-decorator': typeof LibsNestjsServerRouteDecoratorRoute
   '/libs/nestjs-server/server-create': typeof LibsNestjsServerServerCreateRoute
+  '/libs/nestjs-server/shutdown': typeof LibsNestjsServerShutdownRoute
+  '/libs/nestjs-serverless/build': typeof LibsNestjsServerlessBuildRoute
+  '/libs/nestjs-serverless/define-serverless': typeof LibsNestjsServerlessDefineServerlessRoute
+  '/libs/nestjs-serverless/deploy': typeof LibsNestjsServerlessDeployRoute
+  '/libs/nestjs-serverless/limits': typeof LibsNestjsServerlessLimitsRoute
   '/libs/nestjs-social-auth/social-auth-module': typeof LibsNestjsSocialAuthSocialAuthModuleRoute
   '/libs/nestjs-social-auth/social-auth-service': typeof LibsNestjsSocialAuthSocialAuthServiceRoute
+  '/libs/nestjs-storage/adapter': typeof LibsNestjsStorageAdapterRoute
+  '/libs/nestjs-storage/architecture': typeof LibsNestjsStorageArchitectureRoute
+  '/libs/nestjs-storage/multipart': typeof LibsNestjsStorageMultipartRoute
   '/libs/nestjs-storage/storage-module': typeof LibsNestjsStorageStorageModuleRoute
   '/libs/nestjs-storage/storage-service': typeof LibsNestjsStorageStorageServiceRoute
-  '/libs/openapi-sdk/client': typeof LibsOpenapiSdkClientRoute
+  '/libs/nestjs-testing/cleaners': typeof LibsNestjsTestingCleanersRoute
+  '/libs/nestjs-testing/database-cases': typeof LibsNestjsTestingDatabaseCasesRoute
+  '/libs/nestjs-testing/e2e': typeof LibsNestjsTestingE2eRoute
+  '/libs/nestjs-testing/e2e-config': typeof LibsNestjsTestingE2eConfigRoute
+  '/libs/nestjs-testing/safety': typeof LibsNestjsTestingSafetyRoute
+  '/libs/nestjs-testing/test-audience': typeof LibsNestjsTestingTestAudienceRoute
+  '/libs/nestjs-testing/test-inbox': typeof LibsNestjsTestingTestInboxRoute
   '/libs/openapi-sdk/config': typeof LibsOpenapiSdkConfigRoute
+  '/libs/openapi-sdk/generated-sdk': typeof LibsOpenapiSdkGeneratedSdkRoute
   '/libs/openapi-sdk/naming': typeof LibsOpenapiSdkNamingRoute
+  '/libs/pipeline/architecture': typeof LibsPipelineArchitectureRoute
+  '/libs/pipeline/native-apps': typeof LibsPipelineNativeAppsRoute
+  '/libs/pipeline/pull-request': typeof LibsPipelinePullRequestRoute
+  '/libs/pipeline/workflows': typeof LibsPipelineWorkflowsRoute
+  '/libs/product-discovery/$section': typeof LibsProductDiscoverySectionRoute
   '/libs/proof-mode/$section': typeof LibsProofModeSectionRoute
   '/libs/query-dsl/boolean-schema': typeof LibsQueryDslBooleanSchemaRoute
   '/libs/query-dsl/date-range-schema': typeof LibsQueryDslDateRangeSchemaRoute
-  '/libs/query-dsl/filter-schema': typeof LibsQueryDslFilterSchemaRoute
+  '/libs/query-dsl/ids-schema': typeof LibsQueryDslIdsSchemaRoute
   '/libs/query-dsl/list-schema': typeof LibsQueryDslListSchemaRoute
+  '/libs/query-dsl/money-range-schema': typeof LibsQueryDslMoneyRangeSchemaRoute
   '/libs/query-dsl/pagination-schema': typeof LibsQueryDslPaginationSchemaRoute
+  '/libs/query-dsl/query-schema': typeof LibsQueryDslQuerySchemaRoute
   '/libs/query-dsl/range-schema': typeof LibsQueryDslRangeSchemaRoute
+  '/libs/query-dsl/search-schema': typeof LibsQueryDslSearchSchemaRoute
   '/libs/query-dsl/sort-schema': typeof LibsQueryDslSortSchemaRoute
+  '/libs/query-dsl/tags-schema': typeof LibsQueryDslTagsSchemaRoute
+  '/libs/query-dsl/timezone-schema': typeof LibsQueryDslTimezoneSchemaRoute
   '/libs/react-charts/chart': typeof LibsReactChartsChartRoute
   '/libs/react-charts/sparkline': typeof LibsReactChartsSparklineRoute
   '/libs/react-hooks/$hook': typeof LibsReactHooksHookRoute
+  '/libs/react-i18n/action-outcome': typeof LibsReactI18nActionOutcomeRoute
   '/libs/react-i18n/api': typeof LibsReactI18nApiRoute
-  '/libs/react-i18n/dictionary': typeof LibsReactI18nDictionaryRoute
+  '/libs/react-i18n/app-translations': typeof LibsReactI18nAppTranslationsRoute
+  '/libs/react-i18n/component-messages': typeof LibsReactI18nComponentMessagesRoute
+  '/libs/react-i18n/error-text': typeof LibsReactI18nErrorTextRoute
   '/libs/react-i18n/provider': typeof LibsReactI18nProviderRoute
-  '/libs/react-i18n/ui-labels': typeof LibsReactI18nUiLabelsRoute
   '/libs/react-icons/playground': typeof LibsReactIconsPlaygroundRoute
+  '/libs/react-query-sdk/configuration': typeof LibsReactQuerySdkConfigurationRoute
+  '/libs/react-query-sdk/invalidation': typeof LibsReactQuerySdkInvalidationRoute
+  '/libs/react-query-sdk/operations': typeof LibsReactQuerySdkOperationsRoute
+  '/libs/react-query-sdk/runtime': typeof LibsReactQuerySdkRuntimeRoute
+  '/libs/react-reviewer/cases': typeof LibsReactReviewerCasesRoute
+  '/libs/react-reviewer/records': typeof LibsReactReviewerRecordsRoute
+  '/libs/react-testing/e2e': typeof LibsReactTestingE2eRoute
   '/libs/saga/saga': typeof LibsSagaSagaRoute
-  '/libs/uiux-template/$section': typeof LibsUiuxTemplateSectionRoute
-  '/libs/uiux-template/theme': typeof LibsUiuxTemplateThemeRoute
+  '/libs/units/duration': typeof LibsUnitsDurationRoute
+  '/libs/units/geo': typeof LibsUnitsGeoRoute
+  '/libs/units/money': typeof LibsUnitsMoneyRoute
+  '/libs/units/size': typeof LibsUnitsSizeRoute
+  '/libs/utils/edge-cases': typeof LibsUtilsEdgeCasesRoute
+  '/libs/utils/functions': typeof LibsUtilsFunctionsRoute
+  '/libs/ux-pattern/$section': typeof LibsUxPatternSectionRoute
+  '/showcase/': typeof MainShowcaseIndexRoute
   '/libs/architecture-pattern/': typeof LibsArchitecturePatternIndexRoute
+  '/libs/aws-appsync-events-emulator/': typeof LibsAwsAppsyncEventsEmulatorIndexRoute
   '/libs/backend-config/': typeof LibsBackendConfigIndexRoute
   '/libs/backend-pattern/': typeof LibsBackendPatternIndexRoute
-  '/libs/blueprint-template/': typeof LibsBlueprintTemplateIndexRoute
+  '/libs/blueprint/': typeof LibsBlueprintIndexRoute
   '/libs/cli/': typeof LibsCliIndexRoute
+  '/libs/code-review/': typeof LibsCodeReviewIndexRoute
   '/libs/entity/': typeof LibsEntityIndexRoute
   '/libs/exceptions/': typeof LibsExceptionsIndexRoute
   '/libs/fields/': typeof LibsFieldsIndexRoute
@@ -2214,172 +3810,227 @@ export interface FileRoutesByFullPath {
   '/libs/frontend-pattern/': typeof LibsFrontendPatternIndexRoute
   '/libs/frontend-primitives-pattern/': typeof LibsFrontendPrimitivesPatternIndexRoute
   '/libs/harness/': typeof LibsHarnessIndexRoute
-  '/libs/modeling/': typeof LibsModelingIndexRoute
+  '/libs/i18n/': typeof LibsI18nIndexRoute
+  '/libs/infra/': typeof LibsInfraIndexRoute
+  '/libs/modeling-pattern/': typeof LibsModelingPatternIndexRoute
+  '/libs/native-i18n/': typeof LibsNativeI18nIndexRoute
+  '/libs/native-molda/': typeof LibsNativeMoldaIndexRoute
+  '/libs/native-reviewer/': typeof LibsNativeReviewerIndexRoute
+  '/libs/native-testing/': typeof LibsNativeTestingIndexRoute
+  '/libs/native-ui/': typeof LibsNativeUiIndexRoute
+  '/libs/nestjs-access/': typeof LibsNestjsAccessIndexRoute
+  '/libs/nestjs-ai/': typeof LibsNestjsAiIndexRoute
+  '/libs/nestjs-audit/': typeof LibsNestjsAuditIndexRoute
   '/libs/nestjs-cache/': typeof LibsNestjsCacheIndexRoute
   '/libs/nestjs-config/': typeof LibsNestjsConfigIndexRoute
   '/libs/nestjs-context/': typeof LibsNestjsContextIndexRoute
   '/libs/nestjs-database/': typeof LibsNestjsDatabaseIndexRoute
   '/libs/nestjs-events/': typeof LibsNestjsEventsIndexRoute
-  '/libs/nestjs-iam/': typeof LibsNestjsIamIndexRoute
+  '/libs/nestjs-file-transfer/': typeof LibsNestjsFileTransferIndexRoute
+  '/libs/nestjs-http/': typeof LibsNestjsHttpIndexRoute
+  '/libs/nestjs-i18n/': typeof LibsNestjsI18nIndexRoute
   '/libs/nestjs-idempotency/': typeof LibsNestjsIdempotencyIndexRoute
   '/libs/nestjs-lock/': typeof LibsNestjsLockIndexRoute
   '/libs/nestjs-logger/': typeof LibsNestjsLoggerIndexRoute
+  '/libs/nestjs-notifications/': typeof LibsNestjsNotificationsIndexRoute
+  '/libs/nestjs-oauth/': typeof LibsNestjsOauthIndexRoute
   '/libs/nestjs-observability/': typeof LibsNestjsObservabilityIndexRoute
+  '/libs/nestjs-postal-address/': typeof LibsNestjsPostalAddressIndexRoute
   '/libs/nestjs-rate-limit/': typeof LibsNestjsRateLimitIndexRoute
   '/libs/nestjs-resilience/': typeof LibsNestjsResilienceIndexRoute
+  '/libs/nestjs-search/': typeof LibsNestjsSearchIndexRoute
   '/libs/nestjs-server/': typeof LibsNestjsServerIndexRoute
+  '/libs/nestjs-serverless/': typeof LibsNestjsServerlessIndexRoute
   '/libs/nestjs-social-auth/': typeof LibsNestjsSocialAuthIndexRoute
   '/libs/nestjs-storage/': typeof LibsNestjsStorageIndexRoute
+  '/libs/nestjs-testing/': typeof LibsNestjsTestingIndexRoute
   '/libs/openapi-sdk/': typeof LibsOpenapiSdkIndexRoute
+  '/libs/pipeline/': typeof LibsPipelineIndexRoute
+  '/libs/product-discovery/': typeof LibsProductDiscoveryIndexRoute
   '/libs/proof-mode/': typeof LibsProofModeIndexRoute
   '/libs/query-dsl/': typeof LibsQueryDslIndexRoute
   '/libs/react-charts/': typeof LibsReactChartsIndexRoute
   '/libs/react-hooks/': typeof LibsReactHooksIndexRoute
   '/libs/react-i18n/': typeof LibsReactI18nIndexRoute
   '/libs/react-icons/': typeof LibsReactIconsIndexRoute
-  '/libs/react-web/': typeof LibsReactWebIndexRoute
+  '/libs/react-query-sdk/': typeof LibsReactQuerySdkIndexRoute
+  '/libs/react-reviewer/': typeof LibsReactReviewerIndexRoute
+  '/libs/react-testing/': typeof LibsReactTestingIndexRoute
+  '/libs/react-ui/': typeof LibsReactUiIndexRoute
   '/libs/saga/': typeof LibsSagaIndexRoute
-  '/libs/uiux-template/': typeof LibsUiuxTemplateIndexRoute
-  '/libs/react-web/components/loader': typeof LibsReactWebComponentsLoaderRouteRoute
-  '/libs/react-web/audiences/auth': typeof LibsReactWebAudiencesAuthRoute
-  '/libs/react-web/audiences/b2b': typeof LibsReactWebAudiencesB2bRoute
-  '/libs/react-web/audiences/b2c': typeof LibsReactWebAudiencesB2cRoute
-  '/libs/react-web/audiences/backoffice': typeof LibsReactWebAudiencesBackofficeRoute
-  '/libs/react-web/audiences/checkout': typeof LibsReactWebAudiencesCheckoutRoute
-  '/libs/react-web/audiences/landing-page': typeof LibsReactWebAudiencesLandingPageRoute
-  '/libs/react-web/components/$component': typeof LibsReactWebComponentsComponentRoute
-  '/libs/react-web/components/accordion': typeof LibsReactWebComponentsAccordionRoute
-  '/libs/react-web/components/alert': typeof LibsReactWebComponentsAlertRoute
-  '/libs/react-web/components/anchor-nav': typeof LibsReactWebComponentsAnchorNavRoute
-  '/libs/react-web/components/avatar': typeof LibsReactWebComponentsAvatarRoute
-  '/libs/react-web/components/badge': typeof LibsReactWebComponentsBadgeRoute
-  '/libs/react-web/components/board': typeof LibsReactWebComponentsBoardRoute
-  '/libs/react-web/components/boolean-text': typeof LibsReactWebComponentsBooleanTextRoute
-  '/libs/react-web/components/box': typeof LibsReactWebComponentsBoxRoute
-  '/libs/react-web/components/breadcrumb': typeof LibsReactWebComponentsBreadcrumbRoute
-  '/libs/react-web/components/bulk-actions': typeof LibsReactWebComponentsBulkActionsRoute
-  '/libs/react-web/components/button': typeof LibsReactWebComponentsButtonRoute
-  '/libs/react-web/components/calendar': typeof LibsReactWebComponentsCalendarRoute
-  '/libs/react-web/components/card': typeof LibsReactWebComponentsCardRoute
-  '/libs/react-web/components/carousel': typeof LibsReactWebComponentsCarouselRoute
-  '/libs/react-web/components/checkbox': typeof LibsReactWebComponentsCheckboxRoute
-  '/libs/react-web/components/checklist': typeof LibsReactWebComponentsChecklistRoute
-  '/libs/react-web/components/code-block': typeof LibsReactWebComponentsCodeBlockRoute
-  '/libs/react-web/components/collapsible': typeof LibsReactWebComponentsCollapsibleRoute
-  '/libs/react-web/components/color-picker': typeof LibsReactWebComponentsColorPickerRoute
-  '/libs/react-web/components/color-scheme-provider': typeof LibsReactWebComponentsColorSchemeProviderRoute
-  '/libs/react-web/components/color-scheme-switcher': typeof LibsReactWebComponentsColorSchemeSwitcherRoute
-  '/libs/react-web/components/confirm': typeof LibsReactWebComponentsConfirmRoute
-  '/libs/react-web/components/container': typeof LibsReactWebComponentsContainerRoute
-  '/libs/react-web/components/copy-button': typeof LibsReactWebComponentsCopyButtonRoute
-  '/libs/react-web/components/currency-input': typeof LibsReactWebComponentsCurrencyInputRoute
-  '/libs/react-web/components/data-transfer-export': typeof LibsReactWebComponentsDataTransferExportRoute
-  '/libs/react-web/components/data-transfer-import': typeof LibsReactWebComponentsDataTransferImportRoute
-  '/libs/react-web/components/date-input': typeof LibsReactWebComponentsDateInputRoute
-  '/libs/react-web/components/date-range-input': typeof LibsReactWebComponentsDateRangeInputRoute
-  '/libs/react-web/components/date-text': typeof LibsReactWebComponentsDateTextRoute
-  '/libs/react-web/components/date-time-input': typeof LibsReactWebComponentsDateTimeInputRoute
-  '/libs/react-web/components/description-list': typeof LibsReactWebComponentsDescriptionListRoute
-  '/libs/react-web/components/document-input': typeof LibsReactWebComponentsDocumentInputRoute
-  '/libs/react-web/components/document-text': typeof LibsReactWebComponentsDocumentTextRoute
-  '/libs/react-web/components/dropdown-menu': typeof LibsReactWebComponentsDropdownMenuRoute
-  '/libs/react-web/components/duration-text': typeof LibsReactWebComponentsDurationTextRoute
-  '/libs/react-web/components/editable-text': typeof LibsReactWebComponentsEditableTextRoute
-  '/libs/react-web/components/empty-state': typeof LibsReactWebComponentsEmptyStateRoute
-  '/libs/react-web/components/file-size-text': typeof LibsReactWebComponentsFileSizeTextRoute
-  '/libs/react-web/components/filter-bar': typeof LibsReactWebComponentsFilterBarRoute
-  '/libs/react-web/components/filter-chip': typeof LibsReactWebComponentsFilterChipRoute
-  '/libs/react-web/components/flex': typeof LibsReactWebComponentsFlexRoute
-  '/libs/react-web/components/form': typeof LibsReactWebComponentsFormRoute
-  '/libs/react-web/components/format-provider': typeof LibsReactWebComponentsFormatProviderRoute
-  '/libs/react-web/components/grid': typeof LibsReactWebComponentsGridRoute
-  '/libs/react-web/components/identity': typeof LibsReactWebComponentsIdentityRoute
-  '/libs/react-web/components/image': typeof LibsReactWebComponentsImageRoute
-  '/libs/react-web/components/indicator': typeof LibsReactWebComponentsIndicatorRoute
-  '/libs/react-web/components/input': typeof LibsReactWebComponentsInputRoute
-  '/libs/react-web/components/label': typeof LibsReactWebComponentsLabelRoute
-  '/libs/react-web/components/labels-provider': typeof LibsReactWebComponentsLabelsProviderRoute
-  '/libs/react-web/components/layout': typeof LibsReactWebComponentsLayoutRoute
-  '/libs/react-web/components/list': typeof LibsReactWebComponentsListRoute
-  '/libs/react-web/components/loaded': typeof LibsReactWebComponentsLoadedRoute
-  '/libs/react-web/components/loading-bar': typeof LibsReactWebComponentsLoadingBarRoute
-  '/libs/react-web/components/loading-overlay': typeof LibsReactWebComponentsLoadingOverlayRoute
-  '/libs/react-web/components/mask-input': typeof LibsReactWebComponentsMaskInputRoute
-  '/libs/react-web/components/modal': typeof LibsReactWebComponentsModalRoute
-  '/libs/react-web/components/money-text': typeof LibsReactWebComponentsMoneyTextRoute
-  '/libs/react-web/components/notification-card': typeof LibsReactWebComponentsNotificationCardRoute
-  '/libs/react-web/components/notification-center': typeof LibsReactWebComponentsNotificationCenterRoute
-  '/libs/react-web/components/notification-filter': typeof LibsReactWebComponentsNotificationFilterRoute
-  '/libs/react-web/components/notification-list': typeof LibsReactWebComponentsNotificationListRoute
-  '/libs/react-web/components/number-input': typeof LibsReactWebComponentsNumberInputRoute
-  '/libs/react-web/components/number-text': typeof LibsReactWebComponentsNumberTextRoute
-  '/libs/react-web/components/otp-input': typeof LibsReactWebComponentsOtpInputRoute
-  '/libs/react-web/components/page': typeof LibsReactWebComponentsPageRoute
-  '/libs/react-web/components/pagination': typeof LibsReactWebComponentsPaginationRoute
-  '/libs/react-web/components/password-input': typeof LibsReactWebComponentsPasswordInputRoute
-  '/libs/react-web/components/phone-input': typeof LibsReactWebComponentsPhoneInputRoute
-  '/libs/react-web/components/phone-text': typeof LibsReactWebComponentsPhoneTextRoute
-  '/libs/react-web/components/popconfirm': typeof LibsReactWebComponentsPopconfirmRoute
-  '/libs/react-web/components/popover': typeof LibsReactWebComponentsPopoverRoute
-  '/libs/react-web/components/portal-provider': typeof LibsReactWebComponentsPortalProviderRoute
-  '/libs/react-web/components/progress': typeof LibsReactWebComponentsProgressRoute
-  '/libs/react-web/components/protected': typeof LibsReactWebComponentsProtectedRoute
-  '/libs/react-web/components/protected-provider': typeof LibsReactWebComponentsProtectedProviderRoute
-  '/libs/react-web/components/qr-code': typeof LibsReactWebComponentsQrCodeRoute
-  '/libs/react-web/components/radio': typeof LibsReactWebComponentsRadioRoute
-  '/libs/react-web/components/rating': typeof LibsReactWebComponentsRatingRoute
-  '/libs/react-web/components/resizable': typeof LibsReactWebComponentsResizableRoute
-  '/libs/react-web/components/scroll-area': typeof LibsReactWebComponentsScrollAreaRoute
-  '/libs/react-web/components/search': typeof LibsReactWebComponentsSearchRoute
-  '/libs/react-web/components/segmented-control': typeof LibsReactWebComponentsSegmentedControlRoute
-  '/libs/react-web/components/select': typeof LibsReactWebComponentsSelectRoute
-  '/libs/react-web/components/separator': typeof LibsReactWebComponentsSeparatorRoute
-  '/libs/react-web/components/sheet': typeof LibsReactWebComponentsSheetRoute
-  '/libs/react-web/components/skeleton': typeof LibsReactWebComponentsSkeletonRoute
-  '/libs/react-web/components/slider': typeof LibsReactWebComponentsSliderRoute
-  '/libs/react-web/components/spotlight-search': typeof LibsReactWebComponentsSpotlightSearchRoute
-  '/libs/react-web/components/stat': typeof LibsReactWebComponentsStatRoute
-  '/libs/react-web/components/stepper': typeof LibsReactWebComponentsStepperRoute
-  '/libs/react-web/components/switch': typeof LibsReactWebComponentsSwitchRoute
-  '/libs/react-web/components/table': typeof LibsReactWebComponentsTableRoute
-  '/libs/react-web/components/tabs': typeof LibsReactWebComponentsTabsRoute
-  '/libs/react-web/components/tag': typeof LibsReactWebComponentsTagRoute
-  '/libs/react-web/components/tags-input': typeof LibsReactWebComponentsTagsInputRoute
-  '/libs/react-web/components/textarea': typeof LibsReactWebComponentsTextareaRoute
-  '/libs/react-web/components/time-input': typeof LibsReactWebComponentsTimeInputRoute
-  '/libs/react-web/components/timeline': typeof LibsReactWebComponentsTimelineRoute
-  '/libs/react-web/components/toast': typeof LibsReactWebComponentsToastRoute
-  '/libs/react-web/components/toggle': typeof LibsReactWebComponentsToggleRoute
-  '/libs/react-web/components/tooltip': typeof LibsReactWebComponentsTooltipRoute
-  '/libs/react-web/components/tree': typeof LibsReactWebComponentsTreeRoute
-  '/libs/react-web/components/truncated-text': typeof LibsReactWebComponentsTruncatedTextRoute
-  '/libs/react-web/components/tury-provider': typeof LibsReactWebComponentsTuryProviderRoute
-  '/libs/react-web/components/typography': typeof LibsReactWebComponentsTypographyRoute
-  '/libs/react-web/components/uploader': typeof LibsReactWebComponentsUploaderRoute
-  '/libs/react-web/hooks/$hook': typeof LibsReactWebHooksHookRoute
-  '/libs/react-web/audiences/': typeof LibsReactWebAudiencesIndexRoute
-  '/libs/react-web/components/': typeof LibsReactWebComponentsIndexRoute
-  '/libs/react-web/hooks/': typeof LibsReactWebHooksIndexRoute
+  '/libs/units/': typeof LibsUnitsIndexRoute
+  '/libs/utils/': typeof LibsUtilsIndexRoute
+  '/libs/ux-pattern/': typeof LibsUxPatternIndexRoute
+  '/libs/react-ui/components/loader': typeof LibsReactUiComponentsLoaderRouteRoute
+  '/libs/native-ui/audiences/$audience': typeof LibsNativeUiAudiencesAudienceRoute
+  '/libs/native-ui/components/$component': typeof LibsNativeUiComponentsComponentRoute
+  '/libs/react-ui/audiences/auth': typeof LibsReactUiAudiencesAuthRoute
+  '/libs/react-ui/audiences/b2b': typeof LibsReactUiAudiencesB2bRoute
+  '/libs/react-ui/audiences/backoffice': typeof LibsReactUiAudiencesBackofficeRoute
+  '/libs/react-ui/audiences/checkout': typeof LibsReactUiAudiencesCheckoutRoute
+  '/libs/react-ui/audiences/customer': typeof LibsReactUiAudiencesCustomerRoute
+  '/libs/react-ui/audiences/landing-page': typeof LibsReactUiAudiencesLandingPageRoute
+  '/libs/react-ui/components/$component': typeof LibsReactUiComponentsComponentRoute
+  '/libs/react-ui/components/accordion': typeof LibsReactUiComponentsAccordionRoute
+  '/libs/react-ui/components/account-menu': typeof LibsReactUiComponentsAccountMenuRoute
+  '/libs/react-ui/components/action-impact': typeof LibsReactUiComponentsActionImpactRoute
+  '/libs/react-ui/components/action-menu': typeof LibsReactUiComponentsActionMenuRoute
+  '/libs/react-ui/components/alert': typeof LibsReactUiComponentsAlertRoute
+  '/libs/react-ui/components/anchor-nav': typeof LibsReactUiComponentsAnchorNavRoute
+  '/libs/react-ui/components/attention-strip': typeof LibsReactUiComponentsAttentionStripRoute
+  '/libs/react-ui/components/avatar': typeof LibsReactUiComponentsAvatarRoute
+  '/libs/react-ui/components/badge': typeof LibsReactUiComponentsBadgeRoute
+  '/libs/react-ui/components/board': typeof LibsReactUiComponentsBoardRoute
+  '/libs/react-ui/components/boolean-text': typeof LibsReactUiComponentsBooleanTextRoute
+  '/libs/react-ui/components/box': typeof LibsReactUiComponentsBoxRoute
+  '/libs/react-ui/components/breadcrumb': typeof LibsReactUiComponentsBreadcrumbRoute
+  '/libs/react-ui/components/bulk-actions': typeof LibsReactUiComponentsBulkActionsRoute
+  '/libs/react-ui/components/button': typeof LibsReactUiComponentsButtonRoute
+  '/libs/react-ui/components/calendar': typeof LibsReactUiComponentsCalendarRoute
+  '/libs/react-ui/components/card': typeof LibsReactUiComponentsCardRoute
+  '/libs/react-ui/components/carousel': typeof LibsReactUiComponentsCarouselRoute
+  '/libs/react-ui/components/checkbox': typeof LibsReactUiComponentsCheckboxRoute
+  '/libs/react-ui/components/checklist': typeof LibsReactUiComponentsChecklistRoute
+  '/libs/react-ui/components/code-block': typeof LibsReactUiComponentsCodeBlockRoute
+  '/libs/react-ui/components/collapsible': typeof LibsReactUiComponentsCollapsibleRoute
+  '/libs/react-ui/components/color-picker': typeof LibsReactUiComponentsColorPickerRoute
+  '/libs/react-ui/components/color-scheme-provider': typeof LibsReactUiComponentsColorSchemeProviderRoute
+  '/libs/react-ui/components/color-scheme-switcher': typeof LibsReactUiComponentsColorSchemeSwitcherRoute
+  '/libs/react-ui/components/component-defaults-provider': typeof LibsReactUiComponentsComponentDefaultsProviderRoute
+  '/libs/react-ui/components/confirm': typeof LibsReactUiComponentsConfirmRoute
+  '/libs/react-ui/components/container': typeof LibsReactUiComponentsContainerRoute
+  '/libs/react-ui/components/copy-button': typeof LibsReactUiComponentsCopyButtonRoute
+  '/libs/react-ui/components/currency-input': typeof LibsReactUiComponentsCurrencyInputRoute
+  '/libs/react-ui/components/data-transfer-export': typeof LibsReactUiComponentsDataTransferExportRoute
+  '/libs/react-ui/components/data-transfer-import': typeof LibsReactUiComponentsDataTransferImportRoute
+  '/libs/react-ui/components/date-input': typeof LibsReactUiComponentsDateInputRoute
+  '/libs/react-ui/components/date-range-input': typeof LibsReactUiComponentsDateRangeInputRoute
+  '/libs/react-ui/components/date-text': typeof LibsReactUiComponentsDateTextRoute
+  '/libs/react-ui/components/date-time-input': typeof LibsReactUiComponentsDateTimeInputRoute
+  '/libs/react-ui/components/description-list': typeof LibsReactUiComponentsDescriptionListRoute
+  '/libs/react-ui/components/document-input': typeof LibsReactUiComponentsDocumentInputRoute
+  '/libs/react-ui/components/document-text': typeof LibsReactUiComponentsDocumentTextRoute
+  '/libs/react-ui/components/dropdown-menu': typeof LibsReactUiComponentsDropdownMenuRoute
+  '/libs/react-ui/components/duration-text': typeof LibsReactUiComponentsDurationTextRoute
+  '/libs/react-ui/components/editable-text': typeof LibsReactUiComponentsEditableTextRoute
+  '/libs/react-ui/components/empty-state': typeof LibsReactUiComponentsEmptyStateRoute
+  '/libs/react-ui/components/file-size-text': typeof LibsReactUiComponentsFileSizeTextRoute
+  '/libs/react-ui/components/filter-bar': typeof LibsReactUiComponentsFilterBarRoute
+  '/libs/react-ui/components/filter-chip': typeof LibsReactUiComponentsFilterChipRoute
+  '/libs/react-ui/components/flex': typeof LibsReactUiComponentsFlexRoute
+  '/libs/react-ui/components/floating-bar': typeof LibsReactUiComponentsFloatingBarRoute
+  '/libs/react-ui/components/form': typeof LibsReactUiComponentsFormRoute
+  '/libs/react-ui/components/format-provider': typeof LibsReactUiComponentsFormatProviderRoute
+  '/libs/react-ui/components/grid': typeof LibsReactUiComponentsGridRoute
+  '/libs/react-ui/components/identity': typeof LibsReactUiComponentsIdentityRoute
+  '/libs/react-ui/components/image': typeof LibsReactUiComponentsImageRoute
+  '/libs/react-ui/components/indicator': typeof LibsReactUiComponentsIndicatorRoute
+  '/libs/react-ui/components/input': typeof LibsReactUiComponentsInputRoute
+  '/libs/react-ui/components/label': typeof LibsReactUiComponentsLabelRoute
+  '/libs/react-ui/components/layout': typeof LibsReactUiComponentsLayoutRoute
+  '/libs/react-ui/components/layout-skeleton': typeof LibsReactUiComponentsLayoutSkeletonRoute
+  '/libs/react-ui/components/lightbox': typeof LibsReactUiComponentsLightboxRoute
+  '/libs/react-ui/components/list': typeof LibsReactUiComponentsListRoute
+  '/libs/react-ui/components/loaded': typeof LibsReactUiComponentsLoadedRoute
+  '/libs/react-ui/components/loading-bar': typeof LibsReactUiComponentsLoadingBarRoute
+  '/libs/react-ui/components/loading-overlay': typeof LibsReactUiComponentsLoadingOverlayRoute
+  '/libs/react-ui/components/map-view': typeof LibsReactUiComponentsMapViewRoute
+  '/libs/react-ui/components/mask-input': typeof LibsReactUiComponentsMaskInputRoute
+  '/libs/react-ui/components/modal': typeof LibsReactUiComponentsModalRoute
+  '/libs/react-ui/components/money-text': typeof LibsReactUiComponentsMoneyTextRoute
+  '/libs/react-ui/components/navigation-provider': typeof LibsReactUiComponentsNavigationProviderRoute
+  '/libs/react-ui/components/notification-alert-card': typeof LibsReactUiComponentsNotificationAlertCardRoute
+  '/libs/react-ui/components/notification-card': typeof LibsReactUiComponentsNotificationCardRoute
+  '/libs/react-ui/components/notification-center': typeof LibsReactUiComponentsNotificationCenterRoute
+  '/libs/react-ui/components/notification-filter': typeof LibsReactUiComponentsNotificationFilterRoute
+  '/libs/react-ui/components/notification-list': typeof LibsReactUiComponentsNotificationListRoute
+  '/libs/react-ui/components/number-input': typeof LibsReactUiComponentsNumberInputRoute
+  '/libs/react-ui/components/number-text': typeof LibsReactUiComponentsNumberTextRoute
+  '/libs/react-ui/components/otp-input': typeof LibsReactUiComponentsOtpInputRoute
+  '/libs/react-ui/components/page': typeof LibsReactUiComponentsPageRoute
+  '/libs/react-ui/components/pagination': typeof LibsReactUiComponentsPaginationRoute
+  '/libs/react-ui/components/password-input': typeof LibsReactUiComponentsPasswordInputRoute
+  '/libs/react-ui/components/phone-frame': typeof LibsReactUiComponentsPhoneFrameRoute
+  '/libs/react-ui/components/phone-input': typeof LibsReactUiComponentsPhoneInputRoute
+  '/libs/react-ui/components/phone-text': typeof LibsReactUiComponentsPhoneTextRoute
+  '/libs/react-ui/components/popconfirm': typeof LibsReactUiComponentsPopconfirmRoute
+  '/libs/react-ui/components/popover': typeof LibsReactUiComponentsPopoverRoute
+  '/libs/react-ui/components/portal-provider': typeof LibsReactUiComponentsPortalProviderRoute
+  '/libs/react-ui/components/progress': typeof LibsReactUiComponentsProgressRoute
+  '/libs/react-ui/components/protected': typeof LibsReactUiComponentsProtectedRoute
+  '/libs/react-ui/components/protected-provider': typeof LibsReactUiComponentsProtectedProviderRoute
+  '/libs/react-ui/components/qr-code': typeof LibsReactUiComponentsQrCodeRoute
+  '/libs/react-ui/components/qr-scanner': typeof LibsReactUiComponentsQrScannerRoute
+  '/libs/react-ui/components/radio': typeof LibsReactUiComponentsRadioRoute
+  '/libs/react-ui/components/rating': typeof LibsReactUiComponentsRatingRoute
+  '/libs/react-ui/components/resizable': typeof LibsReactUiComponentsResizableRoute
+  '/libs/react-ui/components/rich-text': typeof LibsReactUiComponentsRichTextRoute
+  '/libs/react-ui/components/rich-text-input': typeof LibsReactUiComponentsRichTextInputRoute
+  '/libs/react-ui/components/scheduler': typeof LibsReactUiComponentsSchedulerRoute
+  '/libs/react-ui/components/scope-switcher': typeof LibsReactUiComponentsScopeSwitcherRoute
+  '/libs/react-ui/components/scroll-area': typeof LibsReactUiComponentsScrollAreaRoute
+  '/libs/react-ui/components/search': typeof LibsReactUiComponentsSearchRoute
+  '/libs/react-ui/components/segmented-control': typeof LibsReactUiComponentsSegmentedControlRoute
+  '/libs/react-ui/components/select': typeof LibsReactUiComponentsSelectRoute
+  '/libs/react-ui/components/separator': typeof LibsReactUiComponentsSeparatorRoute
+  '/libs/react-ui/components/sheet': typeof LibsReactUiComponentsSheetRoute
+  '/libs/react-ui/components/signature-pad': typeof LibsReactUiComponentsSignaturePadRoute
+  '/libs/react-ui/components/skeleton': typeof LibsReactUiComponentsSkeletonRoute
+  '/libs/react-ui/components/slider': typeof LibsReactUiComponentsSliderRoute
+  '/libs/react-ui/components/spotlight-search': typeof LibsReactUiComponentsSpotlightSearchRoute
+  '/libs/react-ui/components/stat': typeof LibsReactUiComponentsStatRoute
+  '/libs/react-ui/components/stepper': typeof LibsReactUiComponentsStepperRoute
+  '/libs/react-ui/components/switch': typeof LibsReactUiComponentsSwitchRoute
+  '/libs/react-ui/components/table': typeof LibsReactUiComponentsTableRoute
+  '/libs/react-ui/components/tabs': typeof LibsReactUiComponentsTabsRoute
+  '/libs/react-ui/components/tag': typeof LibsReactUiComponentsTagRoute
+  '/libs/react-ui/components/tags-input': typeof LibsReactUiComponentsTagsInputRoute
+  '/libs/react-ui/components/textarea': typeof LibsReactUiComponentsTextareaRoute
+  '/libs/react-ui/components/time-input': typeof LibsReactUiComponentsTimeInputRoute
+  '/libs/react-ui/components/timeline': typeof LibsReactUiComponentsTimelineRoute
+  '/libs/react-ui/components/toast': typeof LibsReactUiComponentsToastRoute
+  '/libs/react-ui/components/toggle': typeof LibsReactUiComponentsToggleRoute
+  '/libs/react-ui/components/tooltip': typeof LibsReactUiComponentsTooltipRoute
+  '/libs/react-ui/components/tree': typeof LibsReactUiComponentsTreeRoute
+  '/libs/react-ui/components/truncated-text': typeof LibsReactUiComponentsTruncatedTextRoute
+  '/libs/react-ui/components/tury-messages-provider': typeof LibsReactUiComponentsTuryMessagesProviderRoute
+  '/libs/react-ui/components/tury-provider': typeof LibsReactUiComponentsTuryProviderRoute
+  '/libs/react-ui/components/typography': typeof LibsReactUiComponentsTypographyRoute
+  '/libs/react-ui/components/unavailable': typeof LibsReactUiComponentsUnavailableRoute
+  '/libs/react-ui/components/uploader': typeof LibsReactUiComponentsUploaderRoute
+  '/libs/react-ui/hooks/$hook': typeof LibsReactUiHooksHookRoute
+  '/libs/native-ui/audiences/': typeof LibsNativeUiAudiencesIndexRoute
+  '/libs/native-ui/components/': typeof LibsNativeUiComponentsIndexRoute
+  '/libs/react-ui/audiences/': typeof LibsReactUiAudiencesIndexRoute
+  '/libs/react-ui/components/': typeof LibsReactUiComponentsIndexRoute
+  '/libs/react-ui/hooks/': typeof LibsReactUiHooksIndexRoute
+  '/embed/audience/$audience/$layout/$variant': typeof EmbedAudienceAudienceLayoutVariantRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/showcase': typeof MainShowcaseRoute
   '/libs/proof-mode-gates': typeof LibsProofModeGatesRoute
   '/libs/architecture-pattern/$section': typeof LibsArchitecturePatternSectionRoute
+  '/libs/aws-appsync-events-emulator/authorizer': typeof LibsAwsAppsyncEventsEmulatorAuthorizerRoute
+  '/libs/aws-appsync-events-emulator/configuration': typeof LibsAwsAppsyncEventsEmulatorConfigurationRoute
+  '/libs/aws-appsync-events-emulator/connecting-apps': typeof LibsAwsAppsyncEventsEmulatorConnectingAppsRoute
+  '/libs/aws-appsync-events-emulator/differences': typeof LibsAwsAppsyncEventsEmulatorDifferencesRoute
+  '/libs/aws-appsync-events-emulator/docker-compose': typeof LibsAwsAppsyncEventsEmulatorDockerComposeRoute
+  '/libs/aws-appsync-events-emulator/protocol': typeof LibsAwsAppsyncEventsEmulatorProtocolRoute
   '/libs/backend-config/biome': typeof LibsBackendConfigBiomeRoute
   '/libs/backend-config/typescript': typeof LibsBackendConfigTypescriptRoute
   '/libs/backend-pattern/$section': typeof LibsBackendPatternSectionRoute
-  '/libs/blueprint-template/$section': typeof LibsBlueprintTemplateSectionRoute
-  '/libs/blueprint-template/board': typeof LibsBlueprintTemplateBoardRoute
+  '/libs/blueprint/$section': typeof LibsBlueprintSectionRoute
   '/libs/cli/api': typeof LibsCliApiRoute
-  '/libs/cli/handler': typeof LibsCliHandlerRoute
   '/libs/cli/monorepo': typeof LibsCliMonorepoRoute
   '/libs/cli/web': typeof LibsCliWebRoute
+  '/libs/code-review/$section': typeof LibsCodeReviewSectionRoute
   '/libs/entity/entity': typeof LibsEntityEntityRoute
   '/libs/exceptions/exceptions': typeof LibsExceptionsExceptionsRoute
+  '/libs/fields/action-outcomes': typeof LibsFieldsActionOutcomesRoute
   '/libs/fields/booleans': typeof LibsFieldsBooleansRoute
   '/libs/fields/brazil': typeof LibsFieldsBrazilRoute
   '/libs/fields/collections': typeof LibsFieldsCollectionsRoute
+  '/libs/fields/coordinates': typeof LibsFieldsCoordinatesRoute
   '/libs/fields/cross-field': typeof LibsFieldsCrossFieldRoute
   '/libs/fields/dates': typeof LibsFieldsDatesRoute
   '/libs/fields/error-codes': typeof LibsFieldsErrorCodesRoute
@@ -2392,92 +4043,228 @@ export interface FileRoutesByTo {
   '/libs/frontend-pattern/$section': typeof LibsFrontendPatternSectionRoute
   '/libs/frontend-primitives-pattern/$section': typeof LibsFrontendPrimitivesPatternSectionRoute
   '/libs/harness/$section': typeof LibsHarnessSectionRoute
+  '/libs/harness/catalog': typeof LibsHarnessCatalogRoute
   '/libs/harness/flow': typeof LibsHarnessFlowRoute
-  '/libs/modeling/$section': typeof LibsModelingSectionRoute
-  '/libs/nestjs-cache/cache-del': typeof LibsNestjsCacheCacheDelRoute
+  '/libs/i18n/api': typeof LibsI18nApiRoute
+  '/libs/i18n/messages': typeof LibsI18nMessagesRoute
+  '/libs/i18n/resolution': typeof LibsI18nResolutionRoute
+  '/libs/infra/architecture': typeof LibsInfraArchitectureRoute
+  '/libs/infra/artifacts': typeof LibsInfraArtifactsRoute
+  '/libs/infra/blueprint': typeof LibsInfraBlueprintRoute
+  '/libs/infra/commands': typeof LibsInfraCommandsRoute
+  '/libs/infra/roles': typeof LibsInfraRolesRoute
+  '/libs/infra/test-inbox': typeof LibsInfraTestInboxRoute
+  '/libs/modeling-pattern/$section': typeof LibsModelingPatternSectionRoute
+  '/libs/native-i18n/error-text': typeof LibsNativeI18nErrorTextRoute
+  '/libs/native-i18n/generator': typeof LibsNativeI18nGeneratorRoute
+  '/libs/native-i18n/keys': typeof LibsNativeI18nKeysRoute
+  '/libs/native-i18n/labels': typeof LibsNativeI18nLabelsRoute
+  '/libs/native-molda/client': typeof LibsNativeMoldaClientRoute
+  '/libs/native-molda/configuration': typeof LibsNativeMoldaConfigurationRoute
+  '/libs/native-molda/logging': typeof LibsNativeMoldaLoggingRoute
+  '/libs/native-molda/status': typeof LibsNativeMoldaStatusRoute
+  '/libs/native-molda/validation': typeof LibsNativeMoldaValidationRoute
+  '/libs/native-testing/e2e': typeof LibsNativeTestingE2eRoute
+  '/libs/native-ui/icons': typeof LibsNativeUiIconsRoute
+  '/libs/native-ui/tokens': typeof LibsNativeUiTokensRoute
+  '/libs/nestjs-access/access-module': typeof LibsNestjsAccessAccessModuleRoute
+  '/libs/nestjs-access/acl-decorator': typeof LibsNestjsAccessAclDecoratorRoute
+  '/libs/nestjs-access/acl-service': typeof LibsNestjsAccessAclServiceRoute
+  '/libs/nestjs-access/auth-decorator': typeof LibsNestjsAccessAuthDecoratorRoute
+  '/libs/nestjs-access/authenticated-profile-decorator': typeof LibsNestjsAccessAuthenticatedProfileDecoratorRoute
+  '/libs/nestjs-access/required-actions': typeof LibsNestjsAccessRequiredActionsRoute
+  '/libs/nestjs-access/token-service': typeof LibsNestjsAccessTokenServiceRoute
+  '/libs/nestjs-ai/ai-module': typeof LibsNestjsAiAiModuleRoute
+  '/libs/nestjs-ai/ai-service': typeof LibsNestjsAiAiServiceRoute
+  '/libs/nestjs-ai/testing': typeof LibsNestjsAiTestingRoute
+  '/libs/nestjs-audit/actor': typeof LibsNestjsAuditActorRoute
+  '/libs/nestjs-audit/architecture': typeof LibsNestjsAuditArchitectureRoute
+  '/libs/nestjs-audit/catalogue': typeof LibsNestjsAuditCatalogueRoute
+  '/libs/nestjs-audit/history': typeof LibsNestjsAuditHistoryRoute
+  '/libs/nestjs-audit/table': typeof LibsNestjsAuditTableRoute
+  '/libs/nestjs-audit/worker': typeof LibsNestjsAuditWorkerRoute
+  '/libs/nestjs-cache/cache-delete': typeof LibsNestjsCacheCacheDeleteRoute
+  '/libs/nestjs-cache/cache-delete-groups': typeof LibsNestjsCacheCacheDeleteGroupsRoute
   '/libs/nestjs-cache/cache-get': typeof LibsNestjsCacheCacheGetRoute
   '/libs/nestjs-cache/cache-module': typeof LibsNestjsCacheCacheModuleRoute
   '/libs/nestjs-cache/cache-service': typeof LibsNestjsCacheCacheServiceRoute
+  '/libs/nestjs-cache/storage': typeof LibsNestjsCacheStorageRoute
+  '/libs/nestjs-config/architecture': typeof LibsNestjsConfigArchitectureRoute
   '/libs/nestjs-config/config-module': typeof LibsNestjsConfigConfigModuleRoute
   '/libs/nestjs-config/config-service': typeof LibsNestjsConfigConfigServiceRoute
+  '/libs/nestjs-config/env-catalog': typeof LibsNestjsConfigEnvCatalogRoute
+  '/libs/nestjs-config/read-environment': typeof LibsNestjsConfigReadEnvironmentRoute
   '/libs/nestjs-config/schema-and-typing': typeof LibsNestjsConfigSchemaAndTypingRoute
   '/libs/nestjs-context/context-module': typeof LibsNestjsContextContextModuleRoute
   '/libs/nestjs-context/context-service': typeof LibsNestjsContextContextServiceRoute
+  '/libs/nestjs-context/reader': typeof LibsNestjsContextReaderRoute
+  '/libs/nestjs-context/testing': typeof LibsNestjsContextTestingRoute
   '/libs/nestjs-context/with-context': typeof LibsNestjsContextWithContextRoute
+  '/libs/nestjs-database/architecture': typeof LibsNestjsDatabaseArchitectureRoute
   '/libs/nestjs-database/audit': typeof LibsNestjsDatabaseAuditRoute
   '/libs/nestjs-database/database-module': typeof LibsNestjsDatabaseDatabaseModuleRoute
   '/libs/nestjs-database/database-service': typeof LibsNestjsDatabaseDatabaseServiceRoute
   '/libs/nestjs-database/dynamodb': typeof LibsNestjsDatabaseDynamodbRoute
+  '/libs/nestjs-database/entities': typeof LibsNestjsDatabaseEntitiesRoute
+  '/libs/nestjs-database/find-page': typeof LibsNestjsDatabaseFindPageRoute
   '/libs/nestjs-database/postgresql': typeof LibsNestjsDatabasePostgresqlRoute
+  '/libs/nestjs-database/readers': typeof LibsNestjsDatabaseReadersRoute
+  '/libs/nestjs-database/repositories': typeof LibsNestjsDatabaseRepositoriesRoute
   '/libs/nestjs-database/schema-definition': typeof LibsNestjsDatabaseSchemaDefinitionRoute
+  '/libs/nestjs-database/testing': typeof LibsNestjsDatabaseTestingRoute
   '/libs/nestjs-database/transaction-hooks': typeof LibsNestjsDatabaseTransactionHooksRoute
   '/libs/nestjs-database/transactional': typeof LibsNestjsDatabaseTransactionalRoute
+  '/libs/nestjs-database/translation': typeof LibsNestjsDatabaseTranslationRoute
   '/libs/nestjs-database/types-and-errors': typeof LibsNestjsDatabaseTypesAndErrorsRoute
+  '/libs/nestjs-events/architecture': typeof LibsNestjsEventsArchitectureRoute
   '/libs/nestjs-events/contracts': typeof LibsNestjsEventsContractsRoute
+  '/libs/nestjs-events/dynamodb-streams': typeof LibsNestjsEventsDynamodbStreamsRoute
   '/libs/nestjs-events/handler-decorator': typeof LibsNestjsEventsHandlerDecoratorRoute
   '/libs/nestjs-events/infra': typeof LibsNestjsEventsInfraRoute
   '/libs/nestjs-events/publisher': typeof LibsNestjsEventsPublisherRoute
   '/libs/nestjs-events/serverless-create': typeof LibsNestjsEventsServerlessCreateRoute
+  '/libs/nestjs-events/testing': typeof LibsNestjsEventsTestingRoute
   '/libs/nestjs-events/workers-module': typeof LibsNestjsEventsWorkersModuleRoute
-  '/libs/nestjs-iam/acl-decorator': typeof LibsNestjsIamAclDecoratorRoute
-  '/libs/nestjs-iam/acl-service': typeof LibsNestjsIamAclServiceRoute
-  '/libs/nestjs-iam/auth-decorator': typeof LibsNestjsIamAuthDecoratorRoute
-  '/libs/nestjs-iam/authenticated-profile-decorator': typeof LibsNestjsIamAuthenticatedProfileDecoratorRoute
-  '/libs/nestjs-iam/iam-module': typeof LibsNestjsIamIamModuleRoute
-  '/libs/nestjs-iam/token-service': typeof LibsNestjsIamTokenServiceRoute
+  '/libs/nestjs-file-transfer/contract': typeof LibsNestjsFileTransferContractRoute
+  '/libs/nestjs-file-transfer/errors': typeof LibsNestjsFileTransferErrorsRoute
+  '/libs/nestjs-file-transfer/exporting': typeof LibsNestjsFileTransferExportingRoute
+  '/libs/nestjs-file-transfer/file-transfer-module': typeof LibsNestjsFileTransferFileTransferModuleRoute
+  '/libs/nestjs-file-transfer/formats': typeof LibsNestjsFileTransferFormatsRoute
+  '/libs/nestjs-file-transfer/importing': typeof LibsNestjsFileTransferImportingRoute
+  '/libs/nestjs-file-transfer/reader-and-writer': typeof LibsNestjsFileTransferReaderAndWriterRoute
+  '/libs/nestjs-file-transfer/reference-worker': typeof LibsNestjsFileTransferReferenceWorkerRoute
+  '/libs/nestjs-file-transfer/resuming': typeof LibsNestjsFileTransferResumingRoute
+  '/libs/nestjs-file-transfer/splitting': typeof LibsNestjsFileTransferSplittingRoute
+  '/libs/nestjs-file-transfer/testing': typeof LibsNestjsFileTransferTestingRoute
+  '/libs/nestjs-http/absolute-urls': typeof LibsNestjsHttpAbsoluteUrlsRoute
+  '/libs/nestjs-http/errors': typeof LibsNestjsHttpErrorsRoute
+  '/libs/nestjs-http/http-client': typeof LibsNestjsHttpHttpClientRoute
+  '/libs/nestjs-http/http-module': typeof LibsNestjsHttpHttpModuleRoute
+  '/libs/nestjs-http/logs-and-metrics': typeof LibsNestjsHttpLogsAndMetricsRoute
+  '/libs/nestjs-http/retry': typeof LibsNestjsHttpRetryRoute
+  '/libs/nestjs-http/stream': typeof LibsNestjsHttpStreamRoute
+  '/libs/nestjs-http/testing': typeof LibsNestjsHttpTestingRoute
+  '/libs/nestjs-i18n/architecture': typeof LibsNestjsI18nArchitectureRoute
+  '/libs/nestjs-i18n/i18n-module': typeof LibsNestjsI18nI18nModuleRoute
+  '/libs/nestjs-i18n/i18n-service': typeof LibsNestjsI18nI18nServiceRoute
+  '/libs/nestjs-idempotency/event-deduplication': typeof LibsNestjsIdempotencyEventDeduplicationRoute
   '/libs/nestjs-idempotency/idempotency-module': typeof LibsNestjsIdempotencyIdempotencyModuleRoute
   '/libs/nestjs-idempotency/idempotency-service': typeof LibsNestjsIdempotencyIdempotencyServiceRoute
   '/libs/nestjs-idempotency/idempotent-decorator': typeof LibsNestjsIdempotencyIdempotentDecoratorRoute
+  '/libs/nestjs-idempotency/stores': typeof LibsNestjsIdempotencyStoresRoute
   '/libs/nestjs-lock/lock-decorator': typeof LibsNestjsLockLockDecoratorRoute
   '/libs/nestjs-lock/lock-module': typeof LibsNestjsLockLockModuleRoute
   '/libs/nestjs-lock/lock-service': typeof LibsNestjsLockLockServiceRoute
+  '/libs/nestjs-lock/storage': typeof LibsNestjsLockStorageRoute
+  '/libs/nestjs-logger/cloudwatch': typeof LibsNestjsLoggerCloudwatchRoute
   '/libs/nestjs-logger/logger-module': typeof LibsNestjsLoggerLoggerModuleRoute
   '/libs/nestjs-logger/logger-service': typeof LibsNestjsLoggerLoggerServiceRoute
+  '/libs/nestjs-logger/redact': typeof LibsNestjsLoggerRedactRoute
+  '/libs/nestjs-notifications/alerts': typeof LibsNestjsNotificationsAlertsRoute
+  '/libs/nestjs-notifications/channels': typeof LibsNestjsNotificationsChannelsRoute
+  '/libs/nestjs-notifications/environment': typeof LibsNestjsNotificationsEnvironmentRoute
+  '/libs/nestjs-notifications/persistence': typeof LibsNestjsNotificationsPersistenceRoute
+  '/libs/nestjs-notifications/realtime': typeof LibsNestjsNotificationsRealtimeRoute
+  '/libs/nestjs-notifications/topics': typeof LibsNestjsNotificationsTopicsRoute
+  '/libs/nestjs-oauth/contract': typeof LibsNestjsOauthContractRoute
+  '/libs/nestjs-oauth/store': typeof LibsNestjsOauthStoreRoute
   '/libs/nestjs-observability/measure-decorator': typeof LibsNestjsObservabilityMeasureDecoratorRoute
   '/libs/nestjs-observability/metrics-service': typeof LibsNestjsObservabilityMetricsServiceRoute
   '/libs/nestjs-observability/observability-module': typeof LibsNestjsObservabilityObservabilityModuleRoute
   '/libs/nestjs-observability/tracing': typeof LibsNestjsObservabilityTracingRoute
+  '/libs/nestjs-postal-address/adapter': typeof LibsNestjsPostalAddressAdapterRoute
+  '/libs/nestjs-postal-address/postal-address-module': typeof LibsNestjsPostalAddressPostalAddressModuleRoute
+  '/libs/nestjs-postal-address/postal-address-service': typeof LibsNestjsPostalAddressPostalAddressServiceRoute
   '/libs/nestjs-rate-limit/rate-limit-decorator': typeof LibsNestjsRateLimitRateLimitDecoratorRoute
   '/libs/nestjs-rate-limit/rate-limit-module': typeof LibsNestjsRateLimitRateLimitModuleRoute
   '/libs/nestjs-rate-limit/rate-limit-service': typeof LibsNestjsRateLimitRateLimitServiceRoute
+  '/libs/nestjs-rate-limit/storage': typeof LibsNestjsRateLimitStorageRoute
   '/libs/nestjs-resilience/circuit-breaker': typeof LibsNestjsResilienceCircuitBreakerRoute
   '/libs/nestjs-resilience/retry': typeof LibsNestjsResilienceRetryRoute
   '/libs/nestjs-resilience/timeout': typeof LibsNestjsResilienceTimeoutRoute
+  '/libs/nestjs-search/adapters': typeof LibsNestjsSearchAdaptersRoute
+  '/libs/nestjs-search/architecture': typeof LibsNestjsSearchArchitectureRoute
+  '/libs/nestjs-search/indexes': typeof LibsNestjsSearchIndexesRoute
+  '/libs/nestjs-search/querying': typeof LibsNestjsSearchQueryingRoute
+  '/libs/nestjs-search/reindex': typeof LibsNestjsSearchReindexRoute
+  '/libs/nestjs-server/architecture': typeof LibsNestjsServerArchitectureRoute
   '/libs/nestjs-server/controller-decorator': typeof LibsNestjsServerControllerDecoratorRoute
   '/libs/nestjs-server/request-decorator': typeof LibsNestjsServerRequestDecoratorRoute
   '/libs/nestjs-server/route-decorator': typeof LibsNestjsServerRouteDecoratorRoute
   '/libs/nestjs-server/server-create': typeof LibsNestjsServerServerCreateRoute
+  '/libs/nestjs-server/shutdown': typeof LibsNestjsServerShutdownRoute
+  '/libs/nestjs-serverless/build': typeof LibsNestjsServerlessBuildRoute
+  '/libs/nestjs-serverless/define-serverless': typeof LibsNestjsServerlessDefineServerlessRoute
+  '/libs/nestjs-serverless/deploy': typeof LibsNestjsServerlessDeployRoute
+  '/libs/nestjs-serverless/limits': typeof LibsNestjsServerlessLimitsRoute
   '/libs/nestjs-social-auth/social-auth-module': typeof LibsNestjsSocialAuthSocialAuthModuleRoute
   '/libs/nestjs-social-auth/social-auth-service': typeof LibsNestjsSocialAuthSocialAuthServiceRoute
+  '/libs/nestjs-storage/adapter': typeof LibsNestjsStorageAdapterRoute
+  '/libs/nestjs-storage/architecture': typeof LibsNestjsStorageArchitectureRoute
+  '/libs/nestjs-storage/multipart': typeof LibsNestjsStorageMultipartRoute
   '/libs/nestjs-storage/storage-module': typeof LibsNestjsStorageStorageModuleRoute
   '/libs/nestjs-storage/storage-service': typeof LibsNestjsStorageStorageServiceRoute
-  '/libs/openapi-sdk/client': typeof LibsOpenapiSdkClientRoute
+  '/libs/nestjs-testing/cleaners': typeof LibsNestjsTestingCleanersRoute
+  '/libs/nestjs-testing/database-cases': typeof LibsNestjsTestingDatabaseCasesRoute
+  '/libs/nestjs-testing/e2e': typeof LibsNestjsTestingE2eRoute
+  '/libs/nestjs-testing/e2e-config': typeof LibsNestjsTestingE2eConfigRoute
+  '/libs/nestjs-testing/safety': typeof LibsNestjsTestingSafetyRoute
+  '/libs/nestjs-testing/test-audience': typeof LibsNestjsTestingTestAudienceRoute
+  '/libs/nestjs-testing/test-inbox': typeof LibsNestjsTestingTestInboxRoute
   '/libs/openapi-sdk/config': typeof LibsOpenapiSdkConfigRoute
+  '/libs/openapi-sdk/generated-sdk': typeof LibsOpenapiSdkGeneratedSdkRoute
   '/libs/openapi-sdk/naming': typeof LibsOpenapiSdkNamingRoute
+  '/libs/pipeline/architecture': typeof LibsPipelineArchitectureRoute
+  '/libs/pipeline/native-apps': typeof LibsPipelineNativeAppsRoute
+  '/libs/pipeline/pull-request': typeof LibsPipelinePullRequestRoute
+  '/libs/pipeline/workflows': typeof LibsPipelineWorkflowsRoute
+  '/libs/product-discovery/$section': typeof LibsProductDiscoverySectionRoute
   '/libs/proof-mode/$section': typeof LibsProofModeSectionRoute
   '/libs/query-dsl/boolean-schema': typeof LibsQueryDslBooleanSchemaRoute
   '/libs/query-dsl/date-range-schema': typeof LibsQueryDslDateRangeSchemaRoute
-  '/libs/query-dsl/filter-schema': typeof LibsQueryDslFilterSchemaRoute
+  '/libs/query-dsl/ids-schema': typeof LibsQueryDslIdsSchemaRoute
   '/libs/query-dsl/list-schema': typeof LibsQueryDslListSchemaRoute
+  '/libs/query-dsl/money-range-schema': typeof LibsQueryDslMoneyRangeSchemaRoute
   '/libs/query-dsl/pagination-schema': typeof LibsQueryDslPaginationSchemaRoute
+  '/libs/query-dsl/query-schema': typeof LibsQueryDslQuerySchemaRoute
   '/libs/query-dsl/range-schema': typeof LibsQueryDslRangeSchemaRoute
+  '/libs/query-dsl/search-schema': typeof LibsQueryDslSearchSchemaRoute
   '/libs/query-dsl/sort-schema': typeof LibsQueryDslSortSchemaRoute
+  '/libs/query-dsl/tags-schema': typeof LibsQueryDslTagsSchemaRoute
+  '/libs/query-dsl/timezone-schema': typeof LibsQueryDslTimezoneSchemaRoute
   '/libs/react-charts/chart': typeof LibsReactChartsChartRoute
   '/libs/react-charts/sparkline': typeof LibsReactChartsSparklineRoute
   '/libs/react-hooks/$hook': typeof LibsReactHooksHookRoute
+  '/libs/react-i18n/action-outcome': typeof LibsReactI18nActionOutcomeRoute
   '/libs/react-i18n/api': typeof LibsReactI18nApiRoute
-  '/libs/react-i18n/dictionary': typeof LibsReactI18nDictionaryRoute
+  '/libs/react-i18n/app-translations': typeof LibsReactI18nAppTranslationsRoute
+  '/libs/react-i18n/component-messages': typeof LibsReactI18nComponentMessagesRoute
+  '/libs/react-i18n/error-text': typeof LibsReactI18nErrorTextRoute
   '/libs/react-i18n/provider': typeof LibsReactI18nProviderRoute
-  '/libs/react-i18n/ui-labels': typeof LibsReactI18nUiLabelsRoute
   '/libs/react-icons/playground': typeof LibsReactIconsPlaygroundRoute
+  '/libs/react-query-sdk/configuration': typeof LibsReactQuerySdkConfigurationRoute
+  '/libs/react-query-sdk/invalidation': typeof LibsReactQuerySdkInvalidationRoute
+  '/libs/react-query-sdk/operations': typeof LibsReactQuerySdkOperationsRoute
+  '/libs/react-query-sdk/runtime': typeof LibsReactQuerySdkRuntimeRoute
+  '/libs/react-reviewer/cases': typeof LibsReactReviewerCasesRoute
+  '/libs/react-reviewer/records': typeof LibsReactReviewerRecordsRoute
+  '/libs/react-testing/e2e': typeof LibsReactTestingE2eRoute
   '/libs/saga/saga': typeof LibsSagaSagaRoute
-  '/libs/uiux-template/$section': typeof LibsUiuxTemplateSectionRoute
-  '/libs/uiux-template/theme': typeof LibsUiuxTemplateThemeRoute
+  '/libs/units/duration': typeof LibsUnitsDurationRoute
+  '/libs/units/geo': typeof LibsUnitsGeoRoute
+  '/libs/units/money': typeof LibsUnitsMoneyRoute
+  '/libs/units/size': typeof LibsUnitsSizeRoute
+  '/libs/utils/edge-cases': typeof LibsUtilsEdgeCasesRoute
+  '/libs/utils/functions': typeof LibsUtilsFunctionsRoute
+  '/libs/ux-pattern/$section': typeof LibsUxPatternSectionRoute
+  '/showcase': typeof MainShowcaseIndexRoute
   '/libs/architecture-pattern': typeof LibsArchitecturePatternIndexRoute
+  '/libs/aws-appsync-events-emulator': typeof LibsAwsAppsyncEventsEmulatorIndexRoute
   '/libs/backend-config': typeof LibsBackendConfigIndexRoute
   '/libs/backend-pattern': typeof LibsBackendPatternIndexRoute
-  '/libs/blueprint-template': typeof LibsBlueprintTemplateIndexRoute
+  '/libs/blueprint': typeof LibsBlueprintIndexRoute
   '/libs/cli': typeof LibsCliIndexRoute
+  '/libs/code-review': typeof LibsCodeReviewIndexRoute
   '/libs/entity': typeof LibsEntityIndexRoute
   '/libs/exceptions': typeof LibsExceptionsIndexRoute
   '/libs/fields': typeof LibsFieldsIndexRoute
@@ -2485,163 +4272,213 @@ export interface FileRoutesByTo {
   '/libs/frontend-pattern': typeof LibsFrontendPatternIndexRoute
   '/libs/frontend-primitives-pattern': typeof LibsFrontendPrimitivesPatternIndexRoute
   '/libs/harness': typeof LibsHarnessIndexRoute
-  '/libs/modeling': typeof LibsModelingIndexRoute
+  '/libs/i18n': typeof LibsI18nIndexRoute
+  '/libs/infra': typeof LibsInfraIndexRoute
+  '/libs/modeling-pattern': typeof LibsModelingPatternIndexRoute
+  '/libs/native-i18n': typeof LibsNativeI18nIndexRoute
+  '/libs/native-molda': typeof LibsNativeMoldaIndexRoute
+  '/libs/native-reviewer': typeof LibsNativeReviewerIndexRoute
+  '/libs/native-testing': typeof LibsNativeTestingIndexRoute
+  '/libs/native-ui': typeof LibsNativeUiIndexRoute
+  '/libs/nestjs-access': typeof LibsNestjsAccessIndexRoute
+  '/libs/nestjs-ai': typeof LibsNestjsAiIndexRoute
+  '/libs/nestjs-audit': typeof LibsNestjsAuditIndexRoute
   '/libs/nestjs-cache': typeof LibsNestjsCacheIndexRoute
   '/libs/nestjs-config': typeof LibsNestjsConfigIndexRoute
   '/libs/nestjs-context': typeof LibsNestjsContextIndexRoute
   '/libs/nestjs-database': typeof LibsNestjsDatabaseIndexRoute
   '/libs/nestjs-events': typeof LibsNestjsEventsIndexRoute
-  '/libs/nestjs-iam': typeof LibsNestjsIamIndexRoute
+  '/libs/nestjs-file-transfer': typeof LibsNestjsFileTransferIndexRoute
+  '/libs/nestjs-http': typeof LibsNestjsHttpIndexRoute
+  '/libs/nestjs-i18n': typeof LibsNestjsI18nIndexRoute
   '/libs/nestjs-idempotency': typeof LibsNestjsIdempotencyIndexRoute
   '/libs/nestjs-lock': typeof LibsNestjsLockIndexRoute
   '/libs/nestjs-logger': typeof LibsNestjsLoggerIndexRoute
+  '/libs/nestjs-notifications': typeof LibsNestjsNotificationsIndexRoute
+  '/libs/nestjs-oauth': typeof LibsNestjsOauthIndexRoute
   '/libs/nestjs-observability': typeof LibsNestjsObservabilityIndexRoute
+  '/libs/nestjs-postal-address': typeof LibsNestjsPostalAddressIndexRoute
   '/libs/nestjs-rate-limit': typeof LibsNestjsRateLimitIndexRoute
   '/libs/nestjs-resilience': typeof LibsNestjsResilienceIndexRoute
+  '/libs/nestjs-search': typeof LibsNestjsSearchIndexRoute
   '/libs/nestjs-server': typeof LibsNestjsServerIndexRoute
+  '/libs/nestjs-serverless': typeof LibsNestjsServerlessIndexRoute
   '/libs/nestjs-social-auth': typeof LibsNestjsSocialAuthIndexRoute
   '/libs/nestjs-storage': typeof LibsNestjsStorageIndexRoute
+  '/libs/nestjs-testing': typeof LibsNestjsTestingIndexRoute
   '/libs/openapi-sdk': typeof LibsOpenapiSdkIndexRoute
+  '/libs/pipeline': typeof LibsPipelineIndexRoute
+  '/libs/product-discovery': typeof LibsProductDiscoveryIndexRoute
   '/libs/proof-mode': typeof LibsProofModeIndexRoute
   '/libs/query-dsl': typeof LibsQueryDslIndexRoute
   '/libs/react-charts': typeof LibsReactChartsIndexRoute
   '/libs/react-hooks': typeof LibsReactHooksIndexRoute
   '/libs/react-i18n': typeof LibsReactI18nIndexRoute
   '/libs/react-icons': typeof LibsReactIconsIndexRoute
-  '/libs/react-web': typeof LibsReactWebIndexRoute
+  '/libs/react-query-sdk': typeof LibsReactQuerySdkIndexRoute
+  '/libs/react-reviewer': typeof LibsReactReviewerIndexRoute
+  '/libs/react-testing': typeof LibsReactTestingIndexRoute
+  '/libs/react-ui': typeof LibsReactUiIndexRoute
   '/libs/saga': typeof LibsSagaIndexRoute
-  '/libs/uiux-template': typeof LibsUiuxTemplateIndexRoute
-  '/libs/react-web/components/loader': typeof LibsReactWebComponentsLoaderRouteRoute
-  '/libs/react-web/audiences/auth': typeof LibsReactWebAudiencesAuthRoute
-  '/libs/react-web/audiences/b2b': typeof LibsReactWebAudiencesB2bRoute
-  '/libs/react-web/audiences/b2c': typeof LibsReactWebAudiencesB2cRoute
-  '/libs/react-web/audiences/backoffice': typeof LibsReactWebAudiencesBackofficeRoute
-  '/libs/react-web/audiences/checkout': typeof LibsReactWebAudiencesCheckoutRoute
-  '/libs/react-web/audiences/landing-page': typeof LibsReactWebAudiencesLandingPageRoute
-  '/libs/react-web/components/$component': typeof LibsReactWebComponentsComponentRoute
-  '/libs/react-web/components/accordion': typeof LibsReactWebComponentsAccordionRoute
-  '/libs/react-web/components/alert': typeof LibsReactWebComponentsAlertRoute
-  '/libs/react-web/components/anchor-nav': typeof LibsReactWebComponentsAnchorNavRoute
-  '/libs/react-web/components/avatar': typeof LibsReactWebComponentsAvatarRoute
-  '/libs/react-web/components/badge': typeof LibsReactWebComponentsBadgeRoute
-  '/libs/react-web/components/board': typeof LibsReactWebComponentsBoardRoute
-  '/libs/react-web/components/boolean-text': typeof LibsReactWebComponentsBooleanTextRoute
-  '/libs/react-web/components/box': typeof LibsReactWebComponentsBoxRoute
-  '/libs/react-web/components/breadcrumb': typeof LibsReactWebComponentsBreadcrumbRoute
-  '/libs/react-web/components/bulk-actions': typeof LibsReactWebComponentsBulkActionsRoute
-  '/libs/react-web/components/button': typeof LibsReactWebComponentsButtonRoute
-  '/libs/react-web/components/calendar': typeof LibsReactWebComponentsCalendarRoute
-  '/libs/react-web/components/card': typeof LibsReactWebComponentsCardRoute
-  '/libs/react-web/components/carousel': typeof LibsReactWebComponentsCarouselRoute
-  '/libs/react-web/components/checkbox': typeof LibsReactWebComponentsCheckboxRoute
-  '/libs/react-web/components/checklist': typeof LibsReactWebComponentsChecklistRoute
-  '/libs/react-web/components/code-block': typeof LibsReactWebComponentsCodeBlockRoute
-  '/libs/react-web/components/collapsible': typeof LibsReactWebComponentsCollapsibleRoute
-  '/libs/react-web/components/color-picker': typeof LibsReactWebComponentsColorPickerRoute
-  '/libs/react-web/components/color-scheme-provider': typeof LibsReactWebComponentsColorSchemeProviderRoute
-  '/libs/react-web/components/color-scheme-switcher': typeof LibsReactWebComponentsColorSchemeSwitcherRoute
-  '/libs/react-web/components/confirm': typeof LibsReactWebComponentsConfirmRoute
-  '/libs/react-web/components/container': typeof LibsReactWebComponentsContainerRoute
-  '/libs/react-web/components/copy-button': typeof LibsReactWebComponentsCopyButtonRoute
-  '/libs/react-web/components/currency-input': typeof LibsReactWebComponentsCurrencyInputRoute
-  '/libs/react-web/components/data-transfer-export': typeof LibsReactWebComponentsDataTransferExportRoute
-  '/libs/react-web/components/data-transfer-import': typeof LibsReactWebComponentsDataTransferImportRoute
-  '/libs/react-web/components/date-input': typeof LibsReactWebComponentsDateInputRoute
-  '/libs/react-web/components/date-range-input': typeof LibsReactWebComponentsDateRangeInputRoute
-  '/libs/react-web/components/date-text': typeof LibsReactWebComponentsDateTextRoute
-  '/libs/react-web/components/date-time-input': typeof LibsReactWebComponentsDateTimeInputRoute
-  '/libs/react-web/components/description-list': typeof LibsReactWebComponentsDescriptionListRoute
-  '/libs/react-web/components/document-input': typeof LibsReactWebComponentsDocumentInputRoute
-  '/libs/react-web/components/document-text': typeof LibsReactWebComponentsDocumentTextRoute
-  '/libs/react-web/components/dropdown-menu': typeof LibsReactWebComponentsDropdownMenuRoute
-  '/libs/react-web/components/duration-text': typeof LibsReactWebComponentsDurationTextRoute
-  '/libs/react-web/components/editable-text': typeof LibsReactWebComponentsEditableTextRoute
-  '/libs/react-web/components/empty-state': typeof LibsReactWebComponentsEmptyStateRoute
-  '/libs/react-web/components/file-size-text': typeof LibsReactWebComponentsFileSizeTextRoute
-  '/libs/react-web/components/filter-bar': typeof LibsReactWebComponentsFilterBarRoute
-  '/libs/react-web/components/filter-chip': typeof LibsReactWebComponentsFilterChipRoute
-  '/libs/react-web/components/flex': typeof LibsReactWebComponentsFlexRoute
-  '/libs/react-web/components/form': typeof LibsReactWebComponentsFormRoute
-  '/libs/react-web/components/format-provider': typeof LibsReactWebComponentsFormatProviderRoute
-  '/libs/react-web/components/grid': typeof LibsReactWebComponentsGridRoute
-  '/libs/react-web/components/identity': typeof LibsReactWebComponentsIdentityRoute
-  '/libs/react-web/components/image': typeof LibsReactWebComponentsImageRoute
-  '/libs/react-web/components/indicator': typeof LibsReactWebComponentsIndicatorRoute
-  '/libs/react-web/components/input': typeof LibsReactWebComponentsInputRoute
-  '/libs/react-web/components/label': typeof LibsReactWebComponentsLabelRoute
-  '/libs/react-web/components/labels-provider': typeof LibsReactWebComponentsLabelsProviderRoute
-  '/libs/react-web/components/layout': typeof LibsReactWebComponentsLayoutRoute
-  '/libs/react-web/components/list': typeof LibsReactWebComponentsListRoute
-  '/libs/react-web/components/loaded': typeof LibsReactWebComponentsLoadedRoute
-  '/libs/react-web/components/loading-bar': typeof LibsReactWebComponentsLoadingBarRoute
-  '/libs/react-web/components/loading-overlay': typeof LibsReactWebComponentsLoadingOverlayRoute
-  '/libs/react-web/components/mask-input': typeof LibsReactWebComponentsMaskInputRoute
-  '/libs/react-web/components/modal': typeof LibsReactWebComponentsModalRoute
-  '/libs/react-web/components/money-text': typeof LibsReactWebComponentsMoneyTextRoute
-  '/libs/react-web/components/notification-card': typeof LibsReactWebComponentsNotificationCardRoute
-  '/libs/react-web/components/notification-center': typeof LibsReactWebComponentsNotificationCenterRoute
-  '/libs/react-web/components/notification-filter': typeof LibsReactWebComponentsNotificationFilterRoute
-  '/libs/react-web/components/notification-list': typeof LibsReactWebComponentsNotificationListRoute
-  '/libs/react-web/components/number-input': typeof LibsReactWebComponentsNumberInputRoute
-  '/libs/react-web/components/number-text': typeof LibsReactWebComponentsNumberTextRoute
-  '/libs/react-web/components/otp-input': typeof LibsReactWebComponentsOtpInputRoute
-  '/libs/react-web/components/page': typeof LibsReactWebComponentsPageRoute
-  '/libs/react-web/components/pagination': typeof LibsReactWebComponentsPaginationRoute
-  '/libs/react-web/components/password-input': typeof LibsReactWebComponentsPasswordInputRoute
-  '/libs/react-web/components/phone-input': typeof LibsReactWebComponentsPhoneInputRoute
-  '/libs/react-web/components/phone-text': typeof LibsReactWebComponentsPhoneTextRoute
-  '/libs/react-web/components/popconfirm': typeof LibsReactWebComponentsPopconfirmRoute
-  '/libs/react-web/components/popover': typeof LibsReactWebComponentsPopoverRoute
-  '/libs/react-web/components/portal-provider': typeof LibsReactWebComponentsPortalProviderRoute
-  '/libs/react-web/components/progress': typeof LibsReactWebComponentsProgressRoute
-  '/libs/react-web/components/protected': typeof LibsReactWebComponentsProtectedRoute
-  '/libs/react-web/components/protected-provider': typeof LibsReactWebComponentsProtectedProviderRoute
-  '/libs/react-web/components/qr-code': typeof LibsReactWebComponentsQrCodeRoute
-  '/libs/react-web/components/radio': typeof LibsReactWebComponentsRadioRoute
-  '/libs/react-web/components/rating': typeof LibsReactWebComponentsRatingRoute
-  '/libs/react-web/components/resizable': typeof LibsReactWebComponentsResizableRoute
-  '/libs/react-web/components/scroll-area': typeof LibsReactWebComponentsScrollAreaRoute
-  '/libs/react-web/components/search': typeof LibsReactWebComponentsSearchRoute
-  '/libs/react-web/components/segmented-control': typeof LibsReactWebComponentsSegmentedControlRoute
-  '/libs/react-web/components/select': typeof LibsReactWebComponentsSelectRoute
-  '/libs/react-web/components/separator': typeof LibsReactWebComponentsSeparatorRoute
-  '/libs/react-web/components/sheet': typeof LibsReactWebComponentsSheetRoute
-  '/libs/react-web/components/skeleton': typeof LibsReactWebComponentsSkeletonRoute
-  '/libs/react-web/components/slider': typeof LibsReactWebComponentsSliderRoute
-  '/libs/react-web/components/spotlight-search': typeof LibsReactWebComponentsSpotlightSearchRoute
-  '/libs/react-web/components/stat': typeof LibsReactWebComponentsStatRoute
-  '/libs/react-web/components/stepper': typeof LibsReactWebComponentsStepperRoute
-  '/libs/react-web/components/switch': typeof LibsReactWebComponentsSwitchRoute
-  '/libs/react-web/components/table': typeof LibsReactWebComponentsTableRoute
-  '/libs/react-web/components/tabs': typeof LibsReactWebComponentsTabsRoute
-  '/libs/react-web/components/tag': typeof LibsReactWebComponentsTagRoute
-  '/libs/react-web/components/tags-input': typeof LibsReactWebComponentsTagsInputRoute
-  '/libs/react-web/components/textarea': typeof LibsReactWebComponentsTextareaRoute
-  '/libs/react-web/components/time-input': typeof LibsReactWebComponentsTimeInputRoute
-  '/libs/react-web/components/timeline': typeof LibsReactWebComponentsTimelineRoute
-  '/libs/react-web/components/toast': typeof LibsReactWebComponentsToastRoute
-  '/libs/react-web/components/toggle': typeof LibsReactWebComponentsToggleRoute
-  '/libs/react-web/components/tooltip': typeof LibsReactWebComponentsTooltipRoute
-  '/libs/react-web/components/tree': typeof LibsReactWebComponentsTreeRoute
-  '/libs/react-web/components/truncated-text': typeof LibsReactWebComponentsTruncatedTextRoute
-  '/libs/react-web/components/tury-provider': typeof LibsReactWebComponentsTuryProviderRoute
-  '/libs/react-web/components/typography': typeof LibsReactWebComponentsTypographyRoute
-  '/libs/react-web/components/uploader': typeof LibsReactWebComponentsUploaderRoute
-  '/libs/react-web/hooks/$hook': typeof LibsReactWebHooksHookRoute
-  '/libs/react-web/audiences': typeof LibsReactWebAudiencesIndexRoute
-  '/libs/react-web/components': typeof LibsReactWebComponentsIndexRoute
-  '/libs/react-web/hooks': typeof LibsReactWebHooksIndexRoute
+  '/libs/units': typeof LibsUnitsIndexRoute
+  '/libs/utils': typeof LibsUtilsIndexRoute
+  '/libs/ux-pattern': typeof LibsUxPatternIndexRoute
+  '/libs/react-ui/components/loader': typeof LibsReactUiComponentsLoaderRouteRoute
+  '/libs/native-ui/audiences/$audience': typeof LibsNativeUiAudiencesAudienceRoute
+  '/libs/native-ui/components/$component': typeof LibsNativeUiComponentsComponentRoute
+  '/libs/react-ui/audiences/auth': typeof LibsReactUiAudiencesAuthRoute
+  '/libs/react-ui/audiences/b2b': typeof LibsReactUiAudiencesB2bRoute
+  '/libs/react-ui/audiences/backoffice': typeof LibsReactUiAudiencesBackofficeRoute
+  '/libs/react-ui/audiences/checkout': typeof LibsReactUiAudiencesCheckoutRoute
+  '/libs/react-ui/audiences/customer': typeof LibsReactUiAudiencesCustomerRoute
+  '/libs/react-ui/audiences/landing-page': typeof LibsReactUiAudiencesLandingPageRoute
+  '/libs/react-ui/components/$component': typeof LibsReactUiComponentsComponentRoute
+  '/libs/react-ui/components/accordion': typeof LibsReactUiComponentsAccordionRoute
+  '/libs/react-ui/components/account-menu': typeof LibsReactUiComponentsAccountMenuRoute
+  '/libs/react-ui/components/action-impact': typeof LibsReactUiComponentsActionImpactRoute
+  '/libs/react-ui/components/action-menu': typeof LibsReactUiComponentsActionMenuRoute
+  '/libs/react-ui/components/alert': typeof LibsReactUiComponentsAlertRoute
+  '/libs/react-ui/components/anchor-nav': typeof LibsReactUiComponentsAnchorNavRoute
+  '/libs/react-ui/components/attention-strip': typeof LibsReactUiComponentsAttentionStripRoute
+  '/libs/react-ui/components/avatar': typeof LibsReactUiComponentsAvatarRoute
+  '/libs/react-ui/components/badge': typeof LibsReactUiComponentsBadgeRoute
+  '/libs/react-ui/components/board': typeof LibsReactUiComponentsBoardRoute
+  '/libs/react-ui/components/boolean-text': typeof LibsReactUiComponentsBooleanTextRoute
+  '/libs/react-ui/components/box': typeof LibsReactUiComponentsBoxRoute
+  '/libs/react-ui/components/breadcrumb': typeof LibsReactUiComponentsBreadcrumbRoute
+  '/libs/react-ui/components/bulk-actions': typeof LibsReactUiComponentsBulkActionsRoute
+  '/libs/react-ui/components/button': typeof LibsReactUiComponentsButtonRoute
+  '/libs/react-ui/components/calendar': typeof LibsReactUiComponentsCalendarRoute
+  '/libs/react-ui/components/card': typeof LibsReactUiComponentsCardRoute
+  '/libs/react-ui/components/carousel': typeof LibsReactUiComponentsCarouselRoute
+  '/libs/react-ui/components/checkbox': typeof LibsReactUiComponentsCheckboxRoute
+  '/libs/react-ui/components/checklist': typeof LibsReactUiComponentsChecklistRoute
+  '/libs/react-ui/components/code-block': typeof LibsReactUiComponentsCodeBlockRoute
+  '/libs/react-ui/components/collapsible': typeof LibsReactUiComponentsCollapsibleRoute
+  '/libs/react-ui/components/color-picker': typeof LibsReactUiComponentsColorPickerRoute
+  '/libs/react-ui/components/color-scheme-provider': typeof LibsReactUiComponentsColorSchemeProviderRoute
+  '/libs/react-ui/components/color-scheme-switcher': typeof LibsReactUiComponentsColorSchemeSwitcherRoute
+  '/libs/react-ui/components/component-defaults-provider': typeof LibsReactUiComponentsComponentDefaultsProviderRoute
+  '/libs/react-ui/components/confirm': typeof LibsReactUiComponentsConfirmRoute
+  '/libs/react-ui/components/container': typeof LibsReactUiComponentsContainerRoute
+  '/libs/react-ui/components/copy-button': typeof LibsReactUiComponentsCopyButtonRoute
+  '/libs/react-ui/components/currency-input': typeof LibsReactUiComponentsCurrencyInputRoute
+  '/libs/react-ui/components/data-transfer-export': typeof LibsReactUiComponentsDataTransferExportRoute
+  '/libs/react-ui/components/data-transfer-import': typeof LibsReactUiComponentsDataTransferImportRoute
+  '/libs/react-ui/components/date-input': typeof LibsReactUiComponentsDateInputRoute
+  '/libs/react-ui/components/date-range-input': typeof LibsReactUiComponentsDateRangeInputRoute
+  '/libs/react-ui/components/date-text': typeof LibsReactUiComponentsDateTextRoute
+  '/libs/react-ui/components/date-time-input': typeof LibsReactUiComponentsDateTimeInputRoute
+  '/libs/react-ui/components/description-list': typeof LibsReactUiComponentsDescriptionListRoute
+  '/libs/react-ui/components/document-input': typeof LibsReactUiComponentsDocumentInputRoute
+  '/libs/react-ui/components/document-text': typeof LibsReactUiComponentsDocumentTextRoute
+  '/libs/react-ui/components/dropdown-menu': typeof LibsReactUiComponentsDropdownMenuRoute
+  '/libs/react-ui/components/duration-text': typeof LibsReactUiComponentsDurationTextRoute
+  '/libs/react-ui/components/editable-text': typeof LibsReactUiComponentsEditableTextRoute
+  '/libs/react-ui/components/empty-state': typeof LibsReactUiComponentsEmptyStateRoute
+  '/libs/react-ui/components/file-size-text': typeof LibsReactUiComponentsFileSizeTextRoute
+  '/libs/react-ui/components/filter-bar': typeof LibsReactUiComponentsFilterBarRoute
+  '/libs/react-ui/components/filter-chip': typeof LibsReactUiComponentsFilterChipRoute
+  '/libs/react-ui/components/flex': typeof LibsReactUiComponentsFlexRoute
+  '/libs/react-ui/components/floating-bar': typeof LibsReactUiComponentsFloatingBarRoute
+  '/libs/react-ui/components/form': typeof LibsReactUiComponentsFormRoute
+  '/libs/react-ui/components/format-provider': typeof LibsReactUiComponentsFormatProviderRoute
+  '/libs/react-ui/components/grid': typeof LibsReactUiComponentsGridRoute
+  '/libs/react-ui/components/identity': typeof LibsReactUiComponentsIdentityRoute
+  '/libs/react-ui/components/image': typeof LibsReactUiComponentsImageRoute
+  '/libs/react-ui/components/indicator': typeof LibsReactUiComponentsIndicatorRoute
+  '/libs/react-ui/components/input': typeof LibsReactUiComponentsInputRoute
+  '/libs/react-ui/components/label': typeof LibsReactUiComponentsLabelRoute
+  '/libs/react-ui/components/layout': typeof LibsReactUiComponentsLayoutRoute
+  '/libs/react-ui/components/layout-skeleton': typeof LibsReactUiComponentsLayoutSkeletonRoute
+  '/libs/react-ui/components/lightbox': typeof LibsReactUiComponentsLightboxRoute
+  '/libs/react-ui/components/list': typeof LibsReactUiComponentsListRoute
+  '/libs/react-ui/components/loaded': typeof LibsReactUiComponentsLoadedRoute
+  '/libs/react-ui/components/loading-bar': typeof LibsReactUiComponentsLoadingBarRoute
+  '/libs/react-ui/components/loading-overlay': typeof LibsReactUiComponentsLoadingOverlayRoute
+  '/libs/react-ui/components/map-view': typeof LibsReactUiComponentsMapViewRoute
+  '/libs/react-ui/components/mask-input': typeof LibsReactUiComponentsMaskInputRoute
+  '/libs/react-ui/components/modal': typeof LibsReactUiComponentsModalRoute
+  '/libs/react-ui/components/money-text': typeof LibsReactUiComponentsMoneyTextRoute
+  '/libs/react-ui/components/navigation-provider': typeof LibsReactUiComponentsNavigationProviderRoute
+  '/libs/react-ui/components/notification-alert-card': typeof LibsReactUiComponentsNotificationAlertCardRoute
+  '/libs/react-ui/components/notification-card': typeof LibsReactUiComponentsNotificationCardRoute
+  '/libs/react-ui/components/notification-center': typeof LibsReactUiComponentsNotificationCenterRoute
+  '/libs/react-ui/components/notification-filter': typeof LibsReactUiComponentsNotificationFilterRoute
+  '/libs/react-ui/components/notification-list': typeof LibsReactUiComponentsNotificationListRoute
+  '/libs/react-ui/components/number-input': typeof LibsReactUiComponentsNumberInputRoute
+  '/libs/react-ui/components/number-text': typeof LibsReactUiComponentsNumberTextRoute
+  '/libs/react-ui/components/otp-input': typeof LibsReactUiComponentsOtpInputRoute
+  '/libs/react-ui/components/page': typeof LibsReactUiComponentsPageRoute
+  '/libs/react-ui/components/pagination': typeof LibsReactUiComponentsPaginationRoute
+  '/libs/react-ui/components/password-input': typeof LibsReactUiComponentsPasswordInputRoute
+  '/libs/react-ui/components/phone-frame': typeof LibsReactUiComponentsPhoneFrameRoute
+  '/libs/react-ui/components/phone-input': typeof LibsReactUiComponentsPhoneInputRoute
+  '/libs/react-ui/components/phone-text': typeof LibsReactUiComponentsPhoneTextRoute
+  '/libs/react-ui/components/popconfirm': typeof LibsReactUiComponentsPopconfirmRoute
+  '/libs/react-ui/components/popover': typeof LibsReactUiComponentsPopoverRoute
+  '/libs/react-ui/components/portal-provider': typeof LibsReactUiComponentsPortalProviderRoute
+  '/libs/react-ui/components/progress': typeof LibsReactUiComponentsProgressRoute
+  '/libs/react-ui/components/protected': typeof LibsReactUiComponentsProtectedRoute
+  '/libs/react-ui/components/protected-provider': typeof LibsReactUiComponentsProtectedProviderRoute
+  '/libs/react-ui/components/qr-code': typeof LibsReactUiComponentsQrCodeRoute
+  '/libs/react-ui/components/qr-scanner': typeof LibsReactUiComponentsQrScannerRoute
+  '/libs/react-ui/components/radio': typeof LibsReactUiComponentsRadioRoute
+  '/libs/react-ui/components/rating': typeof LibsReactUiComponentsRatingRoute
+  '/libs/react-ui/components/resizable': typeof LibsReactUiComponentsResizableRoute
+  '/libs/react-ui/components/rich-text': typeof LibsReactUiComponentsRichTextRoute
+  '/libs/react-ui/components/rich-text-input': typeof LibsReactUiComponentsRichTextInputRoute
+  '/libs/react-ui/components/scheduler': typeof LibsReactUiComponentsSchedulerRoute
+  '/libs/react-ui/components/scope-switcher': typeof LibsReactUiComponentsScopeSwitcherRoute
+  '/libs/react-ui/components/scroll-area': typeof LibsReactUiComponentsScrollAreaRoute
+  '/libs/react-ui/components/search': typeof LibsReactUiComponentsSearchRoute
+  '/libs/react-ui/components/segmented-control': typeof LibsReactUiComponentsSegmentedControlRoute
+  '/libs/react-ui/components/select': typeof LibsReactUiComponentsSelectRoute
+  '/libs/react-ui/components/separator': typeof LibsReactUiComponentsSeparatorRoute
+  '/libs/react-ui/components/sheet': typeof LibsReactUiComponentsSheetRoute
+  '/libs/react-ui/components/signature-pad': typeof LibsReactUiComponentsSignaturePadRoute
+  '/libs/react-ui/components/skeleton': typeof LibsReactUiComponentsSkeletonRoute
+  '/libs/react-ui/components/slider': typeof LibsReactUiComponentsSliderRoute
+  '/libs/react-ui/components/spotlight-search': typeof LibsReactUiComponentsSpotlightSearchRoute
+  '/libs/react-ui/components/stat': typeof LibsReactUiComponentsStatRoute
+  '/libs/react-ui/components/stepper': typeof LibsReactUiComponentsStepperRoute
+  '/libs/react-ui/components/switch': typeof LibsReactUiComponentsSwitchRoute
+  '/libs/react-ui/components/table': typeof LibsReactUiComponentsTableRoute
+  '/libs/react-ui/components/tabs': typeof LibsReactUiComponentsTabsRoute
+  '/libs/react-ui/components/tag': typeof LibsReactUiComponentsTagRoute
+  '/libs/react-ui/components/tags-input': typeof LibsReactUiComponentsTagsInputRoute
+  '/libs/react-ui/components/textarea': typeof LibsReactUiComponentsTextareaRoute
+  '/libs/react-ui/components/time-input': typeof LibsReactUiComponentsTimeInputRoute
+  '/libs/react-ui/components/timeline': typeof LibsReactUiComponentsTimelineRoute
+  '/libs/react-ui/components/toast': typeof LibsReactUiComponentsToastRoute
+  '/libs/react-ui/components/toggle': typeof LibsReactUiComponentsToggleRoute
+  '/libs/react-ui/components/tooltip': typeof LibsReactUiComponentsTooltipRoute
+  '/libs/react-ui/components/tree': typeof LibsReactUiComponentsTreeRoute
+  '/libs/react-ui/components/truncated-text': typeof LibsReactUiComponentsTruncatedTextRoute
+  '/libs/react-ui/components/tury-messages-provider': typeof LibsReactUiComponentsTuryMessagesProviderRoute
+  '/libs/react-ui/components/tury-provider': typeof LibsReactUiComponentsTuryProviderRoute
+  '/libs/react-ui/components/typography': typeof LibsReactUiComponentsTypographyRoute
+  '/libs/react-ui/components/unavailable': typeof LibsReactUiComponentsUnavailableRoute
+  '/libs/react-ui/components/uploader': typeof LibsReactUiComponentsUploaderRoute
+  '/libs/react-ui/hooks/$hook': typeof LibsReactUiHooksHookRoute
+  '/libs/native-ui/audiences': typeof LibsNativeUiAudiencesIndexRoute
+  '/libs/native-ui/components': typeof LibsNativeUiComponentsIndexRoute
+  '/libs/react-ui/audiences': typeof LibsReactUiAudiencesIndexRoute
+  '/libs/react-ui/components': typeof LibsReactUiComponentsIndexRoute
+  '/libs/react-ui/hooks': typeof LibsReactUiHooksIndexRoute
+  '/embed/audience/$audience/$layout/$variant': typeof EmbedAudienceAudienceLayoutVariantRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_main': typeof MainRouteWithChildren
-  '/_main/showcase': typeof MainShowcaseRoute
   '/libs/architecture-pattern': typeof LibsArchitecturePatternRouteWithChildren
+  '/libs/aws-appsync-events-emulator': typeof LibsAwsAppsyncEventsEmulatorRouteWithChildren
   '/libs/backend-config': typeof LibsBackendConfigRouteWithChildren
   '/libs/backend-pattern': typeof LibsBackendPatternRouteWithChildren
-  '/libs/blueprint-template': typeof LibsBlueprintTemplateRouteWithChildren
+  '/libs/blueprint': typeof LibsBlueprintRouteWithChildren
   '/libs/cli': typeof LibsCliRouteWithChildren
+  '/libs/code-review': typeof LibsCodeReviewRouteWithChildren
   '/libs/entity': typeof LibsEntityRouteWithChildren
   '/libs/exceptions': typeof LibsExceptionsRouteWithChildren
   '/libs/fields': typeof LibsFieldsRouteWithChildren
@@ -2649,23 +4486,43 @@ export interface FileRoutesById {
   '/libs/frontend-pattern': typeof LibsFrontendPatternRouteWithChildren
   '/libs/frontend-primitives-pattern': typeof LibsFrontendPrimitivesPatternRouteWithChildren
   '/libs/harness': typeof LibsHarnessRouteWithChildren
-  '/libs/modeling': typeof LibsModelingRouteWithChildren
+  '/libs/i18n': typeof LibsI18nRouteWithChildren
+  '/libs/infra': typeof LibsInfraRouteWithChildren
+  '/libs/modeling-pattern': typeof LibsModelingPatternRouteWithChildren
+  '/libs/native-i18n': typeof LibsNativeI18nRouteWithChildren
+  '/libs/native-molda': typeof LibsNativeMoldaRouteWithChildren
+  '/libs/native-reviewer': typeof LibsNativeReviewerRouteWithChildren
+  '/libs/native-testing': typeof LibsNativeTestingRouteWithChildren
+  '/libs/native-ui': typeof LibsNativeUiRouteWithChildren
+  '/libs/nestjs-access': typeof LibsNestjsAccessRouteWithChildren
+  '/libs/nestjs-ai': typeof LibsNestjsAiRouteWithChildren
+  '/libs/nestjs-audit': typeof LibsNestjsAuditRouteWithChildren
   '/libs/nestjs-cache': typeof LibsNestjsCacheRouteWithChildren
   '/libs/nestjs-config': typeof LibsNestjsConfigRouteWithChildren
   '/libs/nestjs-context': typeof LibsNestjsContextRouteWithChildren
   '/libs/nestjs-database': typeof LibsNestjsDatabaseRouteWithChildren
   '/libs/nestjs-events': typeof LibsNestjsEventsRouteWithChildren
-  '/libs/nestjs-iam': typeof LibsNestjsIamRouteWithChildren
+  '/libs/nestjs-file-transfer': typeof LibsNestjsFileTransferRouteWithChildren
+  '/libs/nestjs-http': typeof LibsNestjsHttpRouteWithChildren
+  '/libs/nestjs-i18n': typeof LibsNestjsI18nRouteWithChildren
   '/libs/nestjs-idempotency': typeof LibsNestjsIdempotencyRouteWithChildren
   '/libs/nestjs-lock': typeof LibsNestjsLockRouteWithChildren
   '/libs/nestjs-logger': typeof LibsNestjsLoggerRouteWithChildren
+  '/libs/nestjs-notifications': typeof LibsNestjsNotificationsRouteWithChildren
+  '/libs/nestjs-oauth': typeof LibsNestjsOauthRouteWithChildren
   '/libs/nestjs-observability': typeof LibsNestjsObservabilityRouteWithChildren
+  '/libs/nestjs-postal-address': typeof LibsNestjsPostalAddressRouteWithChildren
   '/libs/nestjs-rate-limit': typeof LibsNestjsRateLimitRouteWithChildren
   '/libs/nestjs-resilience': typeof LibsNestjsResilienceRouteWithChildren
+  '/libs/nestjs-search': typeof LibsNestjsSearchRouteWithChildren
   '/libs/nestjs-server': typeof LibsNestjsServerRouteWithChildren
+  '/libs/nestjs-serverless': typeof LibsNestjsServerlessRouteWithChildren
   '/libs/nestjs-social-auth': typeof LibsNestjsSocialAuthRouteWithChildren
   '/libs/nestjs-storage': typeof LibsNestjsStorageRouteWithChildren
+  '/libs/nestjs-testing': typeof LibsNestjsTestingRouteWithChildren
   '/libs/openapi-sdk': typeof LibsOpenapiSdkRouteWithChildren
+  '/libs/pipeline': typeof LibsPipelineRouteWithChildren
+  '/libs/product-discovery': typeof LibsProductDiscoveryRouteWithChildren
   '/libs/proof-mode': typeof LibsProofModeRouteWithChildren
   '/libs/proof-mode-gates': typeof LibsProofModeGatesRoute
   '/libs/query-dsl': typeof LibsQueryDslRouteWithChildren
@@ -2673,24 +4530,36 @@ export interface FileRoutesById {
   '/libs/react-hooks': typeof LibsReactHooksRouteWithChildren
   '/libs/react-i18n': typeof LibsReactI18nRouteWithChildren
   '/libs/react-icons': typeof LibsReactIconsRouteWithChildren
-  '/libs/react-web': typeof LibsReactWebRouteWithChildren
+  '/libs/react-query-sdk': typeof LibsReactQuerySdkRouteWithChildren
+  '/libs/react-reviewer': typeof LibsReactReviewerRouteWithChildren
+  '/libs/react-testing': typeof LibsReactTestingRouteWithChildren
+  '/libs/react-ui': typeof LibsReactUiRouteWithChildren
   '/libs/saga': typeof LibsSagaRouteWithChildren
-  '/libs/uiux-template': typeof LibsUiuxTemplateRouteWithChildren
+  '/libs/units': typeof LibsUnitsRouteWithChildren
+  '/libs/utils': typeof LibsUtilsRouteWithChildren
+  '/libs/ux-pattern': typeof LibsUxPatternRouteWithChildren
   '/libs/architecture-pattern/$section': typeof LibsArchitecturePatternSectionRoute
+  '/libs/aws-appsync-events-emulator/authorizer': typeof LibsAwsAppsyncEventsEmulatorAuthorizerRoute
+  '/libs/aws-appsync-events-emulator/configuration': typeof LibsAwsAppsyncEventsEmulatorConfigurationRoute
+  '/libs/aws-appsync-events-emulator/connecting-apps': typeof LibsAwsAppsyncEventsEmulatorConnectingAppsRoute
+  '/libs/aws-appsync-events-emulator/differences': typeof LibsAwsAppsyncEventsEmulatorDifferencesRoute
+  '/libs/aws-appsync-events-emulator/docker-compose': typeof LibsAwsAppsyncEventsEmulatorDockerComposeRoute
+  '/libs/aws-appsync-events-emulator/protocol': typeof LibsAwsAppsyncEventsEmulatorProtocolRoute
   '/libs/backend-config/biome': typeof LibsBackendConfigBiomeRoute
   '/libs/backend-config/typescript': typeof LibsBackendConfigTypescriptRoute
   '/libs/backend-pattern/$section': typeof LibsBackendPatternSectionRoute
-  '/libs/blueprint-template/$section': typeof LibsBlueprintTemplateSectionRoute
-  '/libs/blueprint-template/board': typeof LibsBlueprintTemplateBoardRoute
+  '/libs/blueprint/$section': typeof LibsBlueprintSectionRoute
   '/libs/cli/api': typeof LibsCliApiRoute
-  '/libs/cli/handler': typeof LibsCliHandlerRoute
   '/libs/cli/monorepo': typeof LibsCliMonorepoRoute
   '/libs/cli/web': typeof LibsCliWebRoute
+  '/libs/code-review/$section': typeof LibsCodeReviewSectionRoute
   '/libs/entity/entity': typeof LibsEntityEntityRoute
   '/libs/exceptions/exceptions': typeof LibsExceptionsExceptionsRoute
+  '/libs/fields/action-outcomes': typeof LibsFieldsActionOutcomesRoute
   '/libs/fields/booleans': typeof LibsFieldsBooleansRoute
   '/libs/fields/brazil': typeof LibsFieldsBrazilRoute
   '/libs/fields/collections': typeof LibsFieldsCollectionsRoute
+  '/libs/fields/coordinates': typeof LibsFieldsCoordinatesRoute
   '/libs/fields/cross-field': typeof LibsFieldsCrossFieldRoute
   '/libs/fields/dates': typeof LibsFieldsDatesRoute
   '/libs/fields/error-codes': typeof LibsFieldsErrorCodesRoute
@@ -2703,92 +4572,228 @@ export interface FileRoutesById {
   '/libs/frontend-pattern/$section': typeof LibsFrontendPatternSectionRoute
   '/libs/frontend-primitives-pattern/$section': typeof LibsFrontendPrimitivesPatternSectionRoute
   '/libs/harness/$section': typeof LibsHarnessSectionRoute
+  '/libs/harness/catalog': typeof LibsHarnessCatalogRoute
   '/libs/harness/flow': typeof LibsHarnessFlowRoute
-  '/libs/modeling/$section': typeof LibsModelingSectionRoute
-  '/libs/nestjs-cache/cache-del': typeof LibsNestjsCacheCacheDelRoute
+  '/libs/i18n/api': typeof LibsI18nApiRoute
+  '/libs/i18n/messages': typeof LibsI18nMessagesRoute
+  '/libs/i18n/resolution': typeof LibsI18nResolutionRoute
+  '/libs/infra/architecture': typeof LibsInfraArchitectureRoute
+  '/libs/infra/artifacts': typeof LibsInfraArtifactsRoute
+  '/libs/infra/blueprint': typeof LibsInfraBlueprintRoute
+  '/libs/infra/commands': typeof LibsInfraCommandsRoute
+  '/libs/infra/roles': typeof LibsInfraRolesRoute
+  '/libs/infra/test-inbox': typeof LibsInfraTestInboxRoute
+  '/libs/modeling-pattern/$section': typeof LibsModelingPatternSectionRoute
+  '/libs/native-i18n/error-text': typeof LibsNativeI18nErrorTextRoute
+  '/libs/native-i18n/generator': typeof LibsNativeI18nGeneratorRoute
+  '/libs/native-i18n/keys': typeof LibsNativeI18nKeysRoute
+  '/libs/native-i18n/labels': typeof LibsNativeI18nLabelsRoute
+  '/libs/native-molda/client': typeof LibsNativeMoldaClientRoute
+  '/libs/native-molda/configuration': typeof LibsNativeMoldaConfigurationRoute
+  '/libs/native-molda/logging': typeof LibsNativeMoldaLoggingRoute
+  '/libs/native-molda/status': typeof LibsNativeMoldaStatusRoute
+  '/libs/native-molda/validation': typeof LibsNativeMoldaValidationRoute
+  '/libs/native-testing/e2e': typeof LibsNativeTestingE2eRoute
+  '/libs/native-ui/icons': typeof LibsNativeUiIconsRoute
+  '/libs/native-ui/tokens': typeof LibsNativeUiTokensRoute
+  '/libs/nestjs-access/access-module': typeof LibsNestjsAccessAccessModuleRoute
+  '/libs/nestjs-access/acl-decorator': typeof LibsNestjsAccessAclDecoratorRoute
+  '/libs/nestjs-access/acl-service': typeof LibsNestjsAccessAclServiceRoute
+  '/libs/nestjs-access/auth-decorator': typeof LibsNestjsAccessAuthDecoratorRoute
+  '/libs/nestjs-access/authenticated-profile-decorator': typeof LibsNestjsAccessAuthenticatedProfileDecoratorRoute
+  '/libs/nestjs-access/required-actions': typeof LibsNestjsAccessRequiredActionsRoute
+  '/libs/nestjs-access/token-service': typeof LibsNestjsAccessTokenServiceRoute
+  '/libs/nestjs-ai/ai-module': typeof LibsNestjsAiAiModuleRoute
+  '/libs/nestjs-ai/ai-service': typeof LibsNestjsAiAiServiceRoute
+  '/libs/nestjs-ai/testing': typeof LibsNestjsAiTestingRoute
+  '/libs/nestjs-audit/actor': typeof LibsNestjsAuditActorRoute
+  '/libs/nestjs-audit/architecture': typeof LibsNestjsAuditArchitectureRoute
+  '/libs/nestjs-audit/catalogue': typeof LibsNestjsAuditCatalogueRoute
+  '/libs/nestjs-audit/history': typeof LibsNestjsAuditHistoryRoute
+  '/libs/nestjs-audit/table': typeof LibsNestjsAuditTableRoute
+  '/libs/nestjs-audit/worker': typeof LibsNestjsAuditWorkerRoute
+  '/libs/nestjs-cache/cache-delete': typeof LibsNestjsCacheCacheDeleteRoute
+  '/libs/nestjs-cache/cache-delete-groups': typeof LibsNestjsCacheCacheDeleteGroupsRoute
   '/libs/nestjs-cache/cache-get': typeof LibsNestjsCacheCacheGetRoute
   '/libs/nestjs-cache/cache-module': typeof LibsNestjsCacheCacheModuleRoute
   '/libs/nestjs-cache/cache-service': typeof LibsNestjsCacheCacheServiceRoute
+  '/libs/nestjs-cache/storage': typeof LibsNestjsCacheStorageRoute
+  '/libs/nestjs-config/architecture': typeof LibsNestjsConfigArchitectureRoute
   '/libs/nestjs-config/config-module': typeof LibsNestjsConfigConfigModuleRoute
   '/libs/nestjs-config/config-service': typeof LibsNestjsConfigConfigServiceRoute
+  '/libs/nestjs-config/env-catalog': typeof LibsNestjsConfigEnvCatalogRoute
+  '/libs/nestjs-config/read-environment': typeof LibsNestjsConfigReadEnvironmentRoute
   '/libs/nestjs-config/schema-and-typing': typeof LibsNestjsConfigSchemaAndTypingRoute
   '/libs/nestjs-context/context-module': typeof LibsNestjsContextContextModuleRoute
   '/libs/nestjs-context/context-service': typeof LibsNestjsContextContextServiceRoute
+  '/libs/nestjs-context/reader': typeof LibsNestjsContextReaderRoute
+  '/libs/nestjs-context/testing': typeof LibsNestjsContextTestingRoute
   '/libs/nestjs-context/with-context': typeof LibsNestjsContextWithContextRoute
+  '/libs/nestjs-database/architecture': typeof LibsNestjsDatabaseArchitectureRoute
   '/libs/nestjs-database/audit': typeof LibsNestjsDatabaseAuditRoute
   '/libs/nestjs-database/database-module': typeof LibsNestjsDatabaseDatabaseModuleRoute
   '/libs/nestjs-database/database-service': typeof LibsNestjsDatabaseDatabaseServiceRoute
   '/libs/nestjs-database/dynamodb': typeof LibsNestjsDatabaseDynamodbRoute
+  '/libs/nestjs-database/entities': typeof LibsNestjsDatabaseEntitiesRoute
+  '/libs/nestjs-database/find-page': typeof LibsNestjsDatabaseFindPageRoute
   '/libs/nestjs-database/postgresql': typeof LibsNestjsDatabasePostgresqlRoute
+  '/libs/nestjs-database/readers': typeof LibsNestjsDatabaseReadersRoute
+  '/libs/nestjs-database/repositories': typeof LibsNestjsDatabaseRepositoriesRoute
   '/libs/nestjs-database/schema-definition': typeof LibsNestjsDatabaseSchemaDefinitionRoute
+  '/libs/nestjs-database/testing': typeof LibsNestjsDatabaseTestingRoute
   '/libs/nestjs-database/transaction-hooks': typeof LibsNestjsDatabaseTransactionHooksRoute
   '/libs/nestjs-database/transactional': typeof LibsNestjsDatabaseTransactionalRoute
+  '/libs/nestjs-database/translation': typeof LibsNestjsDatabaseTranslationRoute
   '/libs/nestjs-database/types-and-errors': typeof LibsNestjsDatabaseTypesAndErrorsRoute
+  '/libs/nestjs-events/architecture': typeof LibsNestjsEventsArchitectureRoute
   '/libs/nestjs-events/contracts': typeof LibsNestjsEventsContractsRoute
+  '/libs/nestjs-events/dynamodb-streams': typeof LibsNestjsEventsDynamodbStreamsRoute
   '/libs/nestjs-events/handler-decorator': typeof LibsNestjsEventsHandlerDecoratorRoute
   '/libs/nestjs-events/infra': typeof LibsNestjsEventsInfraRoute
   '/libs/nestjs-events/publisher': typeof LibsNestjsEventsPublisherRoute
   '/libs/nestjs-events/serverless-create': typeof LibsNestjsEventsServerlessCreateRoute
+  '/libs/nestjs-events/testing': typeof LibsNestjsEventsTestingRoute
   '/libs/nestjs-events/workers-module': typeof LibsNestjsEventsWorkersModuleRoute
-  '/libs/nestjs-iam/acl-decorator': typeof LibsNestjsIamAclDecoratorRoute
-  '/libs/nestjs-iam/acl-service': typeof LibsNestjsIamAclServiceRoute
-  '/libs/nestjs-iam/auth-decorator': typeof LibsNestjsIamAuthDecoratorRoute
-  '/libs/nestjs-iam/authenticated-profile-decorator': typeof LibsNestjsIamAuthenticatedProfileDecoratorRoute
-  '/libs/nestjs-iam/iam-module': typeof LibsNestjsIamIamModuleRoute
-  '/libs/nestjs-iam/token-service': typeof LibsNestjsIamTokenServiceRoute
+  '/libs/nestjs-file-transfer/contract': typeof LibsNestjsFileTransferContractRoute
+  '/libs/nestjs-file-transfer/errors': typeof LibsNestjsFileTransferErrorsRoute
+  '/libs/nestjs-file-transfer/exporting': typeof LibsNestjsFileTransferExportingRoute
+  '/libs/nestjs-file-transfer/file-transfer-module': typeof LibsNestjsFileTransferFileTransferModuleRoute
+  '/libs/nestjs-file-transfer/formats': typeof LibsNestjsFileTransferFormatsRoute
+  '/libs/nestjs-file-transfer/importing': typeof LibsNestjsFileTransferImportingRoute
+  '/libs/nestjs-file-transfer/reader-and-writer': typeof LibsNestjsFileTransferReaderAndWriterRoute
+  '/libs/nestjs-file-transfer/reference-worker': typeof LibsNestjsFileTransferReferenceWorkerRoute
+  '/libs/nestjs-file-transfer/resuming': typeof LibsNestjsFileTransferResumingRoute
+  '/libs/nestjs-file-transfer/splitting': typeof LibsNestjsFileTransferSplittingRoute
+  '/libs/nestjs-file-transfer/testing': typeof LibsNestjsFileTransferTestingRoute
+  '/libs/nestjs-http/absolute-urls': typeof LibsNestjsHttpAbsoluteUrlsRoute
+  '/libs/nestjs-http/errors': typeof LibsNestjsHttpErrorsRoute
+  '/libs/nestjs-http/http-client': typeof LibsNestjsHttpHttpClientRoute
+  '/libs/nestjs-http/http-module': typeof LibsNestjsHttpHttpModuleRoute
+  '/libs/nestjs-http/logs-and-metrics': typeof LibsNestjsHttpLogsAndMetricsRoute
+  '/libs/nestjs-http/retry': typeof LibsNestjsHttpRetryRoute
+  '/libs/nestjs-http/stream': typeof LibsNestjsHttpStreamRoute
+  '/libs/nestjs-http/testing': typeof LibsNestjsHttpTestingRoute
+  '/libs/nestjs-i18n/architecture': typeof LibsNestjsI18nArchitectureRoute
+  '/libs/nestjs-i18n/i18n-module': typeof LibsNestjsI18nI18nModuleRoute
+  '/libs/nestjs-i18n/i18n-service': typeof LibsNestjsI18nI18nServiceRoute
+  '/libs/nestjs-idempotency/event-deduplication': typeof LibsNestjsIdempotencyEventDeduplicationRoute
   '/libs/nestjs-idempotency/idempotency-module': typeof LibsNestjsIdempotencyIdempotencyModuleRoute
   '/libs/nestjs-idempotency/idempotency-service': typeof LibsNestjsIdempotencyIdempotencyServiceRoute
   '/libs/nestjs-idempotency/idempotent-decorator': typeof LibsNestjsIdempotencyIdempotentDecoratorRoute
+  '/libs/nestjs-idempotency/stores': typeof LibsNestjsIdempotencyStoresRoute
   '/libs/nestjs-lock/lock-decorator': typeof LibsNestjsLockLockDecoratorRoute
   '/libs/nestjs-lock/lock-module': typeof LibsNestjsLockLockModuleRoute
   '/libs/nestjs-lock/lock-service': typeof LibsNestjsLockLockServiceRoute
+  '/libs/nestjs-lock/storage': typeof LibsNestjsLockStorageRoute
+  '/libs/nestjs-logger/cloudwatch': typeof LibsNestjsLoggerCloudwatchRoute
   '/libs/nestjs-logger/logger-module': typeof LibsNestjsLoggerLoggerModuleRoute
   '/libs/nestjs-logger/logger-service': typeof LibsNestjsLoggerLoggerServiceRoute
+  '/libs/nestjs-logger/redact': typeof LibsNestjsLoggerRedactRoute
+  '/libs/nestjs-notifications/alerts': typeof LibsNestjsNotificationsAlertsRoute
+  '/libs/nestjs-notifications/channels': typeof LibsNestjsNotificationsChannelsRoute
+  '/libs/nestjs-notifications/environment': typeof LibsNestjsNotificationsEnvironmentRoute
+  '/libs/nestjs-notifications/persistence': typeof LibsNestjsNotificationsPersistenceRoute
+  '/libs/nestjs-notifications/realtime': typeof LibsNestjsNotificationsRealtimeRoute
+  '/libs/nestjs-notifications/topics': typeof LibsNestjsNotificationsTopicsRoute
+  '/libs/nestjs-oauth/contract': typeof LibsNestjsOauthContractRoute
+  '/libs/nestjs-oauth/store': typeof LibsNestjsOauthStoreRoute
   '/libs/nestjs-observability/measure-decorator': typeof LibsNestjsObservabilityMeasureDecoratorRoute
   '/libs/nestjs-observability/metrics-service': typeof LibsNestjsObservabilityMetricsServiceRoute
   '/libs/nestjs-observability/observability-module': typeof LibsNestjsObservabilityObservabilityModuleRoute
   '/libs/nestjs-observability/tracing': typeof LibsNestjsObservabilityTracingRoute
+  '/libs/nestjs-postal-address/adapter': typeof LibsNestjsPostalAddressAdapterRoute
+  '/libs/nestjs-postal-address/postal-address-module': typeof LibsNestjsPostalAddressPostalAddressModuleRoute
+  '/libs/nestjs-postal-address/postal-address-service': typeof LibsNestjsPostalAddressPostalAddressServiceRoute
   '/libs/nestjs-rate-limit/rate-limit-decorator': typeof LibsNestjsRateLimitRateLimitDecoratorRoute
   '/libs/nestjs-rate-limit/rate-limit-module': typeof LibsNestjsRateLimitRateLimitModuleRoute
   '/libs/nestjs-rate-limit/rate-limit-service': typeof LibsNestjsRateLimitRateLimitServiceRoute
+  '/libs/nestjs-rate-limit/storage': typeof LibsNestjsRateLimitStorageRoute
   '/libs/nestjs-resilience/circuit-breaker': typeof LibsNestjsResilienceCircuitBreakerRoute
   '/libs/nestjs-resilience/retry': typeof LibsNestjsResilienceRetryRoute
   '/libs/nestjs-resilience/timeout': typeof LibsNestjsResilienceTimeoutRoute
+  '/libs/nestjs-search/adapters': typeof LibsNestjsSearchAdaptersRoute
+  '/libs/nestjs-search/architecture': typeof LibsNestjsSearchArchitectureRoute
+  '/libs/nestjs-search/indexes': typeof LibsNestjsSearchIndexesRoute
+  '/libs/nestjs-search/querying': typeof LibsNestjsSearchQueryingRoute
+  '/libs/nestjs-search/reindex': typeof LibsNestjsSearchReindexRoute
+  '/libs/nestjs-server/architecture': typeof LibsNestjsServerArchitectureRoute
   '/libs/nestjs-server/controller-decorator': typeof LibsNestjsServerControllerDecoratorRoute
   '/libs/nestjs-server/request-decorator': typeof LibsNestjsServerRequestDecoratorRoute
   '/libs/nestjs-server/route-decorator': typeof LibsNestjsServerRouteDecoratorRoute
   '/libs/nestjs-server/server-create': typeof LibsNestjsServerServerCreateRoute
+  '/libs/nestjs-server/shutdown': typeof LibsNestjsServerShutdownRoute
+  '/libs/nestjs-serverless/build': typeof LibsNestjsServerlessBuildRoute
+  '/libs/nestjs-serverless/define-serverless': typeof LibsNestjsServerlessDefineServerlessRoute
+  '/libs/nestjs-serverless/deploy': typeof LibsNestjsServerlessDeployRoute
+  '/libs/nestjs-serverless/limits': typeof LibsNestjsServerlessLimitsRoute
   '/libs/nestjs-social-auth/social-auth-module': typeof LibsNestjsSocialAuthSocialAuthModuleRoute
   '/libs/nestjs-social-auth/social-auth-service': typeof LibsNestjsSocialAuthSocialAuthServiceRoute
+  '/libs/nestjs-storage/adapter': typeof LibsNestjsStorageAdapterRoute
+  '/libs/nestjs-storage/architecture': typeof LibsNestjsStorageArchitectureRoute
+  '/libs/nestjs-storage/multipart': typeof LibsNestjsStorageMultipartRoute
   '/libs/nestjs-storage/storage-module': typeof LibsNestjsStorageStorageModuleRoute
   '/libs/nestjs-storage/storage-service': typeof LibsNestjsStorageStorageServiceRoute
-  '/libs/openapi-sdk/client': typeof LibsOpenapiSdkClientRoute
+  '/libs/nestjs-testing/cleaners': typeof LibsNestjsTestingCleanersRoute
+  '/libs/nestjs-testing/database-cases': typeof LibsNestjsTestingDatabaseCasesRoute
+  '/libs/nestjs-testing/e2e': typeof LibsNestjsTestingE2eRoute
+  '/libs/nestjs-testing/e2e-config': typeof LibsNestjsTestingE2eConfigRoute
+  '/libs/nestjs-testing/safety': typeof LibsNestjsTestingSafetyRoute
+  '/libs/nestjs-testing/test-audience': typeof LibsNestjsTestingTestAudienceRoute
+  '/libs/nestjs-testing/test-inbox': typeof LibsNestjsTestingTestInboxRoute
   '/libs/openapi-sdk/config': typeof LibsOpenapiSdkConfigRoute
+  '/libs/openapi-sdk/generated-sdk': typeof LibsOpenapiSdkGeneratedSdkRoute
   '/libs/openapi-sdk/naming': typeof LibsOpenapiSdkNamingRoute
+  '/libs/pipeline/architecture': typeof LibsPipelineArchitectureRoute
+  '/libs/pipeline/native-apps': typeof LibsPipelineNativeAppsRoute
+  '/libs/pipeline/pull-request': typeof LibsPipelinePullRequestRoute
+  '/libs/pipeline/workflows': typeof LibsPipelineWorkflowsRoute
+  '/libs/product-discovery/$section': typeof LibsProductDiscoverySectionRoute
   '/libs/proof-mode/$section': typeof LibsProofModeSectionRoute
   '/libs/query-dsl/boolean-schema': typeof LibsQueryDslBooleanSchemaRoute
   '/libs/query-dsl/date-range-schema': typeof LibsQueryDslDateRangeSchemaRoute
-  '/libs/query-dsl/filter-schema': typeof LibsQueryDslFilterSchemaRoute
+  '/libs/query-dsl/ids-schema': typeof LibsQueryDslIdsSchemaRoute
   '/libs/query-dsl/list-schema': typeof LibsQueryDslListSchemaRoute
+  '/libs/query-dsl/money-range-schema': typeof LibsQueryDslMoneyRangeSchemaRoute
   '/libs/query-dsl/pagination-schema': typeof LibsQueryDslPaginationSchemaRoute
+  '/libs/query-dsl/query-schema': typeof LibsQueryDslQuerySchemaRoute
   '/libs/query-dsl/range-schema': typeof LibsQueryDslRangeSchemaRoute
+  '/libs/query-dsl/search-schema': typeof LibsQueryDslSearchSchemaRoute
   '/libs/query-dsl/sort-schema': typeof LibsQueryDslSortSchemaRoute
+  '/libs/query-dsl/tags-schema': typeof LibsQueryDslTagsSchemaRoute
+  '/libs/query-dsl/timezone-schema': typeof LibsQueryDslTimezoneSchemaRoute
   '/libs/react-charts/chart': typeof LibsReactChartsChartRoute
   '/libs/react-charts/sparkline': typeof LibsReactChartsSparklineRoute
   '/libs/react-hooks/$hook': typeof LibsReactHooksHookRoute
+  '/libs/react-i18n/action-outcome': typeof LibsReactI18nActionOutcomeRoute
   '/libs/react-i18n/api': typeof LibsReactI18nApiRoute
-  '/libs/react-i18n/dictionary': typeof LibsReactI18nDictionaryRoute
+  '/libs/react-i18n/app-translations': typeof LibsReactI18nAppTranslationsRoute
+  '/libs/react-i18n/component-messages': typeof LibsReactI18nComponentMessagesRoute
+  '/libs/react-i18n/error-text': typeof LibsReactI18nErrorTextRoute
   '/libs/react-i18n/provider': typeof LibsReactI18nProviderRoute
-  '/libs/react-i18n/ui-labels': typeof LibsReactI18nUiLabelsRoute
   '/libs/react-icons/playground': typeof LibsReactIconsPlaygroundRoute
+  '/libs/react-query-sdk/configuration': typeof LibsReactQuerySdkConfigurationRoute
+  '/libs/react-query-sdk/invalidation': typeof LibsReactQuerySdkInvalidationRoute
+  '/libs/react-query-sdk/operations': typeof LibsReactQuerySdkOperationsRoute
+  '/libs/react-query-sdk/runtime': typeof LibsReactQuerySdkRuntimeRoute
+  '/libs/react-reviewer/cases': typeof LibsReactReviewerCasesRoute
+  '/libs/react-reviewer/records': typeof LibsReactReviewerRecordsRoute
+  '/libs/react-testing/e2e': typeof LibsReactTestingE2eRoute
   '/libs/saga/saga': typeof LibsSagaSagaRoute
-  '/libs/uiux-template/$section': typeof LibsUiuxTemplateSectionRoute
-  '/libs/uiux-template/theme': typeof LibsUiuxTemplateThemeRoute
+  '/libs/units/duration': typeof LibsUnitsDurationRoute
+  '/libs/units/geo': typeof LibsUnitsGeoRoute
+  '/libs/units/money': typeof LibsUnitsMoneyRoute
+  '/libs/units/size': typeof LibsUnitsSizeRoute
+  '/libs/utils/edge-cases': typeof LibsUtilsEdgeCasesRoute
+  '/libs/utils/functions': typeof LibsUtilsFunctionsRoute
+  '/libs/ux-pattern/$section': typeof LibsUxPatternSectionRoute
+  '/_main/showcase/': typeof MainShowcaseIndexRoute
   '/libs/architecture-pattern/': typeof LibsArchitecturePatternIndexRoute
+  '/libs/aws-appsync-events-emulator/': typeof LibsAwsAppsyncEventsEmulatorIndexRoute
   '/libs/backend-config/': typeof LibsBackendConfigIndexRoute
   '/libs/backend-pattern/': typeof LibsBackendPatternIndexRoute
-  '/libs/blueprint-template/': typeof LibsBlueprintTemplateIndexRoute
+  '/libs/blueprint/': typeof LibsBlueprintIndexRoute
   '/libs/cli/': typeof LibsCliIndexRoute
+  '/libs/code-review/': typeof LibsCodeReviewIndexRoute
   '/libs/entity/': typeof LibsEntityIndexRoute
   '/libs/exceptions/': typeof LibsExceptionsIndexRoute
   '/libs/fields/': typeof LibsFieldsIndexRoute
@@ -2796,163 +4801,213 @@ export interface FileRoutesById {
   '/libs/frontend-pattern/': typeof LibsFrontendPatternIndexRoute
   '/libs/frontend-primitives-pattern/': typeof LibsFrontendPrimitivesPatternIndexRoute
   '/libs/harness/': typeof LibsHarnessIndexRoute
-  '/libs/modeling/': typeof LibsModelingIndexRoute
+  '/libs/i18n/': typeof LibsI18nIndexRoute
+  '/libs/infra/': typeof LibsInfraIndexRoute
+  '/libs/modeling-pattern/': typeof LibsModelingPatternIndexRoute
+  '/libs/native-i18n/': typeof LibsNativeI18nIndexRoute
+  '/libs/native-molda/': typeof LibsNativeMoldaIndexRoute
+  '/libs/native-reviewer/': typeof LibsNativeReviewerIndexRoute
+  '/libs/native-testing/': typeof LibsNativeTestingIndexRoute
+  '/libs/native-ui/': typeof LibsNativeUiIndexRoute
+  '/libs/nestjs-access/': typeof LibsNestjsAccessIndexRoute
+  '/libs/nestjs-ai/': typeof LibsNestjsAiIndexRoute
+  '/libs/nestjs-audit/': typeof LibsNestjsAuditIndexRoute
   '/libs/nestjs-cache/': typeof LibsNestjsCacheIndexRoute
   '/libs/nestjs-config/': typeof LibsNestjsConfigIndexRoute
   '/libs/nestjs-context/': typeof LibsNestjsContextIndexRoute
   '/libs/nestjs-database/': typeof LibsNestjsDatabaseIndexRoute
   '/libs/nestjs-events/': typeof LibsNestjsEventsIndexRoute
-  '/libs/nestjs-iam/': typeof LibsNestjsIamIndexRoute
+  '/libs/nestjs-file-transfer/': typeof LibsNestjsFileTransferIndexRoute
+  '/libs/nestjs-http/': typeof LibsNestjsHttpIndexRoute
+  '/libs/nestjs-i18n/': typeof LibsNestjsI18nIndexRoute
   '/libs/nestjs-idempotency/': typeof LibsNestjsIdempotencyIndexRoute
   '/libs/nestjs-lock/': typeof LibsNestjsLockIndexRoute
   '/libs/nestjs-logger/': typeof LibsNestjsLoggerIndexRoute
+  '/libs/nestjs-notifications/': typeof LibsNestjsNotificationsIndexRoute
+  '/libs/nestjs-oauth/': typeof LibsNestjsOauthIndexRoute
   '/libs/nestjs-observability/': typeof LibsNestjsObservabilityIndexRoute
+  '/libs/nestjs-postal-address/': typeof LibsNestjsPostalAddressIndexRoute
   '/libs/nestjs-rate-limit/': typeof LibsNestjsRateLimitIndexRoute
   '/libs/nestjs-resilience/': typeof LibsNestjsResilienceIndexRoute
+  '/libs/nestjs-search/': typeof LibsNestjsSearchIndexRoute
   '/libs/nestjs-server/': typeof LibsNestjsServerIndexRoute
+  '/libs/nestjs-serverless/': typeof LibsNestjsServerlessIndexRoute
   '/libs/nestjs-social-auth/': typeof LibsNestjsSocialAuthIndexRoute
   '/libs/nestjs-storage/': typeof LibsNestjsStorageIndexRoute
+  '/libs/nestjs-testing/': typeof LibsNestjsTestingIndexRoute
   '/libs/openapi-sdk/': typeof LibsOpenapiSdkIndexRoute
+  '/libs/pipeline/': typeof LibsPipelineIndexRoute
+  '/libs/product-discovery/': typeof LibsProductDiscoveryIndexRoute
   '/libs/proof-mode/': typeof LibsProofModeIndexRoute
   '/libs/query-dsl/': typeof LibsQueryDslIndexRoute
   '/libs/react-charts/': typeof LibsReactChartsIndexRoute
   '/libs/react-hooks/': typeof LibsReactHooksIndexRoute
   '/libs/react-i18n/': typeof LibsReactI18nIndexRoute
   '/libs/react-icons/': typeof LibsReactIconsIndexRoute
-  '/libs/react-web/': typeof LibsReactWebIndexRoute
+  '/libs/react-query-sdk/': typeof LibsReactQuerySdkIndexRoute
+  '/libs/react-reviewer/': typeof LibsReactReviewerIndexRoute
+  '/libs/react-testing/': typeof LibsReactTestingIndexRoute
+  '/libs/react-ui/': typeof LibsReactUiIndexRoute
   '/libs/saga/': typeof LibsSagaIndexRoute
-  '/libs/uiux-template/': typeof LibsUiuxTemplateIndexRoute
-  '/libs/react-web/components/loader': typeof LibsReactWebComponentsLoaderRouteRoute
-  '/libs/react-web/audiences/auth': typeof LibsReactWebAudiencesAuthRoute
-  '/libs/react-web/audiences/b2b': typeof LibsReactWebAudiencesB2bRoute
-  '/libs/react-web/audiences/b2c': typeof LibsReactWebAudiencesB2cRoute
-  '/libs/react-web/audiences/backoffice': typeof LibsReactWebAudiencesBackofficeRoute
-  '/libs/react-web/audiences/checkout': typeof LibsReactWebAudiencesCheckoutRoute
-  '/libs/react-web/audiences/landing-page': typeof LibsReactWebAudiencesLandingPageRoute
-  '/libs/react-web/components/$component': typeof LibsReactWebComponentsComponentRoute
-  '/libs/react-web/components/accordion': typeof LibsReactWebComponentsAccordionRoute
-  '/libs/react-web/components/alert': typeof LibsReactWebComponentsAlertRoute
-  '/libs/react-web/components/anchor-nav': typeof LibsReactWebComponentsAnchorNavRoute
-  '/libs/react-web/components/avatar': typeof LibsReactWebComponentsAvatarRoute
-  '/libs/react-web/components/badge': typeof LibsReactWebComponentsBadgeRoute
-  '/libs/react-web/components/board': typeof LibsReactWebComponentsBoardRoute
-  '/libs/react-web/components/boolean-text': typeof LibsReactWebComponentsBooleanTextRoute
-  '/libs/react-web/components/box': typeof LibsReactWebComponentsBoxRoute
-  '/libs/react-web/components/breadcrumb': typeof LibsReactWebComponentsBreadcrumbRoute
-  '/libs/react-web/components/bulk-actions': typeof LibsReactWebComponentsBulkActionsRoute
-  '/libs/react-web/components/button': typeof LibsReactWebComponentsButtonRoute
-  '/libs/react-web/components/calendar': typeof LibsReactWebComponentsCalendarRoute
-  '/libs/react-web/components/card': typeof LibsReactWebComponentsCardRoute
-  '/libs/react-web/components/carousel': typeof LibsReactWebComponentsCarouselRoute
-  '/libs/react-web/components/checkbox': typeof LibsReactWebComponentsCheckboxRoute
-  '/libs/react-web/components/checklist': typeof LibsReactWebComponentsChecklistRoute
-  '/libs/react-web/components/code-block': typeof LibsReactWebComponentsCodeBlockRoute
-  '/libs/react-web/components/collapsible': typeof LibsReactWebComponentsCollapsibleRoute
-  '/libs/react-web/components/color-picker': typeof LibsReactWebComponentsColorPickerRoute
-  '/libs/react-web/components/color-scheme-provider': typeof LibsReactWebComponentsColorSchemeProviderRoute
-  '/libs/react-web/components/color-scheme-switcher': typeof LibsReactWebComponentsColorSchemeSwitcherRoute
-  '/libs/react-web/components/confirm': typeof LibsReactWebComponentsConfirmRoute
-  '/libs/react-web/components/container': typeof LibsReactWebComponentsContainerRoute
-  '/libs/react-web/components/copy-button': typeof LibsReactWebComponentsCopyButtonRoute
-  '/libs/react-web/components/currency-input': typeof LibsReactWebComponentsCurrencyInputRoute
-  '/libs/react-web/components/data-transfer-export': typeof LibsReactWebComponentsDataTransferExportRoute
-  '/libs/react-web/components/data-transfer-import': typeof LibsReactWebComponentsDataTransferImportRoute
-  '/libs/react-web/components/date-input': typeof LibsReactWebComponentsDateInputRoute
-  '/libs/react-web/components/date-range-input': typeof LibsReactWebComponentsDateRangeInputRoute
-  '/libs/react-web/components/date-text': typeof LibsReactWebComponentsDateTextRoute
-  '/libs/react-web/components/date-time-input': typeof LibsReactWebComponentsDateTimeInputRoute
-  '/libs/react-web/components/description-list': typeof LibsReactWebComponentsDescriptionListRoute
-  '/libs/react-web/components/document-input': typeof LibsReactWebComponentsDocumentInputRoute
-  '/libs/react-web/components/document-text': typeof LibsReactWebComponentsDocumentTextRoute
-  '/libs/react-web/components/dropdown-menu': typeof LibsReactWebComponentsDropdownMenuRoute
-  '/libs/react-web/components/duration-text': typeof LibsReactWebComponentsDurationTextRoute
-  '/libs/react-web/components/editable-text': typeof LibsReactWebComponentsEditableTextRoute
-  '/libs/react-web/components/empty-state': typeof LibsReactWebComponentsEmptyStateRoute
-  '/libs/react-web/components/file-size-text': typeof LibsReactWebComponentsFileSizeTextRoute
-  '/libs/react-web/components/filter-bar': typeof LibsReactWebComponentsFilterBarRoute
-  '/libs/react-web/components/filter-chip': typeof LibsReactWebComponentsFilterChipRoute
-  '/libs/react-web/components/flex': typeof LibsReactWebComponentsFlexRoute
-  '/libs/react-web/components/form': typeof LibsReactWebComponentsFormRoute
-  '/libs/react-web/components/format-provider': typeof LibsReactWebComponentsFormatProviderRoute
-  '/libs/react-web/components/grid': typeof LibsReactWebComponentsGridRoute
-  '/libs/react-web/components/identity': typeof LibsReactWebComponentsIdentityRoute
-  '/libs/react-web/components/image': typeof LibsReactWebComponentsImageRoute
-  '/libs/react-web/components/indicator': typeof LibsReactWebComponentsIndicatorRoute
-  '/libs/react-web/components/input': typeof LibsReactWebComponentsInputRoute
-  '/libs/react-web/components/label': typeof LibsReactWebComponentsLabelRoute
-  '/libs/react-web/components/labels-provider': typeof LibsReactWebComponentsLabelsProviderRoute
-  '/libs/react-web/components/layout': typeof LibsReactWebComponentsLayoutRoute
-  '/libs/react-web/components/list': typeof LibsReactWebComponentsListRoute
-  '/libs/react-web/components/loaded': typeof LibsReactWebComponentsLoadedRoute
-  '/libs/react-web/components/loading-bar': typeof LibsReactWebComponentsLoadingBarRoute
-  '/libs/react-web/components/loading-overlay': typeof LibsReactWebComponentsLoadingOverlayRoute
-  '/libs/react-web/components/mask-input': typeof LibsReactWebComponentsMaskInputRoute
-  '/libs/react-web/components/modal': typeof LibsReactWebComponentsModalRoute
-  '/libs/react-web/components/money-text': typeof LibsReactWebComponentsMoneyTextRoute
-  '/libs/react-web/components/notification-card': typeof LibsReactWebComponentsNotificationCardRoute
-  '/libs/react-web/components/notification-center': typeof LibsReactWebComponentsNotificationCenterRoute
-  '/libs/react-web/components/notification-filter': typeof LibsReactWebComponentsNotificationFilterRoute
-  '/libs/react-web/components/notification-list': typeof LibsReactWebComponentsNotificationListRoute
-  '/libs/react-web/components/number-input': typeof LibsReactWebComponentsNumberInputRoute
-  '/libs/react-web/components/number-text': typeof LibsReactWebComponentsNumberTextRoute
-  '/libs/react-web/components/otp-input': typeof LibsReactWebComponentsOtpInputRoute
-  '/libs/react-web/components/page': typeof LibsReactWebComponentsPageRoute
-  '/libs/react-web/components/pagination': typeof LibsReactWebComponentsPaginationRoute
-  '/libs/react-web/components/password-input': typeof LibsReactWebComponentsPasswordInputRoute
-  '/libs/react-web/components/phone-input': typeof LibsReactWebComponentsPhoneInputRoute
-  '/libs/react-web/components/phone-text': typeof LibsReactWebComponentsPhoneTextRoute
-  '/libs/react-web/components/popconfirm': typeof LibsReactWebComponentsPopconfirmRoute
-  '/libs/react-web/components/popover': typeof LibsReactWebComponentsPopoverRoute
-  '/libs/react-web/components/portal-provider': typeof LibsReactWebComponentsPortalProviderRoute
-  '/libs/react-web/components/progress': typeof LibsReactWebComponentsProgressRoute
-  '/libs/react-web/components/protected': typeof LibsReactWebComponentsProtectedRoute
-  '/libs/react-web/components/protected-provider': typeof LibsReactWebComponentsProtectedProviderRoute
-  '/libs/react-web/components/qr-code': typeof LibsReactWebComponentsQrCodeRoute
-  '/libs/react-web/components/radio': typeof LibsReactWebComponentsRadioRoute
-  '/libs/react-web/components/rating': typeof LibsReactWebComponentsRatingRoute
-  '/libs/react-web/components/resizable': typeof LibsReactWebComponentsResizableRoute
-  '/libs/react-web/components/scroll-area': typeof LibsReactWebComponentsScrollAreaRoute
-  '/libs/react-web/components/search': typeof LibsReactWebComponentsSearchRoute
-  '/libs/react-web/components/segmented-control': typeof LibsReactWebComponentsSegmentedControlRoute
-  '/libs/react-web/components/select': typeof LibsReactWebComponentsSelectRoute
-  '/libs/react-web/components/separator': typeof LibsReactWebComponentsSeparatorRoute
-  '/libs/react-web/components/sheet': typeof LibsReactWebComponentsSheetRoute
-  '/libs/react-web/components/skeleton': typeof LibsReactWebComponentsSkeletonRoute
-  '/libs/react-web/components/slider': typeof LibsReactWebComponentsSliderRoute
-  '/libs/react-web/components/spotlight-search': typeof LibsReactWebComponentsSpotlightSearchRoute
-  '/libs/react-web/components/stat': typeof LibsReactWebComponentsStatRoute
-  '/libs/react-web/components/stepper': typeof LibsReactWebComponentsStepperRoute
-  '/libs/react-web/components/switch': typeof LibsReactWebComponentsSwitchRoute
-  '/libs/react-web/components/table': typeof LibsReactWebComponentsTableRoute
-  '/libs/react-web/components/tabs': typeof LibsReactWebComponentsTabsRoute
-  '/libs/react-web/components/tag': typeof LibsReactWebComponentsTagRoute
-  '/libs/react-web/components/tags-input': typeof LibsReactWebComponentsTagsInputRoute
-  '/libs/react-web/components/textarea': typeof LibsReactWebComponentsTextareaRoute
-  '/libs/react-web/components/time-input': typeof LibsReactWebComponentsTimeInputRoute
-  '/libs/react-web/components/timeline': typeof LibsReactWebComponentsTimelineRoute
-  '/libs/react-web/components/toast': typeof LibsReactWebComponentsToastRoute
-  '/libs/react-web/components/toggle': typeof LibsReactWebComponentsToggleRoute
-  '/libs/react-web/components/tooltip': typeof LibsReactWebComponentsTooltipRoute
-  '/libs/react-web/components/tree': typeof LibsReactWebComponentsTreeRoute
-  '/libs/react-web/components/truncated-text': typeof LibsReactWebComponentsTruncatedTextRoute
-  '/libs/react-web/components/tury-provider': typeof LibsReactWebComponentsTuryProviderRoute
-  '/libs/react-web/components/typography': typeof LibsReactWebComponentsTypographyRoute
-  '/libs/react-web/components/uploader': typeof LibsReactWebComponentsUploaderRoute
-  '/libs/react-web/hooks/$hook': typeof LibsReactWebHooksHookRoute
-  '/libs/react-web/audiences/': typeof LibsReactWebAudiencesIndexRoute
-  '/libs/react-web/components/': typeof LibsReactWebComponentsIndexRoute
-  '/libs/react-web/hooks/': typeof LibsReactWebHooksIndexRoute
+  '/libs/units/': typeof LibsUnitsIndexRoute
+  '/libs/utils/': typeof LibsUtilsIndexRoute
+  '/libs/ux-pattern/': typeof LibsUxPatternIndexRoute
+  '/libs/react-ui/components/loader': typeof LibsReactUiComponentsLoaderRouteRoute
+  '/libs/native-ui/audiences/$audience': typeof LibsNativeUiAudiencesAudienceRoute
+  '/libs/native-ui/components/$component': typeof LibsNativeUiComponentsComponentRoute
+  '/libs/react-ui/audiences/auth': typeof LibsReactUiAudiencesAuthRoute
+  '/libs/react-ui/audiences/b2b': typeof LibsReactUiAudiencesB2bRoute
+  '/libs/react-ui/audiences/backoffice': typeof LibsReactUiAudiencesBackofficeRoute
+  '/libs/react-ui/audiences/checkout': typeof LibsReactUiAudiencesCheckoutRoute
+  '/libs/react-ui/audiences/customer': typeof LibsReactUiAudiencesCustomerRoute
+  '/libs/react-ui/audiences/landing-page': typeof LibsReactUiAudiencesLandingPageRoute
+  '/libs/react-ui/components/$component': typeof LibsReactUiComponentsComponentRoute
+  '/libs/react-ui/components/accordion': typeof LibsReactUiComponentsAccordionRoute
+  '/libs/react-ui/components/account-menu': typeof LibsReactUiComponentsAccountMenuRoute
+  '/libs/react-ui/components/action-impact': typeof LibsReactUiComponentsActionImpactRoute
+  '/libs/react-ui/components/action-menu': typeof LibsReactUiComponentsActionMenuRoute
+  '/libs/react-ui/components/alert': typeof LibsReactUiComponentsAlertRoute
+  '/libs/react-ui/components/anchor-nav': typeof LibsReactUiComponentsAnchorNavRoute
+  '/libs/react-ui/components/attention-strip': typeof LibsReactUiComponentsAttentionStripRoute
+  '/libs/react-ui/components/avatar': typeof LibsReactUiComponentsAvatarRoute
+  '/libs/react-ui/components/badge': typeof LibsReactUiComponentsBadgeRoute
+  '/libs/react-ui/components/board': typeof LibsReactUiComponentsBoardRoute
+  '/libs/react-ui/components/boolean-text': typeof LibsReactUiComponentsBooleanTextRoute
+  '/libs/react-ui/components/box': typeof LibsReactUiComponentsBoxRoute
+  '/libs/react-ui/components/breadcrumb': typeof LibsReactUiComponentsBreadcrumbRoute
+  '/libs/react-ui/components/bulk-actions': typeof LibsReactUiComponentsBulkActionsRoute
+  '/libs/react-ui/components/button': typeof LibsReactUiComponentsButtonRoute
+  '/libs/react-ui/components/calendar': typeof LibsReactUiComponentsCalendarRoute
+  '/libs/react-ui/components/card': typeof LibsReactUiComponentsCardRoute
+  '/libs/react-ui/components/carousel': typeof LibsReactUiComponentsCarouselRoute
+  '/libs/react-ui/components/checkbox': typeof LibsReactUiComponentsCheckboxRoute
+  '/libs/react-ui/components/checklist': typeof LibsReactUiComponentsChecklistRoute
+  '/libs/react-ui/components/code-block': typeof LibsReactUiComponentsCodeBlockRoute
+  '/libs/react-ui/components/collapsible': typeof LibsReactUiComponentsCollapsibleRoute
+  '/libs/react-ui/components/color-picker': typeof LibsReactUiComponentsColorPickerRoute
+  '/libs/react-ui/components/color-scheme-provider': typeof LibsReactUiComponentsColorSchemeProviderRoute
+  '/libs/react-ui/components/color-scheme-switcher': typeof LibsReactUiComponentsColorSchemeSwitcherRoute
+  '/libs/react-ui/components/component-defaults-provider': typeof LibsReactUiComponentsComponentDefaultsProviderRoute
+  '/libs/react-ui/components/confirm': typeof LibsReactUiComponentsConfirmRoute
+  '/libs/react-ui/components/container': typeof LibsReactUiComponentsContainerRoute
+  '/libs/react-ui/components/copy-button': typeof LibsReactUiComponentsCopyButtonRoute
+  '/libs/react-ui/components/currency-input': typeof LibsReactUiComponentsCurrencyInputRoute
+  '/libs/react-ui/components/data-transfer-export': typeof LibsReactUiComponentsDataTransferExportRoute
+  '/libs/react-ui/components/data-transfer-import': typeof LibsReactUiComponentsDataTransferImportRoute
+  '/libs/react-ui/components/date-input': typeof LibsReactUiComponentsDateInputRoute
+  '/libs/react-ui/components/date-range-input': typeof LibsReactUiComponentsDateRangeInputRoute
+  '/libs/react-ui/components/date-text': typeof LibsReactUiComponentsDateTextRoute
+  '/libs/react-ui/components/date-time-input': typeof LibsReactUiComponentsDateTimeInputRoute
+  '/libs/react-ui/components/description-list': typeof LibsReactUiComponentsDescriptionListRoute
+  '/libs/react-ui/components/document-input': typeof LibsReactUiComponentsDocumentInputRoute
+  '/libs/react-ui/components/document-text': typeof LibsReactUiComponentsDocumentTextRoute
+  '/libs/react-ui/components/dropdown-menu': typeof LibsReactUiComponentsDropdownMenuRoute
+  '/libs/react-ui/components/duration-text': typeof LibsReactUiComponentsDurationTextRoute
+  '/libs/react-ui/components/editable-text': typeof LibsReactUiComponentsEditableTextRoute
+  '/libs/react-ui/components/empty-state': typeof LibsReactUiComponentsEmptyStateRoute
+  '/libs/react-ui/components/file-size-text': typeof LibsReactUiComponentsFileSizeTextRoute
+  '/libs/react-ui/components/filter-bar': typeof LibsReactUiComponentsFilterBarRoute
+  '/libs/react-ui/components/filter-chip': typeof LibsReactUiComponentsFilterChipRoute
+  '/libs/react-ui/components/flex': typeof LibsReactUiComponentsFlexRoute
+  '/libs/react-ui/components/floating-bar': typeof LibsReactUiComponentsFloatingBarRoute
+  '/libs/react-ui/components/form': typeof LibsReactUiComponentsFormRoute
+  '/libs/react-ui/components/format-provider': typeof LibsReactUiComponentsFormatProviderRoute
+  '/libs/react-ui/components/grid': typeof LibsReactUiComponentsGridRoute
+  '/libs/react-ui/components/identity': typeof LibsReactUiComponentsIdentityRoute
+  '/libs/react-ui/components/image': typeof LibsReactUiComponentsImageRoute
+  '/libs/react-ui/components/indicator': typeof LibsReactUiComponentsIndicatorRoute
+  '/libs/react-ui/components/input': typeof LibsReactUiComponentsInputRoute
+  '/libs/react-ui/components/label': typeof LibsReactUiComponentsLabelRoute
+  '/libs/react-ui/components/layout': typeof LibsReactUiComponentsLayoutRoute
+  '/libs/react-ui/components/layout-skeleton': typeof LibsReactUiComponentsLayoutSkeletonRoute
+  '/libs/react-ui/components/lightbox': typeof LibsReactUiComponentsLightboxRoute
+  '/libs/react-ui/components/list': typeof LibsReactUiComponentsListRoute
+  '/libs/react-ui/components/loaded': typeof LibsReactUiComponentsLoadedRoute
+  '/libs/react-ui/components/loading-bar': typeof LibsReactUiComponentsLoadingBarRoute
+  '/libs/react-ui/components/loading-overlay': typeof LibsReactUiComponentsLoadingOverlayRoute
+  '/libs/react-ui/components/map-view': typeof LibsReactUiComponentsMapViewRoute
+  '/libs/react-ui/components/mask-input': typeof LibsReactUiComponentsMaskInputRoute
+  '/libs/react-ui/components/modal': typeof LibsReactUiComponentsModalRoute
+  '/libs/react-ui/components/money-text': typeof LibsReactUiComponentsMoneyTextRoute
+  '/libs/react-ui/components/navigation-provider': typeof LibsReactUiComponentsNavigationProviderRoute
+  '/libs/react-ui/components/notification-alert-card': typeof LibsReactUiComponentsNotificationAlertCardRoute
+  '/libs/react-ui/components/notification-card': typeof LibsReactUiComponentsNotificationCardRoute
+  '/libs/react-ui/components/notification-center': typeof LibsReactUiComponentsNotificationCenterRoute
+  '/libs/react-ui/components/notification-filter': typeof LibsReactUiComponentsNotificationFilterRoute
+  '/libs/react-ui/components/notification-list': typeof LibsReactUiComponentsNotificationListRoute
+  '/libs/react-ui/components/number-input': typeof LibsReactUiComponentsNumberInputRoute
+  '/libs/react-ui/components/number-text': typeof LibsReactUiComponentsNumberTextRoute
+  '/libs/react-ui/components/otp-input': typeof LibsReactUiComponentsOtpInputRoute
+  '/libs/react-ui/components/page': typeof LibsReactUiComponentsPageRoute
+  '/libs/react-ui/components/pagination': typeof LibsReactUiComponentsPaginationRoute
+  '/libs/react-ui/components/password-input': typeof LibsReactUiComponentsPasswordInputRoute
+  '/libs/react-ui/components/phone-frame': typeof LibsReactUiComponentsPhoneFrameRoute
+  '/libs/react-ui/components/phone-input': typeof LibsReactUiComponentsPhoneInputRoute
+  '/libs/react-ui/components/phone-text': typeof LibsReactUiComponentsPhoneTextRoute
+  '/libs/react-ui/components/popconfirm': typeof LibsReactUiComponentsPopconfirmRoute
+  '/libs/react-ui/components/popover': typeof LibsReactUiComponentsPopoverRoute
+  '/libs/react-ui/components/portal-provider': typeof LibsReactUiComponentsPortalProviderRoute
+  '/libs/react-ui/components/progress': typeof LibsReactUiComponentsProgressRoute
+  '/libs/react-ui/components/protected': typeof LibsReactUiComponentsProtectedRoute
+  '/libs/react-ui/components/protected-provider': typeof LibsReactUiComponentsProtectedProviderRoute
+  '/libs/react-ui/components/qr-code': typeof LibsReactUiComponentsQrCodeRoute
+  '/libs/react-ui/components/qr-scanner': typeof LibsReactUiComponentsQrScannerRoute
+  '/libs/react-ui/components/radio': typeof LibsReactUiComponentsRadioRoute
+  '/libs/react-ui/components/rating': typeof LibsReactUiComponentsRatingRoute
+  '/libs/react-ui/components/resizable': typeof LibsReactUiComponentsResizableRoute
+  '/libs/react-ui/components/rich-text': typeof LibsReactUiComponentsRichTextRoute
+  '/libs/react-ui/components/rich-text-input': typeof LibsReactUiComponentsRichTextInputRoute
+  '/libs/react-ui/components/scheduler': typeof LibsReactUiComponentsSchedulerRoute
+  '/libs/react-ui/components/scope-switcher': typeof LibsReactUiComponentsScopeSwitcherRoute
+  '/libs/react-ui/components/scroll-area': typeof LibsReactUiComponentsScrollAreaRoute
+  '/libs/react-ui/components/search': typeof LibsReactUiComponentsSearchRoute
+  '/libs/react-ui/components/segmented-control': typeof LibsReactUiComponentsSegmentedControlRoute
+  '/libs/react-ui/components/select': typeof LibsReactUiComponentsSelectRoute
+  '/libs/react-ui/components/separator': typeof LibsReactUiComponentsSeparatorRoute
+  '/libs/react-ui/components/sheet': typeof LibsReactUiComponentsSheetRoute
+  '/libs/react-ui/components/signature-pad': typeof LibsReactUiComponentsSignaturePadRoute
+  '/libs/react-ui/components/skeleton': typeof LibsReactUiComponentsSkeletonRoute
+  '/libs/react-ui/components/slider': typeof LibsReactUiComponentsSliderRoute
+  '/libs/react-ui/components/spotlight-search': typeof LibsReactUiComponentsSpotlightSearchRoute
+  '/libs/react-ui/components/stat': typeof LibsReactUiComponentsStatRoute
+  '/libs/react-ui/components/stepper': typeof LibsReactUiComponentsStepperRoute
+  '/libs/react-ui/components/switch': typeof LibsReactUiComponentsSwitchRoute
+  '/libs/react-ui/components/table': typeof LibsReactUiComponentsTableRoute
+  '/libs/react-ui/components/tabs': typeof LibsReactUiComponentsTabsRoute
+  '/libs/react-ui/components/tag': typeof LibsReactUiComponentsTagRoute
+  '/libs/react-ui/components/tags-input': typeof LibsReactUiComponentsTagsInputRoute
+  '/libs/react-ui/components/textarea': typeof LibsReactUiComponentsTextareaRoute
+  '/libs/react-ui/components/time-input': typeof LibsReactUiComponentsTimeInputRoute
+  '/libs/react-ui/components/timeline': typeof LibsReactUiComponentsTimelineRoute
+  '/libs/react-ui/components/toast': typeof LibsReactUiComponentsToastRoute
+  '/libs/react-ui/components/toggle': typeof LibsReactUiComponentsToggleRoute
+  '/libs/react-ui/components/tooltip': typeof LibsReactUiComponentsTooltipRoute
+  '/libs/react-ui/components/tree': typeof LibsReactUiComponentsTreeRoute
+  '/libs/react-ui/components/truncated-text': typeof LibsReactUiComponentsTruncatedTextRoute
+  '/libs/react-ui/components/tury-messages-provider': typeof LibsReactUiComponentsTuryMessagesProviderRoute
+  '/libs/react-ui/components/tury-provider': typeof LibsReactUiComponentsTuryProviderRoute
+  '/libs/react-ui/components/typography': typeof LibsReactUiComponentsTypographyRoute
+  '/libs/react-ui/components/unavailable': typeof LibsReactUiComponentsUnavailableRoute
+  '/libs/react-ui/components/uploader': typeof LibsReactUiComponentsUploaderRoute
+  '/libs/react-ui/hooks/$hook': typeof LibsReactUiHooksHookRoute
+  '/libs/native-ui/audiences/': typeof LibsNativeUiAudiencesIndexRoute
+  '/libs/native-ui/components/': typeof LibsNativeUiComponentsIndexRoute
+  '/libs/react-ui/audiences/': typeof LibsReactUiAudiencesIndexRoute
+  '/libs/react-ui/components/': typeof LibsReactUiComponentsIndexRoute
+  '/libs/react-ui/hooks/': typeof LibsReactUiHooksIndexRoute
+  '/embed/audience/$audience/$layout/$variant': typeof EmbedAudienceAudienceLayoutVariantRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/showcase'
     | '/libs/architecture-pattern'
+    | '/libs/aws-appsync-events-emulator'
     | '/libs/backend-config'
     | '/libs/backend-pattern'
-    | '/libs/blueprint-template'
+    | '/libs/blueprint'
     | '/libs/cli'
+    | '/libs/code-review'
     | '/libs/entity'
     | '/libs/exceptions'
     | '/libs/fields'
@@ -2960,23 +5015,43 @@ export interface FileRouteTypes {
     | '/libs/frontend-pattern'
     | '/libs/frontend-primitives-pattern'
     | '/libs/harness'
-    | '/libs/modeling'
+    | '/libs/i18n'
+    | '/libs/infra'
+    | '/libs/modeling-pattern'
+    | '/libs/native-i18n'
+    | '/libs/native-molda'
+    | '/libs/native-reviewer'
+    | '/libs/native-testing'
+    | '/libs/native-ui'
+    | '/libs/nestjs-access'
+    | '/libs/nestjs-ai'
+    | '/libs/nestjs-audit'
     | '/libs/nestjs-cache'
     | '/libs/nestjs-config'
     | '/libs/nestjs-context'
     | '/libs/nestjs-database'
     | '/libs/nestjs-events'
-    | '/libs/nestjs-iam'
+    | '/libs/nestjs-file-transfer'
+    | '/libs/nestjs-http'
+    | '/libs/nestjs-i18n'
     | '/libs/nestjs-idempotency'
     | '/libs/nestjs-lock'
     | '/libs/nestjs-logger'
+    | '/libs/nestjs-notifications'
+    | '/libs/nestjs-oauth'
     | '/libs/nestjs-observability'
+    | '/libs/nestjs-postal-address'
     | '/libs/nestjs-rate-limit'
     | '/libs/nestjs-resilience'
+    | '/libs/nestjs-search'
     | '/libs/nestjs-server'
+    | '/libs/nestjs-serverless'
     | '/libs/nestjs-social-auth'
     | '/libs/nestjs-storage'
+    | '/libs/nestjs-testing'
     | '/libs/openapi-sdk'
+    | '/libs/pipeline'
+    | '/libs/product-discovery'
     | '/libs/proof-mode'
     | '/libs/proof-mode-gates'
     | '/libs/query-dsl'
@@ -2984,24 +5059,36 @@ export interface FileRouteTypes {
     | '/libs/react-hooks'
     | '/libs/react-i18n'
     | '/libs/react-icons'
-    | '/libs/react-web'
+    | '/libs/react-query-sdk'
+    | '/libs/react-reviewer'
+    | '/libs/react-testing'
+    | '/libs/react-ui'
     | '/libs/saga'
-    | '/libs/uiux-template'
+    | '/libs/units'
+    | '/libs/utils'
+    | '/libs/ux-pattern'
     | '/libs/architecture-pattern/$section'
+    | '/libs/aws-appsync-events-emulator/authorizer'
+    | '/libs/aws-appsync-events-emulator/configuration'
+    | '/libs/aws-appsync-events-emulator/connecting-apps'
+    | '/libs/aws-appsync-events-emulator/differences'
+    | '/libs/aws-appsync-events-emulator/docker-compose'
+    | '/libs/aws-appsync-events-emulator/protocol'
     | '/libs/backend-config/biome'
     | '/libs/backend-config/typescript'
     | '/libs/backend-pattern/$section'
-    | '/libs/blueprint-template/$section'
-    | '/libs/blueprint-template/board'
+    | '/libs/blueprint/$section'
     | '/libs/cli/api'
-    | '/libs/cli/handler'
     | '/libs/cli/monorepo'
     | '/libs/cli/web'
+    | '/libs/code-review/$section'
     | '/libs/entity/entity'
     | '/libs/exceptions/exceptions'
+    | '/libs/fields/action-outcomes'
     | '/libs/fields/booleans'
     | '/libs/fields/brazil'
     | '/libs/fields/collections'
+    | '/libs/fields/coordinates'
     | '/libs/fields/cross-field'
     | '/libs/fields/dates'
     | '/libs/fields/error-codes'
@@ -3014,92 +5101,228 @@ export interface FileRouteTypes {
     | '/libs/frontend-pattern/$section'
     | '/libs/frontend-primitives-pattern/$section'
     | '/libs/harness/$section'
+    | '/libs/harness/catalog'
     | '/libs/harness/flow'
-    | '/libs/modeling/$section'
-    | '/libs/nestjs-cache/cache-del'
+    | '/libs/i18n/api'
+    | '/libs/i18n/messages'
+    | '/libs/i18n/resolution'
+    | '/libs/infra/architecture'
+    | '/libs/infra/artifacts'
+    | '/libs/infra/blueprint'
+    | '/libs/infra/commands'
+    | '/libs/infra/roles'
+    | '/libs/infra/test-inbox'
+    | '/libs/modeling-pattern/$section'
+    | '/libs/native-i18n/error-text'
+    | '/libs/native-i18n/generator'
+    | '/libs/native-i18n/keys'
+    | '/libs/native-i18n/labels'
+    | '/libs/native-molda/client'
+    | '/libs/native-molda/configuration'
+    | '/libs/native-molda/logging'
+    | '/libs/native-molda/status'
+    | '/libs/native-molda/validation'
+    | '/libs/native-testing/e2e'
+    | '/libs/native-ui/icons'
+    | '/libs/native-ui/tokens'
+    | '/libs/nestjs-access/access-module'
+    | '/libs/nestjs-access/acl-decorator'
+    | '/libs/nestjs-access/acl-service'
+    | '/libs/nestjs-access/auth-decorator'
+    | '/libs/nestjs-access/authenticated-profile-decorator'
+    | '/libs/nestjs-access/required-actions'
+    | '/libs/nestjs-access/token-service'
+    | '/libs/nestjs-ai/ai-module'
+    | '/libs/nestjs-ai/ai-service'
+    | '/libs/nestjs-ai/testing'
+    | '/libs/nestjs-audit/actor'
+    | '/libs/nestjs-audit/architecture'
+    | '/libs/nestjs-audit/catalogue'
+    | '/libs/nestjs-audit/history'
+    | '/libs/nestjs-audit/table'
+    | '/libs/nestjs-audit/worker'
+    | '/libs/nestjs-cache/cache-delete'
+    | '/libs/nestjs-cache/cache-delete-groups'
     | '/libs/nestjs-cache/cache-get'
     | '/libs/nestjs-cache/cache-module'
     | '/libs/nestjs-cache/cache-service'
+    | '/libs/nestjs-cache/storage'
+    | '/libs/nestjs-config/architecture'
     | '/libs/nestjs-config/config-module'
     | '/libs/nestjs-config/config-service'
+    | '/libs/nestjs-config/env-catalog'
+    | '/libs/nestjs-config/read-environment'
     | '/libs/nestjs-config/schema-and-typing'
     | '/libs/nestjs-context/context-module'
     | '/libs/nestjs-context/context-service'
+    | '/libs/nestjs-context/reader'
+    | '/libs/nestjs-context/testing'
     | '/libs/nestjs-context/with-context'
+    | '/libs/nestjs-database/architecture'
     | '/libs/nestjs-database/audit'
     | '/libs/nestjs-database/database-module'
     | '/libs/nestjs-database/database-service'
     | '/libs/nestjs-database/dynamodb'
+    | '/libs/nestjs-database/entities'
+    | '/libs/nestjs-database/find-page'
     | '/libs/nestjs-database/postgresql'
+    | '/libs/nestjs-database/readers'
+    | '/libs/nestjs-database/repositories'
     | '/libs/nestjs-database/schema-definition'
+    | '/libs/nestjs-database/testing'
     | '/libs/nestjs-database/transaction-hooks'
     | '/libs/nestjs-database/transactional'
+    | '/libs/nestjs-database/translation'
     | '/libs/nestjs-database/types-and-errors'
+    | '/libs/nestjs-events/architecture'
     | '/libs/nestjs-events/contracts'
+    | '/libs/nestjs-events/dynamodb-streams'
     | '/libs/nestjs-events/handler-decorator'
     | '/libs/nestjs-events/infra'
     | '/libs/nestjs-events/publisher'
     | '/libs/nestjs-events/serverless-create'
+    | '/libs/nestjs-events/testing'
     | '/libs/nestjs-events/workers-module'
-    | '/libs/nestjs-iam/acl-decorator'
-    | '/libs/nestjs-iam/acl-service'
-    | '/libs/nestjs-iam/auth-decorator'
-    | '/libs/nestjs-iam/authenticated-profile-decorator'
-    | '/libs/nestjs-iam/iam-module'
-    | '/libs/nestjs-iam/token-service'
+    | '/libs/nestjs-file-transfer/contract'
+    | '/libs/nestjs-file-transfer/errors'
+    | '/libs/nestjs-file-transfer/exporting'
+    | '/libs/nestjs-file-transfer/file-transfer-module'
+    | '/libs/nestjs-file-transfer/formats'
+    | '/libs/nestjs-file-transfer/importing'
+    | '/libs/nestjs-file-transfer/reader-and-writer'
+    | '/libs/nestjs-file-transfer/reference-worker'
+    | '/libs/nestjs-file-transfer/resuming'
+    | '/libs/nestjs-file-transfer/splitting'
+    | '/libs/nestjs-file-transfer/testing'
+    | '/libs/nestjs-http/absolute-urls'
+    | '/libs/nestjs-http/errors'
+    | '/libs/nestjs-http/http-client'
+    | '/libs/nestjs-http/http-module'
+    | '/libs/nestjs-http/logs-and-metrics'
+    | '/libs/nestjs-http/retry'
+    | '/libs/nestjs-http/stream'
+    | '/libs/nestjs-http/testing'
+    | '/libs/nestjs-i18n/architecture'
+    | '/libs/nestjs-i18n/i18n-module'
+    | '/libs/nestjs-i18n/i18n-service'
+    | '/libs/nestjs-idempotency/event-deduplication'
     | '/libs/nestjs-idempotency/idempotency-module'
     | '/libs/nestjs-idempotency/idempotency-service'
     | '/libs/nestjs-idempotency/idempotent-decorator'
+    | '/libs/nestjs-idempotency/stores'
     | '/libs/nestjs-lock/lock-decorator'
     | '/libs/nestjs-lock/lock-module'
     | '/libs/nestjs-lock/lock-service'
+    | '/libs/nestjs-lock/storage'
+    | '/libs/nestjs-logger/cloudwatch'
     | '/libs/nestjs-logger/logger-module'
     | '/libs/nestjs-logger/logger-service'
+    | '/libs/nestjs-logger/redact'
+    | '/libs/nestjs-notifications/alerts'
+    | '/libs/nestjs-notifications/channels'
+    | '/libs/nestjs-notifications/environment'
+    | '/libs/nestjs-notifications/persistence'
+    | '/libs/nestjs-notifications/realtime'
+    | '/libs/nestjs-notifications/topics'
+    | '/libs/nestjs-oauth/contract'
+    | '/libs/nestjs-oauth/store'
     | '/libs/nestjs-observability/measure-decorator'
     | '/libs/nestjs-observability/metrics-service'
     | '/libs/nestjs-observability/observability-module'
     | '/libs/nestjs-observability/tracing'
+    | '/libs/nestjs-postal-address/adapter'
+    | '/libs/nestjs-postal-address/postal-address-module'
+    | '/libs/nestjs-postal-address/postal-address-service'
     | '/libs/nestjs-rate-limit/rate-limit-decorator'
     | '/libs/nestjs-rate-limit/rate-limit-module'
     | '/libs/nestjs-rate-limit/rate-limit-service'
+    | '/libs/nestjs-rate-limit/storage'
     | '/libs/nestjs-resilience/circuit-breaker'
     | '/libs/nestjs-resilience/retry'
     | '/libs/nestjs-resilience/timeout'
+    | '/libs/nestjs-search/adapters'
+    | '/libs/nestjs-search/architecture'
+    | '/libs/nestjs-search/indexes'
+    | '/libs/nestjs-search/querying'
+    | '/libs/nestjs-search/reindex'
+    | '/libs/nestjs-server/architecture'
     | '/libs/nestjs-server/controller-decorator'
     | '/libs/nestjs-server/request-decorator'
     | '/libs/nestjs-server/route-decorator'
     | '/libs/nestjs-server/server-create'
+    | '/libs/nestjs-server/shutdown'
+    | '/libs/nestjs-serverless/build'
+    | '/libs/nestjs-serverless/define-serverless'
+    | '/libs/nestjs-serverless/deploy'
+    | '/libs/nestjs-serverless/limits'
     | '/libs/nestjs-social-auth/social-auth-module'
     | '/libs/nestjs-social-auth/social-auth-service'
+    | '/libs/nestjs-storage/adapter'
+    | '/libs/nestjs-storage/architecture'
+    | '/libs/nestjs-storage/multipart'
     | '/libs/nestjs-storage/storage-module'
     | '/libs/nestjs-storage/storage-service'
-    | '/libs/openapi-sdk/client'
+    | '/libs/nestjs-testing/cleaners'
+    | '/libs/nestjs-testing/database-cases'
+    | '/libs/nestjs-testing/e2e'
+    | '/libs/nestjs-testing/e2e-config'
+    | '/libs/nestjs-testing/safety'
+    | '/libs/nestjs-testing/test-audience'
+    | '/libs/nestjs-testing/test-inbox'
     | '/libs/openapi-sdk/config'
+    | '/libs/openapi-sdk/generated-sdk'
     | '/libs/openapi-sdk/naming'
+    | '/libs/pipeline/architecture'
+    | '/libs/pipeline/native-apps'
+    | '/libs/pipeline/pull-request'
+    | '/libs/pipeline/workflows'
+    | '/libs/product-discovery/$section'
     | '/libs/proof-mode/$section'
     | '/libs/query-dsl/boolean-schema'
     | '/libs/query-dsl/date-range-schema'
-    | '/libs/query-dsl/filter-schema'
+    | '/libs/query-dsl/ids-schema'
     | '/libs/query-dsl/list-schema'
+    | '/libs/query-dsl/money-range-schema'
     | '/libs/query-dsl/pagination-schema'
+    | '/libs/query-dsl/query-schema'
     | '/libs/query-dsl/range-schema'
+    | '/libs/query-dsl/search-schema'
     | '/libs/query-dsl/sort-schema'
+    | '/libs/query-dsl/tags-schema'
+    | '/libs/query-dsl/timezone-schema'
     | '/libs/react-charts/chart'
     | '/libs/react-charts/sparkline'
     | '/libs/react-hooks/$hook'
+    | '/libs/react-i18n/action-outcome'
     | '/libs/react-i18n/api'
-    | '/libs/react-i18n/dictionary'
+    | '/libs/react-i18n/app-translations'
+    | '/libs/react-i18n/component-messages'
+    | '/libs/react-i18n/error-text'
     | '/libs/react-i18n/provider'
-    | '/libs/react-i18n/ui-labels'
     | '/libs/react-icons/playground'
+    | '/libs/react-query-sdk/configuration'
+    | '/libs/react-query-sdk/invalidation'
+    | '/libs/react-query-sdk/operations'
+    | '/libs/react-query-sdk/runtime'
+    | '/libs/react-reviewer/cases'
+    | '/libs/react-reviewer/records'
+    | '/libs/react-testing/e2e'
     | '/libs/saga/saga'
-    | '/libs/uiux-template/$section'
-    | '/libs/uiux-template/theme'
+    | '/libs/units/duration'
+    | '/libs/units/geo'
+    | '/libs/units/money'
+    | '/libs/units/size'
+    | '/libs/utils/edge-cases'
+    | '/libs/utils/functions'
+    | '/libs/ux-pattern/$section'
+    | '/showcase/'
     | '/libs/architecture-pattern/'
+    | '/libs/aws-appsync-events-emulator/'
     | '/libs/backend-config/'
     | '/libs/backend-pattern/'
-    | '/libs/blueprint-template/'
+    | '/libs/blueprint/'
     | '/libs/cli/'
+    | '/libs/code-review/'
     | '/libs/entity/'
     | '/libs/exceptions/'
     | '/libs/fields/'
@@ -3107,172 +5330,227 @@ export interface FileRouteTypes {
     | '/libs/frontend-pattern/'
     | '/libs/frontend-primitives-pattern/'
     | '/libs/harness/'
-    | '/libs/modeling/'
+    | '/libs/i18n/'
+    | '/libs/infra/'
+    | '/libs/modeling-pattern/'
+    | '/libs/native-i18n/'
+    | '/libs/native-molda/'
+    | '/libs/native-reviewer/'
+    | '/libs/native-testing/'
+    | '/libs/native-ui/'
+    | '/libs/nestjs-access/'
+    | '/libs/nestjs-ai/'
+    | '/libs/nestjs-audit/'
     | '/libs/nestjs-cache/'
     | '/libs/nestjs-config/'
     | '/libs/nestjs-context/'
     | '/libs/nestjs-database/'
     | '/libs/nestjs-events/'
-    | '/libs/nestjs-iam/'
+    | '/libs/nestjs-file-transfer/'
+    | '/libs/nestjs-http/'
+    | '/libs/nestjs-i18n/'
     | '/libs/nestjs-idempotency/'
     | '/libs/nestjs-lock/'
     | '/libs/nestjs-logger/'
+    | '/libs/nestjs-notifications/'
+    | '/libs/nestjs-oauth/'
     | '/libs/nestjs-observability/'
+    | '/libs/nestjs-postal-address/'
     | '/libs/nestjs-rate-limit/'
     | '/libs/nestjs-resilience/'
+    | '/libs/nestjs-search/'
     | '/libs/nestjs-server/'
+    | '/libs/nestjs-serverless/'
     | '/libs/nestjs-social-auth/'
     | '/libs/nestjs-storage/'
+    | '/libs/nestjs-testing/'
     | '/libs/openapi-sdk/'
+    | '/libs/pipeline/'
+    | '/libs/product-discovery/'
     | '/libs/proof-mode/'
     | '/libs/query-dsl/'
     | '/libs/react-charts/'
     | '/libs/react-hooks/'
     | '/libs/react-i18n/'
     | '/libs/react-icons/'
-    | '/libs/react-web/'
+    | '/libs/react-query-sdk/'
+    | '/libs/react-reviewer/'
+    | '/libs/react-testing/'
+    | '/libs/react-ui/'
     | '/libs/saga/'
-    | '/libs/uiux-template/'
-    | '/libs/react-web/components/loader'
-    | '/libs/react-web/audiences/auth'
-    | '/libs/react-web/audiences/b2b'
-    | '/libs/react-web/audiences/b2c'
-    | '/libs/react-web/audiences/backoffice'
-    | '/libs/react-web/audiences/checkout'
-    | '/libs/react-web/audiences/landing-page'
-    | '/libs/react-web/components/$component'
-    | '/libs/react-web/components/accordion'
-    | '/libs/react-web/components/alert'
-    | '/libs/react-web/components/anchor-nav'
-    | '/libs/react-web/components/avatar'
-    | '/libs/react-web/components/badge'
-    | '/libs/react-web/components/board'
-    | '/libs/react-web/components/boolean-text'
-    | '/libs/react-web/components/box'
-    | '/libs/react-web/components/breadcrumb'
-    | '/libs/react-web/components/bulk-actions'
-    | '/libs/react-web/components/button'
-    | '/libs/react-web/components/calendar'
-    | '/libs/react-web/components/card'
-    | '/libs/react-web/components/carousel'
-    | '/libs/react-web/components/checkbox'
-    | '/libs/react-web/components/checklist'
-    | '/libs/react-web/components/code-block'
-    | '/libs/react-web/components/collapsible'
-    | '/libs/react-web/components/color-picker'
-    | '/libs/react-web/components/color-scheme-provider'
-    | '/libs/react-web/components/color-scheme-switcher'
-    | '/libs/react-web/components/confirm'
-    | '/libs/react-web/components/container'
-    | '/libs/react-web/components/copy-button'
-    | '/libs/react-web/components/currency-input'
-    | '/libs/react-web/components/data-transfer-export'
-    | '/libs/react-web/components/data-transfer-import'
-    | '/libs/react-web/components/date-input'
-    | '/libs/react-web/components/date-range-input'
-    | '/libs/react-web/components/date-text'
-    | '/libs/react-web/components/date-time-input'
-    | '/libs/react-web/components/description-list'
-    | '/libs/react-web/components/document-input'
-    | '/libs/react-web/components/document-text'
-    | '/libs/react-web/components/dropdown-menu'
-    | '/libs/react-web/components/duration-text'
-    | '/libs/react-web/components/editable-text'
-    | '/libs/react-web/components/empty-state'
-    | '/libs/react-web/components/file-size-text'
-    | '/libs/react-web/components/filter-bar'
-    | '/libs/react-web/components/filter-chip'
-    | '/libs/react-web/components/flex'
-    | '/libs/react-web/components/form'
-    | '/libs/react-web/components/format-provider'
-    | '/libs/react-web/components/grid'
-    | '/libs/react-web/components/identity'
-    | '/libs/react-web/components/image'
-    | '/libs/react-web/components/indicator'
-    | '/libs/react-web/components/input'
-    | '/libs/react-web/components/label'
-    | '/libs/react-web/components/labels-provider'
-    | '/libs/react-web/components/layout'
-    | '/libs/react-web/components/list'
-    | '/libs/react-web/components/loaded'
-    | '/libs/react-web/components/loading-bar'
-    | '/libs/react-web/components/loading-overlay'
-    | '/libs/react-web/components/mask-input'
-    | '/libs/react-web/components/modal'
-    | '/libs/react-web/components/money-text'
-    | '/libs/react-web/components/notification-card'
-    | '/libs/react-web/components/notification-center'
-    | '/libs/react-web/components/notification-filter'
-    | '/libs/react-web/components/notification-list'
-    | '/libs/react-web/components/number-input'
-    | '/libs/react-web/components/number-text'
-    | '/libs/react-web/components/otp-input'
-    | '/libs/react-web/components/page'
-    | '/libs/react-web/components/pagination'
-    | '/libs/react-web/components/password-input'
-    | '/libs/react-web/components/phone-input'
-    | '/libs/react-web/components/phone-text'
-    | '/libs/react-web/components/popconfirm'
-    | '/libs/react-web/components/popover'
-    | '/libs/react-web/components/portal-provider'
-    | '/libs/react-web/components/progress'
-    | '/libs/react-web/components/protected'
-    | '/libs/react-web/components/protected-provider'
-    | '/libs/react-web/components/qr-code'
-    | '/libs/react-web/components/radio'
-    | '/libs/react-web/components/rating'
-    | '/libs/react-web/components/resizable'
-    | '/libs/react-web/components/scroll-area'
-    | '/libs/react-web/components/search'
-    | '/libs/react-web/components/segmented-control'
-    | '/libs/react-web/components/select'
-    | '/libs/react-web/components/separator'
-    | '/libs/react-web/components/sheet'
-    | '/libs/react-web/components/skeleton'
-    | '/libs/react-web/components/slider'
-    | '/libs/react-web/components/spotlight-search'
-    | '/libs/react-web/components/stat'
-    | '/libs/react-web/components/stepper'
-    | '/libs/react-web/components/switch'
-    | '/libs/react-web/components/table'
-    | '/libs/react-web/components/tabs'
-    | '/libs/react-web/components/tag'
-    | '/libs/react-web/components/tags-input'
-    | '/libs/react-web/components/textarea'
-    | '/libs/react-web/components/time-input'
-    | '/libs/react-web/components/timeline'
-    | '/libs/react-web/components/toast'
-    | '/libs/react-web/components/toggle'
-    | '/libs/react-web/components/tooltip'
-    | '/libs/react-web/components/tree'
-    | '/libs/react-web/components/truncated-text'
-    | '/libs/react-web/components/tury-provider'
-    | '/libs/react-web/components/typography'
-    | '/libs/react-web/components/uploader'
-    | '/libs/react-web/hooks/$hook'
-    | '/libs/react-web/audiences/'
-    | '/libs/react-web/components/'
-    | '/libs/react-web/hooks/'
+    | '/libs/units/'
+    | '/libs/utils/'
+    | '/libs/ux-pattern/'
+    | '/libs/react-ui/components/loader'
+    | '/libs/native-ui/audiences/$audience'
+    | '/libs/native-ui/components/$component'
+    | '/libs/react-ui/audiences/auth'
+    | '/libs/react-ui/audiences/b2b'
+    | '/libs/react-ui/audiences/backoffice'
+    | '/libs/react-ui/audiences/checkout'
+    | '/libs/react-ui/audiences/customer'
+    | '/libs/react-ui/audiences/landing-page'
+    | '/libs/react-ui/components/$component'
+    | '/libs/react-ui/components/accordion'
+    | '/libs/react-ui/components/account-menu'
+    | '/libs/react-ui/components/action-impact'
+    | '/libs/react-ui/components/action-menu'
+    | '/libs/react-ui/components/alert'
+    | '/libs/react-ui/components/anchor-nav'
+    | '/libs/react-ui/components/attention-strip'
+    | '/libs/react-ui/components/avatar'
+    | '/libs/react-ui/components/badge'
+    | '/libs/react-ui/components/board'
+    | '/libs/react-ui/components/boolean-text'
+    | '/libs/react-ui/components/box'
+    | '/libs/react-ui/components/breadcrumb'
+    | '/libs/react-ui/components/bulk-actions'
+    | '/libs/react-ui/components/button'
+    | '/libs/react-ui/components/calendar'
+    | '/libs/react-ui/components/card'
+    | '/libs/react-ui/components/carousel'
+    | '/libs/react-ui/components/checkbox'
+    | '/libs/react-ui/components/checklist'
+    | '/libs/react-ui/components/code-block'
+    | '/libs/react-ui/components/collapsible'
+    | '/libs/react-ui/components/color-picker'
+    | '/libs/react-ui/components/color-scheme-provider'
+    | '/libs/react-ui/components/color-scheme-switcher'
+    | '/libs/react-ui/components/component-defaults-provider'
+    | '/libs/react-ui/components/confirm'
+    | '/libs/react-ui/components/container'
+    | '/libs/react-ui/components/copy-button'
+    | '/libs/react-ui/components/currency-input'
+    | '/libs/react-ui/components/data-transfer-export'
+    | '/libs/react-ui/components/data-transfer-import'
+    | '/libs/react-ui/components/date-input'
+    | '/libs/react-ui/components/date-range-input'
+    | '/libs/react-ui/components/date-text'
+    | '/libs/react-ui/components/date-time-input'
+    | '/libs/react-ui/components/description-list'
+    | '/libs/react-ui/components/document-input'
+    | '/libs/react-ui/components/document-text'
+    | '/libs/react-ui/components/dropdown-menu'
+    | '/libs/react-ui/components/duration-text'
+    | '/libs/react-ui/components/editable-text'
+    | '/libs/react-ui/components/empty-state'
+    | '/libs/react-ui/components/file-size-text'
+    | '/libs/react-ui/components/filter-bar'
+    | '/libs/react-ui/components/filter-chip'
+    | '/libs/react-ui/components/flex'
+    | '/libs/react-ui/components/floating-bar'
+    | '/libs/react-ui/components/form'
+    | '/libs/react-ui/components/format-provider'
+    | '/libs/react-ui/components/grid'
+    | '/libs/react-ui/components/identity'
+    | '/libs/react-ui/components/image'
+    | '/libs/react-ui/components/indicator'
+    | '/libs/react-ui/components/input'
+    | '/libs/react-ui/components/label'
+    | '/libs/react-ui/components/layout'
+    | '/libs/react-ui/components/layout-skeleton'
+    | '/libs/react-ui/components/lightbox'
+    | '/libs/react-ui/components/list'
+    | '/libs/react-ui/components/loaded'
+    | '/libs/react-ui/components/loading-bar'
+    | '/libs/react-ui/components/loading-overlay'
+    | '/libs/react-ui/components/map-view'
+    | '/libs/react-ui/components/mask-input'
+    | '/libs/react-ui/components/modal'
+    | '/libs/react-ui/components/money-text'
+    | '/libs/react-ui/components/navigation-provider'
+    | '/libs/react-ui/components/notification-alert-card'
+    | '/libs/react-ui/components/notification-card'
+    | '/libs/react-ui/components/notification-center'
+    | '/libs/react-ui/components/notification-filter'
+    | '/libs/react-ui/components/notification-list'
+    | '/libs/react-ui/components/number-input'
+    | '/libs/react-ui/components/number-text'
+    | '/libs/react-ui/components/otp-input'
+    | '/libs/react-ui/components/page'
+    | '/libs/react-ui/components/pagination'
+    | '/libs/react-ui/components/password-input'
+    | '/libs/react-ui/components/phone-frame'
+    | '/libs/react-ui/components/phone-input'
+    | '/libs/react-ui/components/phone-text'
+    | '/libs/react-ui/components/popconfirm'
+    | '/libs/react-ui/components/popover'
+    | '/libs/react-ui/components/portal-provider'
+    | '/libs/react-ui/components/progress'
+    | '/libs/react-ui/components/protected'
+    | '/libs/react-ui/components/protected-provider'
+    | '/libs/react-ui/components/qr-code'
+    | '/libs/react-ui/components/qr-scanner'
+    | '/libs/react-ui/components/radio'
+    | '/libs/react-ui/components/rating'
+    | '/libs/react-ui/components/resizable'
+    | '/libs/react-ui/components/rich-text'
+    | '/libs/react-ui/components/rich-text-input'
+    | '/libs/react-ui/components/scheduler'
+    | '/libs/react-ui/components/scope-switcher'
+    | '/libs/react-ui/components/scroll-area'
+    | '/libs/react-ui/components/search'
+    | '/libs/react-ui/components/segmented-control'
+    | '/libs/react-ui/components/select'
+    | '/libs/react-ui/components/separator'
+    | '/libs/react-ui/components/sheet'
+    | '/libs/react-ui/components/signature-pad'
+    | '/libs/react-ui/components/skeleton'
+    | '/libs/react-ui/components/slider'
+    | '/libs/react-ui/components/spotlight-search'
+    | '/libs/react-ui/components/stat'
+    | '/libs/react-ui/components/stepper'
+    | '/libs/react-ui/components/switch'
+    | '/libs/react-ui/components/table'
+    | '/libs/react-ui/components/tabs'
+    | '/libs/react-ui/components/tag'
+    | '/libs/react-ui/components/tags-input'
+    | '/libs/react-ui/components/textarea'
+    | '/libs/react-ui/components/time-input'
+    | '/libs/react-ui/components/timeline'
+    | '/libs/react-ui/components/toast'
+    | '/libs/react-ui/components/toggle'
+    | '/libs/react-ui/components/tooltip'
+    | '/libs/react-ui/components/tree'
+    | '/libs/react-ui/components/truncated-text'
+    | '/libs/react-ui/components/tury-messages-provider'
+    | '/libs/react-ui/components/tury-provider'
+    | '/libs/react-ui/components/typography'
+    | '/libs/react-ui/components/unavailable'
+    | '/libs/react-ui/components/uploader'
+    | '/libs/react-ui/hooks/$hook'
+    | '/libs/native-ui/audiences/'
+    | '/libs/native-ui/components/'
+    | '/libs/react-ui/audiences/'
+    | '/libs/react-ui/components/'
+    | '/libs/react-ui/hooks/'
+    | '/embed/audience/$audience/$layout/$variant'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/showcase'
     | '/libs/proof-mode-gates'
     | '/libs/architecture-pattern/$section'
+    | '/libs/aws-appsync-events-emulator/authorizer'
+    | '/libs/aws-appsync-events-emulator/configuration'
+    | '/libs/aws-appsync-events-emulator/connecting-apps'
+    | '/libs/aws-appsync-events-emulator/differences'
+    | '/libs/aws-appsync-events-emulator/docker-compose'
+    | '/libs/aws-appsync-events-emulator/protocol'
     | '/libs/backend-config/biome'
     | '/libs/backend-config/typescript'
     | '/libs/backend-pattern/$section'
-    | '/libs/blueprint-template/$section'
-    | '/libs/blueprint-template/board'
+    | '/libs/blueprint/$section'
     | '/libs/cli/api'
-    | '/libs/cli/handler'
     | '/libs/cli/monorepo'
     | '/libs/cli/web'
+    | '/libs/code-review/$section'
     | '/libs/entity/entity'
     | '/libs/exceptions/exceptions'
+    | '/libs/fields/action-outcomes'
     | '/libs/fields/booleans'
     | '/libs/fields/brazil'
     | '/libs/fields/collections'
+    | '/libs/fields/coordinates'
     | '/libs/fields/cross-field'
     | '/libs/fields/dates'
     | '/libs/fields/error-codes'
@@ -3285,92 +5563,228 @@ export interface FileRouteTypes {
     | '/libs/frontend-pattern/$section'
     | '/libs/frontend-primitives-pattern/$section'
     | '/libs/harness/$section'
+    | '/libs/harness/catalog'
     | '/libs/harness/flow'
-    | '/libs/modeling/$section'
-    | '/libs/nestjs-cache/cache-del'
+    | '/libs/i18n/api'
+    | '/libs/i18n/messages'
+    | '/libs/i18n/resolution'
+    | '/libs/infra/architecture'
+    | '/libs/infra/artifacts'
+    | '/libs/infra/blueprint'
+    | '/libs/infra/commands'
+    | '/libs/infra/roles'
+    | '/libs/infra/test-inbox'
+    | '/libs/modeling-pattern/$section'
+    | '/libs/native-i18n/error-text'
+    | '/libs/native-i18n/generator'
+    | '/libs/native-i18n/keys'
+    | '/libs/native-i18n/labels'
+    | '/libs/native-molda/client'
+    | '/libs/native-molda/configuration'
+    | '/libs/native-molda/logging'
+    | '/libs/native-molda/status'
+    | '/libs/native-molda/validation'
+    | '/libs/native-testing/e2e'
+    | '/libs/native-ui/icons'
+    | '/libs/native-ui/tokens'
+    | '/libs/nestjs-access/access-module'
+    | '/libs/nestjs-access/acl-decorator'
+    | '/libs/nestjs-access/acl-service'
+    | '/libs/nestjs-access/auth-decorator'
+    | '/libs/nestjs-access/authenticated-profile-decorator'
+    | '/libs/nestjs-access/required-actions'
+    | '/libs/nestjs-access/token-service'
+    | '/libs/nestjs-ai/ai-module'
+    | '/libs/nestjs-ai/ai-service'
+    | '/libs/nestjs-ai/testing'
+    | '/libs/nestjs-audit/actor'
+    | '/libs/nestjs-audit/architecture'
+    | '/libs/nestjs-audit/catalogue'
+    | '/libs/nestjs-audit/history'
+    | '/libs/nestjs-audit/table'
+    | '/libs/nestjs-audit/worker'
+    | '/libs/nestjs-cache/cache-delete'
+    | '/libs/nestjs-cache/cache-delete-groups'
     | '/libs/nestjs-cache/cache-get'
     | '/libs/nestjs-cache/cache-module'
     | '/libs/nestjs-cache/cache-service'
+    | '/libs/nestjs-cache/storage'
+    | '/libs/nestjs-config/architecture'
     | '/libs/nestjs-config/config-module'
     | '/libs/nestjs-config/config-service'
+    | '/libs/nestjs-config/env-catalog'
+    | '/libs/nestjs-config/read-environment'
     | '/libs/nestjs-config/schema-and-typing'
     | '/libs/nestjs-context/context-module'
     | '/libs/nestjs-context/context-service'
+    | '/libs/nestjs-context/reader'
+    | '/libs/nestjs-context/testing'
     | '/libs/nestjs-context/with-context'
+    | '/libs/nestjs-database/architecture'
     | '/libs/nestjs-database/audit'
     | '/libs/nestjs-database/database-module'
     | '/libs/nestjs-database/database-service'
     | '/libs/nestjs-database/dynamodb'
+    | '/libs/nestjs-database/entities'
+    | '/libs/nestjs-database/find-page'
     | '/libs/nestjs-database/postgresql'
+    | '/libs/nestjs-database/readers'
+    | '/libs/nestjs-database/repositories'
     | '/libs/nestjs-database/schema-definition'
+    | '/libs/nestjs-database/testing'
     | '/libs/nestjs-database/transaction-hooks'
     | '/libs/nestjs-database/transactional'
+    | '/libs/nestjs-database/translation'
     | '/libs/nestjs-database/types-and-errors'
+    | '/libs/nestjs-events/architecture'
     | '/libs/nestjs-events/contracts'
+    | '/libs/nestjs-events/dynamodb-streams'
     | '/libs/nestjs-events/handler-decorator'
     | '/libs/nestjs-events/infra'
     | '/libs/nestjs-events/publisher'
     | '/libs/nestjs-events/serverless-create'
+    | '/libs/nestjs-events/testing'
     | '/libs/nestjs-events/workers-module'
-    | '/libs/nestjs-iam/acl-decorator'
-    | '/libs/nestjs-iam/acl-service'
-    | '/libs/nestjs-iam/auth-decorator'
-    | '/libs/nestjs-iam/authenticated-profile-decorator'
-    | '/libs/nestjs-iam/iam-module'
-    | '/libs/nestjs-iam/token-service'
+    | '/libs/nestjs-file-transfer/contract'
+    | '/libs/nestjs-file-transfer/errors'
+    | '/libs/nestjs-file-transfer/exporting'
+    | '/libs/nestjs-file-transfer/file-transfer-module'
+    | '/libs/nestjs-file-transfer/formats'
+    | '/libs/nestjs-file-transfer/importing'
+    | '/libs/nestjs-file-transfer/reader-and-writer'
+    | '/libs/nestjs-file-transfer/reference-worker'
+    | '/libs/nestjs-file-transfer/resuming'
+    | '/libs/nestjs-file-transfer/splitting'
+    | '/libs/nestjs-file-transfer/testing'
+    | '/libs/nestjs-http/absolute-urls'
+    | '/libs/nestjs-http/errors'
+    | '/libs/nestjs-http/http-client'
+    | '/libs/nestjs-http/http-module'
+    | '/libs/nestjs-http/logs-and-metrics'
+    | '/libs/nestjs-http/retry'
+    | '/libs/nestjs-http/stream'
+    | '/libs/nestjs-http/testing'
+    | '/libs/nestjs-i18n/architecture'
+    | '/libs/nestjs-i18n/i18n-module'
+    | '/libs/nestjs-i18n/i18n-service'
+    | '/libs/nestjs-idempotency/event-deduplication'
     | '/libs/nestjs-idempotency/idempotency-module'
     | '/libs/nestjs-idempotency/idempotency-service'
     | '/libs/nestjs-idempotency/idempotent-decorator'
+    | '/libs/nestjs-idempotency/stores'
     | '/libs/nestjs-lock/lock-decorator'
     | '/libs/nestjs-lock/lock-module'
     | '/libs/nestjs-lock/lock-service'
+    | '/libs/nestjs-lock/storage'
+    | '/libs/nestjs-logger/cloudwatch'
     | '/libs/nestjs-logger/logger-module'
     | '/libs/nestjs-logger/logger-service'
+    | '/libs/nestjs-logger/redact'
+    | '/libs/nestjs-notifications/alerts'
+    | '/libs/nestjs-notifications/channels'
+    | '/libs/nestjs-notifications/environment'
+    | '/libs/nestjs-notifications/persistence'
+    | '/libs/nestjs-notifications/realtime'
+    | '/libs/nestjs-notifications/topics'
+    | '/libs/nestjs-oauth/contract'
+    | '/libs/nestjs-oauth/store'
     | '/libs/nestjs-observability/measure-decorator'
     | '/libs/nestjs-observability/metrics-service'
     | '/libs/nestjs-observability/observability-module'
     | '/libs/nestjs-observability/tracing'
+    | '/libs/nestjs-postal-address/adapter'
+    | '/libs/nestjs-postal-address/postal-address-module'
+    | '/libs/nestjs-postal-address/postal-address-service'
     | '/libs/nestjs-rate-limit/rate-limit-decorator'
     | '/libs/nestjs-rate-limit/rate-limit-module'
     | '/libs/nestjs-rate-limit/rate-limit-service'
+    | '/libs/nestjs-rate-limit/storage'
     | '/libs/nestjs-resilience/circuit-breaker'
     | '/libs/nestjs-resilience/retry'
     | '/libs/nestjs-resilience/timeout'
+    | '/libs/nestjs-search/adapters'
+    | '/libs/nestjs-search/architecture'
+    | '/libs/nestjs-search/indexes'
+    | '/libs/nestjs-search/querying'
+    | '/libs/nestjs-search/reindex'
+    | '/libs/nestjs-server/architecture'
     | '/libs/nestjs-server/controller-decorator'
     | '/libs/nestjs-server/request-decorator'
     | '/libs/nestjs-server/route-decorator'
     | '/libs/nestjs-server/server-create'
+    | '/libs/nestjs-server/shutdown'
+    | '/libs/nestjs-serverless/build'
+    | '/libs/nestjs-serverless/define-serverless'
+    | '/libs/nestjs-serverless/deploy'
+    | '/libs/nestjs-serverless/limits'
     | '/libs/nestjs-social-auth/social-auth-module'
     | '/libs/nestjs-social-auth/social-auth-service'
+    | '/libs/nestjs-storage/adapter'
+    | '/libs/nestjs-storage/architecture'
+    | '/libs/nestjs-storage/multipart'
     | '/libs/nestjs-storage/storage-module'
     | '/libs/nestjs-storage/storage-service'
-    | '/libs/openapi-sdk/client'
+    | '/libs/nestjs-testing/cleaners'
+    | '/libs/nestjs-testing/database-cases'
+    | '/libs/nestjs-testing/e2e'
+    | '/libs/nestjs-testing/e2e-config'
+    | '/libs/nestjs-testing/safety'
+    | '/libs/nestjs-testing/test-audience'
+    | '/libs/nestjs-testing/test-inbox'
     | '/libs/openapi-sdk/config'
+    | '/libs/openapi-sdk/generated-sdk'
     | '/libs/openapi-sdk/naming'
+    | '/libs/pipeline/architecture'
+    | '/libs/pipeline/native-apps'
+    | '/libs/pipeline/pull-request'
+    | '/libs/pipeline/workflows'
+    | '/libs/product-discovery/$section'
     | '/libs/proof-mode/$section'
     | '/libs/query-dsl/boolean-schema'
     | '/libs/query-dsl/date-range-schema'
-    | '/libs/query-dsl/filter-schema'
+    | '/libs/query-dsl/ids-schema'
     | '/libs/query-dsl/list-schema'
+    | '/libs/query-dsl/money-range-schema'
     | '/libs/query-dsl/pagination-schema'
+    | '/libs/query-dsl/query-schema'
     | '/libs/query-dsl/range-schema'
+    | '/libs/query-dsl/search-schema'
     | '/libs/query-dsl/sort-schema'
+    | '/libs/query-dsl/tags-schema'
+    | '/libs/query-dsl/timezone-schema'
     | '/libs/react-charts/chart'
     | '/libs/react-charts/sparkline'
     | '/libs/react-hooks/$hook'
+    | '/libs/react-i18n/action-outcome'
     | '/libs/react-i18n/api'
-    | '/libs/react-i18n/dictionary'
+    | '/libs/react-i18n/app-translations'
+    | '/libs/react-i18n/component-messages'
+    | '/libs/react-i18n/error-text'
     | '/libs/react-i18n/provider'
-    | '/libs/react-i18n/ui-labels'
     | '/libs/react-icons/playground'
+    | '/libs/react-query-sdk/configuration'
+    | '/libs/react-query-sdk/invalidation'
+    | '/libs/react-query-sdk/operations'
+    | '/libs/react-query-sdk/runtime'
+    | '/libs/react-reviewer/cases'
+    | '/libs/react-reviewer/records'
+    | '/libs/react-testing/e2e'
     | '/libs/saga/saga'
-    | '/libs/uiux-template/$section'
-    | '/libs/uiux-template/theme'
+    | '/libs/units/duration'
+    | '/libs/units/geo'
+    | '/libs/units/money'
+    | '/libs/units/size'
+    | '/libs/utils/edge-cases'
+    | '/libs/utils/functions'
+    | '/libs/ux-pattern/$section'
+    | '/showcase'
     | '/libs/architecture-pattern'
+    | '/libs/aws-appsync-events-emulator'
     | '/libs/backend-config'
     | '/libs/backend-pattern'
-    | '/libs/blueprint-template'
+    | '/libs/blueprint'
     | '/libs/cli'
+    | '/libs/code-review'
     | '/libs/entity'
     | '/libs/exceptions'
     | '/libs/fields'
@@ -3378,162 +5792,212 @@ export interface FileRouteTypes {
     | '/libs/frontend-pattern'
     | '/libs/frontend-primitives-pattern'
     | '/libs/harness'
-    | '/libs/modeling'
+    | '/libs/i18n'
+    | '/libs/infra'
+    | '/libs/modeling-pattern'
+    | '/libs/native-i18n'
+    | '/libs/native-molda'
+    | '/libs/native-reviewer'
+    | '/libs/native-testing'
+    | '/libs/native-ui'
+    | '/libs/nestjs-access'
+    | '/libs/nestjs-ai'
+    | '/libs/nestjs-audit'
     | '/libs/nestjs-cache'
     | '/libs/nestjs-config'
     | '/libs/nestjs-context'
     | '/libs/nestjs-database'
     | '/libs/nestjs-events'
-    | '/libs/nestjs-iam'
+    | '/libs/nestjs-file-transfer'
+    | '/libs/nestjs-http'
+    | '/libs/nestjs-i18n'
     | '/libs/nestjs-idempotency'
     | '/libs/nestjs-lock'
     | '/libs/nestjs-logger'
+    | '/libs/nestjs-notifications'
+    | '/libs/nestjs-oauth'
     | '/libs/nestjs-observability'
+    | '/libs/nestjs-postal-address'
     | '/libs/nestjs-rate-limit'
     | '/libs/nestjs-resilience'
+    | '/libs/nestjs-search'
     | '/libs/nestjs-server'
+    | '/libs/nestjs-serverless'
     | '/libs/nestjs-social-auth'
     | '/libs/nestjs-storage'
+    | '/libs/nestjs-testing'
     | '/libs/openapi-sdk'
+    | '/libs/pipeline'
+    | '/libs/product-discovery'
     | '/libs/proof-mode'
     | '/libs/query-dsl'
     | '/libs/react-charts'
     | '/libs/react-hooks'
     | '/libs/react-i18n'
     | '/libs/react-icons'
-    | '/libs/react-web'
+    | '/libs/react-query-sdk'
+    | '/libs/react-reviewer'
+    | '/libs/react-testing'
+    | '/libs/react-ui'
     | '/libs/saga'
-    | '/libs/uiux-template'
-    | '/libs/react-web/components/loader'
-    | '/libs/react-web/audiences/auth'
-    | '/libs/react-web/audiences/b2b'
-    | '/libs/react-web/audiences/b2c'
-    | '/libs/react-web/audiences/backoffice'
-    | '/libs/react-web/audiences/checkout'
-    | '/libs/react-web/audiences/landing-page'
-    | '/libs/react-web/components/$component'
-    | '/libs/react-web/components/accordion'
-    | '/libs/react-web/components/alert'
-    | '/libs/react-web/components/anchor-nav'
-    | '/libs/react-web/components/avatar'
-    | '/libs/react-web/components/badge'
-    | '/libs/react-web/components/board'
-    | '/libs/react-web/components/boolean-text'
-    | '/libs/react-web/components/box'
-    | '/libs/react-web/components/breadcrumb'
-    | '/libs/react-web/components/bulk-actions'
-    | '/libs/react-web/components/button'
-    | '/libs/react-web/components/calendar'
-    | '/libs/react-web/components/card'
-    | '/libs/react-web/components/carousel'
-    | '/libs/react-web/components/checkbox'
-    | '/libs/react-web/components/checklist'
-    | '/libs/react-web/components/code-block'
-    | '/libs/react-web/components/collapsible'
-    | '/libs/react-web/components/color-picker'
-    | '/libs/react-web/components/color-scheme-provider'
-    | '/libs/react-web/components/color-scheme-switcher'
-    | '/libs/react-web/components/confirm'
-    | '/libs/react-web/components/container'
-    | '/libs/react-web/components/copy-button'
-    | '/libs/react-web/components/currency-input'
-    | '/libs/react-web/components/data-transfer-export'
-    | '/libs/react-web/components/data-transfer-import'
-    | '/libs/react-web/components/date-input'
-    | '/libs/react-web/components/date-range-input'
-    | '/libs/react-web/components/date-text'
-    | '/libs/react-web/components/date-time-input'
-    | '/libs/react-web/components/description-list'
-    | '/libs/react-web/components/document-input'
-    | '/libs/react-web/components/document-text'
-    | '/libs/react-web/components/dropdown-menu'
-    | '/libs/react-web/components/duration-text'
-    | '/libs/react-web/components/editable-text'
-    | '/libs/react-web/components/empty-state'
-    | '/libs/react-web/components/file-size-text'
-    | '/libs/react-web/components/filter-bar'
-    | '/libs/react-web/components/filter-chip'
-    | '/libs/react-web/components/flex'
-    | '/libs/react-web/components/form'
-    | '/libs/react-web/components/format-provider'
-    | '/libs/react-web/components/grid'
-    | '/libs/react-web/components/identity'
-    | '/libs/react-web/components/image'
-    | '/libs/react-web/components/indicator'
-    | '/libs/react-web/components/input'
-    | '/libs/react-web/components/label'
-    | '/libs/react-web/components/labels-provider'
-    | '/libs/react-web/components/layout'
-    | '/libs/react-web/components/list'
-    | '/libs/react-web/components/loaded'
-    | '/libs/react-web/components/loading-bar'
-    | '/libs/react-web/components/loading-overlay'
-    | '/libs/react-web/components/mask-input'
-    | '/libs/react-web/components/modal'
-    | '/libs/react-web/components/money-text'
-    | '/libs/react-web/components/notification-card'
-    | '/libs/react-web/components/notification-center'
-    | '/libs/react-web/components/notification-filter'
-    | '/libs/react-web/components/notification-list'
-    | '/libs/react-web/components/number-input'
-    | '/libs/react-web/components/number-text'
-    | '/libs/react-web/components/otp-input'
-    | '/libs/react-web/components/page'
-    | '/libs/react-web/components/pagination'
-    | '/libs/react-web/components/password-input'
-    | '/libs/react-web/components/phone-input'
-    | '/libs/react-web/components/phone-text'
-    | '/libs/react-web/components/popconfirm'
-    | '/libs/react-web/components/popover'
-    | '/libs/react-web/components/portal-provider'
-    | '/libs/react-web/components/progress'
-    | '/libs/react-web/components/protected'
-    | '/libs/react-web/components/protected-provider'
-    | '/libs/react-web/components/qr-code'
-    | '/libs/react-web/components/radio'
-    | '/libs/react-web/components/rating'
-    | '/libs/react-web/components/resizable'
-    | '/libs/react-web/components/scroll-area'
-    | '/libs/react-web/components/search'
-    | '/libs/react-web/components/segmented-control'
-    | '/libs/react-web/components/select'
-    | '/libs/react-web/components/separator'
-    | '/libs/react-web/components/sheet'
-    | '/libs/react-web/components/skeleton'
-    | '/libs/react-web/components/slider'
-    | '/libs/react-web/components/spotlight-search'
-    | '/libs/react-web/components/stat'
-    | '/libs/react-web/components/stepper'
-    | '/libs/react-web/components/switch'
-    | '/libs/react-web/components/table'
-    | '/libs/react-web/components/tabs'
-    | '/libs/react-web/components/tag'
-    | '/libs/react-web/components/tags-input'
-    | '/libs/react-web/components/textarea'
-    | '/libs/react-web/components/time-input'
-    | '/libs/react-web/components/timeline'
-    | '/libs/react-web/components/toast'
-    | '/libs/react-web/components/toggle'
-    | '/libs/react-web/components/tooltip'
-    | '/libs/react-web/components/tree'
-    | '/libs/react-web/components/truncated-text'
-    | '/libs/react-web/components/tury-provider'
-    | '/libs/react-web/components/typography'
-    | '/libs/react-web/components/uploader'
-    | '/libs/react-web/hooks/$hook'
-    | '/libs/react-web/audiences'
-    | '/libs/react-web/components'
-    | '/libs/react-web/hooks'
+    | '/libs/units'
+    | '/libs/utils'
+    | '/libs/ux-pattern'
+    | '/libs/react-ui/components/loader'
+    | '/libs/native-ui/audiences/$audience'
+    | '/libs/native-ui/components/$component'
+    | '/libs/react-ui/audiences/auth'
+    | '/libs/react-ui/audiences/b2b'
+    | '/libs/react-ui/audiences/backoffice'
+    | '/libs/react-ui/audiences/checkout'
+    | '/libs/react-ui/audiences/customer'
+    | '/libs/react-ui/audiences/landing-page'
+    | '/libs/react-ui/components/$component'
+    | '/libs/react-ui/components/accordion'
+    | '/libs/react-ui/components/account-menu'
+    | '/libs/react-ui/components/action-impact'
+    | '/libs/react-ui/components/action-menu'
+    | '/libs/react-ui/components/alert'
+    | '/libs/react-ui/components/anchor-nav'
+    | '/libs/react-ui/components/attention-strip'
+    | '/libs/react-ui/components/avatar'
+    | '/libs/react-ui/components/badge'
+    | '/libs/react-ui/components/board'
+    | '/libs/react-ui/components/boolean-text'
+    | '/libs/react-ui/components/box'
+    | '/libs/react-ui/components/breadcrumb'
+    | '/libs/react-ui/components/bulk-actions'
+    | '/libs/react-ui/components/button'
+    | '/libs/react-ui/components/calendar'
+    | '/libs/react-ui/components/card'
+    | '/libs/react-ui/components/carousel'
+    | '/libs/react-ui/components/checkbox'
+    | '/libs/react-ui/components/checklist'
+    | '/libs/react-ui/components/code-block'
+    | '/libs/react-ui/components/collapsible'
+    | '/libs/react-ui/components/color-picker'
+    | '/libs/react-ui/components/color-scheme-provider'
+    | '/libs/react-ui/components/color-scheme-switcher'
+    | '/libs/react-ui/components/component-defaults-provider'
+    | '/libs/react-ui/components/confirm'
+    | '/libs/react-ui/components/container'
+    | '/libs/react-ui/components/copy-button'
+    | '/libs/react-ui/components/currency-input'
+    | '/libs/react-ui/components/data-transfer-export'
+    | '/libs/react-ui/components/data-transfer-import'
+    | '/libs/react-ui/components/date-input'
+    | '/libs/react-ui/components/date-range-input'
+    | '/libs/react-ui/components/date-text'
+    | '/libs/react-ui/components/date-time-input'
+    | '/libs/react-ui/components/description-list'
+    | '/libs/react-ui/components/document-input'
+    | '/libs/react-ui/components/document-text'
+    | '/libs/react-ui/components/dropdown-menu'
+    | '/libs/react-ui/components/duration-text'
+    | '/libs/react-ui/components/editable-text'
+    | '/libs/react-ui/components/empty-state'
+    | '/libs/react-ui/components/file-size-text'
+    | '/libs/react-ui/components/filter-bar'
+    | '/libs/react-ui/components/filter-chip'
+    | '/libs/react-ui/components/flex'
+    | '/libs/react-ui/components/floating-bar'
+    | '/libs/react-ui/components/form'
+    | '/libs/react-ui/components/format-provider'
+    | '/libs/react-ui/components/grid'
+    | '/libs/react-ui/components/identity'
+    | '/libs/react-ui/components/image'
+    | '/libs/react-ui/components/indicator'
+    | '/libs/react-ui/components/input'
+    | '/libs/react-ui/components/label'
+    | '/libs/react-ui/components/layout'
+    | '/libs/react-ui/components/layout-skeleton'
+    | '/libs/react-ui/components/lightbox'
+    | '/libs/react-ui/components/list'
+    | '/libs/react-ui/components/loaded'
+    | '/libs/react-ui/components/loading-bar'
+    | '/libs/react-ui/components/loading-overlay'
+    | '/libs/react-ui/components/map-view'
+    | '/libs/react-ui/components/mask-input'
+    | '/libs/react-ui/components/modal'
+    | '/libs/react-ui/components/money-text'
+    | '/libs/react-ui/components/navigation-provider'
+    | '/libs/react-ui/components/notification-alert-card'
+    | '/libs/react-ui/components/notification-card'
+    | '/libs/react-ui/components/notification-center'
+    | '/libs/react-ui/components/notification-filter'
+    | '/libs/react-ui/components/notification-list'
+    | '/libs/react-ui/components/number-input'
+    | '/libs/react-ui/components/number-text'
+    | '/libs/react-ui/components/otp-input'
+    | '/libs/react-ui/components/page'
+    | '/libs/react-ui/components/pagination'
+    | '/libs/react-ui/components/password-input'
+    | '/libs/react-ui/components/phone-frame'
+    | '/libs/react-ui/components/phone-input'
+    | '/libs/react-ui/components/phone-text'
+    | '/libs/react-ui/components/popconfirm'
+    | '/libs/react-ui/components/popover'
+    | '/libs/react-ui/components/portal-provider'
+    | '/libs/react-ui/components/progress'
+    | '/libs/react-ui/components/protected'
+    | '/libs/react-ui/components/protected-provider'
+    | '/libs/react-ui/components/qr-code'
+    | '/libs/react-ui/components/qr-scanner'
+    | '/libs/react-ui/components/radio'
+    | '/libs/react-ui/components/rating'
+    | '/libs/react-ui/components/resizable'
+    | '/libs/react-ui/components/rich-text'
+    | '/libs/react-ui/components/rich-text-input'
+    | '/libs/react-ui/components/scheduler'
+    | '/libs/react-ui/components/scope-switcher'
+    | '/libs/react-ui/components/scroll-area'
+    | '/libs/react-ui/components/search'
+    | '/libs/react-ui/components/segmented-control'
+    | '/libs/react-ui/components/select'
+    | '/libs/react-ui/components/separator'
+    | '/libs/react-ui/components/sheet'
+    | '/libs/react-ui/components/signature-pad'
+    | '/libs/react-ui/components/skeleton'
+    | '/libs/react-ui/components/slider'
+    | '/libs/react-ui/components/spotlight-search'
+    | '/libs/react-ui/components/stat'
+    | '/libs/react-ui/components/stepper'
+    | '/libs/react-ui/components/switch'
+    | '/libs/react-ui/components/table'
+    | '/libs/react-ui/components/tabs'
+    | '/libs/react-ui/components/tag'
+    | '/libs/react-ui/components/tags-input'
+    | '/libs/react-ui/components/textarea'
+    | '/libs/react-ui/components/time-input'
+    | '/libs/react-ui/components/timeline'
+    | '/libs/react-ui/components/toast'
+    | '/libs/react-ui/components/toggle'
+    | '/libs/react-ui/components/tooltip'
+    | '/libs/react-ui/components/tree'
+    | '/libs/react-ui/components/truncated-text'
+    | '/libs/react-ui/components/tury-messages-provider'
+    | '/libs/react-ui/components/tury-provider'
+    | '/libs/react-ui/components/typography'
+    | '/libs/react-ui/components/unavailable'
+    | '/libs/react-ui/components/uploader'
+    | '/libs/react-ui/hooks/$hook'
+    | '/libs/native-ui/audiences'
+    | '/libs/native-ui/components'
+    | '/libs/react-ui/audiences'
+    | '/libs/react-ui/components'
+    | '/libs/react-ui/hooks'
+    | '/embed/audience/$audience/$layout/$variant'
   id:
     | '__root__'
     | '/'
     | '/_main'
-    | '/_main/showcase'
     | '/libs/architecture-pattern'
+    | '/libs/aws-appsync-events-emulator'
     | '/libs/backend-config'
     | '/libs/backend-pattern'
-    | '/libs/blueprint-template'
+    | '/libs/blueprint'
     | '/libs/cli'
+    | '/libs/code-review'
     | '/libs/entity'
     | '/libs/exceptions'
     | '/libs/fields'
@@ -3541,23 +6005,43 @@ export interface FileRouteTypes {
     | '/libs/frontend-pattern'
     | '/libs/frontend-primitives-pattern'
     | '/libs/harness'
-    | '/libs/modeling'
+    | '/libs/i18n'
+    | '/libs/infra'
+    | '/libs/modeling-pattern'
+    | '/libs/native-i18n'
+    | '/libs/native-molda'
+    | '/libs/native-reviewer'
+    | '/libs/native-testing'
+    | '/libs/native-ui'
+    | '/libs/nestjs-access'
+    | '/libs/nestjs-ai'
+    | '/libs/nestjs-audit'
     | '/libs/nestjs-cache'
     | '/libs/nestjs-config'
     | '/libs/nestjs-context'
     | '/libs/nestjs-database'
     | '/libs/nestjs-events'
-    | '/libs/nestjs-iam'
+    | '/libs/nestjs-file-transfer'
+    | '/libs/nestjs-http'
+    | '/libs/nestjs-i18n'
     | '/libs/nestjs-idempotency'
     | '/libs/nestjs-lock'
     | '/libs/nestjs-logger'
+    | '/libs/nestjs-notifications'
+    | '/libs/nestjs-oauth'
     | '/libs/nestjs-observability'
+    | '/libs/nestjs-postal-address'
     | '/libs/nestjs-rate-limit'
     | '/libs/nestjs-resilience'
+    | '/libs/nestjs-search'
     | '/libs/nestjs-server'
+    | '/libs/nestjs-serverless'
     | '/libs/nestjs-social-auth'
     | '/libs/nestjs-storage'
+    | '/libs/nestjs-testing'
     | '/libs/openapi-sdk'
+    | '/libs/pipeline'
+    | '/libs/product-discovery'
     | '/libs/proof-mode'
     | '/libs/proof-mode-gates'
     | '/libs/query-dsl'
@@ -3565,24 +6049,36 @@ export interface FileRouteTypes {
     | '/libs/react-hooks'
     | '/libs/react-i18n'
     | '/libs/react-icons'
-    | '/libs/react-web'
+    | '/libs/react-query-sdk'
+    | '/libs/react-reviewer'
+    | '/libs/react-testing'
+    | '/libs/react-ui'
     | '/libs/saga'
-    | '/libs/uiux-template'
+    | '/libs/units'
+    | '/libs/utils'
+    | '/libs/ux-pattern'
     | '/libs/architecture-pattern/$section'
+    | '/libs/aws-appsync-events-emulator/authorizer'
+    | '/libs/aws-appsync-events-emulator/configuration'
+    | '/libs/aws-appsync-events-emulator/connecting-apps'
+    | '/libs/aws-appsync-events-emulator/differences'
+    | '/libs/aws-appsync-events-emulator/docker-compose'
+    | '/libs/aws-appsync-events-emulator/protocol'
     | '/libs/backend-config/biome'
     | '/libs/backend-config/typescript'
     | '/libs/backend-pattern/$section'
-    | '/libs/blueprint-template/$section'
-    | '/libs/blueprint-template/board'
+    | '/libs/blueprint/$section'
     | '/libs/cli/api'
-    | '/libs/cli/handler'
     | '/libs/cli/monorepo'
     | '/libs/cli/web'
+    | '/libs/code-review/$section'
     | '/libs/entity/entity'
     | '/libs/exceptions/exceptions'
+    | '/libs/fields/action-outcomes'
     | '/libs/fields/booleans'
     | '/libs/fields/brazil'
     | '/libs/fields/collections'
+    | '/libs/fields/coordinates'
     | '/libs/fields/cross-field'
     | '/libs/fields/dates'
     | '/libs/fields/error-codes'
@@ -3595,92 +6091,228 @@ export interface FileRouteTypes {
     | '/libs/frontend-pattern/$section'
     | '/libs/frontend-primitives-pattern/$section'
     | '/libs/harness/$section'
+    | '/libs/harness/catalog'
     | '/libs/harness/flow'
-    | '/libs/modeling/$section'
-    | '/libs/nestjs-cache/cache-del'
+    | '/libs/i18n/api'
+    | '/libs/i18n/messages'
+    | '/libs/i18n/resolution'
+    | '/libs/infra/architecture'
+    | '/libs/infra/artifacts'
+    | '/libs/infra/blueprint'
+    | '/libs/infra/commands'
+    | '/libs/infra/roles'
+    | '/libs/infra/test-inbox'
+    | '/libs/modeling-pattern/$section'
+    | '/libs/native-i18n/error-text'
+    | '/libs/native-i18n/generator'
+    | '/libs/native-i18n/keys'
+    | '/libs/native-i18n/labels'
+    | '/libs/native-molda/client'
+    | '/libs/native-molda/configuration'
+    | '/libs/native-molda/logging'
+    | '/libs/native-molda/status'
+    | '/libs/native-molda/validation'
+    | '/libs/native-testing/e2e'
+    | '/libs/native-ui/icons'
+    | '/libs/native-ui/tokens'
+    | '/libs/nestjs-access/access-module'
+    | '/libs/nestjs-access/acl-decorator'
+    | '/libs/nestjs-access/acl-service'
+    | '/libs/nestjs-access/auth-decorator'
+    | '/libs/nestjs-access/authenticated-profile-decorator'
+    | '/libs/nestjs-access/required-actions'
+    | '/libs/nestjs-access/token-service'
+    | '/libs/nestjs-ai/ai-module'
+    | '/libs/nestjs-ai/ai-service'
+    | '/libs/nestjs-ai/testing'
+    | '/libs/nestjs-audit/actor'
+    | '/libs/nestjs-audit/architecture'
+    | '/libs/nestjs-audit/catalogue'
+    | '/libs/nestjs-audit/history'
+    | '/libs/nestjs-audit/table'
+    | '/libs/nestjs-audit/worker'
+    | '/libs/nestjs-cache/cache-delete'
+    | '/libs/nestjs-cache/cache-delete-groups'
     | '/libs/nestjs-cache/cache-get'
     | '/libs/nestjs-cache/cache-module'
     | '/libs/nestjs-cache/cache-service'
+    | '/libs/nestjs-cache/storage'
+    | '/libs/nestjs-config/architecture'
     | '/libs/nestjs-config/config-module'
     | '/libs/nestjs-config/config-service'
+    | '/libs/nestjs-config/env-catalog'
+    | '/libs/nestjs-config/read-environment'
     | '/libs/nestjs-config/schema-and-typing'
     | '/libs/nestjs-context/context-module'
     | '/libs/nestjs-context/context-service'
+    | '/libs/nestjs-context/reader'
+    | '/libs/nestjs-context/testing'
     | '/libs/nestjs-context/with-context'
+    | '/libs/nestjs-database/architecture'
     | '/libs/nestjs-database/audit'
     | '/libs/nestjs-database/database-module'
     | '/libs/nestjs-database/database-service'
     | '/libs/nestjs-database/dynamodb'
+    | '/libs/nestjs-database/entities'
+    | '/libs/nestjs-database/find-page'
     | '/libs/nestjs-database/postgresql'
+    | '/libs/nestjs-database/readers'
+    | '/libs/nestjs-database/repositories'
     | '/libs/nestjs-database/schema-definition'
+    | '/libs/nestjs-database/testing'
     | '/libs/nestjs-database/transaction-hooks'
     | '/libs/nestjs-database/transactional'
+    | '/libs/nestjs-database/translation'
     | '/libs/nestjs-database/types-and-errors'
+    | '/libs/nestjs-events/architecture'
     | '/libs/nestjs-events/contracts'
+    | '/libs/nestjs-events/dynamodb-streams'
     | '/libs/nestjs-events/handler-decorator'
     | '/libs/nestjs-events/infra'
     | '/libs/nestjs-events/publisher'
     | '/libs/nestjs-events/serverless-create'
+    | '/libs/nestjs-events/testing'
     | '/libs/nestjs-events/workers-module'
-    | '/libs/nestjs-iam/acl-decorator'
-    | '/libs/nestjs-iam/acl-service'
-    | '/libs/nestjs-iam/auth-decorator'
-    | '/libs/nestjs-iam/authenticated-profile-decorator'
-    | '/libs/nestjs-iam/iam-module'
-    | '/libs/nestjs-iam/token-service'
+    | '/libs/nestjs-file-transfer/contract'
+    | '/libs/nestjs-file-transfer/errors'
+    | '/libs/nestjs-file-transfer/exporting'
+    | '/libs/nestjs-file-transfer/file-transfer-module'
+    | '/libs/nestjs-file-transfer/formats'
+    | '/libs/nestjs-file-transfer/importing'
+    | '/libs/nestjs-file-transfer/reader-and-writer'
+    | '/libs/nestjs-file-transfer/reference-worker'
+    | '/libs/nestjs-file-transfer/resuming'
+    | '/libs/nestjs-file-transfer/splitting'
+    | '/libs/nestjs-file-transfer/testing'
+    | '/libs/nestjs-http/absolute-urls'
+    | '/libs/nestjs-http/errors'
+    | '/libs/nestjs-http/http-client'
+    | '/libs/nestjs-http/http-module'
+    | '/libs/nestjs-http/logs-and-metrics'
+    | '/libs/nestjs-http/retry'
+    | '/libs/nestjs-http/stream'
+    | '/libs/nestjs-http/testing'
+    | '/libs/nestjs-i18n/architecture'
+    | '/libs/nestjs-i18n/i18n-module'
+    | '/libs/nestjs-i18n/i18n-service'
+    | '/libs/nestjs-idempotency/event-deduplication'
     | '/libs/nestjs-idempotency/idempotency-module'
     | '/libs/nestjs-idempotency/idempotency-service'
     | '/libs/nestjs-idempotency/idempotent-decorator'
+    | '/libs/nestjs-idempotency/stores'
     | '/libs/nestjs-lock/lock-decorator'
     | '/libs/nestjs-lock/lock-module'
     | '/libs/nestjs-lock/lock-service'
+    | '/libs/nestjs-lock/storage'
+    | '/libs/nestjs-logger/cloudwatch'
     | '/libs/nestjs-logger/logger-module'
     | '/libs/nestjs-logger/logger-service'
+    | '/libs/nestjs-logger/redact'
+    | '/libs/nestjs-notifications/alerts'
+    | '/libs/nestjs-notifications/channels'
+    | '/libs/nestjs-notifications/environment'
+    | '/libs/nestjs-notifications/persistence'
+    | '/libs/nestjs-notifications/realtime'
+    | '/libs/nestjs-notifications/topics'
+    | '/libs/nestjs-oauth/contract'
+    | '/libs/nestjs-oauth/store'
     | '/libs/nestjs-observability/measure-decorator'
     | '/libs/nestjs-observability/metrics-service'
     | '/libs/nestjs-observability/observability-module'
     | '/libs/nestjs-observability/tracing'
+    | '/libs/nestjs-postal-address/adapter'
+    | '/libs/nestjs-postal-address/postal-address-module'
+    | '/libs/nestjs-postal-address/postal-address-service'
     | '/libs/nestjs-rate-limit/rate-limit-decorator'
     | '/libs/nestjs-rate-limit/rate-limit-module'
     | '/libs/nestjs-rate-limit/rate-limit-service'
+    | '/libs/nestjs-rate-limit/storage'
     | '/libs/nestjs-resilience/circuit-breaker'
     | '/libs/nestjs-resilience/retry'
     | '/libs/nestjs-resilience/timeout'
+    | '/libs/nestjs-search/adapters'
+    | '/libs/nestjs-search/architecture'
+    | '/libs/nestjs-search/indexes'
+    | '/libs/nestjs-search/querying'
+    | '/libs/nestjs-search/reindex'
+    | '/libs/nestjs-server/architecture'
     | '/libs/nestjs-server/controller-decorator'
     | '/libs/nestjs-server/request-decorator'
     | '/libs/nestjs-server/route-decorator'
     | '/libs/nestjs-server/server-create'
+    | '/libs/nestjs-server/shutdown'
+    | '/libs/nestjs-serverless/build'
+    | '/libs/nestjs-serverless/define-serverless'
+    | '/libs/nestjs-serverless/deploy'
+    | '/libs/nestjs-serverless/limits'
     | '/libs/nestjs-social-auth/social-auth-module'
     | '/libs/nestjs-social-auth/social-auth-service'
+    | '/libs/nestjs-storage/adapter'
+    | '/libs/nestjs-storage/architecture'
+    | '/libs/nestjs-storage/multipart'
     | '/libs/nestjs-storage/storage-module'
     | '/libs/nestjs-storage/storage-service'
-    | '/libs/openapi-sdk/client'
+    | '/libs/nestjs-testing/cleaners'
+    | '/libs/nestjs-testing/database-cases'
+    | '/libs/nestjs-testing/e2e'
+    | '/libs/nestjs-testing/e2e-config'
+    | '/libs/nestjs-testing/safety'
+    | '/libs/nestjs-testing/test-audience'
+    | '/libs/nestjs-testing/test-inbox'
     | '/libs/openapi-sdk/config'
+    | '/libs/openapi-sdk/generated-sdk'
     | '/libs/openapi-sdk/naming'
+    | '/libs/pipeline/architecture'
+    | '/libs/pipeline/native-apps'
+    | '/libs/pipeline/pull-request'
+    | '/libs/pipeline/workflows'
+    | '/libs/product-discovery/$section'
     | '/libs/proof-mode/$section'
     | '/libs/query-dsl/boolean-schema'
     | '/libs/query-dsl/date-range-schema'
-    | '/libs/query-dsl/filter-schema'
+    | '/libs/query-dsl/ids-schema'
     | '/libs/query-dsl/list-schema'
+    | '/libs/query-dsl/money-range-schema'
     | '/libs/query-dsl/pagination-schema'
+    | '/libs/query-dsl/query-schema'
     | '/libs/query-dsl/range-schema'
+    | '/libs/query-dsl/search-schema'
     | '/libs/query-dsl/sort-schema'
+    | '/libs/query-dsl/tags-schema'
+    | '/libs/query-dsl/timezone-schema'
     | '/libs/react-charts/chart'
     | '/libs/react-charts/sparkline'
     | '/libs/react-hooks/$hook'
+    | '/libs/react-i18n/action-outcome'
     | '/libs/react-i18n/api'
-    | '/libs/react-i18n/dictionary'
+    | '/libs/react-i18n/app-translations'
+    | '/libs/react-i18n/component-messages'
+    | '/libs/react-i18n/error-text'
     | '/libs/react-i18n/provider'
-    | '/libs/react-i18n/ui-labels'
     | '/libs/react-icons/playground'
+    | '/libs/react-query-sdk/configuration'
+    | '/libs/react-query-sdk/invalidation'
+    | '/libs/react-query-sdk/operations'
+    | '/libs/react-query-sdk/runtime'
+    | '/libs/react-reviewer/cases'
+    | '/libs/react-reviewer/records'
+    | '/libs/react-testing/e2e'
     | '/libs/saga/saga'
-    | '/libs/uiux-template/$section'
-    | '/libs/uiux-template/theme'
+    | '/libs/units/duration'
+    | '/libs/units/geo'
+    | '/libs/units/money'
+    | '/libs/units/size'
+    | '/libs/utils/edge-cases'
+    | '/libs/utils/functions'
+    | '/libs/ux-pattern/$section'
+    | '/_main/showcase/'
     | '/libs/architecture-pattern/'
+    | '/libs/aws-appsync-events-emulator/'
     | '/libs/backend-config/'
     | '/libs/backend-pattern/'
-    | '/libs/blueprint-template/'
+    | '/libs/blueprint/'
     | '/libs/cli/'
+    | '/libs/code-review/'
     | '/libs/entity/'
     | '/libs/exceptions/'
     | '/libs/fields/'
@@ -3688,162 +6320,213 @@ export interface FileRouteTypes {
     | '/libs/frontend-pattern/'
     | '/libs/frontend-primitives-pattern/'
     | '/libs/harness/'
-    | '/libs/modeling/'
+    | '/libs/i18n/'
+    | '/libs/infra/'
+    | '/libs/modeling-pattern/'
+    | '/libs/native-i18n/'
+    | '/libs/native-molda/'
+    | '/libs/native-reviewer/'
+    | '/libs/native-testing/'
+    | '/libs/native-ui/'
+    | '/libs/nestjs-access/'
+    | '/libs/nestjs-ai/'
+    | '/libs/nestjs-audit/'
     | '/libs/nestjs-cache/'
     | '/libs/nestjs-config/'
     | '/libs/nestjs-context/'
     | '/libs/nestjs-database/'
     | '/libs/nestjs-events/'
-    | '/libs/nestjs-iam/'
+    | '/libs/nestjs-file-transfer/'
+    | '/libs/nestjs-http/'
+    | '/libs/nestjs-i18n/'
     | '/libs/nestjs-idempotency/'
     | '/libs/nestjs-lock/'
     | '/libs/nestjs-logger/'
+    | '/libs/nestjs-notifications/'
+    | '/libs/nestjs-oauth/'
     | '/libs/nestjs-observability/'
+    | '/libs/nestjs-postal-address/'
     | '/libs/nestjs-rate-limit/'
     | '/libs/nestjs-resilience/'
+    | '/libs/nestjs-search/'
     | '/libs/nestjs-server/'
+    | '/libs/nestjs-serverless/'
     | '/libs/nestjs-social-auth/'
     | '/libs/nestjs-storage/'
+    | '/libs/nestjs-testing/'
     | '/libs/openapi-sdk/'
+    | '/libs/pipeline/'
+    | '/libs/product-discovery/'
     | '/libs/proof-mode/'
     | '/libs/query-dsl/'
     | '/libs/react-charts/'
     | '/libs/react-hooks/'
     | '/libs/react-i18n/'
     | '/libs/react-icons/'
-    | '/libs/react-web/'
+    | '/libs/react-query-sdk/'
+    | '/libs/react-reviewer/'
+    | '/libs/react-testing/'
+    | '/libs/react-ui/'
     | '/libs/saga/'
-    | '/libs/uiux-template/'
-    | '/libs/react-web/components/loader'
-    | '/libs/react-web/audiences/auth'
-    | '/libs/react-web/audiences/b2b'
-    | '/libs/react-web/audiences/b2c'
-    | '/libs/react-web/audiences/backoffice'
-    | '/libs/react-web/audiences/checkout'
-    | '/libs/react-web/audiences/landing-page'
-    | '/libs/react-web/components/$component'
-    | '/libs/react-web/components/accordion'
-    | '/libs/react-web/components/alert'
-    | '/libs/react-web/components/anchor-nav'
-    | '/libs/react-web/components/avatar'
-    | '/libs/react-web/components/badge'
-    | '/libs/react-web/components/board'
-    | '/libs/react-web/components/boolean-text'
-    | '/libs/react-web/components/box'
-    | '/libs/react-web/components/breadcrumb'
-    | '/libs/react-web/components/bulk-actions'
-    | '/libs/react-web/components/button'
-    | '/libs/react-web/components/calendar'
-    | '/libs/react-web/components/card'
-    | '/libs/react-web/components/carousel'
-    | '/libs/react-web/components/checkbox'
-    | '/libs/react-web/components/checklist'
-    | '/libs/react-web/components/code-block'
-    | '/libs/react-web/components/collapsible'
-    | '/libs/react-web/components/color-picker'
-    | '/libs/react-web/components/color-scheme-provider'
-    | '/libs/react-web/components/color-scheme-switcher'
-    | '/libs/react-web/components/confirm'
-    | '/libs/react-web/components/container'
-    | '/libs/react-web/components/copy-button'
-    | '/libs/react-web/components/currency-input'
-    | '/libs/react-web/components/data-transfer-export'
-    | '/libs/react-web/components/data-transfer-import'
-    | '/libs/react-web/components/date-input'
-    | '/libs/react-web/components/date-range-input'
-    | '/libs/react-web/components/date-text'
-    | '/libs/react-web/components/date-time-input'
-    | '/libs/react-web/components/description-list'
-    | '/libs/react-web/components/document-input'
-    | '/libs/react-web/components/document-text'
-    | '/libs/react-web/components/dropdown-menu'
-    | '/libs/react-web/components/duration-text'
-    | '/libs/react-web/components/editable-text'
-    | '/libs/react-web/components/empty-state'
-    | '/libs/react-web/components/file-size-text'
-    | '/libs/react-web/components/filter-bar'
-    | '/libs/react-web/components/filter-chip'
-    | '/libs/react-web/components/flex'
-    | '/libs/react-web/components/form'
-    | '/libs/react-web/components/format-provider'
-    | '/libs/react-web/components/grid'
-    | '/libs/react-web/components/identity'
-    | '/libs/react-web/components/image'
-    | '/libs/react-web/components/indicator'
-    | '/libs/react-web/components/input'
-    | '/libs/react-web/components/label'
-    | '/libs/react-web/components/labels-provider'
-    | '/libs/react-web/components/layout'
-    | '/libs/react-web/components/list'
-    | '/libs/react-web/components/loaded'
-    | '/libs/react-web/components/loading-bar'
-    | '/libs/react-web/components/loading-overlay'
-    | '/libs/react-web/components/mask-input'
-    | '/libs/react-web/components/modal'
-    | '/libs/react-web/components/money-text'
-    | '/libs/react-web/components/notification-card'
-    | '/libs/react-web/components/notification-center'
-    | '/libs/react-web/components/notification-filter'
-    | '/libs/react-web/components/notification-list'
-    | '/libs/react-web/components/number-input'
-    | '/libs/react-web/components/number-text'
-    | '/libs/react-web/components/otp-input'
-    | '/libs/react-web/components/page'
-    | '/libs/react-web/components/pagination'
-    | '/libs/react-web/components/password-input'
-    | '/libs/react-web/components/phone-input'
-    | '/libs/react-web/components/phone-text'
-    | '/libs/react-web/components/popconfirm'
-    | '/libs/react-web/components/popover'
-    | '/libs/react-web/components/portal-provider'
-    | '/libs/react-web/components/progress'
-    | '/libs/react-web/components/protected'
-    | '/libs/react-web/components/protected-provider'
-    | '/libs/react-web/components/qr-code'
-    | '/libs/react-web/components/radio'
-    | '/libs/react-web/components/rating'
-    | '/libs/react-web/components/resizable'
-    | '/libs/react-web/components/scroll-area'
-    | '/libs/react-web/components/search'
-    | '/libs/react-web/components/segmented-control'
-    | '/libs/react-web/components/select'
-    | '/libs/react-web/components/separator'
-    | '/libs/react-web/components/sheet'
-    | '/libs/react-web/components/skeleton'
-    | '/libs/react-web/components/slider'
-    | '/libs/react-web/components/spotlight-search'
-    | '/libs/react-web/components/stat'
-    | '/libs/react-web/components/stepper'
-    | '/libs/react-web/components/switch'
-    | '/libs/react-web/components/table'
-    | '/libs/react-web/components/tabs'
-    | '/libs/react-web/components/tag'
-    | '/libs/react-web/components/tags-input'
-    | '/libs/react-web/components/textarea'
-    | '/libs/react-web/components/time-input'
-    | '/libs/react-web/components/timeline'
-    | '/libs/react-web/components/toast'
-    | '/libs/react-web/components/toggle'
-    | '/libs/react-web/components/tooltip'
-    | '/libs/react-web/components/tree'
-    | '/libs/react-web/components/truncated-text'
-    | '/libs/react-web/components/tury-provider'
-    | '/libs/react-web/components/typography'
-    | '/libs/react-web/components/uploader'
-    | '/libs/react-web/hooks/$hook'
-    | '/libs/react-web/audiences/'
-    | '/libs/react-web/components/'
-    | '/libs/react-web/hooks/'
+    | '/libs/units/'
+    | '/libs/utils/'
+    | '/libs/ux-pattern/'
+    | '/libs/react-ui/components/loader'
+    | '/libs/native-ui/audiences/$audience'
+    | '/libs/native-ui/components/$component'
+    | '/libs/react-ui/audiences/auth'
+    | '/libs/react-ui/audiences/b2b'
+    | '/libs/react-ui/audiences/backoffice'
+    | '/libs/react-ui/audiences/checkout'
+    | '/libs/react-ui/audiences/customer'
+    | '/libs/react-ui/audiences/landing-page'
+    | '/libs/react-ui/components/$component'
+    | '/libs/react-ui/components/accordion'
+    | '/libs/react-ui/components/account-menu'
+    | '/libs/react-ui/components/action-impact'
+    | '/libs/react-ui/components/action-menu'
+    | '/libs/react-ui/components/alert'
+    | '/libs/react-ui/components/anchor-nav'
+    | '/libs/react-ui/components/attention-strip'
+    | '/libs/react-ui/components/avatar'
+    | '/libs/react-ui/components/badge'
+    | '/libs/react-ui/components/board'
+    | '/libs/react-ui/components/boolean-text'
+    | '/libs/react-ui/components/box'
+    | '/libs/react-ui/components/breadcrumb'
+    | '/libs/react-ui/components/bulk-actions'
+    | '/libs/react-ui/components/button'
+    | '/libs/react-ui/components/calendar'
+    | '/libs/react-ui/components/card'
+    | '/libs/react-ui/components/carousel'
+    | '/libs/react-ui/components/checkbox'
+    | '/libs/react-ui/components/checklist'
+    | '/libs/react-ui/components/code-block'
+    | '/libs/react-ui/components/collapsible'
+    | '/libs/react-ui/components/color-picker'
+    | '/libs/react-ui/components/color-scheme-provider'
+    | '/libs/react-ui/components/color-scheme-switcher'
+    | '/libs/react-ui/components/component-defaults-provider'
+    | '/libs/react-ui/components/confirm'
+    | '/libs/react-ui/components/container'
+    | '/libs/react-ui/components/copy-button'
+    | '/libs/react-ui/components/currency-input'
+    | '/libs/react-ui/components/data-transfer-export'
+    | '/libs/react-ui/components/data-transfer-import'
+    | '/libs/react-ui/components/date-input'
+    | '/libs/react-ui/components/date-range-input'
+    | '/libs/react-ui/components/date-text'
+    | '/libs/react-ui/components/date-time-input'
+    | '/libs/react-ui/components/description-list'
+    | '/libs/react-ui/components/document-input'
+    | '/libs/react-ui/components/document-text'
+    | '/libs/react-ui/components/dropdown-menu'
+    | '/libs/react-ui/components/duration-text'
+    | '/libs/react-ui/components/editable-text'
+    | '/libs/react-ui/components/empty-state'
+    | '/libs/react-ui/components/file-size-text'
+    | '/libs/react-ui/components/filter-bar'
+    | '/libs/react-ui/components/filter-chip'
+    | '/libs/react-ui/components/flex'
+    | '/libs/react-ui/components/floating-bar'
+    | '/libs/react-ui/components/form'
+    | '/libs/react-ui/components/format-provider'
+    | '/libs/react-ui/components/grid'
+    | '/libs/react-ui/components/identity'
+    | '/libs/react-ui/components/image'
+    | '/libs/react-ui/components/indicator'
+    | '/libs/react-ui/components/input'
+    | '/libs/react-ui/components/label'
+    | '/libs/react-ui/components/layout'
+    | '/libs/react-ui/components/layout-skeleton'
+    | '/libs/react-ui/components/lightbox'
+    | '/libs/react-ui/components/list'
+    | '/libs/react-ui/components/loaded'
+    | '/libs/react-ui/components/loading-bar'
+    | '/libs/react-ui/components/loading-overlay'
+    | '/libs/react-ui/components/map-view'
+    | '/libs/react-ui/components/mask-input'
+    | '/libs/react-ui/components/modal'
+    | '/libs/react-ui/components/money-text'
+    | '/libs/react-ui/components/navigation-provider'
+    | '/libs/react-ui/components/notification-alert-card'
+    | '/libs/react-ui/components/notification-card'
+    | '/libs/react-ui/components/notification-center'
+    | '/libs/react-ui/components/notification-filter'
+    | '/libs/react-ui/components/notification-list'
+    | '/libs/react-ui/components/number-input'
+    | '/libs/react-ui/components/number-text'
+    | '/libs/react-ui/components/otp-input'
+    | '/libs/react-ui/components/page'
+    | '/libs/react-ui/components/pagination'
+    | '/libs/react-ui/components/password-input'
+    | '/libs/react-ui/components/phone-frame'
+    | '/libs/react-ui/components/phone-input'
+    | '/libs/react-ui/components/phone-text'
+    | '/libs/react-ui/components/popconfirm'
+    | '/libs/react-ui/components/popover'
+    | '/libs/react-ui/components/portal-provider'
+    | '/libs/react-ui/components/progress'
+    | '/libs/react-ui/components/protected'
+    | '/libs/react-ui/components/protected-provider'
+    | '/libs/react-ui/components/qr-code'
+    | '/libs/react-ui/components/qr-scanner'
+    | '/libs/react-ui/components/radio'
+    | '/libs/react-ui/components/rating'
+    | '/libs/react-ui/components/resizable'
+    | '/libs/react-ui/components/rich-text'
+    | '/libs/react-ui/components/rich-text-input'
+    | '/libs/react-ui/components/scheduler'
+    | '/libs/react-ui/components/scope-switcher'
+    | '/libs/react-ui/components/scroll-area'
+    | '/libs/react-ui/components/search'
+    | '/libs/react-ui/components/segmented-control'
+    | '/libs/react-ui/components/select'
+    | '/libs/react-ui/components/separator'
+    | '/libs/react-ui/components/sheet'
+    | '/libs/react-ui/components/signature-pad'
+    | '/libs/react-ui/components/skeleton'
+    | '/libs/react-ui/components/slider'
+    | '/libs/react-ui/components/spotlight-search'
+    | '/libs/react-ui/components/stat'
+    | '/libs/react-ui/components/stepper'
+    | '/libs/react-ui/components/switch'
+    | '/libs/react-ui/components/table'
+    | '/libs/react-ui/components/tabs'
+    | '/libs/react-ui/components/tag'
+    | '/libs/react-ui/components/tags-input'
+    | '/libs/react-ui/components/textarea'
+    | '/libs/react-ui/components/time-input'
+    | '/libs/react-ui/components/timeline'
+    | '/libs/react-ui/components/toast'
+    | '/libs/react-ui/components/toggle'
+    | '/libs/react-ui/components/tooltip'
+    | '/libs/react-ui/components/tree'
+    | '/libs/react-ui/components/truncated-text'
+    | '/libs/react-ui/components/tury-messages-provider'
+    | '/libs/react-ui/components/tury-provider'
+    | '/libs/react-ui/components/typography'
+    | '/libs/react-ui/components/unavailable'
+    | '/libs/react-ui/components/uploader'
+    | '/libs/react-ui/hooks/$hook'
+    | '/libs/native-ui/audiences/'
+    | '/libs/native-ui/components/'
+    | '/libs/react-ui/audiences/'
+    | '/libs/react-ui/components/'
+    | '/libs/react-ui/hooks/'
+    | '/embed/audience/$audience/$layout/$variant'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MainRoute: typeof MainRouteWithChildren
   LibsArchitecturePatternRoute: typeof LibsArchitecturePatternRouteWithChildren
+  LibsAwsAppsyncEventsEmulatorRoute: typeof LibsAwsAppsyncEventsEmulatorRouteWithChildren
   LibsBackendConfigRoute: typeof LibsBackendConfigRouteWithChildren
   LibsBackendPatternRoute: typeof LibsBackendPatternRouteWithChildren
-  LibsBlueprintTemplateRoute: typeof LibsBlueprintTemplateRouteWithChildren
+  LibsBlueprintRoute: typeof LibsBlueprintRouteWithChildren
   LibsCliRoute: typeof LibsCliRouteWithChildren
+  LibsCodeReviewRoute: typeof LibsCodeReviewRouteWithChildren
   LibsEntityRoute: typeof LibsEntityRouteWithChildren
   LibsExceptionsRoute: typeof LibsExceptionsRouteWithChildren
   LibsFieldsRoute: typeof LibsFieldsRouteWithChildren
@@ -3851,23 +6534,43 @@ export interface RootRouteChildren {
   LibsFrontendPatternRoute: typeof LibsFrontendPatternRouteWithChildren
   LibsFrontendPrimitivesPatternRoute: typeof LibsFrontendPrimitivesPatternRouteWithChildren
   LibsHarnessRoute: typeof LibsHarnessRouteWithChildren
-  LibsModelingRoute: typeof LibsModelingRouteWithChildren
+  LibsI18nRoute: typeof LibsI18nRouteWithChildren
+  LibsInfraRoute: typeof LibsInfraRouteWithChildren
+  LibsModelingPatternRoute: typeof LibsModelingPatternRouteWithChildren
+  LibsNativeI18nRoute: typeof LibsNativeI18nRouteWithChildren
+  LibsNativeMoldaRoute: typeof LibsNativeMoldaRouteWithChildren
+  LibsNativeReviewerRoute: typeof LibsNativeReviewerRouteWithChildren
+  LibsNativeTestingRoute: typeof LibsNativeTestingRouteWithChildren
+  LibsNativeUiRoute: typeof LibsNativeUiRouteWithChildren
+  LibsNestjsAccessRoute: typeof LibsNestjsAccessRouteWithChildren
+  LibsNestjsAiRoute: typeof LibsNestjsAiRouteWithChildren
+  LibsNestjsAuditRoute: typeof LibsNestjsAuditRouteWithChildren
   LibsNestjsCacheRoute: typeof LibsNestjsCacheRouteWithChildren
   LibsNestjsConfigRoute: typeof LibsNestjsConfigRouteWithChildren
   LibsNestjsContextRoute: typeof LibsNestjsContextRouteWithChildren
   LibsNestjsDatabaseRoute: typeof LibsNestjsDatabaseRouteWithChildren
   LibsNestjsEventsRoute: typeof LibsNestjsEventsRouteWithChildren
-  LibsNestjsIamRoute: typeof LibsNestjsIamRouteWithChildren
+  LibsNestjsFileTransferRoute: typeof LibsNestjsFileTransferRouteWithChildren
+  LibsNestjsHttpRoute: typeof LibsNestjsHttpRouteWithChildren
+  LibsNestjsI18nRoute: typeof LibsNestjsI18nRouteWithChildren
   LibsNestjsIdempotencyRoute: typeof LibsNestjsIdempotencyRouteWithChildren
   LibsNestjsLockRoute: typeof LibsNestjsLockRouteWithChildren
   LibsNestjsLoggerRoute: typeof LibsNestjsLoggerRouteWithChildren
+  LibsNestjsNotificationsRoute: typeof LibsNestjsNotificationsRouteWithChildren
+  LibsNestjsOauthRoute: typeof LibsNestjsOauthRouteWithChildren
   LibsNestjsObservabilityRoute: typeof LibsNestjsObservabilityRouteWithChildren
+  LibsNestjsPostalAddressRoute: typeof LibsNestjsPostalAddressRouteWithChildren
   LibsNestjsRateLimitRoute: typeof LibsNestjsRateLimitRouteWithChildren
   LibsNestjsResilienceRoute: typeof LibsNestjsResilienceRouteWithChildren
+  LibsNestjsSearchRoute: typeof LibsNestjsSearchRouteWithChildren
   LibsNestjsServerRoute: typeof LibsNestjsServerRouteWithChildren
+  LibsNestjsServerlessRoute: typeof LibsNestjsServerlessRouteWithChildren
   LibsNestjsSocialAuthRoute: typeof LibsNestjsSocialAuthRouteWithChildren
   LibsNestjsStorageRoute: typeof LibsNestjsStorageRouteWithChildren
+  LibsNestjsTestingRoute: typeof LibsNestjsTestingRouteWithChildren
   LibsOpenapiSdkRoute: typeof LibsOpenapiSdkRouteWithChildren
+  LibsPipelineRoute: typeof LibsPipelineRouteWithChildren
+  LibsProductDiscoveryRoute: typeof LibsProductDiscoveryRouteWithChildren
   LibsProofModeRoute: typeof LibsProofModeRouteWithChildren
   LibsProofModeGatesRoute: typeof LibsProofModeGatesRoute
   LibsQueryDslRoute: typeof LibsQueryDslRouteWithChildren
@@ -3875,9 +6578,15 @@ export interface RootRouteChildren {
   LibsReactHooksRoute: typeof LibsReactHooksRouteWithChildren
   LibsReactI18nRoute: typeof LibsReactI18nRouteWithChildren
   LibsReactIconsRoute: typeof LibsReactIconsRouteWithChildren
-  LibsReactWebRoute: typeof LibsReactWebRouteWithChildren
+  LibsReactQuerySdkRoute: typeof LibsReactQuerySdkRouteWithChildren
+  LibsReactReviewerRoute: typeof LibsReactReviewerRouteWithChildren
+  LibsReactTestingRoute: typeof LibsReactTestingRouteWithChildren
+  LibsReactUiRoute: typeof LibsReactUiRouteWithChildren
   LibsSagaRoute: typeof LibsSagaRouteWithChildren
-  LibsUiuxTemplateRoute: typeof LibsUiuxTemplateRouteWithChildren
+  LibsUnitsRoute: typeof LibsUnitsRouteWithChildren
+  LibsUtilsRoute: typeof LibsUtilsRouteWithChildren
+  LibsUxPatternRoute: typeof LibsUxPatternRouteWithChildren
+  EmbedAudienceAudienceLayoutVariantRoute: typeof EmbedAudienceAudienceLayoutVariantRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -3896,11 +6605,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/libs/uiux-template': {
-      id: '/libs/uiux-template'
-      path: '/libs/uiux-template'
-      fullPath: '/libs/uiux-template'
-      preLoaderRoute: typeof LibsUiuxTemplateRouteImport
+    '/libs/ux-pattern': {
+      id: '/libs/ux-pattern'
+      path: '/libs/ux-pattern'
+      fullPath: '/libs/ux-pattern'
+      preLoaderRoute: typeof LibsUxPatternRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/utils': {
+      id: '/libs/utils'
+      path: '/libs/utils'
+      fullPath: '/libs/utils'
+      preLoaderRoute: typeof LibsUtilsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/units': {
+      id: '/libs/units'
+      path: '/libs/units'
+      fullPath: '/libs/units'
+      preLoaderRoute: typeof LibsUnitsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libs/saga': {
@@ -3910,11 +6633,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsSagaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/libs/react-web': {
-      id: '/libs/react-web'
-      path: '/libs/react-web'
-      fullPath: '/libs/react-web'
-      preLoaderRoute: typeof LibsReactWebRouteImport
+    '/libs/react-ui': {
+      id: '/libs/react-ui'
+      path: '/libs/react-ui'
+      fullPath: '/libs/react-ui'
+      preLoaderRoute: typeof LibsReactUiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/react-testing': {
+      id: '/libs/react-testing'
+      path: '/libs/react-testing'
+      fullPath: '/libs/react-testing'
+      preLoaderRoute: typeof LibsReactTestingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/react-reviewer': {
+      id: '/libs/react-reviewer'
+      path: '/libs/react-reviewer'
+      fullPath: '/libs/react-reviewer'
+      preLoaderRoute: typeof LibsReactReviewerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/react-query-sdk': {
+      id: '/libs/react-query-sdk'
+      path: '/libs/react-query-sdk'
+      fullPath: '/libs/react-query-sdk'
+      preLoaderRoute: typeof LibsReactQuerySdkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libs/react-icons': {
@@ -3966,11 +6710,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsProofModeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/libs/product-discovery': {
+      id: '/libs/product-discovery'
+      path: '/libs/product-discovery'
+      fullPath: '/libs/product-discovery'
+      preLoaderRoute: typeof LibsProductDiscoveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/pipeline': {
+      id: '/libs/pipeline'
+      path: '/libs/pipeline'
+      fullPath: '/libs/pipeline'
+      preLoaderRoute: typeof LibsPipelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/libs/openapi-sdk': {
       id: '/libs/openapi-sdk'
       path: '/libs/openapi-sdk'
       fullPath: '/libs/openapi-sdk'
       preLoaderRoute: typeof LibsOpenapiSdkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/nestjs-testing': {
+      id: '/libs/nestjs-testing'
+      path: '/libs/nestjs-testing'
+      fullPath: '/libs/nestjs-testing'
+      preLoaderRoute: typeof LibsNestjsTestingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libs/nestjs-storage': {
@@ -3987,11 +6752,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsSocialAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/libs/nestjs-serverless': {
+      id: '/libs/nestjs-serverless'
+      path: '/libs/nestjs-serverless'
+      fullPath: '/libs/nestjs-serverless'
+      preLoaderRoute: typeof LibsNestjsServerlessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/libs/nestjs-server': {
       id: '/libs/nestjs-server'
       path: '/libs/nestjs-server'
       fullPath: '/libs/nestjs-server'
       preLoaderRoute: typeof LibsNestjsServerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/nestjs-search': {
+      id: '/libs/nestjs-search'
+      path: '/libs/nestjs-search'
+      fullPath: '/libs/nestjs-search'
+      preLoaderRoute: typeof LibsNestjsSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libs/nestjs-resilience': {
@@ -4008,11 +6787,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsRateLimitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/libs/nestjs-postal-address': {
+      id: '/libs/nestjs-postal-address'
+      path: '/libs/nestjs-postal-address'
+      fullPath: '/libs/nestjs-postal-address'
+      preLoaderRoute: typeof LibsNestjsPostalAddressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/libs/nestjs-observability': {
       id: '/libs/nestjs-observability'
       path: '/libs/nestjs-observability'
       fullPath: '/libs/nestjs-observability'
       preLoaderRoute: typeof LibsNestjsObservabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/nestjs-oauth': {
+      id: '/libs/nestjs-oauth'
+      path: '/libs/nestjs-oauth'
+      fullPath: '/libs/nestjs-oauth'
+      preLoaderRoute: typeof LibsNestjsOauthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/nestjs-notifications': {
+      id: '/libs/nestjs-notifications'
+      path: '/libs/nestjs-notifications'
+      fullPath: '/libs/nestjs-notifications'
+      preLoaderRoute: typeof LibsNestjsNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libs/nestjs-logger': {
@@ -4036,11 +6836,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsIdempotencyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/libs/nestjs-iam': {
-      id: '/libs/nestjs-iam'
-      path: '/libs/nestjs-iam'
-      fullPath: '/libs/nestjs-iam'
-      preLoaderRoute: typeof LibsNestjsIamRouteImport
+    '/libs/nestjs-i18n': {
+      id: '/libs/nestjs-i18n'
+      path: '/libs/nestjs-i18n'
+      fullPath: '/libs/nestjs-i18n'
+      preLoaderRoute: typeof LibsNestjsI18nRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/nestjs-http': {
+      id: '/libs/nestjs-http'
+      path: '/libs/nestjs-http'
+      fullPath: '/libs/nestjs-http'
+      preLoaderRoute: typeof LibsNestjsHttpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/nestjs-file-transfer': {
+      id: '/libs/nestjs-file-transfer'
+      path: '/libs/nestjs-file-transfer'
+      fullPath: '/libs/nestjs-file-transfer'
+      preLoaderRoute: typeof LibsNestjsFileTransferRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libs/nestjs-events': {
@@ -4078,11 +6892,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsCacheRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/libs/modeling': {
-      id: '/libs/modeling'
-      path: '/libs/modeling'
-      fullPath: '/libs/modeling'
-      preLoaderRoute: typeof LibsModelingRouteImport
+    '/libs/nestjs-audit': {
+      id: '/libs/nestjs-audit'
+      path: '/libs/nestjs-audit'
+      fullPath: '/libs/nestjs-audit'
+      preLoaderRoute: typeof LibsNestjsAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/nestjs-ai': {
+      id: '/libs/nestjs-ai'
+      path: '/libs/nestjs-ai'
+      fullPath: '/libs/nestjs-ai'
+      preLoaderRoute: typeof LibsNestjsAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/nestjs-access': {
+      id: '/libs/nestjs-access'
+      path: '/libs/nestjs-access'
+      fullPath: '/libs/nestjs-access'
+      preLoaderRoute: typeof LibsNestjsAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/native-ui': {
+      id: '/libs/native-ui'
+      path: '/libs/native-ui'
+      fullPath: '/libs/native-ui'
+      preLoaderRoute: typeof LibsNativeUiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/native-testing': {
+      id: '/libs/native-testing'
+      path: '/libs/native-testing'
+      fullPath: '/libs/native-testing'
+      preLoaderRoute: typeof LibsNativeTestingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/native-reviewer': {
+      id: '/libs/native-reviewer'
+      path: '/libs/native-reviewer'
+      fullPath: '/libs/native-reviewer'
+      preLoaderRoute: typeof LibsNativeReviewerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/native-molda': {
+      id: '/libs/native-molda'
+      path: '/libs/native-molda'
+      fullPath: '/libs/native-molda'
+      preLoaderRoute: typeof LibsNativeMoldaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/native-i18n': {
+      id: '/libs/native-i18n'
+      path: '/libs/native-i18n'
+      fullPath: '/libs/native-i18n'
+      preLoaderRoute: typeof LibsNativeI18nRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/modeling-pattern': {
+      id: '/libs/modeling-pattern'
+      path: '/libs/modeling-pattern'
+      fullPath: '/libs/modeling-pattern'
+      preLoaderRoute: typeof LibsModelingPatternRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/infra': {
+      id: '/libs/infra'
+      path: '/libs/infra'
+      fullPath: '/libs/infra'
+      preLoaderRoute: typeof LibsInfraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/i18n': {
+      id: '/libs/i18n'
+      path: '/libs/i18n'
+      fullPath: '/libs/i18n'
+      preLoaderRoute: typeof LibsI18nRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libs/harness': {
@@ -4134,6 +7018,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsEntityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/libs/code-review': {
+      id: '/libs/code-review'
+      path: '/libs/code-review'
+      fullPath: '/libs/code-review'
+      preLoaderRoute: typeof LibsCodeReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/libs/cli': {
       id: '/libs/cli'
       path: '/libs/cli'
@@ -4141,11 +7032,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsCliRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/libs/blueprint-template': {
-      id: '/libs/blueprint-template'
-      path: '/libs/blueprint-template'
-      fullPath: '/libs/blueprint-template'
-      preLoaderRoute: typeof LibsBlueprintTemplateRouteImport
+    '/libs/blueprint': {
+      id: '/libs/blueprint'
+      path: '/libs/blueprint'
+      fullPath: '/libs/blueprint'
+      preLoaderRoute: typeof LibsBlueprintRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libs/backend-pattern': {
@@ -4162,6 +7053,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsBackendConfigRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/libs/aws-appsync-events-emulator': {
+      id: '/libs/aws-appsync-events-emulator'
+      path: '/libs/aws-appsync-events-emulator'
+      fullPath: '/libs/aws-appsync-events-emulator'
+      preLoaderRoute: typeof LibsAwsAppsyncEventsEmulatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/libs/architecture-pattern': {
       id: '/libs/architecture-pattern'
       path: '/libs/architecture-pattern'
@@ -4169,19 +7067,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsArchitecturePatternRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_main/showcase': {
-      id: '/_main/showcase'
-      path: '/showcase'
-      fullPath: '/showcase'
-      preLoaderRoute: typeof MainShowcaseRouteImport
-      parentRoute: typeof MainRoute
-    }
-    '/libs/uiux-template/': {
-      id: '/libs/uiux-template/'
+    '/libs/ux-pattern/': {
+      id: '/libs/ux-pattern/'
       path: '/'
-      fullPath: '/libs/uiux-template/'
-      preLoaderRoute: typeof LibsUiuxTemplateIndexRouteImport
-      parentRoute: typeof LibsUiuxTemplateRoute
+      fullPath: '/libs/ux-pattern/'
+      preLoaderRoute: typeof LibsUxPatternIndexRouteImport
+      parentRoute: typeof LibsUxPatternRoute
+    }
+    '/libs/utils/': {
+      id: '/libs/utils/'
+      path: '/'
+      fullPath: '/libs/utils/'
+      preLoaderRoute: typeof LibsUtilsIndexRouteImport
+      parentRoute: typeof LibsUtilsRoute
+    }
+    '/libs/units/': {
+      id: '/libs/units/'
+      path: '/'
+      fullPath: '/libs/units/'
+      preLoaderRoute: typeof LibsUnitsIndexRouteImport
+      parentRoute: typeof LibsUnitsRoute
     }
     '/libs/saga/': {
       id: '/libs/saga/'
@@ -4190,12 +7095,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsSagaIndexRouteImport
       parentRoute: typeof LibsSagaRoute
     }
-    '/libs/react-web/': {
-      id: '/libs/react-web/'
+    '/libs/react-ui/': {
+      id: '/libs/react-ui/'
       path: '/'
-      fullPath: '/libs/react-web/'
-      preLoaderRoute: typeof LibsReactWebIndexRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/'
+      preLoaderRoute: typeof LibsReactUiIndexRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-testing/': {
+      id: '/libs/react-testing/'
+      path: '/'
+      fullPath: '/libs/react-testing/'
+      preLoaderRoute: typeof LibsReactTestingIndexRouteImport
+      parentRoute: typeof LibsReactTestingRoute
+    }
+    '/libs/react-reviewer/': {
+      id: '/libs/react-reviewer/'
+      path: '/'
+      fullPath: '/libs/react-reviewer/'
+      preLoaderRoute: typeof LibsReactReviewerIndexRouteImport
+      parentRoute: typeof LibsReactReviewerRoute
+    }
+    '/libs/react-query-sdk/': {
+      id: '/libs/react-query-sdk/'
+      path: '/'
+      fullPath: '/libs/react-query-sdk/'
+      preLoaderRoute: typeof LibsReactQuerySdkIndexRouteImport
+      parentRoute: typeof LibsReactQuerySdkRoute
     }
     '/libs/react-icons/': {
       id: '/libs/react-icons/'
@@ -4239,12 +7165,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsProofModeIndexRouteImport
       parentRoute: typeof LibsProofModeRoute
     }
+    '/libs/product-discovery/': {
+      id: '/libs/product-discovery/'
+      path: '/'
+      fullPath: '/libs/product-discovery/'
+      preLoaderRoute: typeof LibsProductDiscoveryIndexRouteImport
+      parentRoute: typeof LibsProductDiscoveryRoute
+    }
+    '/libs/pipeline/': {
+      id: '/libs/pipeline/'
+      path: '/'
+      fullPath: '/libs/pipeline/'
+      preLoaderRoute: typeof LibsPipelineIndexRouteImport
+      parentRoute: typeof LibsPipelineRoute
+    }
     '/libs/openapi-sdk/': {
       id: '/libs/openapi-sdk/'
       path: '/'
       fullPath: '/libs/openapi-sdk/'
       preLoaderRoute: typeof LibsOpenapiSdkIndexRouteImport
       parentRoute: typeof LibsOpenapiSdkRoute
+    }
+    '/libs/nestjs-testing/': {
+      id: '/libs/nestjs-testing/'
+      path: '/'
+      fullPath: '/libs/nestjs-testing/'
+      preLoaderRoute: typeof LibsNestjsTestingIndexRouteImport
+      parentRoute: typeof LibsNestjsTestingRoute
     }
     '/libs/nestjs-storage/': {
       id: '/libs/nestjs-storage/'
@@ -4260,12 +7207,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsSocialAuthIndexRouteImport
       parentRoute: typeof LibsNestjsSocialAuthRoute
     }
+    '/libs/nestjs-serverless/': {
+      id: '/libs/nestjs-serverless/'
+      path: '/'
+      fullPath: '/libs/nestjs-serverless/'
+      preLoaderRoute: typeof LibsNestjsServerlessIndexRouteImport
+      parentRoute: typeof LibsNestjsServerlessRoute
+    }
     '/libs/nestjs-server/': {
       id: '/libs/nestjs-server/'
       path: '/'
       fullPath: '/libs/nestjs-server/'
       preLoaderRoute: typeof LibsNestjsServerIndexRouteImport
       parentRoute: typeof LibsNestjsServerRoute
+    }
+    '/libs/nestjs-search/': {
+      id: '/libs/nestjs-search/'
+      path: '/'
+      fullPath: '/libs/nestjs-search/'
+      preLoaderRoute: typeof LibsNestjsSearchIndexRouteImport
+      parentRoute: typeof LibsNestjsSearchRoute
     }
     '/libs/nestjs-resilience/': {
       id: '/libs/nestjs-resilience/'
@@ -4281,12 +7242,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsRateLimitIndexRouteImport
       parentRoute: typeof LibsNestjsRateLimitRoute
     }
+    '/libs/nestjs-postal-address/': {
+      id: '/libs/nestjs-postal-address/'
+      path: '/'
+      fullPath: '/libs/nestjs-postal-address/'
+      preLoaderRoute: typeof LibsNestjsPostalAddressIndexRouteImport
+      parentRoute: typeof LibsNestjsPostalAddressRoute
+    }
     '/libs/nestjs-observability/': {
       id: '/libs/nestjs-observability/'
       path: '/'
       fullPath: '/libs/nestjs-observability/'
       preLoaderRoute: typeof LibsNestjsObservabilityIndexRouteImport
       parentRoute: typeof LibsNestjsObservabilityRoute
+    }
+    '/libs/nestjs-oauth/': {
+      id: '/libs/nestjs-oauth/'
+      path: '/'
+      fullPath: '/libs/nestjs-oauth/'
+      preLoaderRoute: typeof LibsNestjsOauthIndexRouteImport
+      parentRoute: typeof LibsNestjsOauthRoute
+    }
+    '/libs/nestjs-notifications/': {
+      id: '/libs/nestjs-notifications/'
+      path: '/'
+      fullPath: '/libs/nestjs-notifications/'
+      preLoaderRoute: typeof LibsNestjsNotificationsIndexRouteImport
+      parentRoute: typeof LibsNestjsNotificationsRoute
     }
     '/libs/nestjs-logger/': {
       id: '/libs/nestjs-logger/'
@@ -4309,12 +7291,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsIdempotencyIndexRouteImport
       parentRoute: typeof LibsNestjsIdempotencyRoute
     }
-    '/libs/nestjs-iam/': {
-      id: '/libs/nestjs-iam/'
+    '/libs/nestjs-i18n/': {
+      id: '/libs/nestjs-i18n/'
       path: '/'
-      fullPath: '/libs/nestjs-iam/'
-      preLoaderRoute: typeof LibsNestjsIamIndexRouteImport
-      parentRoute: typeof LibsNestjsIamRoute
+      fullPath: '/libs/nestjs-i18n/'
+      preLoaderRoute: typeof LibsNestjsI18nIndexRouteImport
+      parentRoute: typeof LibsNestjsI18nRoute
+    }
+    '/libs/nestjs-http/': {
+      id: '/libs/nestjs-http/'
+      path: '/'
+      fullPath: '/libs/nestjs-http/'
+      preLoaderRoute: typeof LibsNestjsHttpIndexRouteImport
+      parentRoute: typeof LibsNestjsHttpRoute
+    }
+    '/libs/nestjs-file-transfer/': {
+      id: '/libs/nestjs-file-transfer/'
+      path: '/'
+      fullPath: '/libs/nestjs-file-transfer/'
+      preLoaderRoute: typeof LibsNestjsFileTransferIndexRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
     }
     '/libs/nestjs-events/': {
       id: '/libs/nestjs-events/'
@@ -4351,12 +7347,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsCacheIndexRouteImport
       parentRoute: typeof LibsNestjsCacheRoute
     }
-    '/libs/modeling/': {
-      id: '/libs/modeling/'
+    '/libs/nestjs-audit/': {
+      id: '/libs/nestjs-audit/'
       path: '/'
-      fullPath: '/libs/modeling/'
-      preLoaderRoute: typeof LibsModelingIndexRouteImport
-      parentRoute: typeof LibsModelingRoute
+      fullPath: '/libs/nestjs-audit/'
+      preLoaderRoute: typeof LibsNestjsAuditIndexRouteImport
+      parentRoute: typeof LibsNestjsAuditRoute
+    }
+    '/libs/nestjs-ai/': {
+      id: '/libs/nestjs-ai/'
+      path: '/'
+      fullPath: '/libs/nestjs-ai/'
+      preLoaderRoute: typeof LibsNestjsAiIndexRouteImport
+      parentRoute: typeof LibsNestjsAiRoute
+    }
+    '/libs/nestjs-access/': {
+      id: '/libs/nestjs-access/'
+      path: '/'
+      fullPath: '/libs/nestjs-access/'
+      preLoaderRoute: typeof LibsNestjsAccessIndexRouteImport
+      parentRoute: typeof LibsNestjsAccessRoute
+    }
+    '/libs/native-ui/': {
+      id: '/libs/native-ui/'
+      path: '/'
+      fullPath: '/libs/native-ui/'
+      preLoaderRoute: typeof LibsNativeUiIndexRouteImport
+      parentRoute: typeof LibsNativeUiRoute
+    }
+    '/libs/native-testing/': {
+      id: '/libs/native-testing/'
+      path: '/'
+      fullPath: '/libs/native-testing/'
+      preLoaderRoute: typeof LibsNativeTestingIndexRouteImport
+      parentRoute: typeof LibsNativeTestingRoute
+    }
+    '/libs/native-reviewer/': {
+      id: '/libs/native-reviewer/'
+      path: '/'
+      fullPath: '/libs/native-reviewer/'
+      preLoaderRoute: typeof LibsNativeReviewerIndexRouteImport
+      parentRoute: typeof LibsNativeReviewerRoute
+    }
+    '/libs/native-molda/': {
+      id: '/libs/native-molda/'
+      path: '/'
+      fullPath: '/libs/native-molda/'
+      preLoaderRoute: typeof LibsNativeMoldaIndexRouteImport
+      parentRoute: typeof LibsNativeMoldaRoute
+    }
+    '/libs/native-i18n/': {
+      id: '/libs/native-i18n/'
+      path: '/'
+      fullPath: '/libs/native-i18n/'
+      preLoaderRoute: typeof LibsNativeI18nIndexRouteImport
+      parentRoute: typeof LibsNativeI18nRoute
+    }
+    '/libs/modeling-pattern/': {
+      id: '/libs/modeling-pattern/'
+      path: '/'
+      fullPath: '/libs/modeling-pattern/'
+      preLoaderRoute: typeof LibsModelingPatternIndexRouteImport
+      parentRoute: typeof LibsModelingPatternRoute
+    }
+    '/libs/infra/': {
+      id: '/libs/infra/'
+      path: '/'
+      fullPath: '/libs/infra/'
+      preLoaderRoute: typeof LibsInfraIndexRouteImport
+      parentRoute: typeof LibsInfraRoute
+    }
+    '/libs/i18n/': {
+      id: '/libs/i18n/'
+      path: '/'
+      fullPath: '/libs/i18n/'
+      preLoaderRoute: typeof LibsI18nIndexRouteImport
+      parentRoute: typeof LibsI18nRoute
     }
     '/libs/harness/': {
       id: '/libs/harness/'
@@ -4407,6 +7473,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsEntityIndexRouteImport
       parentRoute: typeof LibsEntityRoute
     }
+    '/libs/code-review/': {
+      id: '/libs/code-review/'
+      path: '/'
+      fullPath: '/libs/code-review/'
+      preLoaderRoute: typeof LibsCodeReviewIndexRouteImport
+      parentRoute: typeof LibsCodeReviewRoute
+    }
     '/libs/cli/': {
       id: '/libs/cli/'
       path: '/'
@@ -4414,12 +7487,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsCliIndexRouteImport
       parentRoute: typeof LibsCliRoute
     }
-    '/libs/blueprint-template/': {
-      id: '/libs/blueprint-template/'
+    '/libs/blueprint/': {
+      id: '/libs/blueprint/'
       path: '/'
-      fullPath: '/libs/blueprint-template/'
-      preLoaderRoute: typeof LibsBlueprintTemplateIndexRouteImport
-      parentRoute: typeof LibsBlueprintTemplateRoute
+      fullPath: '/libs/blueprint/'
+      preLoaderRoute: typeof LibsBlueprintIndexRouteImport
+      parentRoute: typeof LibsBlueprintRoute
     }
     '/libs/backend-pattern/': {
       id: '/libs/backend-pattern/'
@@ -4435,6 +7508,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsBackendConfigIndexRouteImport
       parentRoute: typeof LibsBackendConfigRoute
     }
+    '/libs/aws-appsync-events-emulator/': {
+      id: '/libs/aws-appsync-events-emulator/'
+      path: '/'
+      fullPath: '/libs/aws-appsync-events-emulator/'
+      preLoaderRoute: typeof LibsAwsAppsyncEventsEmulatorIndexRouteImport
+      parentRoute: typeof LibsAwsAppsyncEventsEmulatorRoute
+    }
     '/libs/architecture-pattern/': {
       id: '/libs/architecture-pattern/'
       path: '/'
@@ -4442,19 +7522,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsArchitecturePatternIndexRouteImport
       parentRoute: typeof LibsArchitecturePatternRoute
     }
-    '/libs/uiux-template/theme': {
-      id: '/libs/uiux-template/theme'
-      path: '/theme'
-      fullPath: '/libs/uiux-template/theme'
-      preLoaderRoute: typeof LibsUiuxTemplateThemeRouteImport
-      parentRoute: typeof LibsUiuxTemplateRoute
+    '/_main/showcase/': {
+      id: '/_main/showcase/'
+      path: '/showcase'
+      fullPath: '/showcase/'
+      preLoaderRoute: typeof MainShowcaseIndexRouteImport
+      parentRoute: typeof MainRoute
     }
-    '/libs/uiux-template/$section': {
-      id: '/libs/uiux-template/$section'
+    '/libs/ux-pattern/$section': {
+      id: '/libs/ux-pattern/$section'
       path: '/$section'
-      fullPath: '/libs/uiux-template/$section'
-      preLoaderRoute: typeof LibsUiuxTemplateSectionRouteImport
-      parentRoute: typeof LibsUiuxTemplateRoute
+      fullPath: '/libs/ux-pattern/$section'
+      preLoaderRoute: typeof LibsUxPatternSectionRouteImport
+      parentRoute: typeof LibsUxPatternRoute
+    }
+    '/libs/utils/functions': {
+      id: '/libs/utils/functions'
+      path: '/functions'
+      fullPath: '/libs/utils/functions'
+      preLoaderRoute: typeof LibsUtilsFunctionsRouteImport
+      parentRoute: typeof LibsUtilsRoute
+    }
+    '/libs/utils/edge-cases': {
+      id: '/libs/utils/edge-cases'
+      path: '/edge-cases'
+      fullPath: '/libs/utils/edge-cases'
+      preLoaderRoute: typeof LibsUtilsEdgeCasesRouteImport
+      parentRoute: typeof LibsUtilsRoute
+    }
+    '/libs/units/size': {
+      id: '/libs/units/size'
+      path: '/size'
+      fullPath: '/libs/units/size'
+      preLoaderRoute: typeof LibsUnitsSizeRouteImport
+      parentRoute: typeof LibsUnitsRoute
+    }
+    '/libs/units/money': {
+      id: '/libs/units/money'
+      path: '/money'
+      fullPath: '/libs/units/money'
+      preLoaderRoute: typeof LibsUnitsMoneyRouteImport
+      parentRoute: typeof LibsUnitsRoute
+    }
+    '/libs/units/geo': {
+      id: '/libs/units/geo'
+      path: '/geo'
+      fullPath: '/libs/units/geo'
+      preLoaderRoute: typeof LibsUnitsGeoRouteImport
+      parentRoute: typeof LibsUnitsRoute
+    }
+    '/libs/units/duration': {
+      id: '/libs/units/duration'
+      path: '/duration'
+      fullPath: '/libs/units/duration'
+      preLoaderRoute: typeof LibsUnitsDurationRouteImport
+      parentRoute: typeof LibsUnitsRoute
     }
     '/libs/saga/saga': {
       id: '/libs/saga/saga'
@@ -4463,19 +7585,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsSagaSagaRouteImport
       parentRoute: typeof LibsSagaRoute
     }
+    '/libs/react-testing/e2e': {
+      id: '/libs/react-testing/e2e'
+      path: '/e2e'
+      fullPath: '/libs/react-testing/e2e'
+      preLoaderRoute: typeof LibsReactTestingE2eRouteImport
+      parentRoute: typeof LibsReactTestingRoute
+    }
+    '/libs/react-reviewer/records': {
+      id: '/libs/react-reviewer/records'
+      path: '/records'
+      fullPath: '/libs/react-reviewer/records'
+      preLoaderRoute: typeof LibsReactReviewerRecordsRouteImport
+      parentRoute: typeof LibsReactReviewerRoute
+    }
+    '/libs/react-reviewer/cases': {
+      id: '/libs/react-reviewer/cases'
+      path: '/cases'
+      fullPath: '/libs/react-reviewer/cases'
+      preLoaderRoute: typeof LibsReactReviewerCasesRouteImport
+      parentRoute: typeof LibsReactReviewerRoute
+    }
+    '/libs/react-query-sdk/runtime': {
+      id: '/libs/react-query-sdk/runtime'
+      path: '/runtime'
+      fullPath: '/libs/react-query-sdk/runtime'
+      preLoaderRoute: typeof LibsReactQuerySdkRuntimeRouteImport
+      parentRoute: typeof LibsReactQuerySdkRoute
+    }
+    '/libs/react-query-sdk/operations': {
+      id: '/libs/react-query-sdk/operations'
+      path: '/operations'
+      fullPath: '/libs/react-query-sdk/operations'
+      preLoaderRoute: typeof LibsReactQuerySdkOperationsRouteImport
+      parentRoute: typeof LibsReactQuerySdkRoute
+    }
+    '/libs/react-query-sdk/invalidation': {
+      id: '/libs/react-query-sdk/invalidation'
+      path: '/invalidation'
+      fullPath: '/libs/react-query-sdk/invalidation'
+      preLoaderRoute: typeof LibsReactQuerySdkInvalidationRouteImport
+      parentRoute: typeof LibsReactQuerySdkRoute
+    }
+    '/libs/react-query-sdk/configuration': {
+      id: '/libs/react-query-sdk/configuration'
+      path: '/configuration'
+      fullPath: '/libs/react-query-sdk/configuration'
+      preLoaderRoute: typeof LibsReactQuerySdkConfigurationRouteImport
+      parentRoute: typeof LibsReactQuerySdkRoute
+    }
     '/libs/react-icons/playground': {
       id: '/libs/react-icons/playground'
       path: '/playground'
       fullPath: '/libs/react-icons/playground'
       preLoaderRoute: typeof LibsReactIconsPlaygroundRouteImport
       parentRoute: typeof LibsReactIconsRoute
-    }
-    '/libs/react-i18n/ui-labels': {
-      id: '/libs/react-i18n/ui-labels'
-      path: '/ui-labels'
-      fullPath: '/libs/react-i18n/ui-labels'
-      preLoaderRoute: typeof LibsReactI18nUiLabelsRouteImport
-      parentRoute: typeof LibsReactI18nRoute
     }
     '/libs/react-i18n/provider': {
       id: '/libs/react-i18n/provider'
@@ -4484,11 +7648,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsReactI18nProviderRouteImport
       parentRoute: typeof LibsReactI18nRoute
     }
-    '/libs/react-i18n/dictionary': {
-      id: '/libs/react-i18n/dictionary'
-      path: '/dictionary'
-      fullPath: '/libs/react-i18n/dictionary'
-      preLoaderRoute: typeof LibsReactI18nDictionaryRouteImport
+    '/libs/react-i18n/error-text': {
+      id: '/libs/react-i18n/error-text'
+      path: '/error-text'
+      fullPath: '/libs/react-i18n/error-text'
+      preLoaderRoute: typeof LibsReactI18nErrorTextRouteImport
+      parentRoute: typeof LibsReactI18nRoute
+    }
+    '/libs/react-i18n/component-messages': {
+      id: '/libs/react-i18n/component-messages'
+      path: '/component-messages'
+      fullPath: '/libs/react-i18n/component-messages'
+      preLoaderRoute: typeof LibsReactI18nComponentMessagesRouteImport
+      parentRoute: typeof LibsReactI18nRoute
+    }
+    '/libs/react-i18n/app-translations': {
+      id: '/libs/react-i18n/app-translations'
+      path: '/app-translations'
+      fullPath: '/libs/react-i18n/app-translations'
+      preLoaderRoute: typeof LibsReactI18nAppTranslationsRouteImport
       parentRoute: typeof LibsReactI18nRoute
     }
     '/libs/react-i18n/api': {
@@ -4496,6 +7674,13 @@ declare module '@tanstack/react-router' {
       path: '/api'
       fullPath: '/libs/react-i18n/api'
       preLoaderRoute: typeof LibsReactI18nApiRouteImport
+      parentRoute: typeof LibsReactI18nRoute
+    }
+    '/libs/react-i18n/action-outcome': {
+      id: '/libs/react-i18n/action-outcome'
+      path: '/action-outcome'
+      fullPath: '/libs/react-i18n/action-outcome'
+      preLoaderRoute: typeof LibsReactI18nActionOutcomeRouteImport
       parentRoute: typeof LibsReactI18nRoute
     }
     '/libs/react-hooks/$hook': {
@@ -4519,11 +7704,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsReactChartsChartRouteImport
       parentRoute: typeof LibsReactChartsRoute
     }
+    '/libs/query-dsl/timezone-schema': {
+      id: '/libs/query-dsl/timezone-schema'
+      path: '/timezone-schema'
+      fullPath: '/libs/query-dsl/timezone-schema'
+      preLoaderRoute: typeof LibsQueryDslTimezoneSchemaRouteImport
+      parentRoute: typeof LibsQueryDslRoute
+    }
+    '/libs/query-dsl/tags-schema': {
+      id: '/libs/query-dsl/tags-schema'
+      path: '/tags-schema'
+      fullPath: '/libs/query-dsl/tags-schema'
+      preLoaderRoute: typeof LibsQueryDslTagsSchemaRouteImport
+      parentRoute: typeof LibsQueryDslRoute
+    }
     '/libs/query-dsl/sort-schema': {
       id: '/libs/query-dsl/sort-schema'
       path: '/sort-schema'
       fullPath: '/libs/query-dsl/sort-schema'
       preLoaderRoute: typeof LibsQueryDslSortSchemaRouteImport
+      parentRoute: typeof LibsQueryDslRoute
+    }
+    '/libs/query-dsl/search-schema': {
+      id: '/libs/query-dsl/search-schema'
+      path: '/search-schema'
+      fullPath: '/libs/query-dsl/search-schema'
+      preLoaderRoute: typeof LibsQueryDslSearchSchemaRouteImport
       parentRoute: typeof LibsQueryDslRoute
     }
     '/libs/query-dsl/range-schema': {
@@ -4533,11 +7739,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsQueryDslRangeSchemaRouteImport
       parentRoute: typeof LibsQueryDslRoute
     }
+    '/libs/query-dsl/query-schema': {
+      id: '/libs/query-dsl/query-schema'
+      path: '/query-schema'
+      fullPath: '/libs/query-dsl/query-schema'
+      preLoaderRoute: typeof LibsQueryDslQuerySchemaRouteImport
+      parentRoute: typeof LibsQueryDslRoute
+    }
     '/libs/query-dsl/pagination-schema': {
       id: '/libs/query-dsl/pagination-schema'
       path: '/pagination-schema'
       fullPath: '/libs/query-dsl/pagination-schema'
       preLoaderRoute: typeof LibsQueryDslPaginationSchemaRouteImport
+      parentRoute: typeof LibsQueryDslRoute
+    }
+    '/libs/query-dsl/money-range-schema': {
+      id: '/libs/query-dsl/money-range-schema'
+      path: '/money-range-schema'
+      fullPath: '/libs/query-dsl/money-range-schema'
+      preLoaderRoute: typeof LibsQueryDslMoneyRangeSchemaRouteImport
       parentRoute: typeof LibsQueryDslRoute
     }
     '/libs/query-dsl/list-schema': {
@@ -4547,11 +7767,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsQueryDslListSchemaRouteImport
       parentRoute: typeof LibsQueryDslRoute
     }
-    '/libs/query-dsl/filter-schema': {
-      id: '/libs/query-dsl/filter-schema'
-      path: '/filter-schema'
-      fullPath: '/libs/query-dsl/filter-schema'
-      preLoaderRoute: typeof LibsQueryDslFilterSchemaRouteImport
+    '/libs/query-dsl/ids-schema': {
+      id: '/libs/query-dsl/ids-schema'
+      path: '/ids-schema'
+      fullPath: '/libs/query-dsl/ids-schema'
+      preLoaderRoute: typeof LibsQueryDslIdsSchemaRouteImport
       parentRoute: typeof LibsQueryDslRoute
     }
     '/libs/query-dsl/date-range-schema': {
@@ -4575,11 +7795,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsProofModeSectionRouteImport
       parentRoute: typeof LibsProofModeRoute
     }
+    '/libs/product-discovery/$section': {
+      id: '/libs/product-discovery/$section'
+      path: '/$section'
+      fullPath: '/libs/product-discovery/$section'
+      preLoaderRoute: typeof LibsProductDiscoverySectionRouteImport
+      parentRoute: typeof LibsProductDiscoveryRoute
+    }
+    '/libs/pipeline/workflows': {
+      id: '/libs/pipeline/workflows'
+      path: '/workflows'
+      fullPath: '/libs/pipeline/workflows'
+      preLoaderRoute: typeof LibsPipelineWorkflowsRouteImport
+      parentRoute: typeof LibsPipelineRoute
+    }
+    '/libs/pipeline/pull-request': {
+      id: '/libs/pipeline/pull-request'
+      path: '/pull-request'
+      fullPath: '/libs/pipeline/pull-request'
+      preLoaderRoute: typeof LibsPipelinePullRequestRouteImport
+      parentRoute: typeof LibsPipelineRoute
+    }
+    '/libs/pipeline/native-apps': {
+      id: '/libs/pipeline/native-apps'
+      path: '/native-apps'
+      fullPath: '/libs/pipeline/native-apps'
+      preLoaderRoute: typeof LibsPipelineNativeAppsRouteImport
+      parentRoute: typeof LibsPipelineRoute
+    }
+    '/libs/pipeline/architecture': {
+      id: '/libs/pipeline/architecture'
+      path: '/architecture'
+      fullPath: '/libs/pipeline/architecture'
+      preLoaderRoute: typeof LibsPipelineArchitectureRouteImport
+      parentRoute: typeof LibsPipelineRoute
+    }
     '/libs/openapi-sdk/naming': {
       id: '/libs/openapi-sdk/naming'
       path: '/naming'
       fullPath: '/libs/openapi-sdk/naming'
       preLoaderRoute: typeof LibsOpenapiSdkNamingRouteImport
+      parentRoute: typeof LibsOpenapiSdkRoute
+    }
+    '/libs/openapi-sdk/generated-sdk': {
+      id: '/libs/openapi-sdk/generated-sdk'
+      path: '/generated-sdk'
+      fullPath: '/libs/openapi-sdk/generated-sdk'
+      preLoaderRoute: typeof LibsOpenapiSdkGeneratedSdkRouteImport
       parentRoute: typeof LibsOpenapiSdkRoute
     }
     '/libs/openapi-sdk/config': {
@@ -4589,12 +7851,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsOpenapiSdkConfigRouteImport
       parentRoute: typeof LibsOpenapiSdkRoute
     }
-    '/libs/openapi-sdk/client': {
-      id: '/libs/openapi-sdk/client'
-      path: '/client'
-      fullPath: '/libs/openapi-sdk/client'
-      preLoaderRoute: typeof LibsOpenapiSdkClientRouteImport
-      parentRoute: typeof LibsOpenapiSdkRoute
+    '/libs/nestjs-testing/test-inbox': {
+      id: '/libs/nestjs-testing/test-inbox'
+      path: '/test-inbox'
+      fullPath: '/libs/nestjs-testing/test-inbox'
+      preLoaderRoute: typeof LibsNestjsTestingTestInboxRouteImport
+      parentRoute: typeof LibsNestjsTestingRoute
+    }
+    '/libs/nestjs-testing/test-audience': {
+      id: '/libs/nestjs-testing/test-audience'
+      path: '/test-audience'
+      fullPath: '/libs/nestjs-testing/test-audience'
+      preLoaderRoute: typeof LibsNestjsTestingTestAudienceRouteImport
+      parentRoute: typeof LibsNestjsTestingRoute
+    }
+    '/libs/nestjs-testing/safety': {
+      id: '/libs/nestjs-testing/safety'
+      path: '/safety'
+      fullPath: '/libs/nestjs-testing/safety'
+      preLoaderRoute: typeof LibsNestjsTestingSafetyRouteImport
+      parentRoute: typeof LibsNestjsTestingRoute
+    }
+    '/libs/nestjs-testing/e2e-config': {
+      id: '/libs/nestjs-testing/e2e-config'
+      path: '/e2e-config'
+      fullPath: '/libs/nestjs-testing/e2e-config'
+      preLoaderRoute: typeof LibsNestjsTestingE2eConfigRouteImport
+      parentRoute: typeof LibsNestjsTestingRoute
+    }
+    '/libs/nestjs-testing/e2e': {
+      id: '/libs/nestjs-testing/e2e'
+      path: '/e2e'
+      fullPath: '/libs/nestjs-testing/e2e'
+      preLoaderRoute: typeof LibsNestjsTestingE2eRouteImport
+      parentRoute: typeof LibsNestjsTestingRoute
+    }
+    '/libs/nestjs-testing/database-cases': {
+      id: '/libs/nestjs-testing/database-cases'
+      path: '/database-cases'
+      fullPath: '/libs/nestjs-testing/database-cases'
+      preLoaderRoute: typeof LibsNestjsTestingDatabaseCasesRouteImport
+      parentRoute: typeof LibsNestjsTestingRoute
+    }
+    '/libs/nestjs-testing/cleaners': {
+      id: '/libs/nestjs-testing/cleaners'
+      path: '/cleaners'
+      fullPath: '/libs/nestjs-testing/cleaners'
+      preLoaderRoute: typeof LibsNestjsTestingCleanersRouteImport
+      parentRoute: typeof LibsNestjsTestingRoute
     }
     '/libs/nestjs-storage/storage-service': {
       id: '/libs/nestjs-storage/storage-service'
@@ -4610,6 +7914,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsStorageStorageModuleRouteImport
       parentRoute: typeof LibsNestjsStorageRoute
     }
+    '/libs/nestjs-storage/multipart': {
+      id: '/libs/nestjs-storage/multipart'
+      path: '/multipart'
+      fullPath: '/libs/nestjs-storage/multipart'
+      preLoaderRoute: typeof LibsNestjsStorageMultipartRouteImport
+      parentRoute: typeof LibsNestjsStorageRoute
+    }
+    '/libs/nestjs-storage/architecture': {
+      id: '/libs/nestjs-storage/architecture'
+      path: '/architecture'
+      fullPath: '/libs/nestjs-storage/architecture'
+      preLoaderRoute: typeof LibsNestjsStorageArchitectureRouteImport
+      parentRoute: typeof LibsNestjsStorageRoute
+    }
+    '/libs/nestjs-storage/adapter': {
+      id: '/libs/nestjs-storage/adapter'
+      path: '/adapter'
+      fullPath: '/libs/nestjs-storage/adapter'
+      preLoaderRoute: typeof LibsNestjsStorageAdapterRouteImport
+      parentRoute: typeof LibsNestjsStorageRoute
+    }
     '/libs/nestjs-social-auth/social-auth-service': {
       id: '/libs/nestjs-social-auth/social-auth-service'
       path: '/social-auth-service'
@@ -4623,6 +7948,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/libs/nestjs-social-auth/social-auth-module'
       preLoaderRoute: typeof LibsNestjsSocialAuthSocialAuthModuleRouteImport
       parentRoute: typeof LibsNestjsSocialAuthRoute
+    }
+    '/libs/nestjs-serverless/limits': {
+      id: '/libs/nestjs-serverless/limits'
+      path: '/limits'
+      fullPath: '/libs/nestjs-serverless/limits'
+      preLoaderRoute: typeof LibsNestjsServerlessLimitsRouteImport
+      parentRoute: typeof LibsNestjsServerlessRoute
+    }
+    '/libs/nestjs-serverless/deploy': {
+      id: '/libs/nestjs-serverless/deploy'
+      path: '/deploy'
+      fullPath: '/libs/nestjs-serverless/deploy'
+      preLoaderRoute: typeof LibsNestjsServerlessDeployRouteImport
+      parentRoute: typeof LibsNestjsServerlessRoute
+    }
+    '/libs/nestjs-serverless/define-serverless': {
+      id: '/libs/nestjs-serverless/define-serverless'
+      path: '/define-serverless'
+      fullPath: '/libs/nestjs-serverless/define-serverless'
+      preLoaderRoute: typeof LibsNestjsServerlessDefineServerlessRouteImport
+      parentRoute: typeof LibsNestjsServerlessRoute
+    }
+    '/libs/nestjs-serverless/build': {
+      id: '/libs/nestjs-serverless/build'
+      path: '/build'
+      fullPath: '/libs/nestjs-serverless/build'
+      preLoaderRoute: typeof LibsNestjsServerlessBuildRouteImport
+      parentRoute: typeof LibsNestjsServerlessRoute
+    }
+    '/libs/nestjs-server/shutdown': {
+      id: '/libs/nestjs-server/shutdown'
+      path: '/shutdown'
+      fullPath: '/libs/nestjs-server/shutdown'
+      preLoaderRoute: typeof LibsNestjsServerShutdownRouteImport
+      parentRoute: typeof LibsNestjsServerRoute
     }
     '/libs/nestjs-server/server-create': {
       id: '/libs/nestjs-server/server-create'
@@ -4652,6 +8012,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsServerControllerDecoratorRouteImport
       parentRoute: typeof LibsNestjsServerRoute
     }
+    '/libs/nestjs-server/architecture': {
+      id: '/libs/nestjs-server/architecture'
+      path: '/architecture'
+      fullPath: '/libs/nestjs-server/architecture'
+      preLoaderRoute: typeof LibsNestjsServerArchitectureRouteImport
+      parentRoute: typeof LibsNestjsServerRoute
+    }
+    '/libs/nestjs-search/reindex': {
+      id: '/libs/nestjs-search/reindex'
+      path: '/reindex'
+      fullPath: '/libs/nestjs-search/reindex'
+      preLoaderRoute: typeof LibsNestjsSearchReindexRouteImport
+      parentRoute: typeof LibsNestjsSearchRoute
+    }
+    '/libs/nestjs-search/querying': {
+      id: '/libs/nestjs-search/querying'
+      path: '/querying'
+      fullPath: '/libs/nestjs-search/querying'
+      preLoaderRoute: typeof LibsNestjsSearchQueryingRouteImport
+      parentRoute: typeof LibsNestjsSearchRoute
+    }
+    '/libs/nestjs-search/indexes': {
+      id: '/libs/nestjs-search/indexes'
+      path: '/indexes'
+      fullPath: '/libs/nestjs-search/indexes'
+      preLoaderRoute: typeof LibsNestjsSearchIndexesRouteImport
+      parentRoute: typeof LibsNestjsSearchRoute
+    }
+    '/libs/nestjs-search/architecture': {
+      id: '/libs/nestjs-search/architecture'
+      path: '/architecture'
+      fullPath: '/libs/nestjs-search/architecture'
+      preLoaderRoute: typeof LibsNestjsSearchArchitectureRouteImport
+      parentRoute: typeof LibsNestjsSearchRoute
+    }
+    '/libs/nestjs-search/adapters': {
+      id: '/libs/nestjs-search/adapters'
+      path: '/adapters'
+      fullPath: '/libs/nestjs-search/adapters'
+      preLoaderRoute: typeof LibsNestjsSearchAdaptersRouteImport
+      parentRoute: typeof LibsNestjsSearchRoute
+    }
     '/libs/nestjs-resilience/timeout': {
       id: '/libs/nestjs-resilience/timeout'
       path: '/timeout'
@@ -4673,6 +8075,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsResilienceCircuitBreakerRouteImport
       parentRoute: typeof LibsNestjsResilienceRoute
     }
+    '/libs/nestjs-rate-limit/storage': {
+      id: '/libs/nestjs-rate-limit/storage'
+      path: '/storage'
+      fullPath: '/libs/nestjs-rate-limit/storage'
+      preLoaderRoute: typeof LibsNestjsRateLimitStorageRouteImport
+      parentRoute: typeof LibsNestjsRateLimitRoute
+    }
     '/libs/nestjs-rate-limit/rate-limit-service': {
       id: '/libs/nestjs-rate-limit/rate-limit-service'
       path: '/rate-limit-service'
@@ -4693,6 +8102,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/libs/nestjs-rate-limit/rate-limit-decorator'
       preLoaderRoute: typeof LibsNestjsRateLimitRateLimitDecoratorRouteImport
       parentRoute: typeof LibsNestjsRateLimitRoute
+    }
+    '/libs/nestjs-postal-address/postal-address-service': {
+      id: '/libs/nestjs-postal-address/postal-address-service'
+      path: '/postal-address-service'
+      fullPath: '/libs/nestjs-postal-address/postal-address-service'
+      preLoaderRoute: typeof LibsNestjsPostalAddressPostalAddressServiceRouteImport
+      parentRoute: typeof LibsNestjsPostalAddressRoute
+    }
+    '/libs/nestjs-postal-address/postal-address-module': {
+      id: '/libs/nestjs-postal-address/postal-address-module'
+      path: '/postal-address-module'
+      fullPath: '/libs/nestjs-postal-address/postal-address-module'
+      preLoaderRoute: typeof LibsNestjsPostalAddressPostalAddressModuleRouteImport
+      parentRoute: typeof LibsNestjsPostalAddressRoute
+    }
+    '/libs/nestjs-postal-address/adapter': {
+      id: '/libs/nestjs-postal-address/adapter'
+      path: '/adapter'
+      fullPath: '/libs/nestjs-postal-address/adapter'
+      preLoaderRoute: typeof LibsNestjsPostalAddressAdapterRouteImport
+      parentRoute: typeof LibsNestjsPostalAddressRoute
     }
     '/libs/nestjs-observability/tracing': {
       id: '/libs/nestjs-observability/tracing'
@@ -4722,6 +8152,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsObservabilityMeasureDecoratorRouteImport
       parentRoute: typeof LibsNestjsObservabilityRoute
     }
+    '/libs/nestjs-oauth/store': {
+      id: '/libs/nestjs-oauth/store'
+      path: '/store'
+      fullPath: '/libs/nestjs-oauth/store'
+      preLoaderRoute: typeof LibsNestjsOauthStoreRouteImport
+      parentRoute: typeof LibsNestjsOauthRoute
+    }
+    '/libs/nestjs-oauth/contract': {
+      id: '/libs/nestjs-oauth/contract'
+      path: '/contract'
+      fullPath: '/libs/nestjs-oauth/contract'
+      preLoaderRoute: typeof LibsNestjsOauthContractRouteImport
+      parentRoute: typeof LibsNestjsOauthRoute
+    }
+    '/libs/nestjs-notifications/topics': {
+      id: '/libs/nestjs-notifications/topics'
+      path: '/topics'
+      fullPath: '/libs/nestjs-notifications/topics'
+      preLoaderRoute: typeof LibsNestjsNotificationsTopicsRouteImport
+      parentRoute: typeof LibsNestjsNotificationsRoute
+    }
+    '/libs/nestjs-notifications/realtime': {
+      id: '/libs/nestjs-notifications/realtime'
+      path: '/realtime'
+      fullPath: '/libs/nestjs-notifications/realtime'
+      preLoaderRoute: typeof LibsNestjsNotificationsRealtimeRouteImport
+      parentRoute: typeof LibsNestjsNotificationsRoute
+    }
+    '/libs/nestjs-notifications/persistence': {
+      id: '/libs/nestjs-notifications/persistence'
+      path: '/persistence'
+      fullPath: '/libs/nestjs-notifications/persistence'
+      preLoaderRoute: typeof LibsNestjsNotificationsPersistenceRouteImport
+      parentRoute: typeof LibsNestjsNotificationsRoute
+    }
+    '/libs/nestjs-notifications/environment': {
+      id: '/libs/nestjs-notifications/environment'
+      path: '/environment'
+      fullPath: '/libs/nestjs-notifications/environment'
+      preLoaderRoute: typeof LibsNestjsNotificationsEnvironmentRouteImport
+      parentRoute: typeof LibsNestjsNotificationsRoute
+    }
+    '/libs/nestjs-notifications/channels': {
+      id: '/libs/nestjs-notifications/channels'
+      path: '/channels'
+      fullPath: '/libs/nestjs-notifications/channels'
+      preLoaderRoute: typeof LibsNestjsNotificationsChannelsRouteImport
+      parentRoute: typeof LibsNestjsNotificationsRoute
+    }
+    '/libs/nestjs-notifications/alerts': {
+      id: '/libs/nestjs-notifications/alerts'
+      path: '/alerts'
+      fullPath: '/libs/nestjs-notifications/alerts'
+      preLoaderRoute: typeof LibsNestjsNotificationsAlertsRouteImport
+      parentRoute: typeof LibsNestjsNotificationsRoute
+    }
+    '/libs/nestjs-logger/redact': {
+      id: '/libs/nestjs-logger/redact'
+      path: '/redact'
+      fullPath: '/libs/nestjs-logger/redact'
+      preLoaderRoute: typeof LibsNestjsLoggerRedactRouteImport
+      parentRoute: typeof LibsNestjsLoggerRoute
+    }
     '/libs/nestjs-logger/logger-service': {
       id: '/libs/nestjs-logger/logger-service'
       path: '/logger-service'
@@ -4735,6 +8228,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/libs/nestjs-logger/logger-module'
       preLoaderRoute: typeof LibsNestjsLoggerLoggerModuleRouteImport
       parentRoute: typeof LibsNestjsLoggerRoute
+    }
+    '/libs/nestjs-logger/cloudwatch': {
+      id: '/libs/nestjs-logger/cloudwatch'
+      path: '/cloudwatch'
+      fullPath: '/libs/nestjs-logger/cloudwatch'
+      preLoaderRoute: typeof LibsNestjsLoggerCloudwatchRouteImport
+      parentRoute: typeof LibsNestjsLoggerRoute
+    }
+    '/libs/nestjs-lock/storage': {
+      id: '/libs/nestjs-lock/storage'
+      path: '/storage'
+      fullPath: '/libs/nestjs-lock/storage'
+      preLoaderRoute: typeof LibsNestjsLockStorageRouteImport
+      parentRoute: typeof LibsNestjsLockRoute
     }
     '/libs/nestjs-lock/lock-service': {
       id: '/libs/nestjs-lock/lock-service'
@@ -4757,6 +8264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsLockLockDecoratorRouteImport
       parentRoute: typeof LibsNestjsLockRoute
     }
+    '/libs/nestjs-idempotency/stores': {
+      id: '/libs/nestjs-idempotency/stores'
+      path: '/stores'
+      fullPath: '/libs/nestjs-idempotency/stores'
+      preLoaderRoute: typeof LibsNestjsIdempotencyStoresRouteImport
+      parentRoute: typeof LibsNestjsIdempotencyRoute
+    }
     '/libs/nestjs-idempotency/idempotent-decorator': {
       id: '/libs/nestjs-idempotency/idempotent-decorator'
       path: '/idempotent-decorator'
@@ -4778,53 +8292,179 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsIdempotencyIdempotencyModuleRouteImport
       parentRoute: typeof LibsNestjsIdempotencyRoute
     }
-    '/libs/nestjs-iam/token-service': {
-      id: '/libs/nestjs-iam/token-service'
-      path: '/token-service'
-      fullPath: '/libs/nestjs-iam/token-service'
-      preLoaderRoute: typeof LibsNestjsIamTokenServiceRouteImport
-      parentRoute: typeof LibsNestjsIamRoute
+    '/libs/nestjs-idempotency/event-deduplication': {
+      id: '/libs/nestjs-idempotency/event-deduplication'
+      path: '/event-deduplication'
+      fullPath: '/libs/nestjs-idempotency/event-deduplication'
+      preLoaderRoute: typeof LibsNestjsIdempotencyEventDeduplicationRouteImport
+      parentRoute: typeof LibsNestjsIdempotencyRoute
     }
-    '/libs/nestjs-iam/iam-module': {
-      id: '/libs/nestjs-iam/iam-module'
-      path: '/iam-module'
-      fullPath: '/libs/nestjs-iam/iam-module'
-      preLoaderRoute: typeof LibsNestjsIamIamModuleRouteImport
-      parentRoute: typeof LibsNestjsIamRoute
+    '/libs/nestjs-i18n/i18n-service': {
+      id: '/libs/nestjs-i18n/i18n-service'
+      path: '/i18n-service'
+      fullPath: '/libs/nestjs-i18n/i18n-service'
+      preLoaderRoute: typeof LibsNestjsI18nI18nServiceRouteImport
+      parentRoute: typeof LibsNestjsI18nRoute
     }
-    '/libs/nestjs-iam/authenticated-profile-decorator': {
-      id: '/libs/nestjs-iam/authenticated-profile-decorator'
-      path: '/authenticated-profile-decorator'
-      fullPath: '/libs/nestjs-iam/authenticated-profile-decorator'
-      preLoaderRoute: typeof LibsNestjsIamAuthenticatedProfileDecoratorRouteImport
-      parentRoute: typeof LibsNestjsIamRoute
+    '/libs/nestjs-i18n/i18n-module': {
+      id: '/libs/nestjs-i18n/i18n-module'
+      path: '/i18n-module'
+      fullPath: '/libs/nestjs-i18n/i18n-module'
+      preLoaderRoute: typeof LibsNestjsI18nI18nModuleRouteImport
+      parentRoute: typeof LibsNestjsI18nRoute
     }
-    '/libs/nestjs-iam/auth-decorator': {
-      id: '/libs/nestjs-iam/auth-decorator'
-      path: '/auth-decorator'
-      fullPath: '/libs/nestjs-iam/auth-decorator'
-      preLoaderRoute: typeof LibsNestjsIamAuthDecoratorRouteImport
-      parentRoute: typeof LibsNestjsIamRoute
+    '/libs/nestjs-i18n/architecture': {
+      id: '/libs/nestjs-i18n/architecture'
+      path: '/architecture'
+      fullPath: '/libs/nestjs-i18n/architecture'
+      preLoaderRoute: typeof LibsNestjsI18nArchitectureRouteImport
+      parentRoute: typeof LibsNestjsI18nRoute
     }
-    '/libs/nestjs-iam/acl-service': {
-      id: '/libs/nestjs-iam/acl-service'
-      path: '/acl-service'
-      fullPath: '/libs/nestjs-iam/acl-service'
-      preLoaderRoute: typeof LibsNestjsIamAclServiceRouteImport
-      parentRoute: typeof LibsNestjsIamRoute
+    '/libs/nestjs-http/testing': {
+      id: '/libs/nestjs-http/testing'
+      path: '/testing'
+      fullPath: '/libs/nestjs-http/testing'
+      preLoaderRoute: typeof LibsNestjsHttpTestingRouteImport
+      parentRoute: typeof LibsNestjsHttpRoute
     }
-    '/libs/nestjs-iam/acl-decorator': {
-      id: '/libs/nestjs-iam/acl-decorator'
-      path: '/acl-decorator'
-      fullPath: '/libs/nestjs-iam/acl-decorator'
-      preLoaderRoute: typeof LibsNestjsIamAclDecoratorRouteImport
-      parentRoute: typeof LibsNestjsIamRoute
+    '/libs/nestjs-http/stream': {
+      id: '/libs/nestjs-http/stream'
+      path: '/stream'
+      fullPath: '/libs/nestjs-http/stream'
+      preLoaderRoute: typeof LibsNestjsHttpStreamRouteImport
+      parentRoute: typeof LibsNestjsHttpRoute
+    }
+    '/libs/nestjs-http/retry': {
+      id: '/libs/nestjs-http/retry'
+      path: '/retry'
+      fullPath: '/libs/nestjs-http/retry'
+      preLoaderRoute: typeof LibsNestjsHttpRetryRouteImport
+      parentRoute: typeof LibsNestjsHttpRoute
+    }
+    '/libs/nestjs-http/logs-and-metrics': {
+      id: '/libs/nestjs-http/logs-and-metrics'
+      path: '/logs-and-metrics'
+      fullPath: '/libs/nestjs-http/logs-and-metrics'
+      preLoaderRoute: typeof LibsNestjsHttpLogsAndMetricsRouteImport
+      parentRoute: typeof LibsNestjsHttpRoute
+    }
+    '/libs/nestjs-http/http-module': {
+      id: '/libs/nestjs-http/http-module'
+      path: '/http-module'
+      fullPath: '/libs/nestjs-http/http-module'
+      preLoaderRoute: typeof LibsNestjsHttpHttpModuleRouteImport
+      parentRoute: typeof LibsNestjsHttpRoute
+    }
+    '/libs/nestjs-http/http-client': {
+      id: '/libs/nestjs-http/http-client'
+      path: '/http-client'
+      fullPath: '/libs/nestjs-http/http-client'
+      preLoaderRoute: typeof LibsNestjsHttpHttpClientRouteImport
+      parentRoute: typeof LibsNestjsHttpRoute
+    }
+    '/libs/nestjs-http/errors': {
+      id: '/libs/nestjs-http/errors'
+      path: '/errors'
+      fullPath: '/libs/nestjs-http/errors'
+      preLoaderRoute: typeof LibsNestjsHttpErrorsRouteImport
+      parentRoute: typeof LibsNestjsHttpRoute
+    }
+    '/libs/nestjs-http/absolute-urls': {
+      id: '/libs/nestjs-http/absolute-urls'
+      path: '/absolute-urls'
+      fullPath: '/libs/nestjs-http/absolute-urls'
+      preLoaderRoute: typeof LibsNestjsHttpAbsoluteUrlsRouteImport
+      parentRoute: typeof LibsNestjsHttpRoute
+    }
+    '/libs/nestjs-file-transfer/testing': {
+      id: '/libs/nestjs-file-transfer/testing'
+      path: '/testing'
+      fullPath: '/libs/nestjs-file-transfer/testing'
+      preLoaderRoute: typeof LibsNestjsFileTransferTestingRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/splitting': {
+      id: '/libs/nestjs-file-transfer/splitting'
+      path: '/splitting'
+      fullPath: '/libs/nestjs-file-transfer/splitting'
+      preLoaderRoute: typeof LibsNestjsFileTransferSplittingRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/resuming': {
+      id: '/libs/nestjs-file-transfer/resuming'
+      path: '/resuming'
+      fullPath: '/libs/nestjs-file-transfer/resuming'
+      preLoaderRoute: typeof LibsNestjsFileTransferResumingRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/reference-worker': {
+      id: '/libs/nestjs-file-transfer/reference-worker'
+      path: '/reference-worker'
+      fullPath: '/libs/nestjs-file-transfer/reference-worker'
+      preLoaderRoute: typeof LibsNestjsFileTransferReferenceWorkerRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/reader-and-writer': {
+      id: '/libs/nestjs-file-transfer/reader-and-writer'
+      path: '/reader-and-writer'
+      fullPath: '/libs/nestjs-file-transfer/reader-and-writer'
+      preLoaderRoute: typeof LibsNestjsFileTransferReaderAndWriterRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/importing': {
+      id: '/libs/nestjs-file-transfer/importing'
+      path: '/importing'
+      fullPath: '/libs/nestjs-file-transfer/importing'
+      preLoaderRoute: typeof LibsNestjsFileTransferImportingRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/formats': {
+      id: '/libs/nestjs-file-transfer/formats'
+      path: '/formats'
+      fullPath: '/libs/nestjs-file-transfer/formats'
+      preLoaderRoute: typeof LibsNestjsFileTransferFormatsRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/file-transfer-module': {
+      id: '/libs/nestjs-file-transfer/file-transfer-module'
+      path: '/file-transfer-module'
+      fullPath: '/libs/nestjs-file-transfer/file-transfer-module'
+      preLoaderRoute: typeof LibsNestjsFileTransferFileTransferModuleRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/exporting': {
+      id: '/libs/nestjs-file-transfer/exporting'
+      path: '/exporting'
+      fullPath: '/libs/nestjs-file-transfer/exporting'
+      preLoaderRoute: typeof LibsNestjsFileTransferExportingRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/errors': {
+      id: '/libs/nestjs-file-transfer/errors'
+      path: '/errors'
+      fullPath: '/libs/nestjs-file-transfer/errors'
+      preLoaderRoute: typeof LibsNestjsFileTransferErrorsRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
+    }
+    '/libs/nestjs-file-transfer/contract': {
+      id: '/libs/nestjs-file-transfer/contract'
+      path: '/contract'
+      fullPath: '/libs/nestjs-file-transfer/contract'
+      preLoaderRoute: typeof LibsNestjsFileTransferContractRouteImport
+      parentRoute: typeof LibsNestjsFileTransferRoute
     }
     '/libs/nestjs-events/workers-module': {
       id: '/libs/nestjs-events/workers-module'
       path: '/workers-module'
       fullPath: '/libs/nestjs-events/workers-module'
       preLoaderRoute: typeof LibsNestjsEventsWorkersModuleRouteImport
+      parentRoute: typeof LibsNestjsEventsRoute
+    }
+    '/libs/nestjs-events/testing': {
+      id: '/libs/nestjs-events/testing'
+      path: '/testing'
+      fullPath: '/libs/nestjs-events/testing'
+      preLoaderRoute: typeof LibsNestjsEventsTestingRouteImport
       parentRoute: typeof LibsNestjsEventsRoute
     }
     '/libs/nestjs-events/serverless-create': {
@@ -4855,6 +8495,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsEventsHandlerDecoratorRouteImport
       parentRoute: typeof LibsNestjsEventsRoute
     }
+    '/libs/nestjs-events/dynamodb-streams': {
+      id: '/libs/nestjs-events/dynamodb-streams'
+      path: '/dynamodb-streams'
+      fullPath: '/libs/nestjs-events/dynamodb-streams'
+      preLoaderRoute: typeof LibsNestjsEventsDynamodbStreamsRouteImport
+      parentRoute: typeof LibsNestjsEventsRoute
+    }
     '/libs/nestjs-events/contracts': {
       id: '/libs/nestjs-events/contracts'
       path: '/contracts'
@@ -4862,11 +8509,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsEventsContractsRouteImport
       parentRoute: typeof LibsNestjsEventsRoute
     }
+    '/libs/nestjs-events/architecture': {
+      id: '/libs/nestjs-events/architecture'
+      path: '/architecture'
+      fullPath: '/libs/nestjs-events/architecture'
+      preLoaderRoute: typeof LibsNestjsEventsArchitectureRouteImport
+      parentRoute: typeof LibsNestjsEventsRoute
+    }
     '/libs/nestjs-database/types-and-errors': {
       id: '/libs/nestjs-database/types-and-errors'
       path: '/types-and-errors'
       fullPath: '/libs/nestjs-database/types-and-errors'
       preLoaderRoute: typeof LibsNestjsDatabaseTypesAndErrorsRouteImport
+      parentRoute: typeof LibsNestjsDatabaseRoute
+    }
+    '/libs/nestjs-database/translation': {
+      id: '/libs/nestjs-database/translation'
+      path: '/translation'
+      fullPath: '/libs/nestjs-database/translation'
+      preLoaderRoute: typeof LibsNestjsDatabaseTranslationRouteImport
       parentRoute: typeof LibsNestjsDatabaseRoute
     }
     '/libs/nestjs-database/transactional': {
@@ -4883,6 +8544,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsDatabaseTransactionHooksRouteImport
       parentRoute: typeof LibsNestjsDatabaseRoute
     }
+    '/libs/nestjs-database/testing': {
+      id: '/libs/nestjs-database/testing'
+      path: '/testing'
+      fullPath: '/libs/nestjs-database/testing'
+      preLoaderRoute: typeof LibsNestjsDatabaseTestingRouteImport
+      parentRoute: typeof LibsNestjsDatabaseRoute
+    }
     '/libs/nestjs-database/schema-definition': {
       id: '/libs/nestjs-database/schema-definition'
       path: '/schema-definition'
@@ -4890,11 +8558,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsDatabaseSchemaDefinitionRouteImport
       parentRoute: typeof LibsNestjsDatabaseRoute
     }
+    '/libs/nestjs-database/repositories': {
+      id: '/libs/nestjs-database/repositories'
+      path: '/repositories'
+      fullPath: '/libs/nestjs-database/repositories'
+      preLoaderRoute: typeof LibsNestjsDatabaseRepositoriesRouteImport
+      parentRoute: typeof LibsNestjsDatabaseRoute
+    }
+    '/libs/nestjs-database/readers': {
+      id: '/libs/nestjs-database/readers'
+      path: '/readers'
+      fullPath: '/libs/nestjs-database/readers'
+      preLoaderRoute: typeof LibsNestjsDatabaseReadersRouteImport
+      parentRoute: typeof LibsNestjsDatabaseRoute
+    }
     '/libs/nestjs-database/postgresql': {
       id: '/libs/nestjs-database/postgresql'
       path: '/postgresql'
       fullPath: '/libs/nestjs-database/postgresql'
       preLoaderRoute: typeof LibsNestjsDatabasePostgresqlRouteImport
+      parentRoute: typeof LibsNestjsDatabaseRoute
+    }
+    '/libs/nestjs-database/find-page': {
+      id: '/libs/nestjs-database/find-page'
+      path: '/find-page'
+      fullPath: '/libs/nestjs-database/find-page'
+      preLoaderRoute: typeof LibsNestjsDatabaseFindPageRouteImport
+      parentRoute: typeof LibsNestjsDatabaseRoute
+    }
+    '/libs/nestjs-database/entities': {
+      id: '/libs/nestjs-database/entities'
+      path: '/entities'
+      fullPath: '/libs/nestjs-database/entities'
+      preLoaderRoute: typeof LibsNestjsDatabaseEntitiesRouteImport
       parentRoute: typeof LibsNestjsDatabaseRoute
     }
     '/libs/nestjs-database/dynamodb': {
@@ -4925,11 +8621,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsDatabaseAuditRouteImport
       parentRoute: typeof LibsNestjsDatabaseRoute
     }
+    '/libs/nestjs-database/architecture': {
+      id: '/libs/nestjs-database/architecture'
+      path: '/architecture'
+      fullPath: '/libs/nestjs-database/architecture'
+      preLoaderRoute: typeof LibsNestjsDatabaseArchitectureRouteImport
+      parentRoute: typeof LibsNestjsDatabaseRoute
+    }
     '/libs/nestjs-context/with-context': {
       id: '/libs/nestjs-context/with-context'
       path: '/with-context'
       fullPath: '/libs/nestjs-context/with-context'
       preLoaderRoute: typeof LibsNestjsContextWithContextRouteImport
+      parentRoute: typeof LibsNestjsContextRoute
+    }
+    '/libs/nestjs-context/testing': {
+      id: '/libs/nestjs-context/testing'
+      path: '/testing'
+      fullPath: '/libs/nestjs-context/testing'
+      preLoaderRoute: typeof LibsNestjsContextTestingRouteImport
+      parentRoute: typeof LibsNestjsContextRoute
+    }
+    '/libs/nestjs-context/reader': {
+      id: '/libs/nestjs-context/reader'
+      path: '/reader'
+      fullPath: '/libs/nestjs-context/reader'
+      preLoaderRoute: typeof LibsNestjsContextReaderRouteImport
       parentRoute: typeof LibsNestjsContextRoute
     }
     '/libs/nestjs-context/context-service': {
@@ -4953,6 +8670,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsConfigSchemaAndTypingRouteImport
       parentRoute: typeof LibsNestjsConfigRoute
     }
+    '/libs/nestjs-config/read-environment': {
+      id: '/libs/nestjs-config/read-environment'
+      path: '/read-environment'
+      fullPath: '/libs/nestjs-config/read-environment'
+      preLoaderRoute: typeof LibsNestjsConfigReadEnvironmentRouteImport
+      parentRoute: typeof LibsNestjsConfigRoute
+    }
+    '/libs/nestjs-config/env-catalog': {
+      id: '/libs/nestjs-config/env-catalog'
+      path: '/env-catalog'
+      fullPath: '/libs/nestjs-config/env-catalog'
+      preLoaderRoute: typeof LibsNestjsConfigEnvCatalogRouteImport
+      parentRoute: typeof LibsNestjsConfigRoute
+    }
     '/libs/nestjs-config/config-service': {
       id: '/libs/nestjs-config/config-service'
       path: '/config-service'
@@ -4966,6 +8697,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/libs/nestjs-config/config-module'
       preLoaderRoute: typeof LibsNestjsConfigConfigModuleRouteImport
       parentRoute: typeof LibsNestjsConfigRoute
+    }
+    '/libs/nestjs-config/architecture': {
+      id: '/libs/nestjs-config/architecture'
+      path: '/architecture'
+      fullPath: '/libs/nestjs-config/architecture'
+      preLoaderRoute: typeof LibsNestjsConfigArchitectureRouteImport
+      parentRoute: typeof LibsNestjsConfigRoute
+    }
+    '/libs/nestjs-cache/storage': {
+      id: '/libs/nestjs-cache/storage'
+      path: '/storage'
+      fullPath: '/libs/nestjs-cache/storage'
+      preLoaderRoute: typeof LibsNestjsCacheStorageRouteImport
+      parentRoute: typeof LibsNestjsCacheRoute
     }
     '/libs/nestjs-cache/cache-service': {
       id: '/libs/nestjs-cache/cache-service'
@@ -4988,25 +8733,298 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNestjsCacheCacheGetRouteImport
       parentRoute: typeof LibsNestjsCacheRoute
     }
-    '/libs/nestjs-cache/cache-del': {
-      id: '/libs/nestjs-cache/cache-del'
-      path: '/cache-del'
-      fullPath: '/libs/nestjs-cache/cache-del'
-      preLoaderRoute: typeof LibsNestjsCacheCacheDelRouteImport
+    '/libs/nestjs-cache/cache-delete-groups': {
+      id: '/libs/nestjs-cache/cache-delete-groups'
+      path: '/cache-delete-groups'
+      fullPath: '/libs/nestjs-cache/cache-delete-groups'
+      preLoaderRoute: typeof LibsNestjsCacheCacheDeleteGroupsRouteImport
       parentRoute: typeof LibsNestjsCacheRoute
     }
-    '/libs/modeling/$section': {
-      id: '/libs/modeling/$section'
+    '/libs/nestjs-cache/cache-delete': {
+      id: '/libs/nestjs-cache/cache-delete'
+      path: '/cache-delete'
+      fullPath: '/libs/nestjs-cache/cache-delete'
+      preLoaderRoute: typeof LibsNestjsCacheCacheDeleteRouteImport
+      parentRoute: typeof LibsNestjsCacheRoute
+    }
+    '/libs/nestjs-audit/worker': {
+      id: '/libs/nestjs-audit/worker'
+      path: '/worker'
+      fullPath: '/libs/nestjs-audit/worker'
+      preLoaderRoute: typeof LibsNestjsAuditWorkerRouteImport
+      parentRoute: typeof LibsNestjsAuditRoute
+    }
+    '/libs/nestjs-audit/table': {
+      id: '/libs/nestjs-audit/table'
+      path: '/table'
+      fullPath: '/libs/nestjs-audit/table'
+      preLoaderRoute: typeof LibsNestjsAuditTableRouteImport
+      parentRoute: typeof LibsNestjsAuditRoute
+    }
+    '/libs/nestjs-audit/history': {
+      id: '/libs/nestjs-audit/history'
+      path: '/history'
+      fullPath: '/libs/nestjs-audit/history'
+      preLoaderRoute: typeof LibsNestjsAuditHistoryRouteImport
+      parentRoute: typeof LibsNestjsAuditRoute
+    }
+    '/libs/nestjs-audit/catalogue': {
+      id: '/libs/nestjs-audit/catalogue'
+      path: '/catalogue'
+      fullPath: '/libs/nestjs-audit/catalogue'
+      preLoaderRoute: typeof LibsNestjsAuditCatalogueRouteImport
+      parentRoute: typeof LibsNestjsAuditRoute
+    }
+    '/libs/nestjs-audit/architecture': {
+      id: '/libs/nestjs-audit/architecture'
+      path: '/architecture'
+      fullPath: '/libs/nestjs-audit/architecture'
+      preLoaderRoute: typeof LibsNestjsAuditArchitectureRouteImport
+      parentRoute: typeof LibsNestjsAuditRoute
+    }
+    '/libs/nestjs-audit/actor': {
+      id: '/libs/nestjs-audit/actor'
+      path: '/actor'
+      fullPath: '/libs/nestjs-audit/actor'
+      preLoaderRoute: typeof LibsNestjsAuditActorRouteImport
+      parentRoute: typeof LibsNestjsAuditRoute
+    }
+    '/libs/nestjs-ai/testing': {
+      id: '/libs/nestjs-ai/testing'
+      path: '/testing'
+      fullPath: '/libs/nestjs-ai/testing'
+      preLoaderRoute: typeof LibsNestjsAiTestingRouteImport
+      parentRoute: typeof LibsNestjsAiRoute
+    }
+    '/libs/nestjs-ai/ai-service': {
+      id: '/libs/nestjs-ai/ai-service'
+      path: '/ai-service'
+      fullPath: '/libs/nestjs-ai/ai-service'
+      preLoaderRoute: typeof LibsNestjsAiAiServiceRouteImport
+      parentRoute: typeof LibsNestjsAiRoute
+    }
+    '/libs/nestjs-ai/ai-module': {
+      id: '/libs/nestjs-ai/ai-module'
+      path: '/ai-module'
+      fullPath: '/libs/nestjs-ai/ai-module'
+      preLoaderRoute: typeof LibsNestjsAiAiModuleRouteImport
+      parentRoute: typeof LibsNestjsAiRoute
+    }
+    '/libs/nestjs-access/token-service': {
+      id: '/libs/nestjs-access/token-service'
+      path: '/token-service'
+      fullPath: '/libs/nestjs-access/token-service'
+      preLoaderRoute: typeof LibsNestjsAccessTokenServiceRouteImport
+      parentRoute: typeof LibsNestjsAccessRoute
+    }
+    '/libs/nestjs-access/required-actions': {
+      id: '/libs/nestjs-access/required-actions'
+      path: '/required-actions'
+      fullPath: '/libs/nestjs-access/required-actions'
+      preLoaderRoute: typeof LibsNestjsAccessRequiredActionsRouteImport
+      parentRoute: typeof LibsNestjsAccessRoute
+    }
+    '/libs/nestjs-access/authenticated-profile-decorator': {
+      id: '/libs/nestjs-access/authenticated-profile-decorator'
+      path: '/authenticated-profile-decorator'
+      fullPath: '/libs/nestjs-access/authenticated-profile-decorator'
+      preLoaderRoute: typeof LibsNestjsAccessAuthenticatedProfileDecoratorRouteImport
+      parentRoute: typeof LibsNestjsAccessRoute
+    }
+    '/libs/nestjs-access/auth-decorator': {
+      id: '/libs/nestjs-access/auth-decorator'
+      path: '/auth-decorator'
+      fullPath: '/libs/nestjs-access/auth-decorator'
+      preLoaderRoute: typeof LibsNestjsAccessAuthDecoratorRouteImport
+      parentRoute: typeof LibsNestjsAccessRoute
+    }
+    '/libs/nestjs-access/acl-service': {
+      id: '/libs/nestjs-access/acl-service'
+      path: '/acl-service'
+      fullPath: '/libs/nestjs-access/acl-service'
+      preLoaderRoute: typeof LibsNestjsAccessAclServiceRouteImport
+      parentRoute: typeof LibsNestjsAccessRoute
+    }
+    '/libs/nestjs-access/acl-decorator': {
+      id: '/libs/nestjs-access/acl-decorator'
+      path: '/acl-decorator'
+      fullPath: '/libs/nestjs-access/acl-decorator'
+      preLoaderRoute: typeof LibsNestjsAccessAclDecoratorRouteImport
+      parentRoute: typeof LibsNestjsAccessRoute
+    }
+    '/libs/nestjs-access/access-module': {
+      id: '/libs/nestjs-access/access-module'
+      path: '/access-module'
+      fullPath: '/libs/nestjs-access/access-module'
+      preLoaderRoute: typeof LibsNestjsAccessAccessModuleRouteImport
+      parentRoute: typeof LibsNestjsAccessRoute
+    }
+    '/libs/native-ui/tokens': {
+      id: '/libs/native-ui/tokens'
+      path: '/tokens'
+      fullPath: '/libs/native-ui/tokens'
+      preLoaderRoute: typeof LibsNativeUiTokensRouteImport
+      parentRoute: typeof LibsNativeUiRoute
+    }
+    '/libs/native-ui/icons': {
+      id: '/libs/native-ui/icons'
+      path: '/icons'
+      fullPath: '/libs/native-ui/icons'
+      preLoaderRoute: typeof LibsNativeUiIconsRouteImport
+      parentRoute: typeof LibsNativeUiRoute
+    }
+    '/libs/native-testing/e2e': {
+      id: '/libs/native-testing/e2e'
+      path: '/e2e'
+      fullPath: '/libs/native-testing/e2e'
+      preLoaderRoute: typeof LibsNativeTestingE2eRouteImport
+      parentRoute: typeof LibsNativeTestingRoute
+    }
+    '/libs/native-molda/validation': {
+      id: '/libs/native-molda/validation'
+      path: '/validation'
+      fullPath: '/libs/native-molda/validation'
+      preLoaderRoute: typeof LibsNativeMoldaValidationRouteImport
+      parentRoute: typeof LibsNativeMoldaRoute
+    }
+    '/libs/native-molda/status': {
+      id: '/libs/native-molda/status'
+      path: '/status'
+      fullPath: '/libs/native-molda/status'
+      preLoaderRoute: typeof LibsNativeMoldaStatusRouteImport
+      parentRoute: typeof LibsNativeMoldaRoute
+    }
+    '/libs/native-molda/logging': {
+      id: '/libs/native-molda/logging'
+      path: '/logging'
+      fullPath: '/libs/native-molda/logging'
+      preLoaderRoute: typeof LibsNativeMoldaLoggingRouteImport
+      parentRoute: typeof LibsNativeMoldaRoute
+    }
+    '/libs/native-molda/configuration': {
+      id: '/libs/native-molda/configuration'
+      path: '/configuration'
+      fullPath: '/libs/native-molda/configuration'
+      preLoaderRoute: typeof LibsNativeMoldaConfigurationRouteImport
+      parentRoute: typeof LibsNativeMoldaRoute
+    }
+    '/libs/native-molda/client': {
+      id: '/libs/native-molda/client'
+      path: '/client'
+      fullPath: '/libs/native-molda/client'
+      preLoaderRoute: typeof LibsNativeMoldaClientRouteImport
+      parentRoute: typeof LibsNativeMoldaRoute
+    }
+    '/libs/native-i18n/labels': {
+      id: '/libs/native-i18n/labels'
+      path: '/labels'
+      fullPath: '/libs/native-i18n/labels'
+      preLoaderRoute: typeof LibsNativeI18nLabelsRouteImport
+      parentRoute: typeof LibsNativeI18nRoute
+    }
+    '/libs/native-i18n/keys': {
+      id: '/libs/native-i18n/keys'
+      path: '/keys'
+      fullPath: '/libs/native-i18n/keys'
+      preLoaderRoute: typeof LibsNativeI18nKeysRouteImport
+      parentRoute: typeof LibsNativeI18nRoute
+    }
+    '/libs/native-i18n/generator': {
+      id: '/libs/native-i18n/generator'
+      path: '/generator'
+      fullPath: '/libs/native-i18n/generator'
+      preLoaderRoute: typeof LibsNativeI18nGeneratorRouteImport
+      parentRoute: typeof LibsNativeI18nRoute
+    }
+    '/libs/native-i18n/error-text': {
+      id: '/libs/native-i18n/error-text'
+      path: '/error-text'
+      fullPath: '/libs/native-i18n/error-text'
+      preLoaderRoute: typeof LibsNativeI18nErrorTextRouteImport
+      parentRoute: typeof LibsNativeI18nRoute
+    }
+    '/libs/modeling-pattern/$section': {
+      id: '/libs/modeling-pattern/$section'
       path: '/$section'
-      fullPath: '/libs/modeling/$section'
-      preLoaderRoute: typeof LibsModelingSectionRouteImport
-      parentRoute: typeof LibsModelingRoute
+      fullPath: '/libs/modeling-pattern/$section'
+      preLoaderRoute: typeof LibsModelingPatternSectionRouteImport
+      parentRoute: typeof LibsModelingPatternRoute
+    }
+    '/libs/infra/test-inbox': {
+      id: '/libs/infra/test-inbox'
+      path: '/test-inbox'
+      fullPath: '/libs/infra/test-inbox'
+      preLoaderRoute: typeof LibsInfraTestInboxRouteImport
+      parentRoute: typeof LibsInfraRoute
+    }
+    '/libs/infra/roles': {
+      id: '/libs/infra/roles'
+      path: '/roles'
+      fullPath: '/libs/infra/roles'
+      preLoaderRoute: typeof LibsInfraRolesRouteImport
+      parentRoute: typeof LibsInfraRoute
+    }
+    '/libs/infra/commands': {
+      id: '/libs/infra/commands'
+      path: '/commands'
+      fullPath: '/libs/infra/commands'
+      preLoaderRoute: typeof LibsInfraCommandsRouteImport
+      parentRoute: typeof LibsInfraRoute
+    }
+    '/libs/infra/blueprint': {
+      id: '/libs/infra/blueprint'
+      path: '/blueprint'
+      fullPath: '/libs/infra/blueprint'
+      preLoaderRoute: typeof LibsInfraBlueprintRouteImport
+      parentRoute: typeof LibsInfraRoute
+    }
+    '/libs/infra/artifacts': {
+      id: '/libs/infra/artifacts'
+      path: '/artifacts'
+      fullPath: '/libs/infra/artifacts'
+      preLoaderRoute: typeof LibsInfraArtifactsRouteImport
+      parentRoute: typeof LibsInfraRoute
+    }
+    '/libs/infra/architecture': {
+      id: '/libs/infra/architecture'
+      path: '/architecture'
+      fullPath: '/libs/infra/architecture'
+      preLoaderRoute: typeof LibsInfraArchitectureRouteImport
+      parentRoute: typeof LibsInfraRoute
+    }
+    '/libs/i18n/resolution': {
+      id: '/libs/i18n/resolution'
+      path: '/resolution'
+      fullPath: '/libs/i18n/resolution'
+      preLoaderRoute: typeof LibsI18nResolutionRouteImport
+      parentRoute: typeof LibsI18nRoute
+    }
+    '/libs/i18n/messages': {
+      id: '/libs/i18n/messages'
+      path: '/messages'
+      fullPath: '/libs/i18n/messages'
+      preLoaderRoute: typeof LibsI18nMessagesRouteImport
+      parentRoute: typeof LibsI18nRoute
+    }
+    '/libs/i18n/api': {
+      id: '/libs/i18n/api'
+      path: '/api'
+      fullPath: '/libs/i18n/api'
+      preLoaderRoute: typeof LibsI18nApiRouteImport
+      parentRoute: typeof LibsI18nRoute
     }
     '/libs/harness/flow': {
       id: '/libs/harness/flow'
       path: '/flow'
       fullPath: '/libs/harness/flow'
       preLoaderRoute: typeof LibsHarnessFlowRouteImport
+      parentRoute: typeof LibsHarnessRoute
+    }
+    '/libs/harness/catalog': {
+      id: '/libs/harness/catalog'
+      path: '/catalog'
+      fullPath: '/libs/harness/catalog'
+      preLoaderRoute: typeof LibsHarnessCatalogRouteImport
       parentRoute: typeof LibsHarnessRoute
     }
     '/libs/harness/$section': {
@@ -5093,6 +9111,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsFieldsCrossFieldRouteImport
       parentRoute: typeof LibsFieldsRoute
     }
+    '/libs/fields/coordinates': {
+      id: '/libs/fields/coordinates'
+      path: '/coordinates'
+      fullPath: '/libs/fields/coordinates'
+      preLoaderRoute: typeof LibsFieldsCoordinatesRouteImport
+      parentRoute: typeof LibsFieldsRoute
+    }
     '/libs/fields/collections': {
       id: '/libs/fields/collections'
       path: '/collections'
@@ -5114,6 +9139,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsFieldsBooleansRouteImport
       parentRoute: typeof LibsFieldsRoute
     }
+    '/libs/fields/action-outcomes': {
+      id: '/libs/fields/action-outcomes'
+      path: '/action-outcomes'
+      fullPath: '/libs/fields/action-outcomes'
+      preLoaderRoute: typeof LibsFieldsActionOutcomesRouteImport
+      parentRoute: typeof LibsFieldsRoute
+    }
     '/libs/exceptions/exceptions': {
       id: '/libs/exceptions/exceptions'
       path: '/exceptions'
@@ -5127,6 +9159,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/libs/entity/entity'
       preLoaderRoute: typeof LibsEntityEntityRouteImport
       parentRoute: typeof LibsEntityRoute
+    }
+    '/libs/code-review/$section': {
+      id: '/libs/code-review/$section'
+      path: '/$section'
+      fullPath: '/libs/code-review/$section'
+      preLoaderRoute: typeof LibsCodeReviewSectionRouteImport
+      parentRoute: typeof LibsCodeReviewRoute
     }
     '/libs/cli/web': {
       id: '/libs/cli/web'
@@ -5142,13 +9181,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsCliMonorepoRouteImport
       parentRoute: typeof LibsCliRoute
     }
-    '/libs/cli/handler': {
-      id: '/libs/cli/handler'
-      path: '/handler'
-      fullPath: '/libs/cli/handler'
-      preLoaderRoute: typeof LibsCliHandlerRouteImport
-      parentRoute: typeof LibsCliRoute
-    }
     '/libs/cli/api': {
       id: '/libs/cli/api'
       path: '/api'
@@ -5156,19 +9188,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsCliApiRouteImport
       parentRoute: typeof LibsCliRoute
     }
-    '/libs/blueprint-template/board': {
-      id: '/libs/blueprint-template/board'
-      path: '/board'
-      fullPath: '/libs/blueprint-template/board'
-      preLoaderRoute: typeof LibsBlueprintTemplateBoardRouteImport
-      parentRoute: typeof LibsBlueprintTemplateRoute
-    }
-    '/libs/blueprint-template/$section': {
-      id: '/libs/blueprint-template/$section'
+    '/libs/blueprint/$section': {
+      id: '/libs/blueprint/$section'
       path: '/$section'
-      fullPath: '/libs/blueprint-template/$section'
-      preLoaderRoute: typeof LibsBlueprintTemplateSectionRouteImport
-      parentRoute: typeof LibsBlueprintTemplateRoute
+      fullPath: '/libs/blueprint/$section'
+      preLoaderRoute: typeof LibsBlueprintSectionRouteImport
+      parentRoute: typeof LibsBlueprintRoute
     }
     '/libs/backend-pattern/$section': {
       id: '/libs/backend-pattern/$section'
@@ -5191,6 +9216,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsBackendConfigBiomeRouteImport
       parentRoute: typeof LibsBackendConfigRoute
     }
+    '/libs/aws-appsync-events-emulator/protocol': {
+      id: '/libs/aws-appsync-events-emulator/protocol'
+      path: '/protocol'
+      fullPath: '/libs/aws-appsync-events-emulator/protocol'
+      preLoaderRoute: typeof LibsAwsAppsyncEventsEmulatorProtocolRouteImport
+      parentRoute: typeof LibsAwsAppsyncEventsEmulatorRoute
+    }
+    '/libs/aws-appsync-events-emulator/docker-compose': {
+      id: '/libs/aws-appsync-events-emulator/docker-compose'
+      path: '/docker-compose'
+      fullPath: '/libs/aws-appsync-events-emulator/docker-compose'
+      preLoaderRoute: typeof LibsAwsAppsyncEventsEmulatorDockerComposeRouteImport
+      parentRoute: typeof LibsAwsAppsyncEventsEmulatorRoute
+    }
+    '/libs/aws-appsync-events-emulator/differences': {
+      id: '/libs/aws-appsync-events-emulator/differences'
+      path: '/differences'
+      fullPath: '/libs/aws-appsync-events-emulator/differences'
+      preLoaderRoute: typeof LibsAwsAppsyncEventsEmulatorDifferencesRouteImport
+      parentRoute: typeof LibsAwsAppsyncEventsEmulatorRoute
+    }
+    '/libs/aws-appsync-events-emulator/connecting-apps': {
+      id: '/libs/aws-appsync-events-emulator/connecting-apps'
+      path: '/connecting-apps'
+      fullPath: '/libs/aws-appsync-events-emulator/connecting-apps'
+      preLoaderRoute: typeof LibsAwsAppsyncEventsEmulatorConnectingAppsRouteImport
+      parentRoute: typeof LibsAwsAppsyncEventsEmulatorRoute
+    }
+    '/libs/aws-appsync-events-emulator/configuration': {
+      id: '/libs/aws-appsync-events-emulator/configuration'
+      path: '/configuration'
+      fullPath: '/libs/aws-appsync-events-emulator/configuration'
+      preLoaderRoute: typeof LibsAwsAppsyncEventsEmulatorConfigurationRouteImport
+      parentRoute: typeof LibsAwsAppsyncEventsEmulatorRoute
+    }
+    '/libs/aws-appsync-events-emulator/authorizer': {
+      id: '/libs/aws-appsync-events-emulator/authorizer'
+      path: '/authorizer'
+      fullPath: '/libs/aws-appsync-events-emulator/authorizer'
+      preLoaderRoute: typeof LibsAwsAppsyncEventsEmulatorAuthorizerRouteImport
+      parentRoute: typeof LibsAwsAppsyncEventsEmulatorRoute
+    }
     '/libs/architecture-pattern/$section': {
       id: '/libs/architecture-pattern/$section'
       path: '/$section'
@@ -5198,855 +9265,1023 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsArchitecturePatternSectionRouteImport
       parentRoute: typeof LibsArchitecturePatternRoute
     }
-    '/libs/react-web/hooks/': {
-      id: '/libs/react-web/hooks/'
+    '/libs/react-ui/hooks/': {
+      id: '/libs/react-ui/hooks/'
       path: '/hooks'
-      fullPath: '/libs/react-web/hooks/'
-      preLoaderRoute: typeof LibsReactWebHooksIndexRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/hooks/'
+      preLoaderRoute: typeof LibsReactUiHooksIndexRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/': {
-      id: '/libs/react-web/components/'
+    '/libs/react-ui/components/': {
+      id: '/libs/react-ui/components/'
       path: '/components'
-      fullPath: '/libs/react-web/components/'
-      preLoaderRoute: typeof LibsReactWebComponentsIndexRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/'
+      preLoaderRoute: typeof LibsReactUiComponentsIndexRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/audiences/': {
-      id: '/libs/react-web/audiences/'
+    '/libs/react-ui/audiences/': {
+      id: '/libs/react-ui/audiences/'
       path: '/audiences'
-      fullPath: '/libs/react-web/audiences/'
-      preLoaderRoute: typeof LibsReactWebAudiencesIndexRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/audiences/'
+      preLoaderRoute: typeof LibsReactUiAudiencesIndexRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/hooks/$hook': {
-      id: '/libs/react-web/hooks/$hook'
+    '/libs/native-ui/components/': {
+      id: '/libs/native-ui/components/'
+      path: '/components'
+      fullPath: '/libs/native-ui/components/'
+      preLoaderRoute: typeof LibsNativeUiComponentsIndexRouteImport
+      parentRoute: typeof LibsNativeUiRoute
+    }
+    '/libs/native-ui/audiences/': {
+      id: '/libs/native-ui/audiences/'
+      path: '/audiences'
+      fullPath: '/libs/native-ui/audiences/'
+      preLoaderRoute: typeof LibsNativeUiAudiencesIndexRouteImport
+      parentRoute: typeof LibsNativeUiRoute
+    }
+    '/libs/react-ui/hooks/$hook': {
+      id: '/libs/react-ui/hooks/$hook'
       path: '/hooks/$hook'
-      fullPath: '/libs/react-web/hooks/$hook'
-      preLoaderRoute: typeof LibsReactWebHooksHookRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/hooks/$hook'
+      preLoaderRoute: typeof LibsReactUiHooksHookRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/uploader': {
-      id: '/libs/react-web/components/uploader'
+    '/libs/react-ui/components/uploader': {
+      id: '/libs/react-ui/components/uploader'
       path: '/components/uploader'
-      fullPath: '/libs/react-web/components/uploader'
-      preLoaderRoute: typeof LibsReactWebComponentsUploaderRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/uploader'
+      preLoaderRoute: typeof LibsReactUiComponentsUploaderRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/typography': {
-      id: '/libs/react-web/components/typography'
+    '/libs/react-ui/components/unavailable': {
+      id: '/libs/react-ui/components/unavailable'
+      path: '/components/unavailable'
+      fullPath: '/libs/react-ui/components/unavailable'
+      preLoaderRoute: typeof LibsReactUiComponentsUnavailableRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/typography': {
+      id: '/libs/react-ui/components/typography'
       path: '/components/typography'
-      fullPath: '/libs/react-web/components/typography'
-      preLoaderRoute: typeof LibsReactWebComponentsTypographyRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/typography'
+      preLoaderRoute: typeof LibsReactUiComponentsTypographyRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/tury-provider': {
-      id: '/libs/react-web/components/tury-provider'
+    '/libs/react-ui/components/tury-provider': {
+      id: '/libs/react-ui/components/tury-provider'
       path: '/components/tury-provider'
-      fullPath: '/libs/react-web/components/tury-provider'
-      preLoaderRoute: typeof LibsReactWebComponentsTuryProviderRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/tury-provider'
+      preLoaderRoute: typeof LibsReactUiComponentsTuryProviderRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/truncated-text': {
-      id: '/libs/react-web/components/truncated-text'
+    '/libs/react-ui/components/tury-messages-provider': {
+      id: '/libs/react-ui/components/tury-messages-provider'
+      path: '/components/tury-messages-provider'
+      fullPath: '/libs/react-ui/components/tury-messages-provider'
+      preLoaderRoute: typeof LibsReactUiComponentsTuryMessagesProviderRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/truncated-text': {
+      id: '/libs/react-ui/components/truncated-text'
       path: '/components/truncated-text'
-      fullPath: '/libs/react-web/components/truncated-text'
-      preLoaderRoute: typeof LibsReactWebComponentsTruncatedTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/truncated-text'
+      preLoaderRoute: typeof LibsReactUiComponentsTruncatedTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/tree': {
-      id: '/libs/react-web/components/tree'
+    '/libs/react-ui/components/tree': {
+      id: '/libs/react-ui/components/tree'
       path: '/components/tree'
-      fullPath: '/libs/react-web/components/tree'
-      preLoaderRoute: typeof LibsReactWebComponentsTreeRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/tree'
+      preLoaderRoute: typeof LibsReactUiComponentsTreeRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/tooltip': {
-      id: '/libs/react-web/components/tooltip'
+    '/libs/react-ui/components/tooltip': {
+      id: '/libs/react-ui/components/tooltip'
       path: '/components/tooltip'
-      fullPath: '/libs/react-web/components/tooltip'
-      preLoaderRoute: typeof LibsReactWebComponentsTooltipRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/tooltip'
+      preLoaderRoute: typeof LibsReactUiComponentsTooltipRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/toggle': {
-      id: '/libs/react-web/components/toggle'
+    '/libs/react-ui/components/toggle': {
+      id: '/libs/react-ui/components/toggle'
       path: '/components/toggle'
-      fullPath: '/libs/react-web/components/toggle'
-      preLoaderRoute: typeof LibsReactWebComponentsToggleRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/toggle'
+      preLoaderRoute: typeof LibsReactUiComponentsToggleRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/toast': {
-      id: '/libs/react-web/components/toast'
+    '/libs/react-ui/components/toast': {
+      id: '/libs/react-ui/components/toast'
       path: '/components/toast'
-      fullPath: '/libs/react-web/components/toast'
-      preLoaderRoute: typeof LibsReactWebComponentsToastRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/toast'
+      preLoaderRoute: typeof LibsReactUiComponentsToastRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/timeline': {
-      id: '/libs/react-web/components/timeline'
+    '/libs/react-ui/components/timeline': {
+      id: '/libs/react-ui/components/timeline'
       path: '/components/timeline'
-      fullPath: '/libs/react-web/components/timeline'
-      preLoaderRoute: typeof LibsReactWebComponentsTimelineRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/timeline'
+      preLoaderRoute: typeof LibsReactUiComponentsTimelineRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/time-input': {
-      id: '/libs/react-web/components/time-input'
+    '/libs/react-ui/components/time-input': {
+      id: '/libs/react-ui/components/time-input'
       path: '/components/time-input'
-      fullPath: '/libs/react-web/components/time-input'
-      preLoaderRoute: typeof LibsReactWebComponentsTimeInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/time-input'
+      preLoaderRoute: typeof LibsReactUiComponentsTimeInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/textarea': {
-      id: '/libs/react-web/components/textarea'
+    '/libs/react-ui/components/textarea': {
+      id: '/libs/react-ui/components/textarea'
       path: '/components/textarea'
-      fullPath: '/libs/react-web/components/textarea'
-      preLoaderRoute: typeof LibsReactWebComponentsTextareaRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/textarea'
+      preLoaderRoute: typeof LibsReactUiComponentsTextareaRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/tags-input': {
-      id: '/libs/react-web/components/tags-input'
+    '/libs/react-ui/components/tags-input': {
+      id: '/libs/react-ui/components/tags-input'
       path: '/components/tags-input'
-      fullPath: '/libs/react-web/components/tags-input'
-      preLoaderRoute: typeof LibsReactWebComponentsTagsInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/tags-input'
+      preLoaderRoute: typeof LibsReactUiComponentsTagsInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/tag': {
-      id: '/libs/react-web/components/tag'
+    '/libs/react-ui/components/tag': {
+      id: '/libs/react-ui/components/tag'
       path: '/components/tag'
-      fullPath: '/libs/react-web/components/tag'
-      preLoaderRoute: typeof LibsReactWebComponentsTagRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/tag'
+      preLoaderRoute: typeof LibsReactUiComponentsTagRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/tabs': {
-      id: '/libs/react-web/components/tabs'
+    '/libs/react-ui/components/tabs': {
+      id: '/libs/react-ui/components/tabs'
       path: '/components/tabs'
-      fullPath: '/libs/react-web/components/tabs'
-      preLoaderRoute: typeof LibsReactWebComponentsTabsRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/tabs'
+      preLoaderRoute: typeof LibsReactUiComponentsTabsRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/table': {
-      id: '/libs/react-web/components/table'
+    '/libs/react-ui/components/table': {
+      id: '/libs/react-ui/components/table'
       path: '/components/table'
-      fullPath: '/libs/react-web/components/table'
-      preLoaderRoute: typeof LibsReactWebComponentsTableRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/table'
+      preLoaderRoute: typeof LibsReactUiComponentsTableRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/switch': {
-      id: '/libs/react-web/components/switch'
+    '/libs/react-ui/components/switch': {
+      id: '/libs/react-ui/components/switch'
       path: '/components/switch'
-      fullPath: '/libs/react-web/components/switch'
-      preLoaderRoute: typeof LibsReactWebComponentsSwitchRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/switch'
+      preLoaderRoute: typeof LibsReactUiComponentsSwitchRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/stepper': {
-      id: '/libs/react-web/components/stepper'
+    '/libs/react-ui/components/stepper': {
+      id: '/libs/react-ui/components/stepper'
       path: '/components/stepper'
-      fullPath: '/libs/react-web/components/stepper'
-      preLoaderRoute: typeof LibsReactWebComponentsStepperRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/stepper'
+      preLoaderRoute: typeof LibsReactUiComponentsStepperRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/stat': {
-      id: '/libs/react-web/components/stat'
+    '/libs/react-ui/components/stat': {
+      id: '/libs/react-ui/components/stat'
       path: '/components/stat'
-      fullPath: '/libs/react-web/components/stat'
-      preLoaderRoute: typeof LibsReactWebComponentsStatRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/stat'
+      preLoaderRoute: typeof LibsReactUiComponentsStatRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/spotlight-search': {
-      id: '/libs/react-web/components/spotlight-search'
+    '/libs/react-ui/components/spotlight-search': {
+      id: '/libs/react-ui/components/spotlight-search'
       path: '/components/spotlight-search'
-      fullPath: '/libs/react-web/components/spotlight-search'
-      preLoaderRoute: typeof LibsReactWebComponentsSpotlightSearchRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/spotlight-search'
+      preLoaderRoute: typeof LibsReactUiComponentsSpotlightSearchRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/slider': {
-      id: '/libs/react-web/components/slider'
+    '/libs/react-ui/components/slider': {
+      id: '/libs/react-ui/components/slider'
       path: '/components/slider'
-      fullPath: '/libs/react-web/components/slider'
-      preLoaderRoute: typeof LibsReactWebComponentsSliderRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/slider'
+      preLoaderRoute: typeof LibsReactUiComponentsSliderRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/skeleton': {
-      id: '/libs/react-web/components/skeleton'
+    '/libs/react-ui/components/skeleton': {
+      id: '/libs/react-ui/components/skeleton'
       path: '/components/skeleton'
-      fullPath: '/libs/react-web/components/skeleton'
-      preLoaderRoute: typeof LibsReactWebComponentsSkeletonRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/skeleton'
+      preLoaderRoute: typeof LibsReactUiComponentsSkeletonRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/sheet': {
-      id: '/libs/react-web/components/sheet'
+    '/libs/react-ui/components/signature-pad': {
+      id: '/libs/react-ui/components/signature-pad'
+      path: '/components/signature-pad'
+      fullPath: '/libs/react-ui/components/signature-pad'
+      preLoaderRoute: typeof LibsReactUiComponentsSignaturePadRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/sheet': {
+      id: '/libs/react-ui/components/sheet'
       path: '/components/sheet'
-      fullPath: '/libs/react-web/components/sheet'
-      preLoaderRoute: typeof LibsReactWebComponentsSheetRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/sheet'
+      preLoaderRoute: typeof LibsReactUiComponentsSheetRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/separator': {
-      id: '/libs/react-web/components/separator'
+    '/libs/react-ui/components/separator': {
+      id: '/libs/react-ui/components/separator'
       path: '/components/separator'
-      fullPath: '/libs/react-web/components/separator'
-      preLoaderRoute: typeof LibsReactWebComponentsSeparatorRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/separator'
+      preLoaderRoute: typeof LibsReactUiComponentsSeparatorRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/select': {
-      id: '/libs/react-web/components/select'
+    '/libs/react-ui/components/select': {
+      id: '/libs/react-ui/components/select'
       path: '/components/select'
-      fullPath: '/libs/react-web/components/select'
-      preLoaderRoute: typeof LibsReactWebComponentsSelectRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/select'
+      preLoaderRoute: typeof LibsReactUiComponentsSelectRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/segmented-control': {
-      id: '/libs/react-web/components/segmented-control'
+    '/libs/react-ui/components/segmented-control': {
+      id: '/libs/react-ui/components/segmented-control'
       path: '/components/segmented-control'
-      fullPath: '/libs/react-web/components/segmented-control'
-      preLoaderRoute: typeof LibsReactWebComponentsSegmentedControlRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/segmented-control'
+      preLoaderRoute: typeof LibsReactUiComponentsSegmentedControlRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/search': {
-      id: '/libs/react-web/components/search'
+    '/libs/react-ui/components/search': {
+      id: '/libs/react-ui/components/search'
       path: '/components/search'
-      fullPath: '/libs/react-web/components/search'
-      preLoaderRoute: typeof LibsReactWebComponentsSearchRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/search'
+      preLoaderRoute: typeof LibsReactUiComponentsSearchRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/scroll-area': {
-      id: '/libs/react-web/components/scroll-area'
+    '/libs/react-ui/components/scroll-area': {
+      id: '/libs/react-ui/components/scroll-area'
       path: '/components/scroll-area'
-      fullPath: '/libs/react-web/components/scroll-area'
-      preLoaderRoute: typeof LibsReactWebComponentsScrollAreaRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/scroll-area'
+      preLoaderRoute: typeof LibsReactUiComponentsScrollAreaRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/resizable': {
-      id: '/libs/react-web/components/resizable'
+    '/libs/react-ui/components/scope-switcher': {
+      id: '/libs/react-ui/components/scope-switcher'
+      path: '/components/scope-switcher'
+      fullPath: '/libs/react-ui/components/scope-switcher'
+      preLoaderRoute: typeof LibsReactUiComponentsScopeSwitcherRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/scheduler': {
+      id: '/libs/react-ui/components/scheduler'
+      path: '/components/scheduler'
+      fullPath: '/libs/react-ui/components/scheduler'
+      preLoaderRoute: typeof LibsReactUiComponentsSchedulerRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/rich-text-input': {
+      id: '/libs/react-ui/components/rich-text-input'
+      path: '/components/rich-text-input'
+      fullPath: '/libs/react-ui/components/rich-text-input'
+      preLoaderRoute: typeof LibsReactUiComponentsRichTextInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/rich-text': {
+      id: '/libs/react-ui/components/rich-text'
+      path: '/components/rich-text'
+      fullPath: '/libs/react-ui/components/rich-text'
+      preLoaderRoute: typeof LibsReactUiComponentsRichTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/resizable': {
+      id: '/libs/react-ui/components/resizable'
       path: '/components/resizable'
-      fullPath: '/libs/react-web/components/resizable'
-      preLoaderRoute: typeof LibsReactWebComponentsResizableRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/resizable'
+      preLoaderRoute: typeof LibsReactUiComponentsResizableRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/rating': {
-      id: '/libs/react-web/components/rating'
+    '/libs/react-ui/components/rating': {
+      id: '/libs/react-ui/components/rating'
       path: '/components/rating'
-      fullPath: '/libs/react-web/components/rating'
-      preLoaderRoute: typeof LibsReactWebComponentsRatingRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/rating'
+      preLoaderRoute: typeof LibsReactUiComponentsRatingRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/radio': {
-      id: '/libs/react-web/components/radio'
+    '/libs/react-ui/components/radio': {
+      id: '/libs/react-ui/components/radio'
       path: '/components/radio'
-      fullPath: '/libs/react-web/components/radio'
-      preLoaderRoute: typeof LibsReactWebComponentsRadioRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/radio'
+      preLoaderRoute: typeof LibsReactUiComponentsRadioRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/qr-code': {
-      id: '/libs/react-web/components/qr-code'
+    '/libs/react-ui/components/qr-scanner': {
+      id: '/libs/react-ui/components/qr-scanner'
+      path: '/components/qr-scanner'
+      fullPath: '/libs/react-ui/components/qr-scanner'
+      preLoaderRoute: typeof LibsReactUiComponentsQrScannerRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/qr-code': {
+      id: '/libs/react-ui/components/qr-code'
       path: '/components/qr-code'
-      fullPath: '/libs/react-web/components/qr-code'
-      preLoaderRoute: typeof LibsReactWebComponentsQrCodeRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/qr-code'
+      preLoaderRoute: typeof LibsReactUiComponentsQrCodeRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/protected-provider': {
-      id: '/libs/react-web/components/protected-provider'
+    '/libs/react-ui/components/protected-provider': {
+      id: '/libs/react-ui/components/protected-provider'
       path: '/components/protected-provider'
-      fullPath: '/libs/react-web/components/protected-provider'
-      preLoaderRoute: typeof LibsReactWebComponentsProtectedProviderRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/protected-provider'
+      preLoaderRoute: typeof LibsReactUiComponentsProtectedProviderRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/protected': {
-      id: '/libs/react-web/components/protected'
+    '/libs/react-ui/components/protected': {
+      id: '/libs/react-ui/components/protected'
       path: '/components/protected'
-      fullPath: '/libs/react-web/components/protected'
-      preLoaderRoute: typeof LibsReactWebComponentsProtectedRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/protected'
+      preLoaderRoute: typeof LibsReactUiComponentsProtectedRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/progress': {
-      id: '/libs/react-web/components/progress'
+    '/libs/react-ui/components/progress': {
+      id: '/libs/react-ui/components/progress'
       path: '/components/progress'
-      fullPath: '/libs/react-web/components/progress'
-      preLoaderRoute: typeof LibsReactWebComponentsProgressRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/progress'
+      preLoaderRoute: typeof LibsReactUiComponentsProgressRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/portal-provider': {
-      id: '/libs/react-web/components/portal-provider'
+    '/libs/react-ui/components/portal-provider': {
+      id: '/libs/react-ui/components/portal-provider'
       path: '/components/portal-provider'
-      fullPath: '/libs/react-web/components/portal-provider'
-      preLoaderRoute: typeof LibsReactWebComponentsPortalProviderRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/portal-provider'
+      preLoaderRoute: typeof LibsReactUiComponentsPortalProviderRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/popover': {
-      id: '/libs/react-web/components/popover'
+    '/libs/react-ui/components/popover': {
+      id: '/libs/react-ui/components/popover'
       path: '/components/popover'
-      fullPath: '/libs/react-web/components/popover'
-      preLoaderRoute: typeof LibsReactWebComponentsPopoverRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/popover'
+      preLoaderRoute: typeof LibsReactUiComponentsPopoverRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/popconfirm': {
-      id: '/libs/react-web/components/popconfirm'
+    '/libs/react-ui/components/popconfirm': {
+      id: '/libs/react-ui/components/popconfirm'
       path: '/components/popconfirm'
-      fullPath: '/libs/react-web/components/popconfirm'
-      preLoaderRoute: typeof LibsReactWebComponentsPopconfirmRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/popconfirm'
+      preLoaderRoute: typeof LibsReactUiComponentsPopconfirmRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/phone-text': {
-      id: '/libs/react-web/components/phone-text'
+    '/libs/react-ui/components/phone-text': {
+      id: '/libs/react-ui/components/phone-text'
       path: '/components/phone-text'
-      fullPath: '/libs/react-web/components/phone-text'
-      preLoaderRoute: typeof LibsReactWebComponentsPhoneTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/phone-text'
+      preLoaderRoute: typeof LibsReactUiComponentsPhoneTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/phone-input': {
-      id: '/libs/react-web/components/phone-input'
+    '/libs/react-ui/components/phone-input': {
+      id: '/libs/react-ui/components/phone-input'
       path: '/components/phone-input'
-      fullPath: '/libs/react-web/components/phone-input'
-      preLoaderRoute: typeof LibsReactWebComponentsPhoneInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/phone-input'
+      preLoaderRoute: typeof LibsReactUiComponentsPhoneInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/password-input': {
-      id: '/libs/react-web/components/password-input'
+    '/libs/react-ui/components/phone-frame': {
+      id: '/libs/react-ui/components/phone-frame'
+      path: '/components/phone-frame'
+      fullPath: '/libs/react-ui/components/phone-frame'
+      preLoaderRoute: typeof LibsReactUiComponentsPhoneFrameRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/password-input': {
+      id: '/libs/react-ui/components/password-input'
       path: '/components/password-input'
-      fullPath: '/libs/react-web/components/password-input'
-      preLoaderRoute: typeof LibsReactWebComponentsPasswordInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/password-input'
+      preLoaderRoute: typeof LibsReactUiComponentsPasswordInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/pagination': {
-      id: '/libs/react-web/components/pagination'
+    '/libs/react-ui/components/pagination': {
+      id: '/libs/react-ui/components/pagination'
       path: '/components/pagination'
-      fullPath: '/libs/react-web/components/pagination'
-      preLoaderRoute: typeof LibsReactWebComponentsPaginationRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/pagination'
+      preLoaderRoute: typeof LibsReactUiComponentsPaginationRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/page': {
-      id: '/libs/react-web/components/page'
+    '/libs/react-ui/components/page': {
+      id: '/libs/react-ui/components/page'
       path: '/components/page'
-      fullPath: '/libs/react-web/components/page'
-      preLoaderRoute: typeof LibsReactWebComponentsPageRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/page'
+      preLoaderRoute: typeof LibsReactUiComponentsPageRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/otp-input': {
-      id: '/libs/react-web/components/otp-input'
+    '/libs/react-ui/components/otp-input': {
+      id: '/libs/react-ui/components/otp-input'
       path: '/components/otp-input'
-      fullPath: '/libs/react-web/components/otp-input'
-      preLoaderRoute: typeof LibsReactWebComponentsOtpInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/otp-input'
+      preLoaderRoute: typeof LibsReactUiComponentsOtpInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/number-text': {
-      id: '/libs/react-web/components/number-text'
+    '/libs/react-ui/components/number-text': {
+      id: '/libs/react-ui/components/number-text'
       path: '/components/number-text'
-      fullPath: '/libs/react-web/components/number-text'
-      preLoaderRoute: typeof LibsReactWebComponentsNumberTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/number-text'
+      preLoaderRoute: typeof LibsReactUiComponentsNumberTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/number-input': {
-      id: '/libs/react-web/components/number-input'
+    '/libs/react-ui/components/number-input': {
+      id: '/libs/react-ui/components/number-input'
       path: '/components/number-input'
-      fullPath: '/libs/react-web/components/number-input'
-      preLoaderRoute: typeof LibsReactWebComponentsNumberInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/number-input'
+      preLoaderRoute: typeof LibsReactUiComponentsNumberInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/notification-list': {
-      id: '/libs/react-web/components/notification-list'
+    '/libs/react-ui/components/notification-list': {
+      id: '/libs/react-ui/components/notification-list'
       path: '/components/notification-list'
-      fullPath: '/libs/react-web/components/notification-list'
-      preLoaderRoute: typeof LibsReactWebComponentsNotificationListRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/notification-list'
+      preLoaderRoute: typeof LibsReactUiComponentsNotificationListRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/notification-filter': {
-      id: '/libs/react-web/components/notification-filter'
+    '/libs/react-ui/components/notification-filter': {
+      id: '/libs/react-ui/components/notification-filter'
       path: '/components/notification-filter'
-      fullPath: '/libs/react-web/components/notification-filter'
-      preLoaderRoute: typeof LibsReactWebComponentsNotificationFilterRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/notification-filter'
+      preLoaderRoute: typeof LibsReactUiComponentsNotificationFilterRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/notification-center': {
-      id: '/libs/react-web/components/notification-center'
+    '/libs/react-ui/components/notification-center': {
+      id: '/libs/react-ui/components/notification-center'
       path: '/components/notification-center'
-      fullPath: '/libs/react-web/components/notification-center'
-      preLoaderRoute: typeof LibsReactWebComponentsNotificationCenterRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/notification-center'
+      preLoaderRoute: typeof LibsReactUiComponentsNotificationCenterRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/notification-card': {
-      id: '/libs/react-web/components/notification-card'
+    '/libs/react-ui/components/notification-card': {
+      id: '/libs/react-ui/components/notification-card'
       path: '/components/notification-card'
-      fullPath: '/libs/react-web/components/notification-card'
-      preLoaderRoute: typeof LibsReactWebComponentsNotificationCardRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/notification-card'
+      preLoaderRoute: typeof LibsReactUiComponentsNotificationCardRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/money-text': {
-      id: '/libs/react-web/components/money-text'
+    '/libs/react-ui/components/notification-alert-card': {
+      id: '/libs/react-ui/components/notification-alert-card'
+      path: '/components/notification-alert-card'
+      fullPath: '/libs/react-ui/components/notification-alert-card'
+      preLoaderRoute: typeof LibsReactUiComponentsNotificationAlertCardRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/navigation-provider': {
+      id: '/libs/react-ui/components/navigation-provider'
+      path: '/components/navigation-provider'
+      fullPath: '/libs/react-ui/components/navigation-provider'
+      preLoaderRoute: typeof LibsReactUiComponentsNavigationProviderRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/money-text': {
+      id: '/libs/react-ui/components/money-text'
       path: '/components/money-text'
-      fullPath: '/libs/react-web/components/money-text'
-      preLoaderRoute: typeof LibsReactWebComponentsMoneyTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/money-text'
+      preLoaderRoute: typeof LibsReactUiComponentsMoneyTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/modal': {
-      id: '/libs/react-web/components/modal'
+    '/libs/react-ui/components/modal': {
+      id: '/libs/react-ui/components/modal'
       path: '/components/modal'
-      fullPath: '/libs/react-web/components/modal'
-      preLoaderRoute: typeof LibsReactWebComponentsModalRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/modal'
+      preLoaderRoute: typeof LibsReactUiComponentsModalRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/mask-input': {
-      id: '/libs/react-web/components/mask-input'
+    '/libs/react-ui/components/mask-input': {
+      id: '/libs/react-ui/components/mask-input'
       path: '/components/mask-input'
-      fullPath: '/libs/react-web/components/mask-input'
-      preLoaderRoute: typeof LibsReactWebComponentsMaskInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/mask-input'
+      preLoaderRoute: typeof LibsReactUiComponentsMaskInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/loading-overlay': {
-      id: '/libs/react-web/components/loading-overlay'
+    '/libs/react-ui/components/map-view': {
+      id: '/libs/react-ui/components/map-view'
+      path: '/components/map-view'
+      fullPath: '/libs/react-ui/components/map-view'
+      preLoaderRoute: typeof LibsReactUiComponentsMapViewRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/loading-overlay': {
+      id: '/libs/react-ui/components/loading-overlay'
       path: '/components/loading-overlay'
-      fullPath: '/libs/react-web/components/loading-overlay'
-      preLoaderRoute: typeof LibsReactWebComponentsLoadingOverlayRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/loading-overlay'
+      preLoaderRoute: typeof LibsReactUiComponentsLoadingOverlayRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/loading-bar': {
-      id: '/libs/react-web/components/loading-bar'
+    '/libs/react-ui/components/loading-bar': {
+      id: '/libs/react-ui/components/loading-bar'
       path: '/components/loading-bar'
-      fullPath: '/libs/react-web/components/loading-bar'
-      preLoaderRoute: typeof LibsReactWebComponentsLoadingBarRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/loading-bar'
+      preLoaderRoute: typeof LibsReactUiComponentsLoadingBarRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/loaded': {
-      id: '/libs/react-web/components/loaded'
+    '/libs/react-ui/components/loaded': {
+      id: '/libs/react-ui/components/loaded'
       path: '/components/loaded'
-      fullPath: '/libs/react-web/components/loaded'
-      preLoaderRoute: typeof LibsReactWebComponentsLoadedRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/loaded'
+      preLoaderRoute: typeof LibsReactUiComponentsLoadedRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/list': {
-      id: '/libs/react-web/components/list'
+    '/libs/react-ui/components/list': {
+      id: '/libs/react-ui/components/list'
       path: '/components/list'
-      fullPath: '/libs/react-web/components/list'
-      preLoaderRoute: typeof LibsReactWebComponentsListRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/list'
+      preLoaderRoute: typeof LibsReactUiComponentsListRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/layout': {
-      id: '/libs/react-web/components/layout'
+    '/libs/react-ui/components/lightbox': {
+      id: '/libs/react-ui/components/lightbox'
+      path: '/components/lightbox'
+      fullPath: '/libs/react-ui/components/lightbox'
+      preLoaderRoute: typeof LibsReactUiComponentsLightboxRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/layout-skeleton': {
+      id: '/libs/react-ui/components/layout-skeleton'
+      path: '/components/layout-skeleton'
+      fullPath: '/libs/react-ui/components/layout-skeleton'
+      preLoaderRoute: typeof LibsReactUiComponentsLayoutSkeletonRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/layout': {
+      id: '/libs/react-ui/components/layout'
       path: '/components/layout'
-      fullPath: '/libs/react-web/components/layout'
-      preLoaderRoute: typeof LibsReactWebComponentsLayoutRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/layout'
+      preLoaderRoute: typeof LibsReactUiComponentsLayoutRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/labels-provider': {
-      id: '/libs/react-web/components/labels-provider'
-      path: '/components/labels-provider'
-      fullPath: '/libs/react-web/components/labels-provider'
-      preLoaderRoute: typeof LibsReactWebComponentsLabelsProviderRouteImport
-      parentRoute: typeof LibsReactWebRoute
-    }
-    '/libs/react-web/components/label': {
-      id: '/libs/react-web/components/label'
+    '/libs/react-ui/components/label': {
+      id: '/libs/react-ui/components/label'
       path: '/components/label'
-      fullPath: '/libs/react-web/components/label'
-      preLoaderRoute: typeof LibsReactWebComponentsLabelRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/label'
+      preLoaderRoute: typeof LibsReactUiComponentsLabelRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/input': {
-      id: '/libs/react-web/components/input'
+    '/libs/react-ui/components/input': {
+      id: '/libs/react-ui/components/input'
       path: '/components/input'
-      fullPath: '/libs/react-web/components/input'
-      preLoaderRoute: typeof LibsReactWebComponentsInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/input'
+      preLoaderRoute: typeof LibsReactUiComponentsInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/indicator': {
-      id: '/libs/react-web/components/indicator'
+    '/libs/react-ui/components/indicator': {
+      id: '/libs/react-ui/components/indicator'
       path: '/components/indicator'
-      fullPath: '/libs/react-web/components/indicator'
-      preLoaderRoute: typeof LibsReactWebComponentsIndicatorRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/indicator'
+      preLoaderRoute: typeof LibsReactUiComponentsIndicatorRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/image': {
-      id: '/libs/react-web/components/image'
+    '/libs/react-ui/components/image': {
+      id: '/libs/react-ui/components/image'
       path: '/components/image'
-      fullPath: '/libs/react-web/components/image'
-      preLoaderRoute: typeof LibsReactWebComponentsImageRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/image'
+      preLoaderRoute: typeof LibsReactUiComponentsImageRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/identity': {
-      id: '/libs/react-web/components/identity'
+    '/libs/react-ui/components/identity': {
+      id: '/libs/react-ui/components/identity'
       path: '/components/identity'
-      fullPath: '/libs/react-web/components/identity'
-      preLoaderRoute: typeof LibsReactWebComponentsIdentityRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/identity'
+      preLoaderRoute: typeof LibsReactUiComponentsIdentityRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/grid': {
-      id: '/libs/react-web/components/grid'
+    '/libs/react-ui/components/grid': {
+      id: '/libs/react-ui/components/grid'
       path: '/components/grid'
-      fullPath: '/libs/react-web/components/grid'
-      preLoaderRoute: typeof LibsReactWebComponentsGridRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/grid'
+      preLoaderRoute: typeof LibsReactUiComponentsGridRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/format-provider': {
-      id: '/libs/react-web/components/format-provider'
+    '/libs/react-ui/components/format-provider': {
+      id: '/libs/react-ui/components/format-provider'
       path: '/components/format-provider'
-      fullPath: '/libs/react-web/components/format-provider'
-      preLoaderRoute: typeof LibsReactWebComponentsFormatProviderRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/format-provider'
+      preLoaderRoute: typeof LibsReactUiComponentsFormatProviderRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/form': {
-      id: '/libs/react-web/components/form'
+    '/libs/react-ui/components/form': {
+      id: '/libs/react-ui/components/form'
       path: '/components/form'
-      fullPath: '/libs/react-web/components/form'
-      preLoaderRoute: typeof LibsReactWebComponentsFormRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/form'
+      preLoaderRoute: typeof LibsReactUiComponentsFormRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/flex': {
-      id: '/libs/react-web/components/flex'
+    '/libs/react-ui/components/floating-bar': {
+      id: '/libs/react-ui/components/floating-bar'
+      path: '/components/floating-bar'
+      fullPath: '/libs/react-ui/components/floating-bar'
+      preLoaderRoute: typeof LibsReactUiComponentsFloatingBarRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/flex': {
+      id: '/libs/react-ui/components/flex'
       path: '/components/flex'
-      fullPath: '/libs/react-web/components/flex'
-      preLoaderRoute: typeof LibsReactWebComponentsFlexRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/flex'
+      preLoaderRoute: typeof LibsReactUiComponentsFlexRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/filter-chip': {
-      id: '/libs/react-web/components/filter-chip'
+    '/libs/react-ui/components/filter-chip': {
+      id: '/libs/react-ui/components/filter-chip'
       path: '/components/filter-chip'
-      fullPath: '/libs/react-web/components/filter-chip'
-      preLoaderRoute: typeof LibsReactWebComponentsFilterChipRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/filter-chip'
+      preLoaderRoute: typeof LibsReactUiComponentsFilterChipRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/filter-bar': {
-      id: '/libs/react-web/components/filter-bar'
+    '/libs/react-ui/components/filter-bar': {
+      id: '/libs/react-ui/components/filter-bar'
       path: '/components/filter-bar'
-      fullPath: '/libs/react-web/components/filter-bar'
-      preLoaderRoute: typeof LibsReactWebComponentsFilterBarRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/filter-bar'
+      preLoaderRoute: typeof LibsReactUiComponentsFilterBarRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/file-size-text': {
-      id: '/libs/react-web/components/file-size-text'
+    '/libs/react-ui/components/file-size-text': {
+      id: '/libs/react-ui/components/file-size-text'
       path: '/components/file-size-text'
-      fullPath: '/libs/react-web/components/file-size-text'
-      preLoaderRoute: typeof LibsReactWebComponentsFileSizeTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/file-size-text'
+      preLoaderRoute: typeof LibsReactUiComponentsFileSizeTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/empty-state': {
-      id: '/libs/react-web/components/empty-state'
+    '/libs/react-ui/components/empty-state': {
+      id: '/libs/react-ui/components/empty-state'
       path: '/components/empty-state'
-      fullPath: '/libs/react-web/components/empty-state'
-      preLoaderRoute: typeof LibsReactWebComponentsEmptyStateRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/empty-state'
+      preLoaderRoute: typeof LibsReactUiComponentsEmptyStateRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/editable-text': {
-      id: '/libs/react-web/components/editable-text'
+    '/libs/react-ui/components/editable-text': {
+      id: '/libs/react-ui/components/editable-text'
       path: '/components/editable-text'
-      fullPath: '/libs/react-web/components/editable-text'
-      preLoaderRoute: typeof LibsReactWebComponentsEditableTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/editable-text'
+      preLoaderRoute: typeof LibsReactUiComponentsEditableTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/duration-text': {
-      id: '/libs/react-web/components/duration-text'
+    '/libs/react-ui/components/duration-text': {
+      id: '/libs/react-ui/components/duration-text'
       path: '/components/duration-text'
-      fullPath: '/libs/react-web/components/duration-text'
-      preLoaderRoute: typeof LibsReactWebComponentsDurationTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/duration-text'
+      preLoaderRoute: typeof LibsReactUiComponentsDurationTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/dropdown-menu': {
-      id: '/libs/react-web/components/dropdown-menu'
+    '/libs/react-ui/components/dropdown-menu': {
+      id: '/libs/react-ui/components/dropdown-menu'
       path: '/components/dropdown-menu'
-      fullPath: '/libs/react-web/components/dropdown-menu'
-      preLoaderRoute: typeof LibsReactWebComponentsDropdownMenuRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/dropdown-menu'
+      preLoaderRoute: typeof LibsReactUiComponentsDropdownMenuRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/document-text': {
-      id: '/libs/react-web/components/document-text'
+    '/libs/react-ui/components/document-text': {
+      id: '/libs/react-ui/components/document-text'
       path: '/components/document-text'
-      fullPath: '/libs/react-web/components/document-text'
-      preLoaderRoute: typeof LibsReactWebComponentsDocumentTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/document-text'
+      preLoaderRoute: typeof LibsReactUiComponentsDocumentTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/document-input': {
-      id: '/libs/react-web/components/document-input'
+    '/libs/react-ui/components/document-input': {
+      id: '/libs/react-ui/components/document-input'
       path: '/components/document-input'
-      fullPath: '/libs/react-web/components/document-input'
-      preLoaderRoute: typeof LibsReactWebComponentsDocumentInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/document-input'
+      preLoaderRoute: typeof LibsReactUiComponentsDocumentInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/description-list': {
-      id: '/libs/react-web/components/description-list'
+    '/libs/react-ui/components/description-list': {
+      id: '/libs/react-ui/components/description-list'
       path: '/components/description-list'
-      fullPath: '/libs/react-web/components/description-list'
-      preLoaderRoute: typeof LibsReactWebComponentsDescriptionListRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/description-list'
+      preLoaderRoute: typeof LibsReactUiComponentsDescriptionListRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/date-time-input': {
-      id: '/libs/react-web/components/date-time-input'
+    '/libs/react-ui/components/date-time-input': {
+      id: '/libs/react-ui/components/date-time-input'
       path: '/components/date-time-input'
-      fullPath: '/libs/react-web/components/date-time-input'
-      preLoaderRoute: typeof LibsReactWebComponentsDateTimeInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/date-time-input'
+      preLoaderRoute: typeof LibsReactUiComponentsDateTimeInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/date-text': {
-      id: '/libs/react-web/components/date-text'
+    '/libs/react-ui/components/date-text': {
+      id: '/libs/react-ui/components/date-text'
       path: '/components/date-text'
-      fullPath: '/libs/react-web/components/date-text'
-      preLoaderRoute: typeof LibsReactWebComponentsDateTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/date-text'
+      preLoaderRoute: typeof LibsReactUiComponentsDateTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/date-range-input': {
-      id: '/libs/react-web/components/date-range-input'
+    '/libs/react-ui/components/date-range-input': {
+      id: '/libs/react-ui/components/date-range-input'
       path: '/components/date-range-input'
-      fullPath: '/libs/react-web/components/date-range-input'
-      preLoaderRoute: typeof LibsReactWebComponentsDateRangeInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/date-range-input'
+      preLoaderRoute: typeof LibsReactUiComponentsDateRangeInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/date-input': {
-      id: '/libs/react-web/components/date-input'
+    '/libs/react-ui/components/date-input': {
+      id: '/libs/react-ui/components/date-input'
       path: '/components/date-input'
-      fullPath: '/libs/react-web/components/date-input'
-      preLoaderRoute: typeof LibsReactWebComponentsDateInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/date-input'
+      preLoaderRoute: typeof LibsReactUiComponentsDateInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/data-transfer-import': {
-      id: '/libs/react-web/components/data-transfer-import'
+    '/libs/react-ui/components/data-transfer-import': {
+      id: '/libs/react-ui/components/data-transfer-import'
       path: '/components/data-transfer-import'
-      fullPath: '/libs/react-web/components/data-transfer-import'
-      preLoaderRoute: typeof LibsReactWebComponentsDataTransferImportRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/data-transfer-import'
+      preLoaderRoute: typeof LibsReactUiComponentsDataTransferImportRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/data-transfer-export': {
-      id: '/libs/react-web/components/data-transfer-export'
+    '/libs/react-ui/components/data-transfer-export': {
+      id: '/libs/react-ui/components/data-transfer-export'
       path: '/components/data-transfer-export'
-      fullPath: '/libs/react-web/components/data-transfer-export'
-      preLoaderRoute: typeof LibsReactWebComponentsDataTransferExportRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/data-transfer-export'
+      preLoaderRoute: typeof LibsReactUiComponentsDataTransferExportRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/currency-input': {
-      id: '/libs/react-web/components/currency-input'
+    '/libs/react-ui/components/currency-input': {
+      id: '/libs/react-ui/components/currency-input'
       path: '/components/currency-input'
-      fullPath: '/libs/react-web/components/currency-input'
-      preLoaderRoute: typeof LibsReactWebComponentsCurrencyInputRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/currency-input'
+      preLoaderRoute: typeof LibsReactUiComponentsCurrencyInputRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/copy-button': {
-      id: '/libs/react-web/components/copy-button'
+    '/libs/react-ui/components/copy-button': {
+      id: '/libs/react-ui/components/copy-button'
       path: '/components/copy-button'
-      fullPath: '/libs/react-web/components/copy-button'
-      preLoaderRoute: typeof LibsReactWebComponentsCopyButtonRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/copy-button'
+      preLoaderRoute: typeof LibsReactUiComponentsCopyButtonRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/container': {
-      id: '/libs/react-web/components/container'
+    '/libs/react-ui/components/container': {
+      id: '/libs/react-ui/components/container'
       path: '/components/container'
-      fullPath: '/libs/react-web/components/container'
-      preLoaderRoute: typeof LibsReactWebComponentsContainerRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/container'
+      preLoaderRoute: typeof LibsReactUiComponentsContainerRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/confirm': {
-      id: '/libs/react-web/components/confirm'
+    '/libs/react-ui/components/confirm': {
+      id: '/libs/react-ui/components/confirm'
       path: '/components/confirm'
-      fullPath: '/libs/react-web/components/confirm'
-      preLoaderRoute: typeof LibsReactWebComponentsConfirmRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/confirm'
+      preLoaderRoute: typeof LibsReactUiComponentsConfirmRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/color-scheme-switcher': {
-      id: '/libs/react-web/components/color-scheme-switcher'
+    '/libs/react-ui/components/component-defaults-provider': {
+      id: '/libs/react-ui/components/component-defaults-provider'
+      path: '/components/component-defaults-provider'
+      fullPath: '/libs/react-ui/components/component-defaults-provider'
+      preLoaderRoute: typeof LibsReactUiComponentsComponentDefaultsProviderRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/color-scheme-switcher': {
+      id: '/libs/react-ui/components/color-scheme-switcher'
       path: '/components/color-scheme-switcher'
-      fullPath: '/libs/react-web/components/color-scheme-switcher'
-      preLoaderRoute: typeof LibsReactWebComponentsColorSchemeSwitcherRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/color-scheme-switcher'
+      preLoaderRoute: typeof LibsReactUiComponentsColorSchemeSwitcherRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/color-scheme-provider': {
-      id: '/libs/react-web/components/color-scheme-provider'
+    '/libs/react-ui/components/color-scheme-provider': {
+      id: '/libs/react-ui/components/color-scheme-provider'
       path: '/components/color-scheme-provider'
-      fullPath: '/libs/react-web/components/color-scheme-provider'
-      preLoaderRoute: typeof LibsReactWebComponentsColorSchemeProviderRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/color-scheme-provider'
+      preLoaderRoute: typeof LibsReactUiComponentsColorSchemeProviderRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/color-picker': {
-      id: '/libs/react-web/components/color-picker'
+    '/libs/react-ui/components/color-picker': {
+      id: '/libs/react-ui/components/color-picker'
       path: '/components/color-picker'
-      fullPath: '/libs/react-web/components/color-picker'
-      preLoaderRoute: typeof LibsReactWebComponentsColorPickerRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/color-picker'
+      preLoaderRoute: typeof LibsReactUiComponentsColorPickerRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/collapsible': {
-      id: '/libs/react-web/components/collapsible'
+    '/libs/react-ui/components/collapsible': {
+      id: '/libs/react-ui/components/collapsible'
       path: '/components/collapsible'
-      fullPath: '/libs/react-web/components/collapsible'
-      preLoaderRoute: typeof LibsReactWebComponentsCollapsibleRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/collapsible'
+      preLoaderRoute: typeof LibsReactUiComponentsCollapsibleRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/code-block': {
-      id: '/libs/react-web/components/code-block'
+    '/libs/react-ui/components/code-block': {
+      id: '/libs/react-ui/components/code-block'
       path: '/components/code-block'
-      fullPath: '/libs/react-web/components/code-block'
-      preLoaderRoute: typeof LibsReactWebComponentsCodeBlockRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/code-block'
+      preLoaderRoute: typeof LibsReactUiComponentsCodeBlockRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/checklist': {
-      id: '/libs/react-web/components/checklist'
+    '/libs/react-ui/components/checklist': {
+      id: '/libs/react-ui/components/checklist'
       path: '/components/checklist'
-      fullPath: '/libs/react-web/components/checklist'
-      preLoaderRoute: typeof LibsReactWebComponentsChecklistRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/checklist'
+      preLoaderRoute: typeof LibsReactUiComponentsChecklistRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/checkbox': {
-      id: '/libs/react-web/components/checkbox'
+    '/libs/react-ui/components/checkbox': {
+      id: '/libs/react-ui/components/checkbox'
       path: '/components/checkbox'
-      fullPath: '/libs/react-web/components/checkbox'
-      preLoaderRoute: typeof LibsReactWebComponentsCheckboxRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/checkbox'
+      preLoaderRoute: typeof LibsReactUiComponentsCheckboxRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/carousel': {
-      id: '/libs/react-web/components/carousel'
+    '/libs/react-ui/components/carousel': {
+      id: '/libs/react-ui/components/carousel'
       path: '/components/carousel'
-      fullPath: '/libs/react-web/components/carousel'
-      preLoaderRoute: typeof LibsReactWebComponentsCarouselRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/carousel'
+      preLoaderRoute: typeof LibsReactUiComponentsCarouselRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/card': {
-      id: '/libs/react-web/components/card'
+    '/libs/react-ui/components/card': {
+      id: '/libs/react-ui/components/card'
       path: '/components/card'
-      fullPath: '/libs/react-web/components/card'
-      preLoaderRoute: typeof LibsReactWebComponentsCardRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/card'
+      preLoaderRoute: typeof LibsReactUiComponentsCardRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/calendar': {
-      id: '/libs/react-web/components/calendar'
+    '/libs/react-ui/components/calendar': {
+      id: '/libs/react-ui/components/calendar'
       path: '/components/calendar'
-      fullPath: '/libs/react-web/components/calendar'
-      preLoaderRoute: typeof LibsReactWebComponentsCalendarRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/calendar'
+      preLoaderRoute: typeof LibsReactUiComponentsCalendarRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/button': {
-      id: '/libs/react-web/components/button'
+    '/libs/react-ui/components/button': {
+      id: '/libs/react-ui/components/button'
       path: '/components/button'
-      fullPath: '/libs/react-web/components/button'
-      preLoaderRoute: typeof LibsReactWebComponentsButtonRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/button'
+      preLoaderRoute: typeof LibsReactUiComponentsButtonRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/bulk-actions': {
-      id: '/libs/react-web/components/bulk-actions'
+    '/libs/react-ui/components/bulk-actions': {
+      id: '/libs/react-ui/components/bulk-actions'
       path: '/components/bulk-actions'
-      fullPath: '/libs/react-web/components/bulk-actions'
-      preLoaderRoute: typeof LibsReactWebComponentsBulkActionsRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/bulk-actions'
+      preLoaderRoute: typeof LibsReactUiComponentsBulkActionsRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/breadcrumb': {
-      id: '/libs/react-web/components/breadcrumb'
+    '/libs/react-ui/components/breadcrumb': {
+      id: '/libs/react-ui/components/breadcrumb'
       path: '/components/breadcrumb'
-      fullPath: '/libs/react-web/components/breadcrumb'
-      preLoaderRoute: typeof LibsReactWebComponentsBreadcrumbRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/breadcrumb'
+      preLoaderRoute: typeof LibsReactUiComponentsBreadcrumbRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/box': {
-      id: '/libs/react-web/components/box'
+    '/libs/react-ui/components/box': {
+      id: '/libs/react-ui/components/box'
       path: '/components/box'
-      fullPath: '/libs/react-web/components/box'
-      preLoaderRoute: typeof LibsReactWebComponentsBoxRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/box'
+      preLoaderRoute: typeof LibsReactUiComponentsBoxRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/boolean-text': {
-      id: '/libs/react-web/components/boolean-text'
+    '/libs/react-ui/components/boolean-text': {
+      id: '/libs/react-ui/components/boolean-text'
       path: '/components/boolean-text'
-      fullPath: '/libs/react-web/components/boolean-text'
-      preLoaderRoute: typeof LibsReactWebComponentsBooleanTextRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/boolean-text'
+      preLoaderRoute: typeof LibsReactUiComponentsBooleanTextRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/board': {
-      id: '/libs/react-web/components/board'
+    '/libs/react-ui/components/board': {
+      id: '/libs/react-ui/components/board'
       path: '/components/board'
-      fullPath: '/libs/react-web/components/board'
-      preLoaderRoute: typeof LibsReactWebComponentsBoardRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/board'
+      preLoaderRoute: typeof LibsReactUiComponentsBoardRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/badge': {
-      id: '/libs/react-web/components/badge'
+    '/libs/react-ui/components/badge': {
+      id: '/libs/react-ui/components/badge'
       path: '/components/badge'
-      fullPath: '/libs/react-web/components/badge'
-      preLoaderRoute: typeof LibsReactWebComponentsBadgeRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/badge'
+      preLoaderRoute: typeof LibsReactUiComponentsBadgeRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/avatar': {
-      id: '/libs/react-web/components/avatar'
+    '/libs/react-ui/components/avatar': {
+      id: '/libs/react-ui/components/avatar'
       path: '/components/avatar'
-      fullPath: '/libs/react-web/components/avatar'
-      preLoaderRoute: typeof LibsReactWebComponentsAvatarRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/avatar'
+      preLoaderRoute: typeof LibsReactUiComponentsAvatarRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/anchor-nav': {
-      id: '/libs/react-web/components/anchor-nav'
+    '/libs/react-ui/components/attention-strip': {
+      id: '/libs/react-ui/components/attention-strip'
+      path: '/components/attention-strip'
+      fullPath: '/libs/react-ui/components/attention-strip'
+      preLoaderRoute: typeof LibsReactUiComponentsAttentionStripRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/anchor-nav': {
+      id: '/libs/react-ui/components/anchor-nav'
       path: '/components/anchor-nav'
-      fullPath: '/libs/react-web/components/anchor-nav'
-      preLoaderRoute: typeof LibsReactWebComponentsAnchorNavRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/anchor-nav'
+      preLoaderRoute: typeof LibsReactUiComponentsAnchorNavRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/alert': {
-      id: '/libs/react-web/components/alert'
+    '/libs/react-ui/components/alert': {
+      id: '/libs/react-ui/components/alert'
       path: '/components/alert'
-      fullPath: '/libs/react-web/components/alert'
-      preLoaderRoute: typeof LibsReactWebComponentsAlertRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/alert'
+      preLoaderRoute: typeof LibsReactUiComponentsAlertRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/accordion': {
-      id: '/libs/react-web/components/accordion'
+    '/libs/react-ui/components/action-menu': {
+      id: '/libs/react-ui/components/action-menu'
+      path: '/components/action-menu'
+      fullPath: '/libs/react-ui/components/action-menu'
+      preLoaderRoute: typeof LibsReactUiComponentsActionMenuRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/action-impact': {
+      id: '/libs/react-ui/components/action-impact'
+      path: '/components/action-impact'
+      fullPath: '/libs/react-ui/components/action-impact'
+      preLoaderRoute: typeof LibsReactUiComponentsActionImpactRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/account-menu': {
+      id: '/libs/react-ui/components/account-menu'
+      path: '/components/account-menu'
+      fullPath: '/libs/react-ui/components/account-menu'
+      preLoaderRoute: typeof LibsReactUiComponentsAccountMenuRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/components/accordion': {
+      id: '/libs/react-ui/components/accordion'
       path: '/components/accordion'
-      fullPath: '/libs/react-web/components/accordion'
-      preLoaderRoute: typeof LibsReactWebComponentsAccordionRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/accordion'
+      preLoaderRoute: typeof LibsReactUiComponentsAccordionRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/$component': {
-      id: '/libs/react-web/components/$component'
+    '/libs/react-ui/components/$component': {
+      id: '/libs/react-ui/components/$component'
       path: '/components/$component'
-      fullPath: '/libs/react-web/components/$component'
-      preLoaderRoute: typeof LibsReactWebComponentsComponentRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/$component'
+      preLoaderRoute: typeof LibsReactUiComponentsComponentRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/audiences/landing-page': {
-      id: '/libs/react-web/audiences/landing-page'
+    '/libs/react-ui/audiences/landing-page': {
+      id: '/libs/react-ui/audiences/landing-page'
       path: '/audiences/landing-page'
-      fullPath: '/libs/react-web/audiences/landing-page'
-      preLoaderRoute: typeof LibsReactWebAudiencesLandingPageRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/audiences/landing-page'
+      preLoaderRoute: typeof LibsReactUiAudiencesLandingPageRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/audiences/checkout': {
-      id: '/libs/react-web/audiences/checkout'
+    '/libs/react-ui/audiences/customer': {
+      id: '/libs/react-ui/audiences/customer'
+      path: '/audiences/customer'
+      fullPath: '/libs/react-ui/audiences/customer'
+      preLoaderRoute: typeof LibsReactUiAudiencesCustomerRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/libs/react-ui/audiences/checkout': {
+      id: '/libs/react-ui/audiences/checkout'
       path: '/audiences/checkout'
-      fullPath: '/libs/react-web/audiences/checkout'
-      preLoaderRoute: typeof LibsReactWebAudiencesCheckoutRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/audiences/checkout'
+      preLoaderRoute: typeof LibsReactUiAudiencesCheckoutRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/audiences/backoffice': {
-      id: '/libs/react-web/audiences/backoffice'
+    '/libs/react-ui/audiences/backoffice': {
+      id: '/libs/react-ui/audiences/backoffice'
       path: '/audiences/backoffice'
-      fullPath: '/libs/react-web/audiences/backoffice'
-      preLoaderRoute: typeof LibsReactWebAudiencesBackofficeRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/audiences/backoffice'
+      preLoaderRoute: typeof LibsReactUiAudiencesBackofficeRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/audiences/b2c': {
-      id: '/libs/react-web/audiences/b2c'
-      path: '/audiences/b2c'
-      fullPath: '/libs/react-web/audiences/b2c'
-      preLoaderRoute: typeof LibsReactWebAudiencesB2cRouteImport
-      parentRoute: typeof LibsReactWebRoute
-    }
-    '/libs/react-web/audiences/b2b': {
-      id: '/libs/react-web/audiences/b2b'
+    '/libs/react-ui/audiences/b2b': {
+      id: '/libs/react-ui/audiences/b2b'
       path: '/audiences/b2b'
-      fullPath: '/libs/react-web/audiences/b2b'
-      preLoaderRoute: typeof LibsReactWebAudiencesB2bRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/audiences/b2b'
+      preLoaderRoute: typeof LibsReactUiAudiencesB2bRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/audiences/auth': {
-      id: '/libs/react-web/audiences/auth'
+    '/libs/react-ui/audiences/auth': {
+      id: '/libs/react-ui/audiences/auth'
       path: '/audiences/auth'
-      fullPath: '/libs/react-web/audiences/auth'
-      preLoaderRoute: typeof LibsReactWebAudiencesAuthRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/audiences/auth'
+      preLoaderRoute: typeof LibsReactUiAudiencesAuthRouteImport
+      parentRoute: typeof LibsReactUiRoute
     }
-    '/libs/react-web/components/loader': {
-      id: '/libs/react-web/components/loader'
+    '/libs/native-ui/components/$component': {
+      id: '/libs/native-ui/components/$component'
+      path: '/components/$component'
+      fullPath: '/libs/native-ui/components/$component'
+      preLoaderRoute: typeof LibsNativeUiComponentsComponentRouteImport
+      parentRoute: typeof LibsNativeUiRoute
+    }
+    '/libs/native-ui/audiences/$audience': {
+      id: '/libs/native-ui/audiences/$audience'
+      path: '/audiences/$audience'
+      fullPath: '/libs/native-ui/audiences/$audience'
+      preLoaderRoute: typeof LibsNativeUiAudiencesAudienceRouteImport
+      parentRoute: typeof LibsNativeUiRoute
+    }
+    '/libs/react-ui/components/loader': {
+      id: '/libs/react-ui/components/loader'
       path: '/components/loader'
-      fullPath: '/libs/react-web/components/loader'
-      preLoaderRoute: typeof LibsReactWebComponentsLoaderRouteRouteImport
-      parentRoute: typeof LibsReactWebRoute
+      fullPath: '/libs/react-ui/components/loader'
+      preLoaderRoute: typeof LibsReactUiComponentsLoaderRouteRouteImport
+      parentRoute: typeof LibsReactUiRoute
+    }
+    '/embed/audience/$audience/$layout/$variant': {
+      id: '/embed/audience/$audience/$layout/$variant'
+      path: '/embed/audience/$audience/$layout/$variant'
+      fullPath: '/embed/audience/$audience/$layout/$variant'
+      preLoaderRoute: typeof EmbedAudienceAudienceLayoutVariantRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
 interface MainRouteChildren {
-  MainShowcaseRoute: typeof MainShowcaseRoute
+  MainShowcaseIndexRoute: typeof MainShowcaseIndexRoute
 }
 
 const MainRouteChildren: MainRouteChildren = {
-  MainShowcaseRoute: MainShowcaseRoute,
+  MainShowcaseIndexRoute: MainShowcaseIndexRoute,
 }
 
 const MainRouteWithChildren = MainRoute._addFileChildren(MainRouteChildren)
@@ -6065,6 +10300,39 @@ const LibsArchitecturePatternRouteChildren: LibsArchitecturePatternRouteChildren
 const LibsArchitecturePatternRouteWithChildren =
   LibsArchitecturePatternRoute._addFileChildren(
     LibsArchitecturePatternRouteChildren,
+  )
+
+interface LibsAwsAppsyncEventsEmulatorRouteChildren {
+  LibsAwsAppsyncEventsEmulatorAuthorizerRoute: typeof LibsAwsAppsyncEventsEmulatorAuthorizerRoute
+  LibsAwsAppsyncEventsEmulatorConfigurationRoute: typeof LibsAwsAppsyncEventsEmulatorConfigurationRoute
+  LibsAwsAppsyncEventsEmulatorConnectingAppsRoute: typeof LibsAwsAppsyncEventsEmulatorConnectingAppsRoute
+  LibsAwsAppsyncEventsEmulatorDifferencesRoute: typeof LibsAwsAppsyncEventsEmulatorDifferencesRoute
+  LibsAwsAppsyncEventsEmulatorDockerComposeRoute: typeof LibsAwsAppsyncEventsEmulatorDockerComposeRoute
+  LibsAwsAppsyncEventsEmulatorProtocolRoute: typeof LibsAwsAppsyncEventsEmulatorProtocolRoute
+  LibsAwsAppsyncEventsEmulatorIndexRoute: typeof LibsAwsAppsyncEventsEmulatorIndexRoute
+}
+
+const LibsAwsAppsyncEventsEmulatorRouteChildren: LibsAwsAppsyncEventsEmulatorRouteChildren =
+  {
+    LibsAwsAppsyncEventsEmulatorAuthorizerRoute:
+      LibsAwsAppsyncEventsEmulatorAuthorizerRoute,
+    LibsAwsAppsyncEventsEmulatorConfigurationRoute:
+      LibsAwsAppsyncEventsEmulatorConfigurationRoute,
+    LibsAwsAppsyncEventsEmulatorConnectingAppsRoute:
+      LibsAwsAppsyncEventsEmulatorConnectingAppsRoute,
+    LibsAwsAppsyncEventsEmulatorDifferencesRoute:
+      LibsAwsAppsyncEventsEmulatorDifferencesRoute,
+    LibsAwsAppsyncEventsEmulatorDockerComposeRoute:
+      LibsAwsAppsyncEventsEmulatorDockerComposeRoute,
+    LibsAwsAppsyncEventsEmulatorProtocolRoute:
+      LibsAwsAppsyncEventsEmulatorProtocolRoute,
+    LibsAwsAppsyncEventsEmulatorIndexRoute:
+      LibsAwsAppsyncEventsEmulatorIndexRoute,
+  }
+
+const LibsAwsAppsyncEventsEmulatorRouteWithChildren =
+  LibsAwsAppsyncEventsEmulatorRoute._addFileChildren(
+    LibsAwsAppsyncEventsEmulatorRouteChildren,
   )
 
 interface LibsBackendConfigRouteChildren {
@@ -6095,26 +10363,22 @@ const LibsBackendPatternRouteChildren: LibsBackendPatternRouteChildren = {
 const LibsBackendPatternRouteWithChildren =
   LibsBackendPatternRoute._addFileChildren(LibsBackendPatternRouteChildren)
 
-interface LibsBlueprintTemplateRouteChildren {
-  LibsBlueprintTemplateSectionRoute: typeof LibsBlueprintTemplateSectionRoute
-  LibsBlueprintTemplateBoardRoute: typeof LibsBlueprintTemplateBoardRoute
-  LibsBlueprintTemplateIndexRoute: typeof LibsBlueprintTemplateIndexRoute
+interface LibsBlueprintRouteChildren {
+  LibsBlueprintSectionRoute: typeof LibsBlueprintSectionRoute
+  LibsBlueprintIndexRoute: typeof LibsBlueprintIndexRoute
 }
 
-const LibsBlueprintTemplateRouteChildren: LibsBlueprintTemplateRouteChildren = {
-  LibsBlueprintTemplateSectionRoute: LibsBlueprintTemplateSectionRoute,
-  LibsBlueprintTemplateBoardRoute: LibsBlueprintTemplateBoardRoute,
-  LibsBlueprintTemplateIndexRoute: LibsBlueprintTemplateIndexRoute,
+const LibsBlueprintRouteChildren: LibsBlueprintRouteChildren = {
+  LibsBlueprintSectionRoute: LibsBlueprintSectionRoute,
+  LibsBlueprintIndexRoute: LibsBlueprintIndexRoute,
 }
 
-const LibsBlueprintTemplateRouteWithChildren =
-  LibsBlueprintTemplateRoute._addFileChildren(
-    LibsBlueprintTemplateRouteChildren,
-  )
+const LibsBlueprintRouteWithChildren = LibsBlueprintRoute._addFileChildren(
+  LibsBlueprintRouteChildren,
+)
 
 interface LibsCliRouteChildren {
   LibsCliApiRoute: typeof LibsCliApiRoute
-  LibsCliHandlerRoute: typeof LibsCliHandlerRoute
   LibsCliMonorepoRoute: typeof LibsCliMonorepoRoute
   LibsCliWebRoute: typeof LibsCliWebRoute
   LibsCliIndexRoute: typeof LibsCliIndexRoute
@@ -6122,7 +10386,6 @@ interface LibsCliRouteChildren {
 
 const LibsCliRouteChildren: LibsCliRouteChildren = {
   LibsCliApiRoute: LibsCliApiRoute,
-  LibsCliHandlerRoute: LibsCliHandlerRoute,
   LibsCliMonorepoRoute: LibsCliMonorepoRoute,
   LibsCliWebRoute: LibsCliWebRoute,
   LibsCliIndexRoute: LibsCliIndexRoute,
@@ -6130,6 +10393,20 @@ const LibsCliRouteChildren: LibsCliRouteChildren = {
 
 const LibsCliRouteWithChildren =
   LibsCliRoute._addFileChildren(LibsCliRouteChildren)
+
+interface LibsCodeReviewRouteChildren {
+  LibsCodeReviewSectionRoute: typeof LibsCodeReviewSectionRoute
+  LibsCodeReviewIndexRoute: typeof LibsCodeReviewIndexRoute
+}
+
+const LibsCodeReviewRouteChildren: LibsCodeReviewRouteChildren = {
+  LibsCodeReviewSectionRoute: LibsCodeReviewSectionRoute,
+  LibsCodeReviewIndexRoute: LibsCodeReviewIndexRoute,
+}
+
+const LibsCodeReviewRouteWithChildren = LibsCodeReviewRoute._addFileChildren(
+  LibsCodeReviewRouteChildren,
+)
 
 interface LibsEntityRouteChildren {
   LibsEntityEntityRoute: typeof LibsEntityEntityRoute
@@ -6160,9 +10437,11 @@ const LibsExceptionsRouteWithChildren = LibsExceptionsRoute._addFileChildren(
 )
 
 interface LibsFieldsRouteChildren {
+  LibsFieldsActionOutcomesRoute: typeof LibsFieldsActionOutcomesRoute
   LibsFieldsBooleansRoute: typeof LibsFieldsBooleansRoute
   LibsFieldsBrazilRoute: typeof LibsFieldsBrazilRoute
   LibsFieldsCollectionsRoute: typeof LibsFieldsCollectionsRoute
+  LibsFieldsCoordinatesRoute: typeof LibsFieldsCoordinatesRoute
   LibsFieldsCrossFieldRoute: typeof LibsFieldsCrossFieldRoute
   LibsFieldsDatesRoute: typeof LibsFieldsDatesRoute
   LibsFieldsErrorCodesRoute: typeof LibsFieldsErrorCodesRoute
@@ -6174,9 +10453,11 @@ interface LibsFieldsRouteChildren {
 }
 
 const LibsFieldsRouteChildren: LibsFieldsRouteChildren = {
+  LibsFieldsActionOutcomesRoute: LibsFieldsActionOutcomesRoute,
   LibsFieldsBooleansRoute: LibsFieldsBooleansRoute,
   LibsFieldsBrazilRoute: LibsFieldsBrazilRoute,
   LibsFieldsCollectionsRoute: LibsFieldsCollectionsRoute,
+  LibsFieldsCoordinatesRoute: LibsFieldsCoordinatesRoute,
   LibsFieldsCrossFieldRoute: LibsFieldsCrossFieldRoute,
   LibsFieldsDatesRoute: LibsFieldsDatesRoute,
   LibsFieldsErrorCodesRoute: LibsFieldsErrorCodesRoute,
@@ -6239,12 +10520,14 @@ const LibsFrontendPrimitivesPatternRouteWithChildren =
 
 interface LibsHarnessRouteChildren {
   LibsHarnessSectionRoute: typeof LibsHarnessSectionRoute
+  LibsHarnessCatalogRoute: typeof LibsHarnessCatalogRoute
   LibsHarnessFlowRoute: typeof LibsHarnessFlowRoute
   LibsHarnessIndexRoute: typeof LibsHarnessIndexRoute
 }
 
 const LibsHarnessRouteChildren: LibsHarnessRouteChildren = {
   LibsHarnessSectionRoute: LibsHarnessSectionRoute,
+  LibsHarnessCatalogRoute: LibsHarnessCatalogRoute,
   LibsHarnessFlowRoute: LibsHarnessFlowRoute,
   LibsHarnessIndexRoute: LibsHarnessIndexRoute,
 }
@@ -6253,33 +10536,236 @@ const LibsHarnessRouteWithChildren = LibsHarnessRoute._addFileChildren(
   LibsHarnessRouteChildren,
 )
 
-interface LibsModelingRouteChildren {
-  LibsModelingSectionRoute: typeof LibsModelingSectionRoute
-  LibsModelingIndexRoute: typeof LibsModelingIndexRoute
+interface LibsI18nRouteChildren {
+  LibsI18nApiRoute: typeof LibsI18nApiRoute
+  LibsI18nMessagesRoute: typeof LibsI18nMessagesRoute
+  LibsI18nResolutionRoute: typeof LibsI18nResolutionRoute
+  LibsI18nIndexRoute: typeof LibsI18nIndexRoute
 }
 
-const LibsModelingRouteChildren: LibsModelingRouteChildren = {
-  LibsModelingSectionRoute: LibsModelingSectionRoute,
-  LibsModelingIndexRoute: LibsModelingIndexRoute,
+const LibsI18nRouteChildren: LibsI18nRouteChildren = {
+  LibsI18nApiRoute: LibsI18nApiRoute,
+  LibsI18nMessagesRoute: LibsI18nMessagesRoute,
+  LibsI18nResolutionRoute: LibsI18nResolutionRoute,
+  LibsI18nIndexRoute: LibsI18nIndexRoute,
 }
 
-const LibsModelingRouteWithChildren = LibsModelingRoute._addFileChildren(
-  LibsModelingRouteChildren,
+const LibsI18nRouteWithChildren = LibsI18nRoute._addFileChildren(
+  LibsI18nRouteChildren,
+)
+
+interface LibsInfraRouteChildren {
+  LibsInfraArchitectureRoute: typeof LibsInfraArchitectureRoute
+  LibsInfraArtifactsRoute: typeof LibsInfraArtifactsRoute
+  LibsInfraBlueprintRoute: typeof LibsInfraBlueprintRoute
+  LibsInfraCommandsRoute: typeof LibsInfraCommandsRoute
+  LibsInfraRolesRoute: typeof LibsInfraRolesRoute
+  LibsInfraTestInboxRoute: typeof LibsInfraTestInboxRoute
+  LibsInfraIndexRoute: typeof LibsInfraIndexRoute
+}
+
+const LibsInfraRouteChildren: LibsInfraRouteChildren = {
+  LibsInfraArchitectureRoute: LibsInfraArchitectureRoute,
+  LibsInfraArtifactsRoute: LibsInfraArtifactsRoute,
+  LibsInfraBlueprintRoute: LibsInfraBlueprintRoute,
+  LibsInfraCommandsRoute: LibsInfraCommandsRoute,
+  LibsInfraRolesRoute: LibsInfraRolesRoute,
+  LibsInfraTestInboxRoute: LibsInfraTestInboxRoute,
+  LibsInfraIndexRoute: LibsInfraIndexRoute,
+}
+
+const LibsInfraRouteWithChildren = LibsInfraRoute._addFileChildren(
+  LibsInfraRouteChildren,
+)
+
+interface LibsModelingPatternRouteChildren {
+  LibsModelingPatternSectionRoute: typeof LibsModelingPatternSectionRoute
+  LibsModelingPatternIndexRoute: typeof LibsModelingPatternIndexRoute
+}
+
+const LibsModelingPatternRouteChildren: LibsModelingPatternRouteChildren = {
+  LibsModelingPatternSectionRoute: LibsModelingPatternSectionRoute,
+  LibsModelingPatternIndexRoute: LibsModelingPatternIndexRoute,
+}
+
+const LibsModelingPatternRouteWithChildren =
+  LibsModelingPatternRoute._addFileChildren(LibsModelingPatternRouteChildren)
+
+interface LibsNativeI18nRouteChildren {
+  LibsNativeI18nErrorTextRoute: typeof LibsNativeI18nErrorTextRoute
+  LibsNativeI18nGeneratorRoute: typeof LibsNativeI18nGeneratorRoute
+  LibsNativeI18nKeysRoute: typeof LibsNativeI18nKeysRoute
+  LibsNativeI18nLabelsRoute: typeof LibsNativeI18nLabelsRoute
+  LibsNativeI18nIndexRoute: typeof LibsNativeI18nIndexRoute
+}
+
+const LibsNativeI18nRouteChildren: LibsNativeI18nRouteChildren = {
+  LibsNativeI18nErrorTextRoute: LibsNativeI18nErrorTextRoute,
+  LibsNativeI18nGeneratorRoute: LibsNativeI18nGeneratorRoute,
+  LibsNativeI18nKeysRoute: LibsNativeI18nKeysRoute,
+  LibsNativeI18nLabelsRoute: LibsNativeI18nLabelsRoute,
+  LibsNativeI18nIndexRoute: LibsNativeI18nIndexRoute,
+}
+
+const LibsNativeI18nRouteWithChildren = LibsNativeI18nRoute._addFileChildren(
+  LibsNativeI18nRouteChildren,
+)
+
+interface LibsNativeMoldaRouteChildren {
+  LibsNativeMoldaClientRoute: typeof LibsNativeMoldaClientRoute
+  LibsNativeMoldaConfigurationRoute: typeof LibsNativeMoldaConfigurationRoute
+  LibsNativeMoldaLoggingRoute: typeof LibsNativeMoldaLoggingRoute
+  LibsNativeMoldaStatusRoute: typeof LibsNativeMoldaStatusRoute
+  LibsNativeMoldaValidationRoute: typeof LibsNativeMoldaValidationRoute
+  LibsNativeMoldaIndexRoute: typeof LibsNativeMoldaIndexRoute
+}
+
+const LibsNativeMoldaRouteChildren: LibsNativeMoldaRouteChildren = {
+  LibsNativeMoldaClientRoute: LibsNativeMoldaClientRoute,
+  LibsNativeMoldaConfigurationRoute: LibsNativeMoldaConfigurationRoute,
+  LibsNativeMoldaLoggingRoute: LibsNativeMoldaLoggingRoute,
+  LibsNativeMoldaStatusRoute: LibsNativeMoldaStatusRoute,
+  LibsNativeMoldaValidationRoute: LibsNativeMoldaValidationRoute,
+  LibsNativeMoldaIndexRoute: LibsNativeMoldaIndexRoute,
+}
+
+const LibsNativeMoldaRouteWithChildren = LibsNativeMoldaRoute._addFileChildren(
+  LibsNativeMoldaRouteChildren,
+)
+
+interface LibsNativeReviewerRouteChildren {
+  LibsNativeReviewerIndexRoute: typeof LibsNativeReviewerIndexRoute
+}
+
+const LibsNativeReviewerRouteChildren: LibsNativeReviewerRouteChildren = {
+  LibsNativeReviewerIndexRoute: LibsNativeReviewerIndexRoute,
+}
+
+const LibsNativeReviewerRouteWithChildren =
+  LibsNativeReviewerRoute._addFileChildren(LibsNativeReviewerRouteChildren)
+
+interface LibsNativeTestingRouteChildren {
+  LibsNativeTestingE2eRoute: typeof LibsNativeTestingE2eRoute
+  LibsNativeTestingIndexRoute: typeof LibsNativeTestingIndexRoute
+}
+
+const LibsNativeTestingRouteChildren: LibsNativeTestingRouteChildren = {
+  LibsNativeTestingE2eRoute: LibsNativeTestingE2eRoute,
+  LibsNativeTestingIndexRoute: LibsNativeTestingIndexRoute,
+}
+
+const LibsNativeTestingRouteWithChildren =
+  LibsNativeTestingRoute._addFileChildren(LibsNativeTestingRouteChildren)
+
+interface LibsNativeUiRouteChildren {
+  LibsNativeUiIconsRoute: typeof LibsNativeUiIconsRoute
+  LibsNativeUiTokensRoute: typeof LibsNativeUiTokensRoute
+  LibsNativeUiIndexRoute: typeof LibsNativeUiIndexRoute
+  LibsNativeUiAudiencesAudienceRoute: typeof LibsNativeUiAudiencesAudienceRoute
+  LibsNativeUiComponentsComponentRoute: typeof LibsNativeUiComponentsComponentRoute
+  LibsNativeUiAudiencesIndexRoute: typeof LibsNativeUiAudiencesIndexRoute
+  LibsNativeUiComponentsIndexRoute: typeof LibsNativeUiComponentsIndexRoute
+}
+
+const LibsNativeUiRouteChildren: LibsNativeUiRouteChildren = {
+  LibsNativeUiIconsRoute: LibsNativeUiIconsRoute,
+  LibsNativeUiTokensRoute: LibsNativeUiTokensRoute,
+  LibsNativeUiIndexRoute: LibsNativeUiIndexRoute,
+  LibsNativeUiAudiencesAudienceRoute: LibsNativeUiAudiencesAudienceRoute,
+  LibsNativeUiComponentsComponentRoute: LibsNativeUiComponentsComponentRoute,
+  LibsNativeUiAudiencesIndexRoute: LibsNativeUiAudiencesIndexRoute,
+  LibsNativeUiComponentsIndexRoute: LibsNativeUiComponentsIndexRoute,
+}
+
+const LibsNativeUiRouteWithChildren = LibsNativeUiRoute._addFileChildren(
+  LibsNativeUiRouteChildren,
+)
+
+interface LibsNestjsAccessRouteChildren {
+  LibsNestjsAccessAccessModuleRoute: typeof LibsNestjsAccessAccessModuleRoute
+  LibsNestjsAccessAclDecoratorRoute: typeof LibsNestjsAccessAclDecoratorRoute
+  LibsNestjsAccessAclServiceRoute: typeof LibsNestjsAccessAclServiceRoute
+  LibsNestjsAccessAuthDecoratorRoute: typeof LibsNestjsAccessAuthDecoratorRoute
+  LibsNestjsAccessAuthenticatedProfileDecoratorRoute: typeof LibsNestjsAccessAuthenticatedProfileDecoratorRoute
+  LibsNestjsAccessRequiredActionsRoute: typeof LibsNestjsAccessRequiredActionsRoute
+  LibsNestjsAccessTokenServiceRoute: typeof LibsNestjsAccessTokenServiceRoute
+  LibsNestjsAccessIndexRoute: typeof LibsNestjsAccessIndexRoute
+}
+
+const LibsNestjsAccessRouteChildren: LibsNestjsAccessRouteChildren = {
+  LibsNestjsAccessAccessModuleRoute: LibsNestjsAccessAccessModuleRoute,
+  LibsNestjsAccessAclDecoratorRoute: LibsNestjsAccessAclDecoratorRoute,
+  LibsNestjsAccessAclServiceRoute: LibsNestjsAccessAclServiceRoute,
+  LibsNestjsAccessAuthDecoratorRoute: LibsNestjsAccessAuthDecoratorRoute,
+  LibsNestjsAccessAuthenticatedProfileDecoratorRoute:
+    LibsNestjsAccessAuthenticatedProfileDecoratorRoute,
+  LibsNestjsAccessRequiredActionsRoute: LibsNestjsAccessRequiredActionsRoute,
+  LibsNestjsAccessTokenServiceRoute: LibsNestjsAccessTokenServiceRoute,
+  LibsNestjsAccessIndexRoute: LibsNestjsAccessIndexRoute,
+}
+
+const LibsNestjsAccessRouteWithChildren =
+  LibsNestjsAccessRoute._addFileChildren(LibsNestjsAccessRouteChildren)
+
+interface LibsNestjsAiRouteChildren {
+  LibsNestjsAiAiModuleRoute: typeof LibsNestjsAiAiModuleRoute
+  LibsNestjsAiAiServiceRoute: typeof LibsNestjsAiAiServiceRoute
+  LibsNestjsAiTestingRoute: typeof LibsNestjsAiTestingRoute
+  LibsNestjsAiIndexRoute: typeof LibsNestjsAiIndexRoute
+}
+
+const LibsNestjsAiRouteChildren: LibsNestjsAiRouteChildren = {
+  LibsNestjsAiAiModuleRoute: LibsNestjsAiAiModuleRoute,
+  LibsNestjsAiAiServiceRoute: LibsNestjsAiAiServiceRoute,
+  LibsNestjsAiTestingRoute: LibsNestjsAiTestingRoute,
+  LibsNestjsAiIndexRoute: LibsNestjsAiIndexRoute,
+}
+
+const LibsNestjsAiRouteWithChildren = LibsNestjsAiRoute._addFileChildren(
+  LibsNestjsAiRouteChildren,
+)
+
+interface LibsNestjsAuditRouteChildren {
+  LibsNestjsAuditActorRoute: typeof LibsNestjsAuditActorRoute
+  LibsNestjsAuditArchitectureRoute: typeof LibsNestjsAuditArchitectureRoute
+  LibsNestjsAuditCatalogueRoute: typeof LibsNestjsAuditCatalogueRoute
+  LibsNestjsAuditHistoryRoute: typeof LibsNestjsAuditHistoryRoute
+  LibsNestjsAuditTableRoute: typeof LibsNestjsAuditTableRoute
+  LibsNestjsAuditWorkerRoute: typeof LibsNestjsAuditWorkerRoute
+  LibsNestjsAuditIndexRoute: typeof LibsNestjsAuditIndexRoute
+}
+
+const LibsNestjsAuditRouteChildren: LibsNestjsAuditRouteChildren = {
+  LibsNestjsAuditActorRoute: LibsNestjsAuditActorRoute,
+  LibsNestjsAuditArchitectureRoute: LibsNestjsAuditArchitectureRoute,
+  LibsNestjsAuditCatalogueRoute: LibsNestjsAuditCatalogueRoute,
+  LibsNestjsAuditHistoryRoute: LibsNestjsAuditHistoryRoute,
+  LibsNestjsAuditTableRoute: LibsNestjsAuditTableRoute,
+  LibsNestjsAuditWorkerRoute: LibsNestjsAuditWorkerRoute,
+  LibsNestjsAuditIndexRoute: LibsNestjsAuditIndexRoute,
+}
+
+const LibsNestjsAuditRouteWithChildren = LibsNestjsAuditRoute._addFileChildren(
+  LibsNestjsAuditRouteChildren,
 )
 
 interface LibsNestjsCacheRouteChildren {
-  LibsNestjsCacheCacheDelRoute: typeof LibsNestjsCacheCacheDelRoute
+  LibsNestjsCacheCacheDeleteRoute: typeof LibsNestjsCacheCacheDeleteRoute
+  LibsNestjsCacheCacheDeleteGroupsRoute: typeof LibsNestjsCacheCacheDeleteGroupsRoute
   LibsNestjsCacheCacheGetRoute: typeof LibsNestjsCacheCacheGetRoute
   LibsNestjsCacheCacheModuleRoute: typeof LibsNestjsCacheCacheModuleRoute
   LibsNestjsCacheCacheServiceRoute: typeof LibsNestjsCacheCacheServiceRoute
+  LibsNestjsCacheStorageRoute: typeof LibsNestjsCacheStorageRoute
   LibsNestjsCacheIndexRoute: typeof LibsNestjsCacheIndexRoute
 }
 
 const LibsNestjsCacheRouteChildren: LibsNestjsCacheRouteChildren = {
-  LibsNestjsCacheCacheDelRoute: LibsNestjsCacheCacheDelRoute,
+  LibsNestjsCacheCacheDeleteRoute: LibsNestjsCacheCacheDeleteRoute,
+  LibsNestjsCacheCacheDeleteGroupsRoute: LibsNestjsCacheCacheDeleteGroupsRoute,
   LibsNestjsCacheCacheGetRoute: LibsNestjsCacheCacheGetRoute,
   LibsNestjsCacheCacheModuleRoute: LibsNestjsCacheCacheModuleRoute,
   LibsNestjsCacheCacheServiceRoute: LibsNestjsCacheCacheServiceRoute,
+  LibsNestjsCacheStorageRoute: LibsNestjsCacheStorageRoute,
   LibsNestjsCacheIndexRoute: LibsNestjsCacheIndexRoute,
 }
 
@@ -6288,15 +10774,21 @@ const LibsNestjsCacheRouteWithChildren = LibsNestjsCacheRoute._addFileChildren(
 )
 
 interface LibsNestjsConfigRouteChildren {
+  LibsNestjsConfigArchitectureRoute: typeof LibsNestjsConfigArchitectureRoute
   LibsNestjsConfigConfigModuleRoute: typeof LibsNestjsConfigConfigModuleRoute
   LibsNestjsConfigConfigServiceRoute: typeof LibsNestjsConfigConfigServiceRoute
+  LibsNestjsConfigEnvCatalogRoute: typeof LibsNestjsConfigEnvCatalogRoute
+  LibsNestjsConfigReadEnvironmentRoute: typeof LibsNestjsConfigReadEnvironmentRoute
   LibsNestjsConfigSchemaAndTypingRoute: typeof LibsNestjsConfigSchemaAndTypingRoute
   LibsNestjsConfigIndexRoute: typeof LibsNestjsConfigIndexRoute
 }
 
 const LibsNestjsConfigRouteChildren: LibsNestjsConfigRouteChildren = {
+  LibsNestjsConfigArchitectureRoute: LibsNestjsConfigArchitectureRoute,
   LibsNestjsConfigConfigModuleRoute: LibsNestjsConfigConfigModuleRoute,
   LibsNestjsConfigConfigServiceRoute: LibsNestjsConfigConfigServiceRoute,
+  LibsNestjsConfigEnvCatalogRoute: LibsNestjsConfigEnvCatalogRoute,
+  LibsNestjsConfigReadEnvironmentRoute: LibsNestjsConfigReadEnvironmentRoute,
   LibsNestjsConfigSchemaAndTypingRoute: LibsNestjsConfigSchemaAndTypingRoute,
   LibsNestjsConfigIndexRoute: LibsNestjsConfigIndexRoute,
 }
@@ -6307,6 +10799,8 @@ const LibsNestjsConfigRouteWithChildren =
 interface LibsNestjsContextRouteChildren {
   LibsNestjsContextContextModuleRoute: typeof LibsNestjsContextContextModuleRoute
   LibsNestjsContextContextServiceRoute: typeof LibsNestjsContextContextServiceRoute
+  LibsNestjsContextReaderRoute: typeof LibsNestjsContextReaderRoute
+  LibsNestjsContextTestingRoute: typeof LibsNestjsContextTestingRoute
   LibsNestjsContextWithContextRoute: typeof LibsNestjsContextWithContextRoute
   LibsNestjsContextIndexRoute: typeof LibsNestjsContextIndexRoute
 }
@@ -6314,6 +10808,8 @@ interface LibsNestjsContextRouteChildren {
 const LibsNestjsContextRouteChildren: LibsNestjsContextRouteChildren = {
   LibsNestjsContextContextModuleRoute: LibsNestjsContextContextModuleRoute,
   LibsNestjsContextContextServiceRoute: LibsNestjsContextContextServiceRoute,
+  LibsNestjsContextReaderRoute: LibsNestjsContextReaderRoute,
+  LibsNestjsContextTestingRoute: LibsNestjsContextTestingRoute,
   LibsNestjsContextWithContextRoute: LibsNestjsContextWithContextRoute,
   LibsNestjsContextIndexRoute: LibsNestjsContextIndexRoute,
 }
@@ -6322,30 +10818,44 @@ const LibsNestjsContextRouteWithChildren =
   LibsNestjsContextRoute._addFileChildren(LibsNestjsContextRouteChildren)
 
 interface LibsNestjsDatabaseRouteChildren {
+  LibsNestjsDatabaseArchitectureRoute: typeof LibsNestjsDatabaseArchitectureRoute
   LibsNestjsDatabaseAuditRoute: typeof LibsNestjsDatabaseAuditRoute
   LibsNestjsDatabaseDatabaseModuleRoute: typeof LibsNestjsDatabaseDatabaseModuleRoute
   LibsNestjsDatabaseDatabaseServiceRoute: typeof LibsNestjsDatabaseDatabaseServiceRoute
   LibsNestjsDatabaseDynamodbRoute: typeof LibsNestjsDatabaseDynamodbRoute
+  LibsNestjsDatabaseEntitiesRoute: typeof LibsNestjsDatabaseEntitiesRoute
+  LibsNestjsDatabaseFindPageRoute: typeof LibsNestjsDatabaseFindPageRoute
   LibsNestjsDatabasePostgresqlRoute: typeof LibsNestjsDatabasePostgresqlRoute
+  LibsNestjsDatabaseReadersRoute: typeof LibsNestjsDatabaseReadersRoute
+  LibsNestjsDatabaseRepositoriesRoute: typeof LibsNestjsDatabaseRepositoriesRoute
   LibsNestjsDatabaseSchemaDefinitionRoute: typeof LibsNestjsDatabaseSchemaDefinitionRoute
+  LibsNestjsDatabaseTestingRoute: typeof LibsNestjsDatabaseTestingRoute
   LibsNestjsDatabaseTransactionHooksRoute: typeof LibsNestjsDatabaseTransactionHooksRoute
   LibsNestjsDatabaseTransactionalRoute: typeof LibsNestjsDatabaseTransactionalRoute
+  LibsNestjsDatabaseTranslationRoute: typeof LibsNestjsDatabaseTranslationRoute
   LibsNestjsDatabaseTypesAndErrorsRoute: typeof LibsNestjsDatabaseTypesAndErrorsRoute
   LibsNestjsDatabaseIndexRoute: typeof LibsNestjsDatabaseIndexRoute
 }
 
 const LibsNestjsDatabaseRouteChildren: LibsNestjsDatabaseRouteChildren = {
+  LibsNestjsDatabaseArchitectureRoute: LibsNestjsDatabaseArchitectureRoute,
   LibsNestjsDatabaseAuditRoute: LibsNestjsDatabaseAuditRoute,
   LibsNestjsDatabaseDatabaseModuleRoute: LibsNestjsDatabaseDatabaseModuleRoute,
   LibsNestjsDatabaseDatabaseServiceRoute:
     LibsNestjsDatabaseDatabaseServiceRoute,
   LibsNestjsDatabaseDynamodbRoute: LibsNestjsDatabaseDynamodbRoute,
+  LibsNestjsDatabaseEntitiesRoute: LibsNestjsDatabaseEntitiesRoute,
+  LibsNestjsDatabaseFindPageRoute: LibsNestjsDatabaseFindPageRoute,
   LibsNestjsDatabasePostgresqlRoute: LibsNestjsDatabasePostgresqlRoute,
+  LibsNestjsDatabaseReadersRoute: LibsNestjsDatabaseReadersRoute,
+  LibsNestjsDatabaseRepositoriesRoute: LibsNestjsDatabaseRepositoriesRoute,
   LibsNestjsDatabaseSchemaDefinitionRoute:
     LibsNestjsDatabaseSchemaDefinitionRoute,
+  LibsNestjsDatabaseTestingRoute: LibsNestjsDatabaseTestingRoute,
   LibsNestjsDatabaseTransactionHooksRoute:
     LibsNestjsDatabaseTransactionHooksRoute,
   LibsNestjsDatabaseTransactionalRoute: LibsNestjsDatabaseTransactionalRoute,
+  LibsNestjsDatabaseTranslationRoute: LibsNestjsDatabaseTranslationRoute,
   LibsNestjsDatabaseTypesAndErrorsRoute: LibsNestjsDatabaseTypesAndErrorsRoute,
   LibsNestjsDatabaseIndexRoute: LibsNestjsDatabaseIndexRoute,
 }
@@ -6354,21 +10864,27 @@ const LibsNestjsDatabaseRouteWithChildren =
   LibsNestjsDatabaseRoute._addFileChildren(LibsNestjsDatabaseRouteChildren)
 
 interface LibsNestjsEventsRouteChildren {
+  LibsNestjsEventsArchitectureRoute: typeof LibsNestjsEventsArchitectureRoute
   LibsNestjsEventsContractsRoute: typeof LibsNestjsEventsContractsRoute
+  LibsNestjsEventsDynamodbStreamsRoute: typeof LibsNestjsEventsDynamodbStreamsRoute
   LibsNestjsEventsHandlerDecoratorRoute: typeof LibsNestjsEventsHandlerDecoratorRoute
   LibsNestjsEventsInfraRoute: typeof LibsNestjsEventsInfraRoute
   LibsNestjsEventsPublisherRoute: typeof LibsNestjsEventsPublisherRoute
   LibsNestjsEventsServerlessCreateRoute: typeof LibsNestjsEventsServerlessCreateRoute
+  LibsNestjsEventsTestingRoute: typeof LibsNestjsEventsTestingRoute
   LibsNestjsEventsWorkersModuleRoute: typeof LibsNestjsEventsWorkersModuleRoute
   LibsNestjsEventsIndexRoute: typeof LibsNestjsEventsIndexRoute
 }
 
 const LibsNestjsEventsRouteChildren: LibsNestjsEventsRouteChildren = {
+  LibsNestjsEventsArchitectureRoute: LibsNestjsEventsArchitectureRoute,
   LibsNestjsEventsContractsRoute: LibsNestjsEventsContractsRoute,
+  LibsNestjsEventsDynamodbStreamsRoute: LibsNestjsEventsDynamodbStreamsRoute,
   LibsNestjsEventsHandlerDecoratorRoute: LibsNestjsEventsHandlerDecoratorRoute,
   LibsNestjsEventsInfraRoute: LibsNestjsEventsInfraRoute,
   LibsNestjsEventsPublisherRoute: LibsNestjsEventsPublisherRoute,
   LibsNestjsEventsServerlessCreateRoute: LibsNestjsEventsServerlessCreateRoute,
+  LibsNestjsEventsTestingRoute: LibsNestjsEventsTestingRoute,
   LibsNestjsEventsWorkersModuleRoute: LibsNestjsEventsWorkersModuleRoute,
   LibsNestjsEventsIndexRoute: LibsNestjsEventsIndexRoute,
 }
@@ -6376,45 +10892,110 @@ const LibsNestjsEventsRouteChildren: LibsNestjsEventsRouteChildren = {
 const LibsNestjsEventsRouteWithChildren =
   LibsNestjsEventsRoute._addFileChildren(LibsNestjsEventsRouteChildren)
 
-interface LibsNestjsIamRouteChildren {
-  LibsNestjsIamAclDecoratorRoute: typeof LibsNestjsIamAclDecoratorRoute
-  LibsNestjsIamAclServiceRoute: typeof LibsNestjsIamAclServiceRoute
-  LibsNestjsIamAuthDecoratorRoute: typeof LibsNestjsIamAuthDecoratorRoute
-  LibsNestjsIamAuthenticatedProfileDecoratorRoute: typeof LibsNestjsIamAuthenticatedProfileDecoratorRoute
-  LibsNestjsIamIamModuleRoute: typeof LibsNestjsIamIamModuleRoute
-  LibsNestjsIamTokenServiceRoute: typeof LibsNestjsIamTokenServiceRoute
-  LibsNestjsIamIndexRoute: typeof LibsNestjsIamIndexRoute
+interface LibsNestjsFileTransferRouteChildren {
+  LibsNestjsFileTransferContractRoute: typeof LibsNestjsFileTransferContractRoute
+  LibsNestjsFileTransferErrorsRoute: typeof LibsNestjsFileTransferErrorsRoute
+  LibsNestjsFileTransferExportingRoute: typeof LibsNestjsFileTransferExportingRoute
+  LibsNestjsFileTransferFileTransferModuleRoute: typeof LibsNestjsFileTransferFileTransferModuleRoute
+  LibsNestjsFileTransferFormatsRoute: typeof LibsNestjsFileTransferFormatsRoute
+  LibsNestjsFileTransferImportingRoute: typeof LibsNestjsFileTransferImportingRoute
+  LibsNestjsFileTransferReaderAndWriterRoute: typeof LibsNestjsFileTransferReaderAndWriterRoute
+  LibsNestjsFileTransferReferenceWorkerRoute: typeof LibsNestjsFileTransferReferenceWorkerRoute
+  LibsNestjsFileTransferResumingRoute: typeof LibsNestjsFileTransferResumingRoute
+  LibsNestjsFileTransferSplittingRoute: typeof LibsNestjsFileTransferSplittingRoute
+  LibsNestjsFileTransferTestingRoute: typeof LibsNestjsFileTransferTestingRoute
+  LibsNestjsFileTransferIndexRoute: typeof LibsNestjsFileTransferIndexRoute
 }
 
-const LibsNestjsIamRouteChildren: LibsNestjsIamRouteChildren = {
-  LibsNestjsIamAclDecoratorRoute: LibsNestjsIamAclDecoratorRoute,
-  LibsNestjsIamAclServiceRoute: LibsNestjsIamAclServiceRoute,
-  LibsNestjsIamAuthDecoratorRoute: LibsNestjsIamAuthDecoratorRoute,
-  LibsNestjsIamAuthenticatedProfileDecoratorRoute:
-    LibsNestjsIamAuthenticatedProfileDecoratorRoute,
-  LibsNestjsIamIamModuleRoute: LibsNestjsIamIamModuleRoute,
-  LibsNestjsIamTokenServiceRoute: LibsNestjsIamTokenServiceRoute,
-  LibsNestjsIamIndexRoute: LibsNestjsIamIndexRoute,
+const LibsNestjsFileTransferRouteChildren: LibsNestjsFileTransferRouteChildren =
+  {
+    LibsNestjsFileTransferContractRoute: LibsNestjsFileTransferContractRoute,
+    LibsNestjsFileTransferErrorsRoute: LibsNestjsFileTransferErrorsRoute,
+    LibsNestjsFileTransferExportingRoute: LibsNestjsFileTransferExportingRoute,
+    LibsNestjsFileTransferFileTransferModuleRoute:
+      LibsNestjsFileTransferFileTransferModuleRoute,
+    LibsNestjsFileTransferFormatsRoute: LibsNestjsFileTransferFormatsRoute,
+    LibsNestjsFileTransferImportingRoute: LibsNestjsFileTransferImportingRoute,
+    LibsNestjsFileTransferReaderAndWriterRoute:
+      LibsNestjsFileTransferReaderAndWriterRoute,
+    LibsNestjsFileTransferReferenceWorkerRoute:
+      LibsNestjsFileTransferReferenceWorkerRoute,
+    LibsNestjsFileTransferResumingRoute: LibsNestjsFileTransferResumingRoute,
+    LibsNestjsFileTransferSplittingRoute: LibsNestjsFileTransferSplittingRoute,
+    LibsNestjsFileTransferTestingRoute: LibsNestjsFileTransferTestingRoute,
+    LibsNestjsFileTransferIndexRoute: LibsNestjsFileTransferIndexRoute,
+  }
+
+const LibsNestjsFileTransferRouteWithChildren =
+  LibsNestjsFileTransferRoute._addFileChildren(
+    LibsNestjsFileTransferRouteChildren,
+  )
+
+interface LibsNestjsHttpRouteChildren {
+  LibsNestjsHttpAbsoluteUrlsRoute: typeof LibsNestjsHttpAbsoluteUrlsRoute
+  LibsNestjsHttpErrorsRoute: typeof LibsNestjsHttpErrorsRoute
+  LibsNestjsHttpHttpClientRoute: typeof LibsNestjsHttpHttpClientRoute
+  LibsNestjsHttpHttpModuleRoute: typeof LibsNestjsHttpHttpModuleRoute
+  LibsNestjsHttpLogsAndMetricsRoute: typeof LibsNestjsHttpLogsAndMetricsRoute
+  LibsNestjsHttpRetryRoute: typeof LibsNestjsHttpRetryRoute
+  LibsNestjsHttpStreamRoute: typeof LibsNestjsHttpStreamRoute
+  LibsNestjsHttpTestingRoute: typeof LibsNestjsHttpTestingRoute
+  LibsNestjsHttpIndexRoute: typeof LibsNestjsHttpIndexRoute
 }
 
-const LibsNestjsIamRouteWithChildren = LibsNestjsIamRoute._addFileChildren(
-  LibsNestjsIamRouteChildren,
+const LibsNestjsHttpRouteChildren: LibsNestjsHttpRouteChildren = {
+  LibsNestjsHttpAbsoluteUrlsRoute: LibsNestjsHttpAbsoluteUrlsRoute,
+  LibsNestjsHttpErrorsRoute: LibsNestjsHttpErrorsRoute,
+  LibsNestjsHttpHttpClientRoute: LibsNestjsHttpHttpClientRoute,
+  LibsNestjsHttpHttpModuleRoute: LibsNestjsHttpHttpModuleRoute,
+  LibsNestjsHttpLogsAndMetricsRoute: LibsNestjsHttpLogsAndMetricsRoute,
+  LibsNestjsHttpRetryRoute: LibsNestjsHttpRetryRoute,
+  LibsNestjsHttpStreamRoute: LibsNestjsHttpStreamRoute,
+  LibsNestjsHttpTestingRoute: LibsNestjsHttpTestingRoute,
+  LibsNestjsHttpIndexRoute: LibsNestjsHttpIndexRoute,
+}
+
+const LibsNestjsHttpRouteWithChildren = LibsNestjsHttpRoute._addFileChildren(
+  LibsNestjsHttpRouteChildren,
+)
+
+interface LibsNestjsI18nRouteChildren {
+  LibsNestjsI18nArchitectureRoute: typeof LibsNestjsI18nArchitectureRoute
+  LibsNestjsI18nI18nModuleRoute: typeof LibsNestjsI18nI18nModuleRoute
+  LibsNestjsI18nI18nServiceRoute: typeof LibsNestjsI18nI18nServiceRoute
+  LibsNestjsI18nIndexRoute: typeof LibsNestjsI18nIndexRoute
+}
+
+const LibsNestjsI18nRouteChildren: LibsNestjsI18nRouteChildren = {
+  LibsNestjsI18nArchitectureRoute: LibsNestjsI18nArchitectureRoute,
+  LibsNestjsI18nI18nModuleRoute: LibsNestjsI18nI18nModuleRoute,
+  LibsNestjsI18nI18nServiceRoute: LibsNestjsI18nI18nServiceRoute,
+  LibsNestjsI18nIndexRoute: LibsNestjsI18nIndexRoute,
+}
+
+const LibsNestjsI18nRouteWithChildren = LibsNestjsI18nRoute._addFileChildren(
+  LibsNestjsI18nRouteChildren,
 )
 
 interface LibsNestjsIdempotencyRouteChildren {
+  LibsNestjsIdempotencyEventDeduplicationRoute: typeof LibsNestjsIdempotencyEventDeduplicationRoute
   LibsNestjsIdempotencyIdempotencyModuleRoute: typeof LibsNestjsIdempotencyIdempotencyModuleRoute
   LibsNestjsIdempotencyIdempotencyServiceRoute: typeof LibsNestjsIdempotencyIdempotencyServiceRoute
   LibsNestjsIdempotencyIdempotentDecoratorRoute: typeof LibsNestjsIdempotencyIdempotentDecoratorRoute
+  LibsNestjsIdempotencyStoresRoute: typeof LibsNestjsIdempotencyStoresRoute
   LibsNestjsIdempotencyIndexRoute: typeof LibsNestjsIdempotencyIndexRoute
 }
 
 const LibsNestjsIdempotencyRouteChildren: LibsNestjsIdempotencyRouteChildren = {
+  LibsNestjsIdempotencyEventDeduplicationRoute:
+    LibsNestjsIdempotencyEventDeduplicationRoute,
   LibsNestjsIdempotencyIdempotencyModuleRoute:
     LibsNestjsIdempotencyIdempotencyModuleRoute,
   LibsNestjsIdempotencyIdempotencyServiceRoute:
     LibsNestjsIdempotencyIdempotencyServiceRoute,
   LibsNestjsIdempotencyIdempotentDecoratorRoute:
     LibsNestjsIdempotencyIdempotentDecoratorRoute,
+  LibsNestjsIdempotencyStoresRoute: LibsNestjsIdempotencyStoresRoute,
   LibsNestjsIdempotencyIndexRoute: LibsNestjsIdempotencyIndexRoute,
 }
 
@@ -6427,6 +11008,7 @@ interface LibsNestjsLockRouteChildren {
   LibsNestjsLockLockDecoratorRoute: typeof LibsNestjsLockLockDecoratorRoute
   LibsNestjsLockLockModuleRoute: typeof LibsNestjsLockLockModuleRoute
   LibsNestjsLockLockServiceRoute: typeof LibsNestjsLockLockServiceRoute
+  LibsNestjsLockStorageRoute: typeof LibsNestjsLockStorageRoute
   LibsNestjsLockIndexRoute: typeof LibsNestjsLockIndexRoute
 }
 
@@ -6434,6 +11016,7 @@ const LibsNestjsLockRouteChildren: LibsNestjsLockRouteChildren = {
   LibsNestjsLockLockDecoratorRoute: LibsNestjsLockLockDecoratorRoute,
   LibsNestjsLockLockModuleRoute: LibsNestjsLockLockModuleRoute,
   LibsNestjsLockLockServiceRoute: LibsNestjsLockLockServiceRoute,
+  LibsNestjsLockStorageRoute: LibsNestjsLockStorageRoute,
   LibsNestjsLockIndexRoute: LibsNestjsLockIndexRoute,
 }
 
@@ -6442,19 +11025,67 @@ const LibsNestjsLockRouteWithChildren = LibsNestjsLockRoute._addFileChildren(
 )
 
 interface LibsNestjsLoggerRouteChildren {
+  LibsNestjsLoggerCloudwatchRoute: typeof LibsNestjsLoggerCloudwatchRoute
   LibsNestjsLoggerLoggerModuleRoute: typeof LibsNestjsLoggerLoggerModuleRoute
   LibsNestjsLoggerLoggerServiceRoute: typeof LibsNestjsLoggerLoggerServiceRoute
+  LibsNestjsLoggerRedactRoute: typeof LibsNestjsLoggerRedactRoute
   LibsNestjsLoggerIndexRoute: typeof LibsNestjsLoggerIndexRoute
 }
 
 const LibsNestjsLoggerRouteChildren: LibsNestjsLoggerRouteChildren = {
+  LibsNestjsLoggerCloudwatchRoute: LibsNestjsLoggerCloudwatchRoute,
   LibsNestjsLoggerLoggerModuleRoute: LibsNestjsLoggerLoggerModuleRoute,
   LibsNestjsLoggerLoggerServiceRoute: LibsNestjsLoggerLoggerServiceRoute,
+  LibsNestjsLoggerRedactRoute: LibsNestjsLoggerRedactRoute,
   LibsNestjsLoggerIndexRoute: LibsNestjsLoggerIndexRoute,
 }
 
 const LibsNestjsLoggerRouteWithChildren =
   LibsNestjsLoggerRoute._addFileChildren(LibsNestjsLoggerRouteChildren)
+
+interface LibsNestjsNotificationsRouteChildren {
+  LibsNestjsNotificationsAlertsRoute: typeof LibsNestjsNotificationsAlertsRoute
+  LibsNestjsNotificationsChannelsRoute: typeof LibsNestjsNotificationsChannelsRoute
+  LibsNestjsNotificationsEnvironmentRoute: typeof LibsNestjsNotificationsEnvironmentRoute
+  LibsNestjsNotificationsPersistenceRoute: typeof LibsNestjsNotificationsPersistenceRoute
+  LibsNestjsNotificationsRealtimeRoute: typeof LibsNestjsNotificationsRealtimeRoute
+  LibsNestjsNotificationsTopicsRoute: typeof LibsNestjsNotificationsTopicsRoute
+  LibsNestjsNotificationsIndexRoute: typeof LibsNestjsNotificationsIndexRoute
+}
+
+const LibsNestjsNotificationsRouteChildren: LibsNestjsNotificationsRouteChildren =
+  {
+    LibsNestjsNotificationsAlertsRoute: LibsNestjsNotificationsAlertsRoute,
+    LibsNestjsNotificationsChannelsRoute: LibsNestjsNotificationsChannelsRoute,
+    LibsNestjsNotificationsEnvironmentRoute:
+      LibsNestjsNotificationsEnvironmentRoute,
+    LibsNestjsNotificationsPersistenceRoute:
+      LibsNestjsNotificationsPersistenceRoute,
+    LibsNestjsNotificationsRealtimeRoute: LibsNestjsNotificationsRealtimeRoute,
+    LibsNestjsNotificationsTopicsRoute: LibsNestjsNotificationsTopicsRoute,
+    LibsNestjsNotificationsIndexRoute: LibsNestjsNotificationsIndexRoute,
+  }
+
+const LibsNestjsNotificationsRouteWithChildren =
+  LibsNestjsNotificationsRoute._addFileChildren(
+    LibsNestjsNotificationsRouteChildren,
+  )
+
+interface LibsNestjsOauthRouteChildren {
+  LibsNestjsOauthContractRoute: typeof LibsNestjsOauthContractRoute
+  LibsNestjsOauthStoreRoute: typeof LibsNestjsOauthStoreRoute
+  LibsNestjsOauthIndexRoute: typeof LibsNestjsOauthIndexRoute
+}
+
+const LibsNestjsOauthRouteChildren: LibsNestjsOauthRouteChildren = {
+  LibsNestjsOauthContractRoute: LibsNestjsOauthContractRoute,
+  LibsNestjsOauthStoreRoute: LibsNestjsOauthStoreRoute,
+  LibsNestjsOauthIndexRoute: LibsNestjsOauthIndexRoute,
+}
+
+const LibsNestjsOauthRouteWithChildren = LibsNestjsOauthRoute._addFileChildren(
+  LibsNestjsOauthRouteChildren,
+)
 
 interface LibsNestjsObservabilityRouteChildren {
   LibsNestjsObservabilityMeasureDecoratorRoute: typeof LibsNestjsObservabilityMeasureDecoratorRoute
@@ -6481,10 +11112,33 @@ const LibsNestjsObservabilityRouteWithChildren =
     LibsNestjsObservabilityRouteChildren,
   )
 
+interface LibsNestjsPostalAddressRouteChildren {
+  LibsNestjsPostalAddressAdapterRoute: typeof LibsNestjsPostalAddressAdapterRoute
+  LibsNestjsPostalAddressPostalAddressModuleRoute: typeof LibsNestjsPostalAddressPostalAddressModuleRoute
+  LibsNestjsPostalAddressPostalAddressServiceRoute: typeof LibsNestjsPostalAddressPostalAddressServiceRoute
+  LibsNestjsPostalAddressIndexRoute: typeof LibsNestjsPostalAddressIndexRoute
+}
+
+const LibsNestjsPostalAddressRouteChildren: LibsNestjsPostalAddressRouteChildren =
+  {
+    LibsNestjsPostalAddressAdapterRoute: LibsNestjsPostalAddressAdapterRoute,
+    LibsNestjsPostalAddressPostalAddressModuleRoute:
+      LibsNestjsPostalAddressPostalAddressModuleRoute,
+    LibsNestjsPostalAddressPostalAddressServiceRoute:
+      LibsNestjsPostalAddressPostalAddressServiceRoute,
+    LibsNestjsPostalAddressIndexRoute: LibsNestjsPostalAddressIndexRoute,
+  }
+
+const LibsNestjsPostalAddressRouteWithChildren =
+  LibsNestjsPostalAddressRoute._addFileChildren(
+    LibsNestjsPostalAddressRouteChildren,
+  )
+
 interface LibsNestjsRateLimitRouteChildren {
   LibsNestjsRateLimitRateLimitDecoratorRoute: typeof LibsNestjsRateLimitRateLimitDecoratorRoute
   LibsNestjsRateLimitRateLimitModuleRoute: typeof LibsNestjsRateLimitRateLimitModuleRoute
   LibsNestjsRateLimitRateLimitServiceRoute: typeof LibsNestjsRateLimitRateLimitServiceRoute
+  LibsNestjsRateLimitStorageRoute: typeof LibsNestjsRateLimitStorageRoute
   LibsNestjsRateLimitIndexRoute: typeof LibsNestjsRateLimitIndexRoute
 }
 
@@ -6495,6 +11149,7 @@ const LibsNestjsRateLimitRouteChildren: LibsNestjsRateLimitRouteChildren = {
     LibsNestjsRateLimitRateLimitModuleRoute,
   LibsNestjsRateLimitRateLimitServiceRoute:
     LibsNestjsRateLimitRateLimitServiceRoute,
+  LibsNestjsRateLimitStorageRoute: LibsNestjsRateLimitStorageRoute,
   LibsNestjsRateLimitIndexRoute: LibsNestjsRateLimitIndexRoute,
 }
 
@@ -6519,25 +11174,70 @@ const LibsNestjsResilienceRouteChildren: LibsNestjsResilienceRouteChildren = {
 const LibsNestjsResilienceRouteWithChildren =
   LibsNestjsResilienceRoute._addFileChildren(LibsNestjsResilienceRouteChildren)
 
+interface LibsNestjsSearchRouteChildren {
+  LibsNestjsSearchAdaptersRoute: typeof LibsNestjsSearchAdaptersRoute
+  LibsNestjsSearchArchitectureRoute: typeof LibsNestjsSearchArchitectureRoute
+  LibsNestjsSearchIndexesRoute: typeof LibsNestjsSearchIndexesRoute
+  LibsNestjsSearchQueryingRoute: typeof LibsNestjsSearchQueryingRoute
+  LibsNestjsSearchReindexRoute: typeof LibsNestjsSearchReindexRoute
+  LibsNestjsSearchIndexRoute: typeof LibsNestjsSearchIndexRoute
+}
+
+const LibsNestjsSearchRouteChildren: LibsNestjsSearchRouteChildren = {
+  LibsNestjsSearchAdaptersRoute: LibsNestjsSearchAdaptersRoute,
+  LibsNestjsSearchArchitectureRoute: LibsNestjsSearchArchitectureRoute,
+  LibsNestjsSearchIndexesRoute: LibsNestjsSearchIndexesRoute,
+  LibsNestjsSearchQueryingRoute: LibsNestjsSearchQueryingRoute,
+  LibsNestjsSearchReindexRoute: LibsNestjsSearchReindexRoute,
+  LibsNestjsSearchIndexRoute: LibsNestjsSearchIndexRoute,
+}
+
+const LibsNestjsSearchRouteWithChildren =
+  LibsNestjsSearchRoute._addFileChildren(LibsNestjsSearchRouteChildren)
+
 interface LibsNestjsServerRouteChildren {
+  LibsNestjsServerArchitectureRoute: typeof LibsNestjsServerArchitectureRoute
   LibsNestjsServerControllerDecoratorRoute: typeof LibsNestjsServerControllerDecoratorRoute
   LibsNestjsServerRequestDecoratorRoute: typeof LibsNestjsServerRequestDecoratorRoute
   LibsNestjsServerRouteDecoratorRoute: typeof LibsNestjsServerRouteDecoratorRoute
   LibsNestjsServerServerCreateRoute: typeof LibsNestjsServerServerCreateRoute
+  LibsNestjsServerShutdownRoute: typeof LibsNestjsServerShutdownRoute
   LibsNestjsServerIndexRoute: typeof LibsNestjsServerIndexRoute
 }
 
 const LibsNestjsServerRouteChildren: LibsNestjsServerRouteChildren = {
+  LibsNestjsServerArchitectureRoute: LibsNestjsServerArchitectureRoute,
   LibsNestjsServerControllerDecoratorRoute:
     LibsNestjsServerControllerDecoratorRoute,
   LibsNestjsServerRequestDecoratorRoute: LibsNestjsServerRequestDecoratorRoute,
   LibsNestjsServerRouteDecoratorRoute: LibsNestjsServerRouteDecoratorRoute,
   LibsNestjsServerServerCreateRoute: LibsNestjsServerServerCreateRoute,
+  LibsNestjsServerShutdownRoute: LibsNestjsServerShutdownRoute,
   LibsNestjsServerIndexRoute: LibsNestjsServerIndexRoute,
 }
 
 const LibsNestjsServerRouteWithChildren =
   LibsNestjsServerRoute._addFileChildren(LibsNestjsServerRouteChildren)
+
+interface LibsNestjsServerlessRouteChildren {
+  LibsNestjsServerlessBuildRoute: typeof LibsNestjsServerlessBuildRoute
+  LibsNestjsServerlessDefineServerlessRoute: typeof LibsNestjsServerlessDefineServerlessRoute
+  LibsNestjsServerlessDeployRoute: typeof LibsNestjsServerlessDeployRoute
+  LibsNestjsServerlessLimitsRoute: typeof LibsNestjsServerlessLimitsRoute
+  LibsNestjsServerlessIndexRoute: typeof LibsNestjsServerlessIndexRoute
+}
+
+const LibsNestjsServerlessRouteChildren: LibsNestjsServerlessRouteChildren = {
+  LibsNestjsServerlessBuildRoute: LibsNestjsServerlessBuildRoute,
+  LibsNestjsServerlessDefineServerlessRoute:
+    LibsNestjsServerlessDefineServerlessRoute,
+  LibsNestjsServerlessDeployRoute: LibsNestjsServerlessDeployRoute,
+  LibsNestjsServerlessLimitsRoute: LibsNestjsServerlessLimitsRoute,
+  LibsNestjsServerlessIndexRoute: LibsNestjsServerlessIndexRoute,
+}
+
+const LibsNestjsServerlessRouteWithChildren =
+  LibsNestjsServerlessRoute._addFileChildren(LibsNestjsServerlessRouteChildren)
 
 interface LibsNestjsSocialAuthRouteChildren {
   LibsNestjsSocialAuthSocialAuthModuleRoute: typeof LibsNestjsSocialAuthSocialAuthModuleRoute
@@ -6557,12 +11257,18 @@ const LibsNestjsSocialAuthRouteWithChildren =
   LibsNestjsSocialAuthRoute._addFileChildren(LibsNestjsSocialAuthRouteChildren)
 
 interface LibsNestjsStorageRouteChildren {
+  LibsNestjsStorageAdapterRoute: typeof LibsNestjsStorageAdapterRoute
+  LibsNestjsStorageArchitectureRoute: typeof LibsNestjsStorageArchitectureRoute
+  LibsNestjsStorageMultipartRoute: typeof LibsNestjsStorageMultipartRoute
   LibsNestjsStorageStorageModuleRoute: typeof LibsNestjsStorageStorageModuleRoute
   LibsNestjsStorageStorageServiceRoute: typeof LibsNestjsStorageStorageServiceRoute
   LibsNestjsStorageIndexRoute: typeof LibsNestjsStorageIndexRoute
 }
 
 const LibsNestjsStorageRouteChildren: LibsNestjsStorageRouteChildren = {
+  LibsNestjsStorageAdapterRoute: LibsNestjsStorageAdapterRoute,
+  LibsNestjsStorageArchitectureRoute: LibsNestjsStorageArchitectureRoute,
+  LibsNestjsStorageMultipartRoute: LibsNestjsStorageMultipartRoute,
   LibsNestjsStorageStorageModuleRoute: LibsNestjsStorageStorageModuleRoute,
   LibsNestjsStorageStorageServiceRoute: LibsNestjsStorageStorageServiceRoute,
   LibsNestjsStorageIndexRoute: LibsNestjsStorageIndexRoute,
@@ -6571,16 +11277,41 @@ const LibsNestjsStorageRouteChildren: LibsNestjsStorageRouteChildren = {
 const LibsNestjsStorageRouteWithChildren =
   LibsNestjsStorageRoute._addFileChildren(LibsNestjsStorageRouteChildren)
 
+interface LibsNestjsTestingRouteChildren {
+  LibsNestjsTestingCleanersRoute: typeof LibsNestjsTestingCleanersRoute
+  LibsNestjsTestingDatabaseCasesRoute: typeof LibsNestjsTestingDatabaseCasesRoute
+  LibsNestjsTestingE2eRoute: typeof LibsNestjsTestingE2eRoute
+  LibsNestjsTestingE2eConfigRoute: typeof LibsNestjsTestingE2eConfigRoute
+  LibsNestjsTestingSafetyRoute: typeof LibsNestjsTestingSafetyRoute
+  LibsNestjsTestingTestAudienceRoute: typeof LibsNestjsTestingTestAudienceRoute
+  LibsNestjsTestingTestInboxRoute: typeof LibsNestjsTestingTestInboxRoute
+  LibsNestjsTestingIndexRoute: typeof LibsNestjsTestingIndexRoute
+}
+
+const LibsNestjsTestingRouteChildren: LibsNestjsTestingRouteChildren = {
+  LibsNestjsTestingCleanersRoute: LibsNestjsTestingCleanersRoute,
+  LibsNestjsTestingDatabaseCasesRoute: LibsNestjsTestingDatabaseCasesRoute,
+  LibsNestjsTestingE2eRoute: LibsNestjsTestingE2eRoute,
+  LibsNestjsTestingE2eConfigRoute: LibsNestjsTestingE2eConfigRoute,
+  LibsNestjsTestingSafetyRoute: LibsNestjsTestingSafetyRoute,
+  LibsNestjsTestingTestAudienceRoute: LibsNestjsTestingTestAudienceRoute,
+  LibsNestjsTestingTestInboxRoute: LibsNestjsTestingTestInboxRoute,
+  LibsNestjsTestingIndexRoute: LibsNestjsTestingIndexRoute,
+}
+
+const LibsNestjsTestingRouteWithChildren =
+  LibsNestjsTestingRoute._addFileChildren(LibsNestjsTestingRouteChildren)
+
 interface LibsOpenapiSdkRouteChildren {
-  LibsOpenapiSdkClientRoute: typeof LibsOpenapiSdkClientRoute
   LibsOpenapiSdkConfigRoute: typeof LibsOpenapiSdkConfigRoute
+  LibsOpenapiSdkGeneratedSdkRoute: typeof LibsOpenapiSdkGeneratedSdkRoute
   LibsOpenapiSdkNamingRoute: typeof LibsOpenapiSdkNamingRoute
   LibsOpenapiSdkIndexRoute: typeof LibsOpenapiSdkIndexRoute
 }
 
 const LibsOpenapiSdkRouteChildren: LibsOpenapiSdkRouteChildren = {
-  LibsOpenapiSdkClientRoute: LibsOpenapiSdkClientRoute,
   LibsOpenapiSdkConfigRoute: LibsOpenapiSdkConfigRoute,
+  LibsOpenapiSdkGeneratedSdkRoute: LibsOpenapiSdkGeneratedSdkRoute,
   LibsOpenapiSdkNamingRoute: LibsOpenapiSdkNamingRoute,
   LibsOpenapiSdkIndexRoute: LibsOpenapiSdkIndexRoute,
 }
@@ -6588,6 +11319,39 @@ const LibsOpenapiSdkRouteChildren: LibsOpenapiSdkRouteChildren = {
 const LibsOpenapiSdkRouteWithChildren = LibsOpenapiSdkRoute._addFileChildren(
   LibsOpenapiSdkRouteChildren,
 )
+
+interface LibsPipelineRouteChildren {
+  LibsPipelineArchitectureRoute: typeof LibsPipelineArchitectureRoute
+  LibsPipelineNativeAppsRoute: typeof LibsPipelineNativeAppsRoute
+  LibsPipelinePullRequestRoute: typeof LibsPipelinePullRequestRoute
+  LibsPipelineWorkflowsRoute: typeof LibsPipelineWorkflowsRoute
+  LibsPipelineIndexRoute: typeof LibsPipelineIndexRoute
+}
+
+const LibsPipelineRouteChildren: LibsPipelineRouteChildren = {
+  LibsPipelineArchitectureRoute: LibsPipelineArchitectureRoute,
+  LibsPipelineNativeAppsRoute: LibsPipelineNativeAppsRoute,
+  LibsPipelinePullRequestRoute: LibsPipelinePullRequestRoute,
+  LibsPipelineWorkflowsRoute: LibsPipelineWorkflowsRoute,
+  LibsPipelineIndexRoute: LibsPipelineIndexRoute,
+}
+
+const LibsPipelineRouteWithChildren = LibsPipelineRoute._addFileChildren(
+  LibsPipelineRouteChildren,
+)
+
+interface LibsProductDiscoveryRouteChildren {
+  LibsProductDiscoverySectionRoute: typeof LibsProductDiscoverySectionRoute
+  LibsProductDiscoveryIndexRoute: typeof LibsProductDiscoveryIndexRoute
+}
+
+const LibsProductDiscoveryRouteChildren: LibsProductDiscoveryRouteChildren = {
+  LibsProductDiscoverySectionRoute: LibsProductDiscoverySectionRoute,
+  LibsProductDiscoveryIndexRoute: LibsProductDiscoveryIndexRoute,
+}
+
+const LibsProductDiscoveryRouteWithChildren =
+  LibsProductDiscoveryRoute._addFileChildren(LibsProductDiscoveryRouteChildren)
 
 interface LibsProofModeRouteChildren {
   LibsProofModeSectionRoute: typeof LibsProofModeSectionRoute
@@ -6606,22 +11370,32 @@ const LibsProofModeRouteWithChildren = LibsProofModeRoute._addFileChildren(
 interface LibsQueryDslRouteChildren {
   LibsQueryDslBooleanSchemaRoute: typeof LibsQueryDslBooleanSchemaRoute
   LibsQueryDslDateRangeSchemaRoute: typeof LibsQueryDslDateRangeSchemaRoute
-  LibsQueryDslFilterSchemaRoute: typeof LibsQueryDslFilterSchemaRoute
+  LibsQueryDslIdsSchemaRoute: typeof LibsQueryDslIdsSchemaRoute
   LibsQueryDslListSchemaRoute: typeof LibsQueryDslListSchemaRoute
+  LibsQueryDslMoneyRangeSchemaRoute: typeof LibsQueryDslMoneyRangeSchemaRoute
   LibsQueryDslPaginationSchemaRoute: typeof LibsQueryDslPaginationSchemaRoute
+  LibsQueryDslQuerySchemaRoute: typeof LibsQueryDslQuerySchemaRoute
   LibsQueryDslRangeSchemaRoute: typeof LibsQueryDslRangeSchemaRoute
+  LibsQueryDslSearchSchemaRoute: typeof LibsQueryDslSearchSchemaRoute
   LibsQueryDslSortSchemaRoute: typeof LibsQueryDslSortSchemaRoute
+  LibsQueryDslTagsSchemaRoute: typeof LibsQueryDslTagsSchemaRoute
+  LibsQueryDslTimezoneSchemaRoute: typeof LibsQueryDslTimezoneSchemaRoute
   LibsQueryDslIndexRoute: typeof LibsQueryDslIndexRoute
 }
 
 const LibsQueryDslRouteChildren: LibsQueryDslRouteChildren = {
   LibsQueryDslBooleanSchemaRoute: LibsQueryDslBooleanSchemaRoute,
   LibsQueryDslDateRangeSchemaRoute: LibsQueryDslDateRangeSchemaRoute,
-  LibsQueryDslFilterSchemaRoute: LibsQueryDslFilterSchemaRoute,
+  LibsQueryDslIdsSchemaRoute: LibsQueryDslIdsSchemaRoute,
   LibsQueryDslListSchemaRoute: LibsQueryDslListSchemaRoute,
+  LibsQueryDslMoneyRangeSchemaRoute: LibsQueryDslMoneyRangeSchemaRoute,
   LibsQueryDslPaginationSchemaRoute: LibsQueryDslPaginationSchemaRoute,
+  LibsQueryDslQuerySchemaRoute: LibsQueryDslQuerySchemaRoute,
   LibsQueryDslRangeSchemaRoute: LibsQueryDslRangeSchemaRoute,
+  LibsQueryDslSearchSchemaRoute: LibsQueryDslSearchSchemaRoute,
   LibsQueryDslSortSchemaRoute: LibsQueryDslSortSchemaRoute,
+  LibsQueryDslTagsSchemaRoute: LibsQueryDslTagsSchemaRoute,
+  LibsQueryDslTimezoneSchemaRoute: LibsQueryDslTimezoneSchemaRoute,
   LibsQueryDslIndexRoute: LibsQueryDslIndexRoute,
 }
 
@@ -6660,18 +11434,22 @@ const LibsReactHooksRouteWithChildren = LibsReactHooksRoute._addFileChildren(
 )
 
 interface LibsReactI18nRouteChildren {
+  LibsReactI18nActionOutcomeRoute: typeof LibsReactI18nActionOutcomeRoute
   LibsReactI18nApiRoute: typeof LibsReactI18nApiRoute
-  LibsReactI18nDictionaryRoute: typeof LibsReactI18nDictionaryRoute
+  LibsReactI18nAppTranslationsRoute: typeof LibsReactI18nAppTranslationsRoute
+  LibsReactI18nComponentMessagesRoute: typeof LibsReactI18nComponentMessagesRoute
+  LibsReactI18nErrorTextRoute: typeof LibsReactI18nErrorTextRoute
   LibsReactI18nProviderRoute: typeof LibsReactI18nProviderRoute
-  LibsReactI18nUiLabelsRoute: typeof LibsReactI18nUiLabelsRoute
   LibsReactI18nIndexRoute: typeof LibsReactI18nIndexRoute
 }
 
 const LibsReactI18nRouteChildren: LibsReactI18nRouteChildren = {
+  LibsReactI18nActionOutcomeRoute: LibsReactI18nActionOutcomeRoute,
   LibsReactI18nApiRoute: LibsReactI18nApiRoute,
-  LibsReactI18nDictionaryRoute: LibsReactI18nDictionaryRoute,
+  LibsReactI18nAppTranslationsRoute: LibsReactI18nAppTranslationsRoute,
+  LibsReactI18nComponentMessagesRoute: LibsReactI18nComponentMessagesRoute,
+  LibsReactI18nErrorTextRoute: LibsReactI18nErrorTextRoute,
   LibsReactI18nProviderRoute: LibsReactI18nProviderRoute,
-  LibsReactI18nUiLabelsRoute: LibsReactI18nUiLabelsRoute,
   LibsReactI18nIndexRoute: LibsReactI18nIndexRoute,
 }
 
@@ -6693,290 +11471,378 @@ const LibsReactIconsRouteWithChildren = LibsReactIconsRoute._addFileChildren(
   LibsReactIconsRouteChildren,
 )
 
-interface LibsReactWebRouteChildren {
-  LibsReactWebIndexRoute: typeof LibsReactWebIndexRoute
-  LibsReactWebComponentsLoaderRouteRoute: typeof LibsReactWebComponentsLoaderRouteRoute
-  LibsReactWebAudiencesAuthRoute: typeof LibsReactWebAudiencesAuthRoute
-  LibsReactWebAudiencesB2bRoute: typeof LibsReactWebAudiencesB2bRoute
-  LibsReactWebAudiencesB2cRoute: typeof LibsReactWebAudiencesB2cRoute
-  LibsReactWebAudiencesBackofficeRoute: typeof LibsReactWebAudiencesBackofficeRoute
-  LibsReactWebAudiencesCheckoutRoute: typeof LibsReactWebAudiencesCheckoutRoute
-  LibsReactWebAudiencesLandingPageRoute: typeof LibsReactWebAudiencesLandingPageRoute
-  LibsReactWebComponentsComponentRoute: typeof LibsReactWebComponentsComponentRoute
-  LibsReactWebComponentsAccordionRoute: typeof LibsReactWebComponentsAccordionRoute
-  LibsReactWebComponentsAlertRoute: typeof LibsReactWebComponentsAlertRoute
-  LibsReactWebComponentsAnchorNavRoute: typeof LibsReactWebComponentsAnchorNavRoute
-  LibsReactWebComponentsAvatarRoute: typeof LibsReactWebComponentsAvatarRoute
-  LibsReactWebComponentsBadgeRoute: typeof LibsReactWebComponentsBadgeRoute
-  LibsReactWebComponentsBoardRoute: typeof LibsReactWebComponentsBoardRoute
-  LibsReactWebComponentsBooleanTextRoute: typeof LibsReactWebComponentsBooleanTextRoute
-  LibsReactWebComponentsBoxRoute: typeof LibsReactWebComponentsBoxRoute
-  LibsReactWebComponentsBreadcrumbRoute: typeof LibsReactWebComponentsBreadcrumbRoute
-  LibsReactWebComponentsBulkActionsRoute: typeof LibsReactWebComponentsBulkActionsRoute
-  LibsReactWebComponentsButtonRoute: typeof LibsReactWebComponentsButtonRoute
-  LibsReactWebComponentsCalendarRoute: typeof LibsReactWebComponentsCalendarRoute
-  LibsReactWebComponentsCardRoute: typeof LibsReactWebComponentsCardRoute
-  LibsReactWebComponentsCarouselRoute: typeof LibsReactWebComponentsCarouselRoute
-  LibsReactWebComponentsCheckboxRoute: typeof LibsReactWebComponentsCheckboxRoute
-  LibsReactWebComponentsChecklistRoute: typeof LibsReactWebComponentsChecklistRoute
-  LibsReactWebComponentsCodeBlockRoute: typeof LibsReactWebComponentsCodeBlockRoute
-  LibsReactWebComponentsCollapsibleRoute: typeof LibsReactWebComponentsCollapsibleRoute
-  LibsReactWebComponentsColorPickerRoute: typeof LibsReactWebComponentsColorPickerRoute
-  LibsReactWebComponentsColorSchemeProviderRoute: typeof LibsReactWebComponentsColorSchemeProviderRoute
-  LibsReactWebComponentsColorSchemeSwitcherRoute: typeof LibsReactWebComponentsColorSchemeSwitcherRoute
-  LibsReactWebComponentsConfirmRoute: typeof LibsReactWebComponentsConfirmRoute
-  LibsReactWebComponentsContainerRoute: typeof LibsReactWebComponentsContainerRoute
-  LibsReactWebComponentsCopyButtonRoute: typeof LibsReactWebComponentsCopyButtonRoute
-  LibsReactWebComponentsCurrencyInputRoute: typeof LibsReactWebComponentsCurrencyInputRoute
-  LibsReactWebComponentsDataTransferExportRoute: typeof LibsReactWebComponentsDataTransferExportRoute
-  LibsReactWebComponentsDataTransferImportRoute: typeof LibsReactWebComponentsDataTransferImportRoute
-  LibsReactWebComponentsDateInputRoute: typeof LibsReactWebComponentsDateInputRoute
-  LibsReactWebComponentsDateRangeInputRoute: typeof LibsReactWebComponentsDateRangeInputRoute
-  LibsReactWebComponentsDateTextRoute: typeof LibsReactWebComponentsDateTextRoute
-  LibsReactWebComponentsDateTimeInputRoute: typeof LibsReactWebComponentsDateTimeInputRoute
-  LibsReactWebComponentsDescriptionListRoute: typeof LibsReactWebComponentsDescriptionListRoute
-  LibsReactWebComponentsDocumentInputRoute: typeof LibsReactWebComponentsDocumentInputRoute
-  LibsReactWebComponentsDocumentTextRoute: typeof LibsReactWebComponentsDocumentTextRoute
-  LibsReactWebComponentsDropdownMenuRoute: typeof LibsReactWebComponentsDropdownMenuRoute
-  LibsReactWebComponentsDurationTextRoute: typeof LibsReactWebComponentsDurationTextRoute
-  LibsReactWebComponentsEditableTextRoute: typeof LibsReactWebComponentsEditableTextRoute
-  LibsReactWebComponentsEmptyStateRoute: typeof LibsReactWebComponentsEmptyStateRoute
-  LibsReactWebComponentsFileSizeTextRoute: typeof LibsReactWebComponentsFileSizeTextRoute
-  LibsReactWebComponentsFilterBarRoute: typeof LibsReactWebComponentsFilterBarRoute
-  LibsReactWebComponentsFilterChipRoute: typeof LibsReactWebComponentsFilterChipRoute
-  LibsReactWebComponentsFlexRoute: typeof LibsReactWebComponentsFlexRoute
-  LibsReactWebComponentsFormRoute: typeof LibsReactWebComponentsFormRoute
-  LibsReactWebComponentsFormatProviderRoute: typeof LibsReactWebComponentsFormatProviderRoute
-  LibsReactWebComponentsGridRoute: typeof LibsReactWebComponentsGridRoute
-  LibsReactWebComponentsIdentityRoute: typeof LibsReactWebComponentsIdentityRoute
-  LibsReactWebComponentsImageRoute: typeof LibsReactWebComponentsImageRoute
-  LibsReactWebComponentsIndicatorRoute: typeof LibsReactWebComponentsIndicatorRoute
-  LibsReactWebComponentsInputRoute: typeof LibsReactWebComponentsInputRoute
-  LibsReactWebComponentsLabelRoute: typeof LibsReactWebComponentsLabelRoute
-  LibsReactWebComponentsLabelsProviderRoute: typeof LibsReactWebComponentsLabelsProviderRoute
-  LibsReactWebComponentsLayoutRoute: typeof LibsReactWebComponentsLayoutRoute
-  LibsReactWebComponentsListRoute: typeof LibsReactWebComponentsListRoute
-  LibsReactWebComponentsLoadedRoute: typeof LibsReactWebComponentsLoadedRoute
-  LibsReactWebComponentsLoadingBarRoute: typeof LibsReactWebComponentsLoadingBarRoute
-  LibsReactWebComponentsLoadingOverlayRoute: typeof LibsReactWebComponentsLoadingOverlayRoute
-  LibsReactWebComponentsMaskInputRoute: typeof LibsReactWebComponentsMaskInputRoute
-  LibsReactWebComponentsModalRoute: typeof LibsReactWebComponentsModalRoute
-  LibsReactWebComponentsMoneyTextRoute: typeof LibsReactWebComponentsMoneyTextRoute
-  LibsReactWebComponentsNotificationCardRoute: typeof LibsReactWebComponentsNotificationCardRoute
-  LibsReactWebComponentsNotificationCenterRoute: typeof LibsReactWebComponentsNotificationCenterRoute
-  LibsReactWebComponentsNotificationFilterRoute: typeof LibsReactWebComponentsNotificationFilterRoute
-  LibsReactWebComponentsNotificationListRoute: typeof LibsReactWebComponentsNotificationListRoute
-  LibsReactWebComponentsNumberInputRoute: typeof LibsReactWebComponentsNumberInputRoute
-  LibsReactWebComponentsNumberTextRoute: typeof LibsReactWebComponentsNumberTextRoute
-  LibsReactWebComponentsOtpInputRoute: typeof LibsReactWebComponentsOtpInputRoute
-  LibsReactWebComponentsPageRoute: typeof LibsReactWebComponentsPageRoute
-  LibsReactWebComponentsPaginationRoute: typeof LibsReactWebComponentsPaginationRoute
-  LibsReactWebComponentsPasswordInputRoute: typeof LibsReactWebComponentsPasswordInputRoute
-  LibsReactWebComponentsPhoneInputRoute: typeof LibsReactWebComponentsPhoneInputRoute
-  LibsReactWebComponentsPhoneTextRoute: typeof LibsReactWebComponentsPhoneTextRoute
-  LibsReactWebComponentsPopconfirmRoute: typeof LibsReactWebComponentsPopconfirmRoute
-  LibsReactWebComponentsPopoverRoute: typeof LibsReactWebComponentsPopoverRoute
-  LibsReactWebComponentsPortalProviderRoute: typeof LibsReactWebComponentsPortalProviderRoute
-  LibsReactWebComponentsProgressRoute: typeof LibsReactWebComponentsProgressRoute
-  LibsReactWebComponentsProtectedRoute: typeof LibsReactWebComponentsProtectedRoute
-  LibsReactWebComponentsProtectedProviderRoute: typeof LibsReactWebComponentsProtectedProviderRoute
-  LibsReactWebComponentsQrCodeRoute: typeof LibsReactWebComponentsQrCodeRoute
-  LibsReactWebComponentsRadioRoute: typeof LibsReactWebComponentsRadioRoute
-  LibsReactWebComponentsRatingRoute: typeof LibsReactWebComponentsRatingRoute
-  LibsReactWebComponentsResizableRoute: typeof LibsReactWebComponentsResizableRoute
-  LibsReactWebComponentsScrollAreaRoute: typeof LibsReactWebComponentsScrollAreaRoute
-  LibsReactWebComponentsSearchRoute: typeof LibsReactWebComponentsSearchRoute
-  LibsReactWebComponentsSegmentedControlRoute: typeof LibsReactWebComponentsSegmentedControlRoute
-  LibsReactWebComponentsSelectRoute: typeof LibsReactWebComponentsSelectRoute
-  LibsReactWebComponentsSeparatorRoute: typeof LibsReactWebComponentsSeparatorRoute
-  LibsReactWebComponentsSheetRoute: typeof LibsReactWebComponentsSheetRoute
-  LibsReactWebComponentsSkeletonRoute: typeof LibsReactWebComponentsSkeletonRoute
-  LibsReactWebComponentsSliderRoute: typeof LibsReactWebComponentsSliderRoute
-  LibsReactWebComponentsSpotlightSearchRoute: typeof LibsReactWebComponentsSpotlightSearchRoute
-  LibsReactWebComponentsStatRoute: typeof LibsReactWebComponentsStatRoute
-  LibsReactWebComponentsStepperRoute: typeof LibsReactWebComponentsStepperRoute
-  LibsReactWebComponentsSwitchRoute: typeof LibsReactWebComponentsSwitchRoute
-  LibsReactWebComponentsTableRoute: typeof LibsReactWebComponentsTableRoute
-  LibsReactWebComponentsTabsRoute: typeof LibsReactWebComponentsTabsRoute
-  LibsReactWebComponentsTagRoute: typeof LibsReactWebComponentsTagRoute
-  LibsReactWebComponentsTagsInputRoute: typeof LibsReactWebComponentsTagsInputRoute
-  LibsReactWebComponentsTextareaRoute: typeof LibsReactWebComponentsTextareaRoute
-  LibsReactWebComponentsTimeInputRoute: typeof LibsReactWebComponentsTimeInputRoute
-  LibsReactWebComponentsTimelineRoute: typeof LibsReactWebComponentsTimelineRoute
-  LibsReactWebComponentsToastRoute: typeof LibsReactWebComponentsToastRoute
-  LibsReactWebComponentsToggleRoute: typeof LibsReactWebComponentsToggleRoute
-  LibsReactWebComponentsTooltipRoute: typeof LibsReactWebComponentsTooltipRoute
-  LibsReactWebComponentsTreeRoute: typeof LibsReactWebComponentsTreeRoute
-  LibsReactWebComponentsTruncatedTextRoute: typeof LibsReactWebComponentsTruncatedTextRoute
-  LibsReactWebComponentsTuryProviderRoute: typeof LibsReactWebComponentsTuryProviderRoute
-  LibsReactWebComponentsTypographyRoute: typeof LibsReactWebComponentsTypographyRoute
-  LibsReactWebComponentsUploaderRoute: typeof LibsReactWebComponentsUploaderRoute
-  LibsReactWebHooksHookRoute: typeof LibsReactWebHooksHookRoute
-  LibsReactWebAudiencesIndexRoute: typeof LibsReactWebAudiencesIndexRoute
-  LibsReactWebComponentsIndexRoute: typeof LibsReactWebComponentsIndexRoute
-  LibsReactWebHooksIndexRoute: typeof LibsReactWebHooksIndexRoute
+interface LibsReactQuerySdkRouteChildren {
+  LibsReactQuerySdkConfigurationRoute: typeof LibsReactQuerySdkConfigurationRoute
+  LibsReactQuerySdkInvalidationRoute: typeof LibsReactQuerySdkInvalidationRoute
+  LibsReactQuerySdkOperationsRoute: typeof LibsReactQuerySdkOperationsRoute
+  LibsReactQuerySdkRuntimeRoute: typeof LibsReactQuerySdkRuntimeRoute
+  LibsReactQuerySdkIndexRoute: typeof LibsReactQuerySdkIndexRoute
 }
 
-const LibsReactWebRouteChildren: LibsReactWebRouteChildren = {
-  LibsReactWebIndexRoute: LibsReactWebIndexRoute,
-  LibsReactWebComponentsLoaderRouteRoute:
-    LibsReactWebComponentsLoaderRouteRoute,
-  LibsReactWebAudiencesAuthRoute: LibsReactWebAudiencesAuthRoute,
-  LibsReactWebAudiencesB2bRoute: LibsReactWebAudiencesB2bRoute,
-  LibsReactWebAudiencesB2cRoute: LibsReactWebAudiencesB2cRoute,
-  LibsReactWebAudiencesBackofficeRoute: LibsReactWebAudiencesBackofficeRoute,
-  LibsReactWebAudiencesCheckoutRoute: LibsReactWebAudiencesCheckoutRoute,
-  LibsReactWebAudiencesLandingPageRoute: LibsReactWebAudiencesLandingPageRoute,
-  LibsReactWebComponentsComponentRoute: LibsReactWebComponentsComponentRoute,
-  LibsReactWebComponentsAccordionRoute: LibsReactWebComponentsAccordionRoute,
-  LibsReactWebComponentsAlertRoute: LibsReactWebComponentsAlertRoute,
-  LibsReactWebComponentsAnchorNavRoute: LibsReactWebComponentsAnchorNavRoute,
-  LibsReactWebComponentsAvatarRoute: LibsReactWebComponentsAvatarRoute,
-  LibsReactWebComponentsBadgeRoute: LibsReactWebComponentsBadgeRoute,
-  LibsReactWebComponentsBoardRoute: LibsReactWebComponentsBoardRoute,
-  LibsReactWebComponentsBooleanTextRoute:
-    LibsReactWebComponentsBooleanTextRoute,
-  LibsReactWebComponentsBoxRoute: LibsReactWebComponentsBoxRoute,
-  LibsReactWebComponentsBreadcrumbRoute: LibsReactWebComponentsBreadcrumbRoute,
-  LibsReactWebComponentsBulkActionsRoute:
-    LibsReactWebComponentsBulkActionsRoute,
-  LibsReactWebComponentsButtonRoute: LibsReactWebComponentsButtonRoute,
-  LibsReactWebComponentsCalendarRoute: LibsReactWebComponentsCalendarRoute,
-  LibsReactWebComponentsCardRoute: LibsReactWebComponentsCardRoute,
-  LibsReactWebComponentsCarouselRoute: LibsReactWebComponentsCarouselRoute,
-  LibsReactWebComponentsCheckboxRoute: LibsReactWebComponentsCheckboxRoute,
-  LibsReactWebComponentsChecklistRoute: LibsReactWebComponentsChecklistRoute,
-  LibsReactWebComponentsCodeBlockRoute: LibsReactWebComponentsCodeBlockRoute,
-  LibsReactWebComponentsCollapsibleRoute:
-    LibsReactWebComponentsCollapsibleRoute,
-  LibsReactWebComponentsColorPickerRoute:
-    LibsReactWebComponentsColorPickerRoute,
-  LibsReactWebComponentsColorSchemeProviderRoute:
-    LibsReactWebComponentsColorSchemeProviderRoute,
-  LibsReactWebComponentsColorSchemeSwitcherRoute:
-    LibsReactWebComponentsColorSchemeSwitcherRoute,
-  LibsReactWebComponentsConfirmRoute: LibsReactWebComponentsConfirmRoute,
-  LibsReactWebComponentsContainerRoute: LibsReactWebComponentsContainerRoute,
-  LibsReactWebComponentsCopyButtonRoute: LibsReactWebComponentsCopyButtonRoute,
-  LibsReactWebComponentsCurrencyInputRoute:
-    LibsReactWebComponentsCurrencyInputRoute,
-  LibsReactWebComponentsDataTransferExportRoute:
-    LibsReactWebComponentsDataTransferExportRoute,
-  LibsReactWebComponentsDataTransferImportRoute:
-    LibsReactWebComponentsDataTransferImportRoute,
-  LibsReactWebComponentsDateInputRoute: LibsReactWebComponentsDateInputRoute,
-  LibsReactWebComponentsDateRangeInputRoute:
-    LibsReactWebComponentsDateRangeInputRoute,
-  LibsReactWebComponentsDateTextRoute: LibsReactWebComponentsDateTextRoute,
-  LibsReactWebComponentsDateTimeInputRoute:
-    LibsReactWebComponentsDateTimeInputRoute,
-  LibsReactWebComponentsDescriptionListRoute:
-    LibsReactWebComponentsDescriptionListRoute,
-  LibsReactWebComponentsDocumentInputRoute:
-    LibsReactWebComponentsDocumentInputRoute,
-  LibsReactWebComponentsDocumentTextRoute:
-    LibsReactWebComponentsDocumentTextRoute,
-  LibsReactWebComponentsDropdownMenuRoute:
-    LibsReactWebComponentsDropdownMenuRoute,
-  LibsReactWebComponentsDurationTextRoute:
-    LibsReactWebComponentsDurationTextRoute,
-  LibsReactWebComponentsEditableTextRoute:
-    LibsReactWebComponentsEditableTextRoute,
-  LibsReactWebComponentsEmptyStateRoute: LibsReactWebComponentsEmptyStateRoute,
-  LibsReactWebComponentsFileSizeTextRoute:
-    LibsReactWebComponentsFileSizeTextRoute,
-  LibsReactWebComponentsFilterBarRoute: LibsReactWebComponentsFilterBarRoute,
-  LibsReactWebComponentsFilterChipRoute: LibsReactWebComponentsFilterChipRoute,
-  LibsReactWebComponentsFlexRoute: LibsReactWebComponentsFlexRoute,
-  LibsReactWebComponentsFormRoute: LibsReactWebComponentsFormRoute,
-  LibsReactWebComponentsFormatProviderRoute:
-    LibsReactWebComponentsFormatProviderRoute,
-  LibsReactWebComponentsGridRoute: LibsReactWebComponentsGridRoute,
-  LibsReactWebComponentsIdentityRoute: LibsReactWebComponentsIdentityRoute,
-  LibsReactWebComponentsImageRoute: LibsReactWebComponentsImageRoute,
-  LibsReactWebComponentsIndicatorRoute: LibsReactWebComponentsIndicatorRoute,
-  LibsReactWebComponentsInputRoute: LibsReactWebComponentsInputRoute,
-  LibsReactWebComponentsLabelRoute: LibsReactWebComponentsLabelRoute,
-  LibsReactWebComponentsLabelsProviderRoute:
-    LibsReactWebComponentsLabelsProviderRoute,
-  LibsReactWebComponentsLayoutRoute: LibsReactWebComponentsLayoutRoute,
-  LibsReactWebComponentsListRoute: LibsReactWebComponentsListRoute,
-  LibsReactWebComponentsLoadedRoute: LibsReactWebComponentsLoadedRoute,
-  LibsReactWebComponentsLoadingBarRoute: LibsReactWebComponentsLoadingBarRoute,
-  LibsReactWebComponentsLoadingOverlayRoute:
-    LibsReactWebComponentsLoadingOverlayRoute,
-  LibsReactWebComponentsMaskInputRoute: LibsReactWebComponentsMaskInputRoute,
-  LibsReactWebComponentsModalRoute: LibsReactWebComponentsModalRoute,
-  LibsReactWebComponentsMoneyTextRoute: LibsReactWebComponentsMoneyTextRoute,
-  LibsReactWebComponentsNotificationCardRoute:
-    LibsReactWebComponentsNotificationCardRoute,
-  LibsReactWebComponentsNotificationCenterRoute:
-    LibsReactWebComponentsNotificationCenterRoute,
-  LibsReactWebComponentsNotificationFilterRoute:
-    LibsReactWebComponentsNotificationFilterRoute,
-  LibsReactWebComponentsNotificationListRoute:
-    LibsReactWebComponentsNotificationListRoute,
-  LibsReactWebComponentsNumberInputRoute:
-    LibsReactWebComponentsNumberInputRoute,
-  LibsReactWebComponentsNumberTextRoute: LibsReactWebComponentsNumberTextRoute,
-  LibsReactWebComponentsOtpInputRoute: LibsReactWebComponentsOtpInputRoute,
-  LibsReactWebComponentsPageRoute: LibsReactWebComponentsPageRoute,
-  LibsReactWebComponentsPaginationRoute: LibsReactWebComponentsPaginationRoute,
-  LibsReactWebComponentsPasswordInputRoute:
-    LibsReactWebComponentsPasswordInputRoute,
-  LibsReactWebComponentsPhoneInputRoute: LibsReactWebComponentsPhoneInputRoute,
-  LibsReactWebComponentsPhoneTextRoute: LibsReactWebComponentsPhoneTextRoute,
-  LibsReactWebComponentsPopconfirmRoute: LibsReactWebComponentsPopconfirmRoute,
-  LibsReactWebComponentsPopoverRoute: LibsReactWebComponentsPopoverRoute,
-  LibsReactWebComponentsPortalProviderRoute:
-    LibsReactWebComponentsPortalProviderRoute,
-  LibsReactWebComponentsProgressRoute: LibsReactWebComponentsProgressRoute,
-  LibsReactWebComponentsProtectedRoute: LibsReactWebComponentsProtectedRoute,
-  LibsReactWebComponentsProtectedProviderRoute:
-    LibsReactWebComponentsProtectedProviderRoute,
-  LibsReactWebComponentsQrCodeRoute: LibsReactWebComponentsQrCodeRoute,
-  LibsReactWebComponentsRadioRoute: LibsReactWebComponentsRadioRoute,
-  LibsReactWebComponentsRatingRoute: LibsReactWebComponentsRatingRoute,
-  LibsReactWebComponentsResizableRoute: LibsReactWebComponentsResizableRoute,
-  LibsReactWebComponentsScrollAreaRoute: LibsReactWebComponentsScrollAreaRoute,
-  LibsReactWebComponentsSearchRoute: LibsReactWebComponentsSearchRoute,
-  LibsReactWebComponentsSegmentedControlRoute:
-    LibsReactWebComponentsSegmentedControlRoute,
-  LibsReactWebComponentsSelectRoute: LibsReactWebComponentsSelectRoute,
-  LibsReactWebComponentsSeparatorRoute: LibsReactWebComponentsSeparatorRoute,
-  LibsReactWebComponentsSheetRoute: LibsReactWebComponentsSheetRoute,
-  LibsReactWebComponentsSkeletonRoute: LibsReactWebComponentsSkeletonRoute,
-  LibsReactWebComponentsSliderRoute: LibsReactWebComponentsSliderRoute,
-  LibsReactWebComponentsSpotlightSearchRoute:
-    LibsReactWebComponentsSpotlightSearchRoute,
-  LibsReactWebComponentsStatRoute: LibsReactWebComponentsStatRoute,
-  LibsReactWebComponentsStepperRoute: LibsReactWebComponentsStepperRoute,
-  LibsReactWebComponentsSwitchRoute: LibsReactWebComponentsSwitchRoute,
-  LibsReactWebComponentsTableRoute: LibsReactWebComponentsTableRoute,
-  LibsReactWebComponentsTabsRoute: LibsReactWebComponentsTabsRoute,
-  LibsReactWebComponentsTagRoute: LibsReactWebComponentsTagRoute,
-  LibsReactWebComponentsTagsInputRoute: LibsReactWebComponentsTagsInputRoute,
-  LibsReactWebComponentsTextareaRoute: LibsReactWebComponentsTextareaRoute,
-  LibsReactWebComponentsTimeInputRoute: LibsReactWebComponentsTimeInputRoute,
-  LibsReactWebComponentsTimelineRoute: LibsReactWebComponentsTimelineRoute,
-  LibsReactWebComponentsToastRoute: LibsReactWebComponentsToastRoute,
-  LibsReactWebComponentsToggleRoute: LibsReactWebComponentsToggleRoute,
-  LibsReactWebComponentsTooltipRoute: LibsReactWebComponentsTooltipRoute,
-  LibsReactWebComponentsTreeRoute: LibsReactWebComponentsTreeRoute,
-  LibsReactWebComponentsTruncatedTextRoute:
-    LibsReactWebComponentsTruncatedTextRoute,
-  LibsReactWebComponentsTuryProviderRoute:
-    LibsReactWebComponentsTuryProviderRoute,
-  LibsReactWebComponentsTypographyRoute: LibsReactWebComponentsTypographyRoute,
-  LibsReactWebComponentsUploaderRoute: LibsReactWebComponentsUploaderRoute,
-  LibsReactWebHooksHookRoute: LibsReactWebHooksHookRoute,
-  LibsReactWebAudiencesIndexRoute: LibsReactWebAudiencesIndexRoute,
-  LibsReactWebComponentsIndexRoute: LibsReactWebComponentsIndexRoute,
-  LibsReactWebHooksIndexRoute: LibsReactWebHooksIndexRoute,
+const LibsReactQuerySdkRouteChildren: LibsReactQuerySdkRouteChildren = {
+  LibsReactQuerySdkConfigurationRoute: LibsReactQuerySdkConfigurationRoute,
+  LibsReactQuerySdkInvalidationRoute: LibsReactQuerySdkInvalidationRoute,
+  LibsReactQuerySdkOperationsRoute: LibsReactQuerySdkOperationsRoute,
+  LibsReactQuerySdkRuntimeRoute: LibsReactQuerySdkRuntimeRoute,
+  LibsReactQuerySdkIndexRoute: LibsReactQuerySdkIndexRoute,
 }
 
-const LibsReactWebRouteWithChildren = LibsReactWebRoute._addFileChildren(
-  LibsReactWebRouteChildren,
+const LibsReactQuerySdkRouteWithChildren =
+  LibsReactQuerySdkRoute._addFileChildren(LibsReactQuerySdkRouteChildren)
+
+interface LibsReactReviewerRouteChildren {
+  LibsReactReviewerCasesRoute: typeof LibsReactReviewerCasesRoute
+  LibsReactReviewerRecordsRoute: typeof LibsReactReviewerRecordsRoute
+  LibsReactReviewerIndexRoute: typeof LibsReactReviewerIndexRoute
+}
+
+const LibsReactReviewerRouteChildren: LibsReactReviewerRouteChildren = {
+  LibsReactReviewerCasesRoute: LibsReactReviewerCasesRoute,
+  LibsReactReviewerRecordsRoute: LibsReactReviewerRecordsRoute,
+  LibsReactReviewerIndexRoute: LibsReactReviewerIndexRoute,
+}
+
+const LibsReactReviewerRouteWithChildren =
+  LibsReactReviewerRoute._addFileChildren(LibsReactReviewerRouteChildren)
+
+interface LibsReactTestingRouteChildren {
+  LibsReactTestingE2eRoute: typeof LibsReactTestingE2eRoute
+  LibsReactTestingIndexRoute: typeof LibsReactTestingIndexRoute
+}
+
+const LibsReactTestingRouteChildren: LibsReactTestingRouteChildren = {
+  LibsReactTestingE2eRoute: LibsReactTestingE2eRoute,
+  LibsReactTestingIndexRoute: LibsReactTestingIndexRoute,
+}
+
+const LibsReactTestingRouteWithChildren =
+  LibsReactTestingRoute._addFileChildren(LibsReactTestingRouteChildren)
+
+interface LibsReactUiRouteChildren {
+  LibsReactUiIndexRoute: typeof LibsReactUiIndexRoute
+  LibsReactUiComponentsLoaderRouteRoute: typeof LibsReactUiComponentsLoaderRouteRoute
+  LibsReactUiAudiencesAuthRoute: typeof LibsReactUiAudiencesAuthRoute
+  LibsReactUiAudiencesB2bRoute: typeof LibsReactUiAudiencesB2bRoute
+  LibsReactUiAudiencesBackofficeRoute: typeof LibsReactUiAudiencesBackofficeRoute
+  LibsReactUiAudiencesCheckoutRoute: typeof LibsReactUiAudiencesCheckoutRoute
+  LibsReactUiAudiencesCustomerRoute: typeof LibsReactUiAudiencesCustomerRoute
+  LibsReactUiAudiencesLandingPageRoute: typeof LibsReactUiAudiencesLandingPageRoute
+  LibsReactUiComponentsComponentRoute: typeof LibsReactUiComponentsComponentRoute
+  LibsReactUiComponentsAccordionRoute: typeof LibsReactUiComponentsAccordionRoute
+  LibsReactUiComponentsAccountMenuRoute: typeof LibsReactUiComponentsAccountMenuRoute
+  LibsReactUiComponentsActionImpactRoute: typeof LibsReactUiComponentsActionImpactRoute
+  LibsReactUiComponentsActionMenuRoute: typeof LibsReactUiComponentsActionMenuRoute
+  LibsReactUiComponentsAlertRoute: typeof LibsReactUiComponentsAlertRoute
+  LibsReactUiComponentsAnchorNavRoute: typeof LibsReactUiComponentsAnchorNavRoute
+  LibsReactUiComponentsAttentionStripRoute: typeof LibsReactUiComponentsAttentionStripRoute
+  LibsReactUiComponentsAvatarRoute: typeof LibsReactUiComponentsAvatarRoute
+  LibsReactUiComponentsBadgeRoute: typeof LibsReactUiComponentsBadgeRoute
+  LibsReactUiComponentsBoardRoute: typeof LibsReactUiComponentsBoardRoute
+  LibsReactUiComponentsBooleanTextRoute: typeof LibsReactUiComponentsBooleanTextRoute
+  LibsReactUiComponentsBoxRoute: typeof LibsReactUiComponentsBoxRoute
+  LibsReactUiComponentsBreadcrumbRoute: typeof LibsReactUiComponentsBreadcrumbRoute
+  LibsReactUiComponentsBulkActionsRoute: typeof LibsReactUiComponentsBulkActionsRoute
+  LibsReactUiComponentsButtonRoute: typeof LibsReactUiComponentsButtonRoute
+  LibsReactUiComponentsCalendarRoute: typeof LibsReactUiComponentsCalendarRoute
+  LibsReactUiComponentsCardRoute: typeof LibsReactUiComponentsCardRoute
+  LibsReactUiComponentsCarouselRoute: typeof LibsReactUiComponentsCarouselRoute
+  LibsReactUiComponentsCheckboxRoute: typeof LibsReactUiComponentsCheckboxRoute
+  LibsReactUiComponentsChecklistRoute: typeof LibsReactUiComponentsChecklistRoute
+  LibsReactUiComponentsCodeBlockRoute: typeof LibsReactUiComponentsCodeBlockRoute
+  LibsReactUiComponentsCollapsibleRoute: typeof LibsReactUiComponentsCollapsibleRoute
+  LibsReactUiComponentsColorPickerRoute: typeof LibsReactUiComponentsColorPickerRoute
+  LibsReactUiComponentsColorSchemeProviderRoute: typeof LibsReactUiComponentsColorSchemeProviderRoute
+  LibsReactUiComponentsColorSchemeSwitcherRoute: typeof LibsReactUiComponentsColorSchemeSwitcherRoute
+  LibsReactUiComponentsComponentDefaultsProviderRoute: typeof LibsReactUiComponentsComponentDefaultsProviderRoute
+  LibsReactUiComponentsConfirmRoute: typeof LibsReactUiComponentsConfirmRoute
+  LibsReactUiComponentsContainerRoute: typeof LibsReactUiComponentsContainerRoute
+  LibsReactUiComponentsCopyButtonRoute: typeof LibsReactUiComponentsCopyButtonRoute
+  LibsReactUiComponentsCurrencyInputRoute: typeof LibsReactUiComponentsCurrencyInputRoute
+  LibsReactUiComponentsDataTransferExportRoute: typeof LibsReactUiComponentsDataTransferExportRoute
+  LibsReactUiComponentsDataTransferImportRoute: typeof LibsReactUiComponentsDataTransferImportRoute
+  LibsReactUiComponentsDateInputRoute: typeof LibsReactUiComponentsDateInputRoute
+  LibsReactUiComponentsDateRangeInputRoute: typeof LibsReactUiComponentsDateRangeInputRoute
+  LibsReactUiComponentsDateTextRoute: typeof LibsReactUiComponentsDateTextRoute
+  LibsReactUiComponentsDateTimeInputRoute: typeof LibsReactUiComponentsDateTimeInputRoute
+  LibsReactUiComponentsDescriptionListRoute: typeof LibsReactUiComponentsDescriptionListRoute
+  LibsReactUiComponentsDocumentInputRoute: typeof LibsReactUiComponentsDocumentInputRoute
+  LibsReactUiComponentsDocumentTextRoute: typeof LibsReactUiComponentsDocumentTextRoute
+  LibsReactUiComponentsDropdownMenuRoute: typeof LibsReactUiComponentsDropdownMenuRoute
+  LibsReactUiComponentsDurationTextRoute: typeof LibsReactUiComponentsDurationTextRoute
+  LibsReactUiComponentsEditableTextRoute: typeof LibsReactUiComponentsEditableTextRoute
+  LibsReactUiComponentsEmptyStateRoute: typeof LibsReactUiComponentsEmptyStateRoute
+  LibsReactUiComponentsFileSizeTextRoute: typeof LibsReactUiComponentsFileSizeTextRoute
+  LibsReactUiComponentsFilterBarRoute: typeof LibsReactUiComponentsFilterBarRoute
+  LibsReactUiComponentsFilterChipRoute: typeof LibsReactUiComponentsFilterChipRoute
+  LibsReactUiComponentsFlexRoute: typeof LibsReactUiComponentsFlexRoute
+  LibsReactUiComponentsFloatingBarRoute: typeof LibsReactUiComponentsFloatingBarRoute
+  LibsReactUiComponentsFormRoute: typeof LibsReactUiComponentsFormRoute
+  LibsReactUiComponentsFormatProviderRoute: typeof LibsReactUiComponentsFormatProviderRoute
+  LibsReactUiComponentsGridRoute: typeof LibsReactUiComponentsGridRoute
+  LibsReactUiComponentsIdentityRoute: typeof LibsReactUiComponentsIdentityRoute
+  LibsReactUiComponentsImageRoute: typeof LibsReactUiComponentsImageRoute
+  LibsReactUiComponentsIndicatorRoute: typeof LibsReactUiComponentsIndicatorRoute
+  LibsReactUiComponentsInputRoute: typeof LibsReactUiComponentsInputRoute
+  LibsReactUiComponentsLabelRoute: typeof LibsReactUiComponentsLabelRoute
+  LibsReactUiComponentsLayoutRoute: typeof LibsReactUiComponentsLayoutRoute
+  LibsReactUiComponentsLayoutSkeletonRoute: typeof LibsReactUiComponentsLayoutSkeletonRoute
+  LibsReactUiComponentsLightboxRoute: typeof LibsReactUiComponentsLightboxRoute
+  LibsReactUiComponentsListRoute: typeof LibsReactUiComponentsListRoute
+  LibsReactUiComponentsLoadedRoute: typeof LibsReactUiComponentsLoadedRoute
+  LibsReactUiComponentsLoadingBarRoute: typeof LibsReactUiComponentsLoadingBarRoute
+  LibsReactUiComponentsLoadingOverlayRoute: typeof LibsReactUiComponentsLoadingOverlayRoute
+  LibsReactUiComponentsMapViewRoute: typeof LibsReactUiComponentsMapViewRoute
+  LibsReactUiComponentsMaskInputRoute: typeof LibsReactUiComponentsMaskInputRoute
+  LibsReactUiComponentsModalRoute: typeof LibsReactUiComponentsModalRoute
+  LibsReactUiComponentsMoneyTextRoute: typeof LibsReactUiComponentsMoneyTextRoute
+  LibsReactUiComponentsNavigationProviderRoute: typeof LibsReactUiComponentsNavigationProviderRoute
+  LibsReactUiComponentsNotificationAlertCardRoute: typeof LibsReactUiComponentsNotificationAlertCardRoute
+  LibsReactUiComponentsNotificationCardRoute: typeof LibsReactUiComponentsNotificationCardRoute
+  LibsReactUiComponentsNotificationCenterRoute: typeof LibsReactUiComponentsNotificationCenterRoute
+  LibsReactUiComponentsNotificationFilterRoute: typeof LibsReactUiComponentsNotificationFilterRoute
+  LibsReactUiComponentsNotificationListRoute: typeof LibsReactUiComponentsNotificationListRoute
+  LibsReactUiComponentsNumberInputRoute: typeof LibsReactUiComponentsNumberInputRoute
+  LibsReactUiComponentsNumberTextRoute: typeof LibsReactUiComponentsNumberTextRoute
+  LibsReactUiComponentsOtpInputRoute: typeof LibsReactUiComponentsOtpInputRoute
+  LibsReactUiComponentsPageRoute: typeof LibsReactUiComponentsPageRoute
+  LibsReactUiComponentsPaginationRoute: typeof LibsReactUiComponentsPaginationRoute
+  LibsReactUiComponentsPasswordInputRoute: typeof LibsReactUiComponentsPasswordInputRoute
+  LibsReactUiComponentsPhoneFrameRoute: typeof LibsReactUiComponentsPhoneFrameRoute
+  LibsReactUiComponentsPhoneInputRoute: typeof LibsReactUiComponentsPhoneInputRoute
+  LibsReactUiComponentsPhoneTextRoute: typeof LibsReactUiComponentsPhoneTextRoute
+  LibsReactUiComponentsPopconfirmRoute: typeof LibsReactUiComponentsPopconfirmRoute
+  LibsReactUiComponentsPopoverRoute: typeof LibsReactUiComponentsPopoverRoute
+  LibsReactUiComponentsPortalProviderRoute: typeof LibsReactUiComponentsPortalProviderRoute
+  LibsReactUiComponentsProgressRoute: typeof LibsReactUiComponentsProgressRoute
+  LibsReactUiComponentsProtectedRoute: typeof LibsReactUiComponentsProtectedRoute
+  LibsReactUiComponentsProtectedProviderRoute: typeof LibsReactUiComponentsProtectedProviderRoute
+  LibsReactUiComponentsQrCodeRoute: typeof LibsReactUiComponentsQrCodeRoute
+  LibsReactUiComponentsQrScannerRoute: typeof LibsReactUiComponentsQrScannerRoute
+  LibsReactUiComponentsRadioRoute: typeof LibsReactUiComponentsRadioRoute
+  LibsReactUiComponentsRatingRoute: typeof LibsReactUiComponentsRatingRoute
+  LibsReactUiComponentsResizableRoute: typeof LibsReactUiComponentsResizableRoute
+  LibsReactUiComponentsRichTextRoute: typeof LibsReactUiComponentsRichTextRoute
+  LibsReactUiComponentsRichTextInputRoute: typeof LibsReactUiComponentsRichTextInputRoute
+  LibsReactUiComponentsSchedulerRoute: typeof LibsReactUiComponentsSchedulerRoute
+  LibsReactUiComponentsScopeSwitcherRoute: typeof LibsReactUiComponentsScopeSwitcherRoute
+  LibsReactUiComponentsScrollAreaRoute: typeof LibsReactUiComponentsScrollAreaRoute
+  LibsReactUiComponentsSearchRoute: typeof LibsReactUiComponentsSearchRoute
+  LibsReactUiComponentsSegmentedControlRoute: typeof LibsReactUiComponentsSegmentedControlRoute
+  LibsReactUiComponentsSelectRoute: typeof LibsReactUiComponentsSelectRoute
+  LibsReactUiComponentsSeparatorRoute: typeof LibsReactUiComponentsSeparatorRoute
+  LibsReactUiComponentsSheetRoute: typeof LibsReactUiComponentsSheetRoute
+  LibsReactUiComponentsSignaturePadRoute: typeof LibsReactUiComponentsSignaturePadRoute
+  LibsReactUiComponentsSkeletonRoute: typeof LibsReactUiComponentsSkeletonRoute
+  LibsReactUiComponentsSliderRoute: typeof LibsReactUiComponentsSliderRoute
+  LibsReactUiComponentsSpotlightSearchRoute: typeof LibsReactUiComponentsSpotlightSearchRoute
+  LibsReactUiComponentsStatRoute: typeof LibsReactUiComponentsStatRoute
+  LibsReactUiComponentsStepperRoute: typeof LibsReactUiComponentsStepperRoute
+  LibsReactUiComponentsSwitchRoute: typeof LibsReactUiComponentsSwitchRoute
+  LibsReactUiComponentsTableRoute: typeof LibsReactUiComponentsTableRoute
+  LibsReactUiComponentsTabsRoute: typeof LibsReactUiComponentsTabsRoute
+  LibsReactUiComponentsTagRoute: typeof LibsReactUiComponentsTagRoute
+  LibsReactUiComponentsTagsInputRoute: typeof LibsReactUiComponentsTagsInputRoute
+  LibsReactUiComponentsTextareaRoute: typeof LibsReactUiComponentsTextareaRoute
+  LibsReactUiComponentsTimeInputRoute: typeof LibsReactUiComponentsTimeInputRoute
+  LibsReactUiComponentsTimelineRoute: typeof LibsReactUiComponentsTimelineRoute
+  LibsReactUiComponentsToastRoute: typeof LibsReactUiComponentsToastRoute
+  LibsReactUiComponentsToggleRoute: typeof LibsReactUiComponentsToggleRoute
+  LibsReactUiComponentsTooltipRoute: typeof LibsReactUiComponentsTooltipRoute
+  LibsReactUiComponentsTreeRoute: typeof LibsReactUiComponentsTreeRoute
+  LibsReactUiComponentsTruncatedTextRoute: typeof LibsReactUiComponentsTruncatedTextRoute
+  LibsReactUiComponentsTuryMessagesProviderRoute: typeof LibsReactUiComponentsTuryMessagesProviderRoute
+  LibsReactUiComponentsTuryProviderRoute: typeof LibsReactUiComponentsTuryProviderRoute
+  LibsReactUiComponentsTypographyRoute: typeof LibsReactUiComponentsTypographyRoute
+  LibsReactUiComponentsUnavailableRoute: typeof LibsReactUiComponentsUnavailableRoute
+  LibsReactUiComponentsUploaderRoute: typeof LibsReactUiComponentsUploaderRoute
+  LibsReactUiHooksHookRoute: typeof LibsReactUiHooksHookRoute
+  LibsReactUiAudiencesIndexRoute: typeof LibsReactUiAudiencesIndexRoute
+  LibsReactUiComponentsIndexRoute: typeof LibsReactUiComponentsIndexRoute
+  LibsReactUiHooksIndexRoute: typeof LibsReactUiHooksIndexRoute
+}
+
+const LibsReactUiRouteChildren: LibsReactUiRouteChildren = {
+  LibsReactUiIndexRoute: LibsReactUiIndexRoute,
+  LibsReactUiComponentsLoaderRouteRoute: LibsReactUiComponentsLoaderRouteRoute,
+  LibsReactUiAudiencesAuthRoute: LibsReactUiAudiencesAuthRoute,
+  LibsReactUiAudiencesB2bRoute: LibsReactUiAudiencesB2bRoute,
+  LibsReactUiAudiencesBackofficeRoute: LibsReactUiAudiencesBackofficeRoute,
+  LibsReactUiAudiencesCheckoutRoute: LibsReactUiAudiencesCheckoutRoute,
+  LibsReactUiAudiencesCustomerRoute: LibsReactUiAudiencesCustomerRoute,
+  LibsReactUiAudiencesLandingPageRoute: LibsReactUiAudiencesLandingPageRoute,
+  LibsReactUiComponentsComponentRoute: LibsReactUiComponentsComponentRoute,
+  LibsReactUiComponentsAccordionRoute: LibsReactUiComponentsAccordionRoute,
+  LibsReactUiComponentsAccountMenuRoute: LibsReactUiComponentsAccountMenuRoute,
+  LibsReactUiComponentsActionImpactRoute:
+    LibsReactUiComponentsActionImpactRoute,
+  LibsReactUiComponentsActionMenuRoute: LibsReactUiComponentsActionMenuRoute,
+  LibsReactUiComponentsAlertRoute: LibsReactUiComponentsAlertRoute,
+  LibsReactUiComponentsAnchorNavRoute: LibsReactUiComponentsAnchorNavRoute,
+  LibsReactUiComponentsAttentionStripRoute:
+    LibsReactUiComponentsAttentionStripRoute,
+  LibsReactUiComponentsAvatarRoute: LibsReactUiComponentsAvatarRoute,
+  LibsReactUiComponentsBadgeRoute: LibsReactUiComponentsBadgeRoute,
+  LibsReactUiComponentsBoardRoute: LibsReactUiComponentsBoardRoute,
+  LibsReactUiComponentsBooleanTextRoute: LibsReactUiComponentsBooleanTextRoute,
+  LibsReactUiComponentsBoxRoute: LibsReactUiComponentsBoxRoute,
+  LibsReactUiComponentsBreadcrumbRoute: LibsReactUiComponentsBreadcrumbRoute,
+  LibsReactUiComponentsBulkActionsRoute: LibsReactUiComponentsBulkActionsRoute,
+  LibsReactUiComponentsButtonRoute: LibsReactUiComponentsButtonRoute,
+  LibsReactUiComponentsCalendarRoute: LibsReactUiComponentsCalendarRoute,
+  LibsReactUiComponentsCardRoute: LibsReactUiComponentsCardRoute,
+  LibsReactUiComponentsCarouselRoute: LibsReactUiComponentsCarouselRoute,
+  LibsReactUiComponentsCheckboxRoute: LibsReactUiComponentsCheckboxRoute,
+  LibsReactUiComponentsChecklistRoute: LibsReactUiComponentsChecklistRoute,
+  LibsReactUiComponentsCodeBlockRoute: LibsReactUiComponentsCodeBlockRoute,
+  LibsReactUiComponentsCollapsibleRoute: LibsReactUiComponentsCollapsibleRoute,
+  LibsReactUiComponentsColorPickerRoute: LibsReactUiComponentsColorPickerRoute,
+  LibsReactUiComponentsColorSchemeProviderRoute:
+    LibsReactUiComponentsColorSchemeProviderRoute,
+  LibsReactUiComponentsColorSchemeSwitcherRoute:
+    LibsReactUiComponentsColorSchemeSwitcherRoute,
+  LibsReactUiComponentsComponentDefaultsProviderRoute:
+    LibsReactUiComponentsComponentDefaultsProviderRoute,
+  LibsReactUiComponentsConfirmRoute: LibsReactUiComponentsConfirmRoute,
+  LibsReactUiComponentsContainerRoute: LibsReactUiComponentsContainerRoute,
+  LibsReactUiComponentsCopyButtonRoute: LibsReactUiComponentsCopyButtonRoute,
+  LibsReactUiComponentsCurrencyInputRoute:
+    LibsReactUiComponentsCurrencyInputRoute,
+  LibsReactUiComponentsDataTransferExportRoute:
+    LibsReactUiComponentsDataTransferExportRoute,
+  LibsReactUiComponentsDataTransferImportRoute:
+    LibsReactUiComponentsDataTransferImportRoute,
+  LibsReactUiComponentsDateInputRoute: LibsReactUiComponentsDateInputRoute,
+  LibsReactUiComponentsDateRangeInputRoute:
+    LibsReactUiComponentsDateRangeInputRoute,
+  LibsReactUiComponentsDateTextRoute: LibsReactUiComponentsDateTextRoute,
+  LibsReactUiComponentsDateTimeInputRoute:
+    LibsReactUiComponentsDateTimeInputRoute,
+  LibsReactUiComponentsDescriptionListRoute:
+    LibsReactUiComponentsDescriptionListRoute,
+  LibsReactUiComponentsDocumentInputRoute:
+    LibsReactUiComponentsDocumentInputRoute,
+  LibsReactUiComponentsDocumentTextRoute:
+    LibsReactUiComponentsDocumentTextRoute,
+  LibsReactUiComponentsDropdownMenuRoute:
+    LibsReactUiComponentsDropdownMenuRoute,
+  LibsReactUiComponentsDurationTextRoute:
+    LibsReactUiComponentsDurationTextRoute,
+  LibsReactUiComponentsEditableTextRoute:
+    LibsReactUiComponentsEditableTextRoute,
+  LibsReactUiComponentsEmptyStateRoute: LibsReactUiComponentsEmptyStateRoute,
+  LibsReactUiComponentsFileSizeTextRoute:
+    LibsReactUiComponentsFileSizeTextRoute,
+  LibsReactUiComponentsFilterBarRoute: LibsReactUiComponentsFilterBarRoute,
+  LibsReactUiComponentsFilterChipRoute: LibsReactUiComponentsFilterChipRoute,
+  LibsReactUiComponentsFlexRoute: LibsReactUiComponentsFlexRoute,
+  LibsReactUiComponentsFloatingBarRoute: LibsReactUiComponentsFloatingBarRoute,
+  LibsReactUiComponentsFormRoute: LibsReactUiComponentsFormRoute,
+  LibsReactUiComponentsFormatProviderRoute:
+    LibsReactUiComponentsFormatProviderRoute,
+  LibsReactUiComponentsGridRoute: LibsReactUiComponentsGridRoute,
+  LibsReactUiComponentsIdentityRoute: LibsReactUiComponentsIdentityRoute,
+  LibsReactUiComponentsImageRoute: LibsReactUiComponentsImageRoute,
+  LibsReactUiComponentsIndicatorRoute: LibsReactUiComponentsIndicatorRoute,
+  LibsReactUiComponentsInputRoute: LibsReactUiComponentsInputRoute,
+  LibsReactUiComponentsLabelRoute: LibsReactUiComponentsLabelRoute,
+  LibsReactUiComponentsLayoutRoute: LibsReactUiComponentsLayoutRoute,
+  LibsReactUiComponentsLayoutSkeletonRoute:
+    LibsReactUiComponentsLayoutSkeletonRoute,
+  LibsReactUiComponentsLightboxRoute: LibsReactUiComponentsLightboxRoute,
+  LibsReactUiComponentsListRoute: LibsReactUiComponentsListRoute,
+  LibsReactUiComponentsLoadedRoute: LibsReactUiComponentsLoadedRoute,
+  LibsReactUiComponentsLoadingBarRoute: LibsReactUiComponentsLoadingBarRoute,
+  LibsReactUiComponentsLoadingOverlayRoute:
+    LibsReactUiComponentsLoadingOverlayRoute,
+  LibsReactUiComponentsMapViewRoute: LibsReactUiComponentsMapViewRoute,
+  LibsReactUiComponentsMaskInputRoute: LibsReactUiComponentsMaskInputRoute,
+  LibsReactUiComponentsModalRoute: LibsReactUiComponentsModalRoute,
+  LibsReactUiComponentsMoneyTextRoute: LibsReactUiComponentsMoneyTextRoute,
+  LibsReactUiComponentsNavigationProviderRoute:
+    LibsReactUiComponentsNavigationProviderRoute,
+  LibsReactUiComponentsNotificationAlertCardRoute:
+    LibsReactUiComponentsNotificationAlertCardRoute,
+  LibsReactUiComponentsNotificationCardRoute:
+    LibsReactUiComponentsNotificationCardRoute,
+  LibsReactUiComponentsNotificationCenterRoute:
+    LibsReactUiComponentsNotificationCenterRoute,
+  LibsReactUiComponentsNotificationFilterRoute:
+    LibsReactUiComponentsNotificationFilterRoute,
+  LibsReactUiComponentsNotificationListRoute:
+    LibsReactUiComponentsNotificationListRoute,
+  LibsReactUiComponentsNumberInputRoute: LibsReactUiComponentsNumberInputRoute,
+  LibsReactUiComponentsNumberTextRoute: LibsReactUiComponentsNumberTextRoute,
+  LibsReactUiComponentsOtpInputRoute: LibsReactUiComponentsOtpInputRoute,
+  LibsReactUiComponentsPageRoute: LibsReactUiComponentsPageRoute,
+  LibsReactUiComponentsPaginationRoute: LibsReactUiComponentsPaginationRoute,
+  LibsReactUiComponentsPasswordInputRoute:
+    LibsReactUiComponentsPasswordInputRoute,
+  LibsReactUiComponentsPhoneFrameRoute: LibsReactUiComponentsPhoneFrameRoute,
+  LibsReactUiComponentsPhoneInputRoute: LibsReactUiComponentsPhoneInputRoute,
+  LibsReactUiComponentsPhoneTextRoute: LibsReactUiComponentsPhoneTextRoute,
+  LibsReactUiComponentsPopconfirmRoute: LibsReactUiComponentsPopconfirmRoute,
+  LibsReactUiComponentsPopoverRoute: LibsReactUiComponentsPopoverRoute,
+  LibsReactUiComponentsPortalProviderRoute:
+    LibsReactUiComponentsPortalProviderRoute,
+  LibsReactUiComponentsProgressRoute: LibsReactUiComponentsProgressRoute,
+  LibsReactUiComponentsProtectedRoute: LibsReactUiComponentsProtectedRoute,
+  LibsReactUiComponentsProtectedProviderRoute:
+    LibsReactUiComponentsProtectedProviderRoute,
+  LibsReactUiComponentsQrCodeRoute: LibsReactUiComponentsQrCodeRoute,
+  LibsReactUiComponentsQrScannerRoute: LibsReactUiComponentsQrScannerRoute,
+  LibsReactUiComponentsRadioRoute: LibsReactUiComponentsRadioRoute,
+  LibsReactUiComponentsRatingRoute: LibsReactUiComponentsRatingRoute,
+  LibsReactUiComponentsResizableRoute: LibsReactUiComponentsResizableRoute,
+  LibsReactUiComponentsRichTextRoute: LibsReactUiComponentsRichTextRoute,
+  LibsReactUiComponentsRichTextInputRoute:
+    LibsReactUiComponentsRichTextInputRoute,
+  LibsReactUiComponentsSchedulerRoute: LibsReactUiComponentsSchedulerRoute,
+  LibsReactUiComponentsScopeSwitcherRoute:
+    LibsReactUiComponentsScopeSwitcherRoute,
+  LibsReactUiComponentsScrollAreaRoute: LibsReactUiComponentsScrollAreaRoute,
+  LibsReactUiComponentsSearchRoute: LibsReactUiComponentsSearchRoute,
+  LibsReactUiComponentsSegmentedControlRoute:
+    LibsReactUiComponentsSegmentedControlRoute,
+  LibsReactUiComponentsSelectRoute: LibsReactUiComponentsSelectRoute,
+  LibsReactUiComponentsSeparatorRoute: LibsReactUiComponentsSeparatorRoute,
+  LibsReactUiComponentsSheetRoute: LibsReactUiComponentsSheetRoute,
+  LibsReactUiComponentsSignaturePadRoute:
+    LibsReactUiComponentsSignaturePadRoute,
+  LibsReactUiComponentsSkeletonRoute: LibsReactUiComponentsSkeletonRoute,
+  LibsReactUiComponentsSliderRoute: LibsReactUiComponentsSliderRoute,
+  LibsReactUiComponentsSpotlightSearchRoute:
+    LibsReactUiComponentsSpotlightSearchRoute,
+  LibsReactUiComponentsStatRoute: LibsReactUiComponentsStatRoute,
+  LibsReactUiComponentsStepperRoute: LibsReactUiComponentsStepperRoute,
+  LibsReactUiComponentsSwitchRoute: LibsReactUiComponentsSwitchRoute,
+  LibsReactUiComponentsTableRoute: LibsReactUiComponentsTableRoute,
+  LibsReactUiComponentsTabsRoute: LibsReactUiComponentsTabsRoute,
+  LibsReactUiComponentsTagRoute: LibsReactUiComponentsTagRoute,
+  LibsReactUiComponentsTagsInputRoute: LibsReactUiComponentsTagsInputRoute,
+  LibsReactUiComponentsTextareaRoute: LibsReactUiComponentsTextareaRoute,
+  LibsReactUiComponentsTimeInputRoute: LibsReactUiComponentsTimeInputRoute,
+  LibsReactUiComponentsTimelineRoute: LibsReactUiComponentsTimelineRoute,
+  LibsReactUiComponentsToastRoute: LibsReactUiComponentsToastRoute,
+  LibsReactUiComponentsToggleRoute: LibsReactUiComponentsToggleRoute,
+  LibsReactUiComponentsTooltipRoute: LibsReactUiComponentsTooltipRoute,
+  LibsReactUiComponentsTreeRoute: LibsReactUiComponentsTreeRoute,
+  LibsReactUiComponentsTruncatedTextRoute:
+    LibsReactUiComponentsTruncatedTextRoute,
+  LibsReactUiComponentsTuryMessagesProviderRoute:
+    LibsReactUiComponentsTuryMessagesProviderRoute,
+  LibsReactUiComponentsTuryProviderRoute:
+    LibsReactUiComponentsTuryProviderRoute,
+  LibsReactUiComponentsTypographyRoute: LibsReactUiComponentsTypographyRoute,
+  LibsReactUiComponentsUnavailableRoute: LibsReactUiComponentsUnavailableRoute,
+  LibsReactUiComponentsUploaderRoute: LibsReactUiComponentsUploaderRoute,
+  LibsReactUiHooksHookRoute: LibsReactUiHooksHookRoute,
+  LibsReactUiAudiencesIndexRoute: LibsReactUiAudiencesIndexRoute,
+  LibsReactUiComponentsIndexRoute: LibsReactUiComponentsIndexRoute,
+  LibsReactUiHooksIndexRoute: LibsReactUiHooksIndexRoute,
+}
+
+const LibsReactUiRouteWithChildren = LibsReactUiRoute._addFileChildren(
+  LibsReactUiRouteChildren,
 )
 
 interface LibsSagaRouteChildren {
@@ -6993,29 +11859,67 @@ const LibsSagaRouteWithChildren = LibsSagaRoute._addFileChildren(
   LibsSagaRouteChildren,
 )
 
-interface LibsUiuxTemplateRouteChildren {
-  LibsUiuxTemplateSectionRoute: typeof LibsUiuxTemplateSectionRoute
-  LibsUiuxTemplateThemeRoute: typeof LibsUiuxTemplateThemeRoute
-  LibsUiuxTemplateIndexRoute: typeof LibsUiuxTemplateIndexRoute
+interface LibsUnitsRouteChildren {
+  LibsUnitsDurationRoute: typeof LibsUnitsDurationRoute
+  LibsUnitsGeoRoute: typeof LibsUnitsGeoRoute
+  LibsUnitsMoneyRoute: typeof LibsUnitsMoneyRoute
+  LibsUnitsSizeRoute: typeof LibsUnitsSizeRoute
+  LibsUnitsIndexRoute: typeof LibsUnitsIndexRoute
 }
 
-const LibsUiuxTemplateRouteChildren: LibsUiuxTemplateRouteChildren = {
-  LibsUiuxTemplateSectionRoute: LibsUiuxTemplateSectionRoute,
-  LibsUiuxTemplateThemeRoute: LibsUiuxTemplateThemeRoute,
-  LibsUiuxTemplateIndexRoute: LibsUiuxTemplateIndexRoute,
+const LibsUnitsRouteChildren: LibsUnitsRouteChildren = {
+  LibsUnitsDurationRoute: LibsUnitsDurationRoute,
+  LibsUnitsGeoRoute: LibsUnitsGeoRoute,
+  LibsUnitsMoneyRoute: LibsUnitsMoneyRoute,
+  LibsUnitsSizeRoute: LibsUnitsSizeRoute,
+  LibsUnitsIndexRoute: LibsUnitsIndexRoute,
 }
 
-const LibsUiuxTemplateRouteWithChildren =
-  LibsUiuxTemplateRoute._addFileChildren(LibsUiuxTemplateRouteChildren)
+const LibsUnitsRouteWithChildren = LibsUnitsRoute._addFileChildren(
+  LibsUnitsRouteChildren,
+)
+
+interface LibsUtilsRouteChildren {
+  LibsUtilsEdgeCasesRoute: typeof LibsUtilsEdgeCasesRoute
+  LibsUtilsFunctionsRoute: typeof LibsUtilsFunctionsRoute
+  LibsUtilsIndexRoute: typeof LibsUtilsIndexRoute
+}
+
+const LibsUtilsRouteChildren: LibsUtilsRouteChildren = {
+  LibsUtilsEdgeCasesRoute: LibsUtilsEdgeCasesRoute,
+  LibsUtilsFunctionsRoute: LibsUtilsFunctionsRoute,
+  LibsUtilsIndexRoute: LibsUtilsIndexRoute,
+}
+
+const LibsUtilsRouteWithChildren = LibsUtilsRoute._addFileChildren(
+  LibsUtilsRouteChildren,
+)
+
+interface LibsUxPatternRouteChildren {
+  LibsUxPatternSectionRoute: typeof LibsUxPatternSectionRoute
+  LibsUxPatternIndexRoute: typeof LibsUxPatternIndexRoute
+}
+
+const LibsUxPatternRouteChildren: LibsUxPatternRouteChildren = {
+  LibsUxPatternSectionRoute: LibsUxPatternSectionRoute,
+  LibsUxPatternIndexRoute: LibsUxPatternIndexRoute,
+}
+
+const LibsUxPatternRouteWithChildren = LibsUxPatternRoute._addFileChildren(
+  LibsUxPatternRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MainRoute: MainRouteWithChildren,
   LibsArchitecturePatternRoute: LibsArchitecturePatternRouteWithChildren,
+  LibsAwsAppsyncEventsEmulatorRoute:
+    LibsAwsAppsyncEventsEmulatorRouteWithChildren,
   LibsBackendConfigRoute: LibsBackendConfigRouteWithChildren,
   LibsBackendPatternRoute: LibsBackendPatternRouteWithChildren,
-  LibsBlueprintTemplateRoute: LibsBlueprintTemplateRouteWithChildren,
+  LibsBlueprintRoute: LibsBlueprintRouteWithChildren,
   LibsCliRoute: LibsCliRouteWithChildren,
+  LibsCodeReviewRoute: LibsCodeReviewRouteWithChildren,
   LibsEntityRoute: LibsEntityRouteWithChildren,
   LibsExceptionsRoute: LibsExceptionsRouteWithChildren,
   LibsFieldsRoute: LibsFieldsRouteWithChildren,
@@ -7024,23 +11928,43 @@ const rootRouteChildren: RootRouteChildren = {
   LibsFrontendPrimitivesPatternRoute:
     LibsFrontendPrimitivesPatternRouteWithChildren,
   LibsHarnessRoute: LibsHarnessRouteWithChildren,
-  LibsModelingRoute: LibsModelingRouteWithChildren,
+  LibsI18nRoute: LibsI18nRouteWithChildren,
+  LibsInfraRoute: LibsInfraRouteWithChildren,
+  LibsModelingPatternRoute: LibsModelingPatternRouteWithChildren,
+  LibsNativeI18nRoute: LibsNativeI18nRouteWithChildren,
+  LibsNativeMoldaRoute: LibsNativeMoldaRouteWithChildren,
+  LibsNativeReviewerRoute: LibsNativeReviewerRouteWithChildren,
+  LibsNativeTestingRoute: LibsNativeTestingRouteWithChildren,
+  LibsNativeUiRoute: LibsNativeUiRouteWithChildren,
+  LibsNestjsAccessRoute: LibsNestjsAccessRouteWithChildren,
+  LibsNestjsAiRoute: LibsNestjsAiRouteWithChildren,
+  LibsNestjsAuditRoute: LibsNestjsAuditRouteWithChildren,
   LibsNestjsCacheRoute: LibsNestjsCacheRouteWithChildren,
   LibsNestjsConfigRoute: LibsNestjsConfigRouteWithChildren,
   LibsNestjsContextRoute: LibsNestjsContextRouteWithChildren,
   LibsNestjsDatabaseRoute: LibsNestjsDatabaseRouteWithChildren,
   LibsNestjsEventsRoute: LibsNestjsEventsRouteWithChildren,
-  LibsNestjsIamRoute: LibsNestjsIamRouteWithChildren,
+  LibsNestjsFileTransferRoute: LibsNestjsFileTransferRouteWithChildren,
+  LibsNestjsHttpRoute: LibsNestjsHttpRouteWithChildren,
+  LibsNestjsI18nRoute: LibsNestjsI18nRouteWithChildren,
   LibsNestjsIdempotencyRoute: LibsNestjsIdempotencyRouteWithChildren,
   LibsNestjsLockRoute: LibsNestjsLockRouteWithChildren,
   LibsNestjsLoggerRoute: LibsNestjsLoggerRouteWithChildren,
+  LibsNestjsNotificationsRoute: LibsNestjsNotificationsRouteWithChildren,
+  LibsNestjsOauthRoute: LibsNestjsOauthRouteWithChildren,
   LibsNestjsObservabilityRoute: LibsNestjsObservabilityRouteWithChildren,
+  LibsNestjsPostalAddressRoute: LibsNestjsPostalAddressRouteWithChildren,
   LibsNestjsRateLimitRoute: LibsNestjsRateLimitRouteWithChildren,
   LibsNestjsResilienceRoute: LibsNestjsResilienceRouteWithChildren,
+  LibsNestjsSearchRoute: LibsNestjsSearchRouteWithChildren,
   LibsNestjsServerRoute: LibsNestjsServerRouteWithChildren,
+  LibsNestjsServerlessRoute: LibsNestjsServerlessRouteWithChildren,
   LibsNestjsSocialAuthRoute: LibsNestjsSocialAuthRouteWithChildren,
   LibsNestjsStorageRoute: LibsNestjsStorageRouteWithChildren,
+  LibsNestjsTestingRoute: LibsNestjsTestingRouteWithChildren,
   LibsOpenapiSdkRoute: LibsOpenapiSdkRouteWithChildren,
+  LibsPipelineRoute: LibsPipelineRouteWithChildren,
+  LibsProductDiscoveryRoute: LibsProductDiscoveryRouteWithChildren,
   LibsProofModeRoute: LibsProofModeRouteWithChildren,
   LibsProofModeGatesRoute: LibsProofModeGatesRoute,
   LibsQueryDslRoute: LibsQueryDslRouteWithChildren,
@@ -7048,9 +11972,16 @@ const rootRouteChildren: RootRouteChildren = {
   LibsReactHooksRoute: LibsReactHooksRouteWithChildren,
   LibsReactI18nRoute: LibsReactI18nRouteWithChildren,
   LibsReactIconsRoute: LibsReactIconsRouteWithChildren,
-  LibsReactWebRoute: LibsReactWebRouteWithChildren,
+  LibsReactQuerySdkRoute: LibsReactQuerySdkRouteWithChildren,
+  LibsReactReviewerRoute: LibsReactReviewerRouteWithChildren,
+  LibsReactTestingRoute: LibsReactTestingRouteWithChildren,
+  LibsReactUiRoute: LibsReactUiRouteWithChildren,
   LibsSagaRoute: LibsSagaRouteWithChildren,
-  LibsUiuxTemplateRoute: LibsUiuxTemplateRouteWithChildren,
+  LibsUnitsRoute: LibsUnitsRouteWithChildren,
+  LibsUtilsRoute: LibsUtilsRouteWithChildren,
+  LibsUxPatternRoute: LibsUxPatternRouteWithChildren,
+  EmbedAudienceAudienceLayoutVariantRoute:
+    EmbedAudienceAudienceLayoutVariantRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

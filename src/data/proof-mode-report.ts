@@ -39,6 +39,11 @@ export const reportBlocks: ReportBlock[] = [
 		"stops": "\"it works on my machine\""
 	},
 	{
+		"name": "structure",
+		"shape": "[{ id, state, summary, violations }]",
+		"stops": "a structural law broken while every rung stayed green"
+	},
+	{
 		"name": "changed",
 		"shape": "{ files, added, removed, untested, entries }",
 		"stops": "green whose scope nobody checked"
@@ -47,6 +52,11 @@ export const reportBlocks: ReportBlock[] = [
 		"name": "context",
 		"shape": "[{ kind, title, source, resolvedBy }]",
 		"stops": "work built over a missing input (DLV-1)"
+	},
+	{
+		"name": "phases",
+		"shape": "[{ phase, state, reason, evidence }]",
+		"stops": "a phase the task's impact implies, closed with no evidence (BRD-10)"
 	},
 	{
 		"name": "law",
@@ -82,7 +92,7 @@ export const reportCommands: ReportCommand[] = [
 	},
 	{
 		"command": "turystack-proof run --dry-run",
-		"does": "the rungs it would run, and on what - runs nothing"
+		"does": "the rungs it would run, and on what - runs"
 	},
 	{
 		"command": "turystack-proof next [--json]",
@@ -105,19 +115,7 @@ export const reportCommands: ReportCommand[] = [
 		"does": "validate one skill package on its own"
 	},
 	{
-		"command": "turystack-proof howto [<dir>]",
-		"does": "a materialized skill's start-here comments"
-	},
-	{
-		"command": "turystack-proof howto [<dir>] --strip",
-		"does": "removes them, once the skill is started"
-	},
-	{
-		"command": "turystack-proof board --write <dir>",
-		"does": "render a blueprint's docs.json and board"
-	},
-	{
-		"command": "turystack-proof board --check <dir>",
-		"does": "the files --write would change; exits 1"
+		"command": "turystack-proof status [--json]",
+		"does": "who works now, who finished, who waits"
 	}
 ]

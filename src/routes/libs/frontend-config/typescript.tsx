@@ -61,61 +61,49 @@ const optionRows = [
 	[
 		'target',
 		'ES2022',
-		'ES2022',
 	],
 	[
 		'jsx',
-		'react-jsx',
 		'react-jsx',
 	],
 	[
 		'module',
 		'ESNext',
-		'ESNext',
 	],
 	[
 		'lib',
 		'ES2022, DOM, DOM.Iterable',
-		'ES2022',
 	],
 	[
 		'types',
 		'["vite/client"]',
-		'not set',
 	],
 	[
 		'moduleResolution',
-		'bundler',
 		'bundler',
 	],
 	[
 		'allowImportingTsExtensions',
 		'true',
-		'true',
 	],
 	[
 		'verbatimModuleSyntax',
-		'true',
 		'true',
 	],
 	[
 		'noEmit',
 		'true',
-		'true',
 	],
 	[
 		'noUnusedLocals',
-		'true',
 		'true',
 	],
 	[
 		'noUnusedParameters',
 		'true',
-		'true',
 	],
 	[
 		'noUncheckedSideEffectImports',
-		'true',
 		'true',
 	],
 ]
@@ -166,25 +154,19 @@ function Page() {
 					TypeScript presets
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					tsconfig.web for Vite apps, tsconfig.mobile for Expo / React Native.
-					Both typecheck only.
+					tsconfig.web for Vite apps. It typechecks only.
 				</p>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Web vs mobile</h2>
+				<h2 className="font-display font-semibold text-xl">Options</h2>
 				<RefTable
 					head={[
 						'Option',
 						'tsconfig.web',
-						'tsconfig.mobile',
 					]}
 					rows={optionRows}
 				/>
-				<p className="text-muted-foreground text-sm">
-					Only lib and types differ. Mobile has no DOM globals and no Vite
-					client types.
-				</p>
 			</div>
 
 			<div className="space-y-4">
@@ -200,16 +182,14 @@ function Page() {
 					rows={inheritedRows}
 				/>
 				<p className="text-muted-foreground text-sm">
-					Both presets extend @turystack/config/tsconfig.base.json.
+					The preset extends @turystack/config/tsconfig.base.json.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Extending</h2>
 				<CodeBlock
-					tabs={[
-						{
-							code: `{
+					code={`{
   "extends": "@turystack/frontend-config/tsconfig.web",
   "include": ["src", "vite.config.ts", "vitest.config.ts"],
   "compilerOptions": {
@@ -217,25 +197,12 @@ function Page() {
       "#/*": ["./src/*"]
     }
   }
-}`,
-							label: 'Web app',
-						},
-						{
-							code: `{
-  "extends": "@turystack/frontend-config/tsconfig.mobile",
-  "include": ["src", "app.config.ts"],
-  "compilerOptions": {
-    "paths": {
-      "#/*": ["./src/*"]
-    }
-  }
-}`,
-							label: 'Mobile app',
-						},
-					]}
+}`}
+					filename="tsconfig.json"
+					language="json"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Both specifiers work, with or without .json. No outDir: the bundler
+					The specifier works with or without .json. No outDir: the bundler
 					emits, tsc only checks.
 				</p>
 			</div>

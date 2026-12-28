@@ -46,7 +46,8 @@ function Page() {
 			<div className="space-y-3">
 				<h2 className="font-display font-semibold text-xl">Quick Usage</h2>
 				<CodeBlock
-					code={`import {
+					code={`import { InjectRepository, type Repository } from '@turystack/nestjs-database'
+import {
   Measure,
   MetricsService,
   ObservabilityModule,
@@ -67,14 +68,17 @@ function Page() {
 export class AppModule {}
 
 @Injectable()
-export class OrderService {
-  constructor(private readonly metrics: MetricsService) {}
+export class CreateOrderUseCase {
+  constructor(
+    @InjectRepository('order') private readonly orderRepository: Repository<'order'>,
+    private readonly metricsService: MetricsService,
+  ) {}
 
   @Measure('order.create')
-  async create(input: CreateOrder) {
-    const order = await this.db.orders.create(input)
+  async execute(input: CreateOrderInput) {
+    const order = await this.orderRepository.insert(input)
 
-    this.metrics.count('OrderCreated', 1, { status: order.status })
+    this.metricsService.count('OrderCreated', 1, { status: order.status })
 
     return order
   }
@@ -90,9 +94,8 @@ export class OrderService {
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							The metric is a log line (EMF — Embedded Metric Format):
-							CloudWatch extracts it asynchronously, so there are zero API calls
-							and zero latency in the request path
+							The metric is an EMF log line CloudWatch extracts — zero API
+							calls, zero request latency
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
@@ -127,7 +130,7 @@ export class OrderService {
 						<span className="mt-1 text-lib">→</span>
 						<span>
 							adapter: 'local' logs metrics through nestjs-logger for dev;
-							custom vendors via IObservabilityAdapter + OBSERVABILITY_ADAPTER
+							custom vendors via ObservabilityAdapter + OBSERVABILITY_ADAPTER
 						</span>
 					</li>
 				</ul>

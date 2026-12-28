@@ -1,4 +1,4 @@
-import { Box, Button, Card, Flex, Typography } from '@turystack/react-web'
+import { Box, Button, Card, Flex, Typography } from '@turystack/react-ui'
 
 import {
 	HREF,
@@ -9,7 +9,12 @@ import {
 
 /**
  * The last ask before the footer: a short H2, one sentence, and the hero's
- * two actions spelled exactly as they were at the top of the page.
+ * two actions spelled exactly as they were at the top of the page — "Start
+ * free trial" filled (the hero is screens away, so this band owns its
+ * screen) and "Book a demo" outlined.
+ *
+ * It is the page's only closing ask: the footer under it adds no second
+ * "Ready to start?" band (16-landing › one call to action per fold).
  *
  * - `banner` — a full-width muted band
  * - `card` — a contained card inside the page's column, copy against actions
@@ -58,12 +63,15 @@ export function CallToAction({ variant }: { variant: CallToActionVariant }) {
 								wrap="wrap"
 							>
 								<Flex
-									direction="col"
+									direction="column"
 									gap="sm"
 								>
 									<Typography
 										component="h2"
-										size="3xl"
+										size={{
+											base: '2xl',
+											md: '3xl',
+										}}
 										weight="bold"
 									>
 										{TITLE}
@@ -88,13 +96,16 @@ export function CallToAction({ variant }: { variant: CallToActionVariant }) {
 		<Section bg="muted">
 			<Flex
 				align="center"
-				direction="col"
+				direction="column"
 				gap="lg"
 			>
 				<Typography
 					align="center"
 					component="h2"
-					size="4xl"
+					size={{
+						base: '3xl',
+						md: '4xl',
+					}}
 					weight="bold"
 				>
 					{TITLE}
@@ -104,7 +115,10 @@ export function CallToAction({ variant }: { variant: CallToActionVariant }) {
 					centered
 					component="p"
 					maxWidth="lg"
-					size="lg"
+					size={{
+						base: 'base',
+						md: 'lg',
+					}}
 					variant="muted"
 				>
 					{DESCRIPTION}

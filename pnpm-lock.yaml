@@ -26,9 +26,9 @@ importers:
       '@turystack/react-icons':
         specifier: file:../react-icons
         version: file:../react-icons(react-dom@19.2.4(react@19.2.4))(react-native-svg@15.15.5(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4)
-      '@turystack/react-web':
-        specifier: file:../react-web
-        version: file:../react-web(@date-fns/tz@1.4.1)(@turystack/react-hooks@file:../react-hooks(react@19.2.4))(@turystack/react-i18n@file:../react-i18n(react@19.2.4))(@turystack/react-icons@file:../react-icons(react-dom@19.2.4(react@19.2.4))(react-native-svg@15.15.5(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(tailwindcss@4.2.0)
+      '@turystack/react-ui':
+        specifier: file:../react-ui
+        version: file:../react-ui(@date-fns/tz@1.4.1)(@turystack/react-hooks@file:../react-hooks(react@19.2.4))(@turystack/react-i18n@file:../react-i18n(react@19.2.4))(@turystack/react-icons@file:../react-icons(react-dom@19.2.4(react@19.2.4))(react-native-svg@15.15.5(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(tailwindcss@4.2.0)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1296,8 +1296,8 @@ packages:
       react-native-svg:
         optional: true
 
-  '@turystack/react-web@file:../react-web':
-    resolution: {directory: ../react-web, type: directory}
+  '@turystack/react-ui@file:../react-ui':
+    resolution: {directory: ../react-ui, type: directory}
     engines: {node: '>=20'}
     peerDependencies:
       '@turystack/react-hooks': ^1.0.0
@@ -4624,7 +4624,7 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@turystack/react-web@file:../react-web(@date-fns/tz@1.4.1)(@turystack/react-hooks@file:../react-hooks(react@19.2.4))(@turystack/react-i18n@file:../react-i18n(react@19.2.4))(@turystack/react-icons@file:../react-icons(react-dom@19.2.4(react@19.2.4))(react-native-svg@15.15.5(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(tailwindcss@4.2.0)':
+  '@turystack/react-ui@file:../react-ui(@date-fns/tz@1.4.1)(@turystack/react-hooks@file:../react-hooks(react@19.2.4))(@turystack/react-i18n@file:../react-i18n(react@19.2.4))(@turystack/react-icons@file:../react-icons(react-dom@19.2.4(react@19.2.4))(react-native-svg@15.15.5(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(react-native@0.86.0(@babel/core@7.29.0)(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(tailwindcss@4.2.0)':
     dependencies:
       '@base-ui/react': 1.6.0(@date-fns/tz@1.4.1)(@types/react@19.2.14)(date-fns@4.1.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@fontsource-variable/geist': 5.3.0

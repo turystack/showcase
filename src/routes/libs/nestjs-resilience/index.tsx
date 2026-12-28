@@ -49,7 +49,8 @@ function Page() {
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							@Timeout — a call that never settles fails as GatewayTimeoutError
+							@Timeout — a call that never settles fails as a 504
+							resilience.timeout
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
@@ -69,8 +70,8 @@ function Page() {
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Errors come from @turystack/exceptions, so they map to HTTP like
-							any other
+							Errors extend @turystack/exceptions; circuit and operation names
+							stay out of the API body
 						</span>
 					</li>
 				</ul>
@@ -81,9 +82,8 @@ function Page() {
 					Composition order is significant
 				</h2>
 				<p className="text-muted-foreground">
-					Decorators apply bottom-up, so the one closest to the method runs
-					innermost. Declared in the order below, the breaker fails fast without
-					spending the retry budget, and each attempt carries its own timeout.
+					Decorators apply bottom-up. In this order the breaker fails fast
+					without spending retries, and each attempt has its own timeout.
 				</p>
 				<CodeBlock
 					code={`import {
@@ -122,8 +122,7 @@ export class PaymentGatewayAdapter {
 					Retry demands idempotency
 				</h2>
 				<p className="text-muted-foreground">
-					A retry cannot tell a lost response from a failed call, so a
-					non-idempotent mutation may be applied more than once. Only decorate
+					A retry may apply a non-idempotent mutation twice. Only decorate
 					operations that are safe to repeat.
 				</p>
 			</div>

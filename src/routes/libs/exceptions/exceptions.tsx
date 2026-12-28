@@ -26,8 +26,8 @@ function Page() {
 				<CodeBlock
 					code={`import { createExceptions } from '@turystack/exceptions'
 
-export const OrderExceptions = createExceptions((e) => ({
-  order: e.module('order', {
+export const OrderExceptions = createExceptions((exceptions) => ({
+  order: exceptions.module('order', {
     badRequest: ['invalid_total'],
     conflict: ['already_paid', 'already_cancelled'],
     unprocessableEntity: ['empty_cart'],
@@ -38,10 +38,8 @@ export const OrderExceptions = createExceptions((e) => ({
 					language="ts"
 				/>
 				<p className="text-muted-foreground">
-					The keys inside each group are HTTP categories. The generated classes
-					inherit the matching status: for example, <code>alreadyPaid</code> is
-					a 409 conflict and <code>emptyCart</code> is a 422 unprocessable
-					entity.
+					Keys are HTTP categories: <code>alreadyPaid</code> is a 409,{' '}
+					<code>emptyCart</code> a 422. <code>notFound</code> is always there.
 				</p>
 			</div>
 
@@ -51,28 +49,31 @@ export const OrderExceptions = createExceptions((e) => ({
 				</h2>
 				<CodeBlock
 					code={`import { Injectable } from '@nestjs/common'
+import { InjectRepository, type Repository } from '@turystack/nestjs-database'
 
 import { OrderExceptions } from './order.exceptions'
 
 export type PayOrderInput = {
-  orderId: string
+  order_id: string
+  organization_id: string
 }
 
 @Injectable()
 export class PayOrderUseCase {
-  constructor(private readonly orders: OrderRepository) {}
+  constructor(
+    @InjectRepository('order') private readonly orderRepository: Repository<'order'>,
+  ) {}
 
   async execute(input: PayOrderInput) {
-    const order = await this.orders.findById(input.orderId)
-
     // Existence is proven before the rule runs.
-    if (!order) {
-      throw new OrderExceptions.order.notFound({ orderId: input.orderId })
-    }
+    const order = await this.orderRepository.findByIdOrThrow(input.order_id, () =>
+      new OrderExceptions.order.notFound({ order_id: input.order_id }),
+    )
 
+    order.checkIfBelongsToOrganization(input.organization_id)
     order.markAsPaid()
 
-    return this.orders.save(order)
+    return this.orderRepository.updateById(order.order_id, { status: order.status })
   }
 }`}
 					filename="pay-order.use-case.ts"
@@ -80,10 +81,10 @@ export class PayOrderUseCase {
 				/>
 				<p className="text-muted-foreground">
 					The use case handles the missing aggregate; the entity throws{' '}
-					<code>alreadyPaid</code> while protecting its own state transition —
-					the rule never becomes a duplicated <code>if</code> in the caller.
-					Metadata keeps diagnostic context separate from the stable public
-					error code. Tests can assert the generated class directly with{' '}
+					<code>alreadyPaid</code> guarding its own transition.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Tests assert the generated class:{' '}
 					<code>toThrow(OrderExceptions.order.alreadyPaid)</code>.
 				</p>
 			</div>
@@ -122,13 +123,25 @@ OrderExceptions.order.alreadyPaid.code
 					language="ts"
 				/>
 				<p className="text-muted-foreground">
-					The route lists the exception <em>classes</em>, not codes —{' '}
-					<code>@turystack/nestjs-server</code> derives the status, the code and
-					the OpenAPI example from each class. Use the static <code>.code</code>{' '}
-					when a schema or client contract needs the domain code as a value.
-					Instantiating the class produces an <code>AppError</code> with{' '}
-					<code>statusCode</code>, the HTTP category in the instance{' '}
-					<code>code</code>, and the supplied <code>metadata</code>.
+					The route lists exception <em>classes</em>;{' '}
+					<code>@turystack/nestjs-server</code> derives status, code and OpenAPI
+					example.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					The static <code>.code</code> gives the domain code as a value, for a
+					schema or client contract.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					An instance carries the catalogue <code>code</code>, the category's{' '}
+					<code>statusCode</code>, and <code>metadata</code>.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Its <code>message</code> is derived from the code:{' '}
+					<code>order.already_paid</code> reads <code>Already paid</code>.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					A category class thrown alone keeps its category code:{' '}
+					<code>new ConflictError(msg).code</code> is <code>CONFLICT</code>.
 				</p>
 			</div>
 
@@ -154,6 +167,37 @@ gatewayTimeout: 504`}
 			</div>
 
 			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">Category classes</h2>
+				<p className="text-muted-foreground">
+					Each group is a class. A domain declares its own exceptions; a library
+					or a catch may use the class.
+				</p>
+				<CodeBlock
+					code={`import {
+  AppError, // every one below extends it: status, code, metadata
+  BadGatewayError,
+  BadRequestError,
+  ConflictError,
+  ForbiddenError,
+  GatewayTimeoutError,
+  GoneError,
+  InternalServerError,
+  MethodNotAllowedError,
+  NotFoundError,
+  ServiceUnavailableError,
+  TooManyRequestsError,
+  UnauthorizedError,
+  UnprocessableEntityError,
+  ValidationError,
+} from '@turystack/exceptions'
+
+throw new ConflictError('The file is being replaced.', { file_id }, 'storage.busy')`}
+					filename="@turystack/exceptions"
+					language="ts"
+				/>
+			</div>
+
+			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Public types</h2>
 				<CodeBlock
 					code={`import type {
@@ -170,18 +214,94 @@ type OrderExceptionCode = InferCreateExceptions<
 // 'order.not_found' | 'order.invalid_total' | 'order.already_paid' | ...
 
 export type Exceptions = InferExceptionCodes<typeof exceptions>
-// the whole catalog: every code the API can return, as a literal union`}
+// the whole catalog: every catalogue code, as a literal union`}
 					filename="exception-types.ts"
 					language="ts"
 				/>
 				<p className="text-muted-foreground">
-					Declare Exceptions next to the catalog in src/exceptions.ts — it is
-					the API's error contract as a type. Routes document their errors by
-					passing the exception classes themselves to @Route (responses.
-					exceptions) — @turystack/nestjs-server derives status, code, and
-					OpenAPI examples from the class, and its global filter shapes every
-					error body as {'{'} statusCode, code, message, ...metadata {'}'} — no
-					translation dictionary anywhere.
+					Declare Exceptions in src/exceptions.ts, next to the catalog: the
+					API's error contract as a type.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Routes pass the classes to @Route (responses.exceptions). Every error
+					body is {'{'} status_code, code, message, ...metadata {'}'}.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Metadata is the body, snake_case: only what the caller acts on. A
+					table or host is a plain field of the error, logged.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					name is the class, never Error: iam.already_registered is
+					IamAlreadyRegisteredError; a bare category, ConflictError.
+				</p>
+				<CodeBlock
+					code={`import { isLogged, markLogged } from '@turystack/exceptions'
+
+logger.error('http request', line)
+throw markLogged(error) // AppErrorTransform will not log it again`}
+					filename="already-logged.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground text-sm">
+					markLogged sets a non-enumerable logged flag: never in a body or a log
+					line.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					RequiredActionError
+				</h2>
+				<p className="text-muted-foreground">
+					403 access.required_action: signed in, holding the permission, but a
+					pending step blocks every route until it is resolved. The body carries
+					the whole ordered list; the first item is the one to open.
+				</p>
+				<CodeBlock
+					code={`import {
+  isRequiredActionError,
+  REQUIRED_ACTION_CODE,
+  RequiredActionError,
+} from '@turystack/exceptions'
+
+throw new RequiredActionError([{ kind: 'accept_terms' }, { kind: 'organization_setup' }])
+// { status_code: 403, code: 'access.required_action',
+//   message: 'Complete the pending steps before continuing.',
+//   required_actions: [{ kind: 'accept_terms' }, { kind: 'organization_setup' }] }
+
+new RequiredActionError([])   // throws: nothing pending is no refusal
+isRequiredActionError(error)  // read by its code, REQUIRED_ACTION_CODE`}
+					filename="required-action.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground text-sm">
+					@turystack/nestjs-access throws it from its guard; the wire shape of
+					the list is RequiredActionsSchema of @turystack/fields.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">retryAfter</h2>
+				<p className="text-muted-foreground">
+					A refusal that passes with time says when. The metadata of a 429 (or a
+					503): retry_after in whole seconds, retry_at the same instant.
+				</p>
+				<CodeBlock
+					code={`import { retryAfter, retryAfterOf, TooManyRequestsError } from '@turystack/exceptions'
+
+throw new TooManyRequestsError('Too many attempts', retryAfter(30))
+throw new otpExceptions.resendTooSoon(retryAfter(dispatch.resend_available_at))
+// { status_code: 429, code, message, retry_after: 30, retry_at: '2026-12-08T20:00:30.000Z' }
+// header Retry-After: 30 — written by AppErrorTransform of @turystack/nestjs-server
+
+retryAfter(-1)       // throws: zero or more seconds
+retryAfterOf(error)  // 30, or undefined when it carries no wait`}
+					filename="retry-after.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground text-sm">
+					Seconds round up, so a client never retries a moment too early; an
+					instant already past waits 0.
 				</p>
 			</div>
 		</div>

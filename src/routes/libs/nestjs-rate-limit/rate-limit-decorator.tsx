@@ -23,11 +23,15 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Signature</h2>
 				<CodeBlock
-					code={`import { RateLimit, type RateLimitOptions } from '@turystack/nestjs-rate-limit'
+					code={`import {
+  RateLimit,
+  type RateLimitKeyResolver,
+  type RateLimitOptions,
+} from '@turystack/nestjs-rate-limit'
 
-RateLimit<T extends unknown[]>(key: CacheKeyResolver<T>, options: RateLimitOptions): MethodDecorator
+RateLimit<T extends unknown[]>(key: RateLimitKeyResolver<T>, options: RateLimitOptions): MethodDecorator
 
-// CacheKeyResolver<T> — same engine as @Cache.*:
+// RateLimitKeyResolver<T>
 // a static string, or (args: T) => string | Promise<string>`}
 					filename="rate-limit.decorator.d.ts"
 					language="ts"

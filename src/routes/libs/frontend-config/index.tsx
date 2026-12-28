@@ -62,7 +62,7 @@ const exportsRows = [
 	[
 		'./biome',
 		'biome.json',
-		'Lint + format preset, web and Expo',
+		'Lint + format preset for web apps',
 	],
 	[
 		'./tsconfig.web',
@@ -75,19 +75,9 @@ const exportsRows = [
 		'Same file, with the extension',
 	],
 	[
-		'./tsconfig.mobile',
-		'tsconfig.mobile.json',
-		'Expo / React Native: ES2022 lib only',
-	],
-	[
-		'./tsconfig.mobile.json',
-		'tsconfig.mobile.json',
-		'Same file, with the extension',
-	],
-	[
 		'./vitest',
 		'vitest.base.js (+ .d.ts)',
-		'web(), mobile, FLOOR, WebTestOverrides',
+		'web(), FLOOR, WebTestOverrides',
 	],
 ]
 
@@ -96,11 +86,6 @@ const vitestExportsRows = [
 		'web(overrides?)',
 		'(WebTestOverrides) => ViteUserConfig',
 		'Default test config for a web app',
-	],
-	[
-		'mobile',
-		'typeof web',
-		'The same function, named for Expo apps',
 	],
 	[
 		'FLOOR',
@@ -117,7 +102,7 @@ const vitestExportsRows = [
 const vitestDefaults = [
 	{
 		default: "'jsdom'",
-		description: 'Same DOM environment for web and mobile',
+		description: 'DOM environment for component tests',
 		name: 'environment',
 		type: 'string',
 	},
@@ -204,8 +189,11 @@ function Page() {
 					@turystack/frontend-config
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Biome, TypeScript and Vitest presets for web and Expo / React Native
-					apps.
+					Biome, TypeScript and Vitest presets for web apps.
+				</p>
+				<p className="mt-3 text-muted-foreground text-sm">
+					The test harness and the E2E suite are @turystack/react-testing; the
+					native ones, @turystack/native-testing.
 				</p>
 			</div>
 
@@ -219,10 +207,6 @@ function Page() {
 					]}
 					rows={exportsRows}
 				/>
-				<p className="text-muted-foreground text-sm">
-					One Biome preset serves both platforms. TypeScript and Vitest have a
-					web and a mobile entry.
-				</p>
 			</div>
 
 			<div className="space-y-4">
@@ -271,46 +255,6 @@ export default web({
 						},
 					]}
 				/>
-			</div>
-
-			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">
-					Mobile app (Expo / React Native)
-				</h2>
-				<CodeBlock
-					tabs={[
-						{
-							code: `{
-  "extends": ["@turystack/frontend-config/biome"]
-}`,
-							label: 'biome.json',
-						},
-						{
-							code: `{
-  "extends": "@turystack/frontend-config/tsconfig.mobile",
-  "include": ["src", "app.config.ts"],
-  "compilerOptions": {
-    "paths": {
-      "#/*": ["./src/*"]
-    }
-  }
-}`,
-							label: 'tsconfig.json',
-						},
-						{
-							code: `import { mobile } from '@turystack/frontend-config/vitest'
-
-export default mobile({
-  include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
-})`,
-							label: 'vitest.config.ts',
-						},
-					]}
-				/>
-				<p className="text-muted-foreground text-sm">
-					The Biome preset already lints app.config.ts. tsconfig.mobile drops
-					DOM and vite/client.
-				</p>
 			</div>
 
 			<div className="space-y-4">

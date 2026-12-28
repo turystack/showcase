@@ -70,8 +70,8 @@ function Page() {
 				<CodeBlock
 					code={`import { createExceptions } from '@turystack/exceptions'
 
-const OrderExceptions = createExceptions((e) => ({
-  order: e.module('order', {
+const OrderExceptions = createExceptions((exceptions) => ({
+  order: exceptions.module('order', {
     conflict: ['already_paid'],
   }),
 }))

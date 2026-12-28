@@ -23,17 +23,16 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">PersonNameSchema</h2>
 				<p className="text-muted-foreground">
-					Accepts accents, apostrophes and hyphens while rejecting the digits
-					and symbols <code>z.string().min(2)</code> lets through. Can require a
-					full name, and can title-case without uppercasing Portuguese
-					particles.
+					Accepts accents, apostrophes and hyphens; rejects what{' '}
+					<code>z.string().min(2)</code> lets through. Can require a full name
+					and title-case.
 				</p>
 				<CodeBlock
 					code={`import { PersonNameSchema } from '@turystack/fields'
 
 PersonNameSchema().parse('  Ana   Maria ')                    // 'Ana Maria'
-PersonNameSchema().safeParse('Ana 123')                       // invalidPersonName
-PersonNameSchema({ requireFullName: true }).safeParse('Ana')  // fullNameRequired
+PersonNameSchema().safeParse('Ana 123')                       // invalid_person_name
+PersonNameSchema({ requireFullName: true }).safeParse('Ana')  // full_name_required
 PersonNameSchema({ capitalize: true }).parse('ANA DE SOUZA')  // 'Ana de Souza'`}
 					filename="name.ts"
 					language="ts"
@@ -43,20 +42,18 @@ PersonNameSchema({ capitalize: true }).parse('ANA DE SOUZA')  // 'Ana de Souza'`
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">EmailSchema</h2>
 				<p className="text-muted-foreground">
-					<code>z.email()</code> checks the shape. This adds what decides
-					whether the address is storable and deliverable: the RFC caps (254
-					total, 64 for the local part), rejection of dots at the edges or
-					doubled up, case folding so one person cannot register twice, and
-					optional blocking of sub-addressing and throwaway providers.
+					<code>z.email()</code> checks the shape. This adds RFC length caps,
+					dot rules, case folding, and optional sub-address and throwaway
+					blocks.
 				</p>
 				<CodeBlock
 					code={`import { EmailSchema } from '@turystack/fields'
 
 EmailSchema().parse('  Ana@Example.COM ')                    // 'ana@example.com'
-EmailSchema().safeParse('ana..maria@example.com')            // invalidEmail
-EmailSchema({ blockAlias: true }).safeParse('a+x@e.com')     // emailAliasNotAllowed
+EmailSchema().safeParse('ana..maria@example.com')            // invalid_email
+EmailSchema({ blockAlias: true }).safeParse('a+x@e.com')     // email_alias_not_allowed
 EmailSchema({ blockDisposable: true }).safeParse('a@mailinator.com')
-// disposableEmail`}
+// disposable_email`}
 					filename="email.ts"
 					language="ts"
 				/>
@@ -81,13 +78,12 @@ EmailSchema({ blockDisposable: true }).safeParse('a@mailinator.com')
 							type: 'boolean',
 						},
 						{
-							description: 'Extra domains rejected as disposableEmail.',
+							description: 'Extra domains rejected as disposable_email.',
 							name: 'blockedDomains',
 							type: 'readonly string[]',
 						},
 						{
-							description:
-								'Restricts to an allowlist — a corporate sign-up that only accepts its own domain.',
+							description: 'Domain allowlist, e.g. a corporate sign-up.',
 							name: 'allowedDomains',
 							type: 'readonly string[]',
 						},
@@ -98,11 +94,9 @@ EmailSchema({ blockDisposable: true }).safeParse('a@mailinator.com')
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">PasswordSchema</h2>
 				<p className="text-muted-foreground">
-					Length alone accepts <code>Senha@123</code>. This measures the entropy
-					of the character pool actually used, rejects keyboard walks and
-					repeated runs, rejects anything containing the user's own email or
-					name, and caps the value at 72 bytes — past that bcrypt truncates and
-					two different passwords start unlocking the same account.
+					Length alone accepts <code>Senha@123</code>. This measures entropy,
+					rejects walks, runs and the user's own data, and caps at bcrypt's 72
+					bytes.
 				</p>
 				<p className="text-muted-foreground">
 					Whitespace at the edges is rejected rather than trimmed: trimming
@@ -116,15 +110,48 @@ const Password = PasswordSchema({
   strength: (value) => zxcvbn(value).score,
 })
 
-Password.safeParse(' abc ')          // passwordHasWhitespace
-Password.safeParse('abcdefghijkl')   // passwordSequential
-Password.safeParse('a1B!'.repeat(20))  // passwordTooLong (72-byte bcrypt limit)`}
+Password.safeParse(' abc ')          // password_has_whitespace
+Password.safeParse('abcdefghijkl')   // password_sequential
+Password.safeParse('a1B!'.repeat(20))  // password_too_long (72-byte bcrypt limit)`}
 					filename="password.ts"
 					language="ts"
 				/>
 				<p className="text-muted-foreground">
 					Normalization must match between sign-up and sign-in, so keep this
 					schema as the single definition of both.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">OtpCodeSchema</h2>
+				<p className="text-muted-foreground">
+					A code sent by email or SMS. Trims what a paste brings along and
+					accepts digits only, so a typo fails here, not as a wrong code.
+				</p>
+				<PropsTable
+					props={[
+						{
+							default: '6',
+							description: 'Number of digits.',
+							name: 'length',
+							type: 'number',
+						},
+					]}
+				/>
+				<CodeBlock
+					code={`import { OtpCodeSchema } from '@turystack/fields'
+
+const OtpCode = OtpCodeSchema()
+
+OtpCode.parse(' 123456 ')    // '123456'
+OtpCode.safeParse('12a456')  // invalid_value
+OtpCode.safeParse('12345')   // too_short`}
+					filename="otp-code.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground">
+					It publishes pattern <code>^\d{'{6}'}$</code> with minLength and
+					maxLength in the JSON Schema.
 				</p>
 			</div>
 		</div>

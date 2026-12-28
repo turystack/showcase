@@ -1,0 +1,1 @@
+import{j as t,cH as e}from"./index-BGY4iCel.js";import{A as i}from"./AudienceStage-Ds5VSe1n.js";import"./minimize2-icon-Yb-dzy3i.js";import"./CodeBlock-CHiW7IQ8.js";import"./highlight-rMeUU4VV.js";import"./copy-QK1_txKQ.js";const n=e("landing-page");function u(){return n?t.jsx(i,{audience:n}):null}export{u as component};

@@ -7,7 +7,7 @@ import { frontendPrimitivesPatternSections } from '@/data/search-items'
 function Page() {
 	return (
 		<LibraryLayout
-			githubUrl="https://github.com/turystack/frontend-primitives-pattern"
+			githubUrl="https://github.com/turystack/frontend-primitives-pattern-skill"
 			libraryName="@turystack/frontend-primitives-pattern"
 			sections={frontendPrimitivesPatternSections}
 		>

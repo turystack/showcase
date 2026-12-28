@@ -2,15 +2,15 @@ import { Check, Copy, Palette, RotateCcw, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { buildThemePrompt } from '@/data/react-web-theme-prompt'
-import { THEME_MODES } from '@/data/react-web-themes'
+import { buildThemePrompt } from '@/data/react-ui-theme-prompt'
+import { THEME_MODES } from '@/data/react-ui-themes'
 import { useThemeLab } from '@/lib/theme-lab'
 import { cn } from '@/lib/utils'
 
 /**
- * The panel is built from this site's own markup, never from react-web.
+ * The panel is built from this site's own markup, never from react-ui.
  *
- * It edits the CSS that reskins react-web, so a panel built out of react-web
+ * It edits the CSS that reskins react-ui, so a panel built out of react-ui
  * would deform itself as you typed — a radius of 0 and a 3px offset shadow
  * would land on the very textarea you were writing them in. Staying outside the
  * scope keeps the editor readable no matter how far the theme goes.
@@ -29,7 +29,7 @@ export function ThemeLabTrigger() {
 					mode !== 'default' && 'text-tury-green',
 				)}
 				onClick={() => setOpen(true)}
-				title="Theme lab — custom CSS over react-web"
+				title="Theme lab — custom CSS over react-ui"
 				type="button"
 			>
 				<Palette size={18} />
@@ -53,8 +53,16 @@ function ThemeLabPanel({
 	onClose: () => void
 	open: boolean
 }) {
-	const { customCss, activeCss, mode, reset, setCustomCss, setMode } =
-		useThemeLab()
+	const {
+		activeCss,
+		activeDefaults,
+		customCss,
+		mode,
+		reset,
+		setCustomCss,
+		setMode,
+	} = useThemeLab()
+	const hasDefaults = Object.keys(activeDefaults).length > 0
 
 	useEffect(() => {
 		if (!open) {
@@ -114,8 +122,8 @@ function ThemeLabPanel({
 					<div>
 						<h2 className="font-display font-semibold text-base">Theme lab</h2>
 						<p className="mt-1 text-muted-foreground text-xs">
-							Custom CSS over react-web. Applies to every component, on every
-							page.
+							Custom CSS over react-ui. Applies to its component previews and
+							audiences only.
 						</p>
 					</div>
 					<button
@@ -161,8 +169,9 @@ function ThemeLabPanel({
 						<p className="text-muted-foreground text-sm">
 							Nothing is overridden. Pick{' '}
 							<strong className="text-foreground">Graphite</strong>,{' '}
-							<strong className="text-foreground">Pebble</strong> or{' '}
-							<strong className="text-foreground">Slate</strong> to see what a
+							<strong className="text-foreground">Pebble</strong>,{' '}
+							<strong className="text-foreground">Slate</strong> or{' '}
+							<strong className="text-foreground">Jade</strong> to see what a
 							theme can reach, or{' '}
 							<strong className="text-foreground">Custom</strong> to write your
 							own.
@@ -170,17 +179,14 @@ function ThemeLabPanel({
 					) : (
 						<>
 							<p className="text-muted-foreground text-xs">
-								Bare declarations land on the react-web scope; nested rules
+								Bare declarations land on the react-ui scope; nested rules
 								target the library's component classes —{' '}
-								<code className="rounded bg-muted px-1 py-0.5">.button</code>,{' '}
-								<code className="rounded bg-muted px-1 py-0.5">.card-root</code>
-								,{' '}
-								<code className="rounded bg-muted px-1 py-0.5">
-									.select-trigger
-								</code>
-								. Write each token twice:{' '}
-								<code className="rounded bg-muted px-1 py-0.5">--x</code> and{' '}
-								<code className="rounded bg-muted px-1 py-0.5">--color-x</code>.
+								<code className="bg-muted px-1 py-0.5">.button</code>,{' '}
+								<code className="bg-muted px-1 py-0.5">.card-root</code>,{' '}
+								<code className="bg-muted px-1 py-0.5">.select-trigger</code>.
+								Write each token twice:{' '}
+								<code className="bg-muted px-1 py-0.5">--x</code> and{' '}
+								<code className="bg-muted px-1 py-0.5">--color-x</code>.
 							</p>
 
 							{mode === 'custom' ? (
@@ -200,6 +206,20 @@ function ThemeLabPanel({
 									{activeCss}
 								</pre>
 							)}
+
+							{hasDefaults ? (
+								<div className="flex shrink-0 flex-col gap-1.5">
+									<p className="text-muted-foreground text-xs">
+										Behaviour is not CSS: the theme's{' '}
+										<code className="bg-muted px-1 py-0.5">defaults.json</code>{' '}
+										reaches the components through{' '}
+										<code className="bg-muted px-1 py-0.5">TuryProvider</code>.
+									</p>
+									<pre className="overflow-auto rounded-lg border border-border bg-muted/40 p-3 font-mono text-xs leading-relaxed">
+										{JSON.stringify(activeDefaults, null, 2)}
+									</pre>
+								</div>
+							) : null}
 						</>
 					)}
 				</div>
@@ -241,7 +261,7 @@ function ThemeLabPanel({
 /**
  * Hands the reader a prompt instead of a blank textarea.
  *
- * The Custom tab opens with every slot react-web publishes and no values, which
+ * The Custom tab opens with every slot react-ui publishes and no values, which
  * is the right starting point and still a great many empty rules to fill by
  * hand. The prompt carries that same surface inline and asks the model for the
  * one thing it cannot derive — where the design system lives — before it writes

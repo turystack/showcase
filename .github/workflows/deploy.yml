@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# The site depends on sibling packages by `file:../react-web` and friends, which
+# The site depends on sibling packages by `file:../react-ui` and friends, which
 # do not exist on a runner, so the build cannot happen here. `pnpm site:write`
 # builds locally — gates, tsc and vite — and commits the output to `site/`;
 # this workflow only publishes that folder.

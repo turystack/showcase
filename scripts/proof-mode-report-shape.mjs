@@ -22,7 +22,7 @@ import process from 'node:process'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const TEMPLATE = resolve(ROOT, '../proof-mode-gates/templates/report.html')
-const CLI = resolve(ROOT, '../proof-mode-gates/src/cli.ts')
+const CLI = resolve(ROOT, '../proof-mode-gates/src/command.ts')
 const TARGET = resolve(ROOT, 'src/data/proof-mode-report.ts')
 
 const PAYLOAD =
@@ -37,10 +37,12 @@ const STOPS = {
 	frontend: 'a happy-path screenshot standing in for five states',
 	ladder: '"it works on my machine"',
 	law: 'a `manual` binding read as automatically satisfied',
+	phases: "a phase the task's impact implies, closed with no evidence (BRD-10)",
 	provenance:
 		'green under one version of a skill read as evidence under another',
 	raw: 'a green summary the tools never actually printed',
 	schema: 'a renderer computing a verdict from a payload it cannot read',
+	structure: 'a structural law broken while every rung stayed green',
 	task: 'a report describing a different commit than the one under review',
 }
 

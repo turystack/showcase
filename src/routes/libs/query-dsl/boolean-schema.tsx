@@ -14,42 +14,49 @@ function Page() {
 					BooleanSchema
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Zod schema that coerces <code>"true"</code> and <code>"false"</code>{' '}
-					query-string values into native booleans.
+					Reads <code>true</code> / <code>false</code> into a boolean; absent or
+					blank is <code>undefined</code>. No <code>empty</code> /{' '}
+					<code>present</code>.
 				</p>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Signature</h2>
+				<h2 className="font-display font-semibold text-xl">URL grammar</h2>
 				<CodeBlock
-					code="const BooleanSchema: z.ZodPreprocess<z.ZodBoolean>"
-					filename="boolean.d.ts"
-					language="ts"
+					code={`?archived=true
+?archived=false`}
+					filename="grammar"
+					language="text"
 				/>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Usage</h2>
+				<h2 className="font-display font-semibold text-xl">
+					URL → parsed output
+				</h2>
 				<CodeBlock
 					code={`import { BooleanSchema } from '@turystack/query-dsl'
 
-BooleanSchema.parse('true')   // true
-BooleanSchema.parse('false')  // false
-BooleanSchema.parse(true)     // true`}
+BooleanSchema.parse('true')    // true
+BooleanSchema.parse('false')   // false
+BooleanSchema.parse('')        // undefined
+BooleanSchema.parse(undefined) // undefined
+
+type Boolean = boolean | undefined`}
 					filename="example.ts"
 					language="ts"
 				/>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">How it works</h2>
-				<p className="text-muted-foreground">
-					Uses <code>z.preprocess</code> to convert the string literals{' '}
-					<code>"true"</code> and <code>"false"</code> into their boolean
-					equivalents before passing the value through <code>z.boolean()</code>.
-					Any other value is forwarded as-is, so non-boolean inputs will fail
-					validation.
-				</p>
+				<h2 className="font-display font-semibold text-xl">Error codes</h2>
+				<CodeBlock
+					code={`BooleanSchema.parse('yes') // native Zod issue: { code: 'invalid_type', path: [] }
+BooleanSchema.parse('x'.repeat(17))
+// params: { code: 'boolean_too_long', max: 16 }`}
+					filename="errors.ts"
+					language="ts"
+				/>
 			</div>
 		</div>
 	)

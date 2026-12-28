@@ -43,18 +43,18 @@ function highlightMatch(text: string, query: string) {
 		return text
 	}
 
-	const idx = text.toLowerCase().indexOf(query.toLowerCase())
-	if (idx === -1) {
+	const matchIndex = text.toLowerCase().indexOf(query.toLowerCase())
+	if (matchIndex === -1) {
 		return text
 	}
 
 	return (
 		<>
-			{text.slice(0, idx)}
+			{text.slice(0, matchIndex)}
 			<span className="font-medium text-tury-green">
-				{text.slice(idx, idx + query.length)}
+				{text.slice(matchIndex, matchIndex + query.length)}
 			</span>
-			{text.slice(idx + query.length)}
+			{text.slice(matchIndex + query.length)}
 		</>
 	)
 }
@@ -68,7 +68,8 @@ export function SpotlightSearch() {
 	const navigate = useNavigate()
 
 	const filtered = useMemo(() => {
-		if (!query.trim()) {
+		const trimmedQuery = query.trim()
+		if (!trimmedQuery) {
 			return allSearchItems
 		}
 
@@ -110,9 +111,9 @@ export function SpotlightSearch() {
 	)
 
 	useEffect(() => {
-		function handleKeyDown(e: globalThis.KeyboardEvent) {
-			if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-				e.preventDefault()
+		function handleKeyDown(event: globalThis.KeyboardEvent) {
+			if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+				event.preventDefault()
 				setOpen((prev) => !prev)
 				if (!open) {
 					setQuery('')
@@ -154,28 +155,28 @@ export function SpotlightSearch() {
 		selectedIndex,
 	])
 
-	function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
-		switch (e.key) {
+	function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+		switch (event.key) {
 			case 'ArrowDown':
-				e.preventDefault()
+				event.preventDefault()
 				setSelectedIndex((prev) =>
 					prev < flatFiltered.length - 1 ? prev + 1 : 0,
 				)
 				break
 			case 'ArrowUp':
-				e.preventDefault()
+				event.preventDefault()
 				setSelectedIndex((prev) =>
 					prev > 0 ? prev - 1 : flatFiltered.length - 1,
 				)
 				break
 			case 'Enter':
-				e.preventDefault()
+				event.preventDefault()
 				if (flatFiltered[selectedIndex]) {
 					selectItem(flatFiltered[selectedIndex])
 				}
 				break
 			case 'Escape':
-				e.preventDefault()
+				event.preventDefault()
 				closeSpotlight()
 				break
 		}
@@ -201,7 +202,7 @@ export function SpotlightSearch() {
 						<Search className="h-4 w-4 shrink-0 text-muted-foreground" />
 						<input
 							className="flex h-12 w-full bg-transparent text-foreground text-sm outline-none placeholder:text-muted-foreground"
-							onChange={(e) => setQuery(e.target.value)}
+							onChange={(event) => setQuery(event.target.value)}
 							onKeyDown={handleKeyDown}
 							placeholder="Search components, functions..."
 							ref={inputRef}
@@ -232,8 +233,8 @@ export function SpotlightSearch() {
 									</p>
 									{group.items.map((item) => {
 										itemCounter++
-										const idx = itemCounter
-										const isSelected = idx === selectedIndex
+										const itemIndex = itemCounter
+										const isSelected = itemIndex === selectedIndex
 
 										return (
 											<button
@@ -246,7 +247,7 @@ export function SpotlightSearch() {
 												data-selected={isSelected}
 												key={item.to}
 												onClick={() => selectItem(item)}
-												onMouseEnter={() => setSelectedIndex(idx)}
+												onMouseEnter={() => setSelectedIndex(itemIndex)}
 												type="button"
 											>
 												{highlightMatch(item.label, query)}
@@ -281,7 +282,7 @@ export function SpotlightTrigger({ className }: { className?: string }) {
 			}}
 			type="button"
 		>
-			<Search className="h-3.5 w-3.5" />
+			<Search className="h-3.5 w-3.5 shrink-0" />
 			<span className="hidden sm:inline">Search...</span>
 			<kbd className="pointer-events-none ml-auto hidden select-none rounded-lg border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline">
 				⌘K

@@ -14,9 +14,8 @@ function Page() {
 					TypeScript bases
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Two tsconfig bases — tsconfig.api for NestJS services that nest build
-					compiles, tsconfig.handler for lambdas where the deploy tool bundles
-					and tsc only typechecks.
+					Two tsconfig bases — tsconfig.api for NestJS services built by nest
+					build, tsconfig.handler for bundled lambdas.
 				</p>
 			</div>
 
@@ -92,8 +91,7 @@ function Page() {
 					<code className="text-lib">
 						"strictPropertyInitialization": false
 					</code>
-					. NestJS DTOs and entities declare class fields that decorators and
-					the runtime populate — never a constructor:
+					: decorators fill DTO fields.
 				</p>
 				<CodeBlock
 					code={`export class CreateBookingDto {
@@ -107,9 +105,8 @@ function Page() {
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					With full strictness every field would need a{' '}
-					<code className="text-lib">!</code> assertion. Turning off only
-					strictPropertyInitialization keeps the rest of strict mode intact.
+					Otherwise every field would need a <code className="text-lib">!</code>{' '}
+					assertion. The rest of strict mode stays on.
 				</p>
 			</div>
 
@@ -121,23 +118,18 @@ function Page() {
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							<code className="text-lib">"experimentalDecorators": true</code>{' '}
-							and{' '}
-							<code className="text-lib">"emitDecoratorMetadata": true</code> —
-							NestJS DI resolves constructor parameter types from the emitted
-							metadata
+							<code className="text-lib">"experimentalDecorators"</code> and{' '}
+							<code className="text-lib">"emitDecoratorMetadata"</code> — NestJS
+							DI reads the emitted types
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							<code className="text-lib">"module": "nodenext"</code> +{' '}
-							<code className="text-lib">"moduleResolution": "nodenext"</code>{' '}
-							with{' '}
-							<code className="text-lib">
-								"resolvePackageJsonExports": true
-							</code>{' '}
-							— resolution matches what node actually does at runtime
+							<code className="text-lib">"module"</code> and{' '}
+							<code className="text-lib">"moduleResolution"</code> are{' '}
+							<code className="text-lib">"nodenext"</code>, with package exports
+							— as node resolves
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
@@ -159,13 +151,9 @@ function Page() {
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							<code className="text-lib">tsconfig.api</code> emits — nest build
-							runs tsc, so it sets{' '}
-							<code className="text-lib">"declaration": false</code>,{' '}
-							<code className="text-lib">"removeComments": true</code>,{' '}
-							<code className="text-lib">"sourceMap": true</code>,{' '}
-							<code className="text-lib">"incremental": true</code>, and{' '}
-							<code className="text-lib">"jsx": "react-jsx"</code>
+							<code className="text-lib">tsconfig.api</code> emits for nest
+							build: no declarations, no comments, source maps, incremental,
+							react-jsx
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
@@ -186,10 +174,8 @@ function Page() {
 				</h2>
 				<p className="text-muted-foreground">
 					The bases set no <code className="text-lib">include</code>,{' '}
-					<code className="text-lib">outDir</code>, or{' '}
-					<code className="text-lib">paths</code> — extends resolves path-like
-					options relative to the file that declares them, so those must live in
-					the app:
+					<code className="text-lib">outDir</code> or{' '}
+					<code className="text-lib">paths</code> — those live in the app:
 				</p>
 				<CodeBlock
 					language="json"

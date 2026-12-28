@@ -17,12 +17,8 @@ function Page() {
 					@turystack/harness
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					The session's entry point. It reads the disk to decide between
-					bootstrap — in the order blueprint → uiux → board: resolve the
-					sources, write &lt;project&gt;-blueprint complete through a
-					conversation, sweep the design into &lt;project&gt;-uiux, derive the
-					board — and routine: implement a task, audit ids against the reports
-					that claim them, or hunt a bug.
+					The session's entry point. It asks what changes — the product, only
+					the look or the words, or only the code — and the answer is the path.
 				</p>
 			</div>
 

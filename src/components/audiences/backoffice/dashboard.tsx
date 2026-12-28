@@ -3,12 +3,11 @@ import {
 	GripVerticalIcon,
 	LayoutGridIcon,
 	PlusIcon,
-	ShieldAlertIcon,
-	StoreIcon,
 	XIcon,
 } from '@turystack/react-icons'
 import {
-	Alert,
+	AttentionStrip,
+	type AttentionStripItem,
 	Button,
 	Card,
 	DateText,
@@ -17,50 +16,56 @@ import {
 	Grid,
 	Layout,
 	List,
+	Loaded,
 	MoneyText,
 	NumberText,
 	Page,
 	Select,
 	Stat,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import type { ReactNode } from 'react'
 
-import { PAYMENTS } from './data'
-import { PaymentStatusBadge } from './payments-table'
+import { compactMoney, day, plural } from './copy'
+import { PAYMENT_STATUS_COUNTS, PAYMENTS } from './data'
+import { type MockStatus, useMockOutcome } from './outcome'
+import { PaymentStatusLabel } from './payments-table'
 import { BackofficeShell } from './shell'
 
 /**
- * - `overview`  — the home page as it is read: alerts, figures, the chart and
- *   the modules beside it
- * - `customize` — the same page while its widgets are being arranged
+ * - `overview`     — the home page as it is read: what needs you, figures, the
+ *   chart and the modules beside it
+ * - `block-states` — the same page while each block stands alone: the chart
+ *   failed with a retry, payouts denied to this role, recent payments loading
+ * - `empty-period` — a period with no movement: real zeros, no deltas, the
+ *   chart saying so
+ * - `customize`    — the same page while its widgets are being arranged
  */
-export type DashboardVariant = 'overview' | 'customize'
+export type DashboardVariant =
+	| 'overview'
+	| 'block-states'
+	| 'empty-period'
+	| 'customize'
 
 type Kpi = {
+	/** The change against the comparison period, as a ratio; none without a base. */
+	delta?: number
+	/** False for a cost: a rise reads as bad news. */
+	goodWhenUp: boolean
 	history: number[]
+	/** The same figure for the comparison period, already written out. */
+	hint: string
 	label: string
-	/** The same figure for the comparison period, already formatted. */
-	previous: ReactNode
+	tone?: 'warning'
 	trend: SparklineTrend
-	change: number
 	value: ReactNode
-}
-
-/** A comparison figure, sized by the line it sits in. */
-function previousMoney(cents: number) {
-	return (
-		<MoneyText
-			size="inherit"
-			value={cents}
-			weight="inherit"
-		/>
-	)
 }
 
 const KPIS: Kpi[] = [
 	{
-		change: 0.124,
+		delta: 0.124,
+		goodWhenUp: true,
+		hint: `vs. ${compactMoney(114_270_000)}`,
 		history: [
 			31,
 			34,
@@ -76,19 +81,21 @@ const KPIS: Kpi[] = [
 			50,
 		],
 		label: 'Gross volume',
-		previous: previousMoney(114_260_000),
 		trend: 'up',
 		value: (
 			<MoneyText
 				currency="brl"
 				size="inherit"
 				value={128_431_000}
+				variant="compact"
 				weight="inherit"
 			/>
 		),
 	},
 	{
-		change: 0.098,
+		delta: 0.098,
+		goodWhenUp: true,
+		hint: `vs. ${compactMoney(109_170_000)}`,
 		history: [
 			28,
 			30,
@@ -104,19 +111,24 @@ const KPIS: Kpi[] = [
 			43,
 		],
 		label: 'Net volume',
-		previous: previousMoney(109_171_630),
 		trend: 'up',
 		value: (
 			<MoneyText
 				currency="brl"
 				size="inherit"
 				value={119_870_450}
+				variant="compact"
 				weight="inherit"
 			/>
 		),
 	},
 	{
-		change: 0.081,
+		delta: 0.081,
+		goodWhenUp: true,
+		hint: `vs. ${plural(316, {
+			one: '# customer',
+			other: '# customers',
+		})}`,
 		history: [
 			22,
 			25,
@@ -132,13 +144,6 @@ const KPIS: Kpi[] = [
 			36,
 		],
 		label: 'New customers',
-		previous: (
-			<NumberText
-				size="inherit"
-				value={316}
-				weight="inherit"
-			/>
-		),
 		trend: 'up',
 		value: (
 			<NumberText
@@ -149,29 +154,31 @@ const KPIS: Kpi[] = [
 		),
 	},
 	{
-		change: -0.023,
+		delta: 0.064,
+		goodWhenUp: false,
+		hint: 'Up for the third week running',
 		history: [
-			42,
-			41,
-			43,
-			40,
-			39,
-			41,
-			38,
-			37,
-			39,
-			36,
-			37,
-			35,
+			12,
+			11,
+			13,
+			12,
+			14,
+			13,
+			15,
+			14,
+			16,
+			15,
+			17,
+			18,
 		],
-		label: 'Average order',
-		previous: previousMoney(31_970),
+		label: 'Refunded',
+		tone: 'warning',
 		trend: 'down',
 		value: (
 			<MoneyText
 				currency="brl"
 				size="inherit"
-				value={31_240}
+				value={312_040}
 				weight="inherit"
 			/>
 		),
@@ -208,7 +215,8 @@ const VOLUME = Array.from(
 	},
 )
 
-const compactMoney = (value: number) => `R$ ${Math.round(value / 1000)}k`
+/** The chart's axis: the series is in reais, the formatter takes cents. */
+const axisMoney = (value: number) => compactMoney(value * 100)
 
 const RANGES = [
 	{
@@ -321,54 +329,62 @@ function PeriodControls() {
 	)
 }
 
-/** What needs a person before anything else on the page is worth reading. */
-function AttentionStrip() {
-	return (
-		<Flex
-			align="stretch"
-			direction="col"
-			gap="sm"
-		>
-			<Alert variant="warning">
-				<Alert.Icon>
-					<ShieldAlertIcon size={16} />
-				</Alert.Icon>
-				<Alert.Title>2 disputes need a response</Alert.Title>
-				<Alert.Description>
-					R$ 1.249,80 is on hold until you submit evidence. The first one is due
-					3 Oct.
-				</Alert.Description>
-				<Alert.Action>
-					<Button
-						href="#disputes"
-						size="sm"
-						variant="outline"
-					>
-						Review disputes
-					</Button>
-				</Alert.Action>
-			</Alert>
-			<Alert variant="info">
-				<Alert.Icon>
-					<StoreIcon size={16} />
-				</Alert.Icon>
-				<Alert.Title>Confirm your business address</Alert.Title>
-				<Alert.Description>
-					Payouts pause on 10 Oct if the address is not confirmed.
-				</Alert.Description>
-				<Alert.Action>
-					<Button
-						href="#settings"
-						size="sm"
-						variant="outline"
-					>
-						Confirm address
-					</Button>
-				</Alert.Action>
-			</Alert>
-		</Flex>
-	)
-}
+/**
+ * "Needs you": the facts the page is waiting on the operator for. The strip
+ * draws nothing when the list is empty, so a quiet day has no strip at all.
+ */
+const NEEDS_YOU: AttentionStripItem[] = [
+	{
+		action: (
+			<Button
+				href="#disputes"
+				size="sm"
+				variant="link"
+			>
+				Review disputes
+			</Button>
+		),
+		id: 'disputes',
+		label: `${plural(PAYMENT_STATUS_COUNTS.by.disputed, {
+			one: 'dispute needs',
+			other: 'disputes need',
+		})} a response by ${day(new Date(2026, 9, 3))}`,
+		tone: 'danger',
+		value: PAYMENT_STATUS_COUNTS.by.disputed,
+	},
+	{
+		action: (
+			<Button
+				href="#payments"
+				size="sm"
+				variant="link"
+			>
+				Capture
+			</Button>
+		),
+		id: 'uncaptured',
+		label: plural(PAYMENT_STATUS_COUNTS.by.uncaptured, {
+			one: 'payment authorized and not captured',
+			other: 'payments authorized and not captured',
+		}),
+		value: PAYMENT_STATUS_COUNTS.by.uncaptured,
+	},
+	{
+		action: (
+			<Button
+				href="#settings"
+				size="sm"
+				variant="link"
+			>
+				Confirm address
+			</Button>
+		),
+		id: 'address',
+		label: `business address to confirm before payouts pause on ${day(new Date(2026, 9, 10))}`,
+		tone: 'info',
+		value: 1,
+	},
+]
 
 /**
  * A widget's frame. While the page is being customised it grows a grip and a
@@ -428,30 +444,25 @@ function Widget({
 }
 
 /**
- * A figure, then what it did: the change sits on its own line under the
- * figure, beside the comparison it was measured against. Stat's own `trend`
- * slot would put the change on the figure's line, and a seven-figure amount
- * leaves no room for it there in a quarter-width tile.
+ * One figure: the change sits under it, coloured by whether it is good news
+ * (a rise in refunds is not), the comparison as the hint, the last twelve
+ * weeks beside it and the way to the report in the footer.
  */
-function KpiTile({ editing, kpi }: { editing: boolean; kpi: Kpi }) {
+function KpiTile({
+	editing,
+	kpi,
+	loading,
+}: {
+	editing: boolean
+	kpi: Kpi
+	loading?: boolean
+}) {
 	return (
 		<Card size="sm">
 			<Card.Content>
-				<Flex
-					align="stretch"
-					direction="col"
-					gap="sm"
-				>
-					<Flex
-						align="start"
-						gap="xs"
-						justify="between"
-					>
-						<Stat
-							label={kpi.label}
-							value={kpi.value}
-						/>
-						{editing && (
+				<Stat
+					action={
+						editing ? (
 							<Button
 								ariaLabel={`Remove ${kpi.label}`}
 								size="icon-xs"
@@ -459,59 +470,209 @@ function KpiTile({ editing, kpi }: { editing: boolean; kpi: Kpi }) {
 							>
 								<XIcon size={14} />
 							</Button>
-						)}
-					</Flex>
-					<Flex
-						align="baseline"
-						gap="xs"
-						wrap="wrap"
-					>
-						<NumberText
-							colored
-							fractionDigits={1}
-							signDisplay="always"
+						) : undefined
+					}
+					chart={
+						kpi.history.length > 0 ? (
+							<Sparkline
+								data={kpi.history}
+								height="sm"
+								label={`${kpi.label}, last 12 weeks`}
+								trend={kpi.trend}
+								variant="area"
+							/>
+						) : undefined
+					}
+					// Without a base there is no delta: the absolute figure alone.
+					{...(kpi.delta === undefined
+						? {
+								trend: undefined,
+							}
+						: {
+								delta: kpi.delta,
+								deltaGoodWhenUp: kpi.goodWhenUp,
+							})}
+					footer={
+						<Button
+							href="#reports"
 							size="sm"
-							value={kpi.change}
-							variant="percent"
-							weight="medium"
-						/>
-						<Typography
-							noWrap
-							size="xs"
-							variant="muted"
+							variant="link-muted"
 						>
-							vs. {kpi.previous}
-						</Typography>
-					</Flex>
-					<Sparkline
-						data={kpi.history}
-						height="sm"
-						label={`${kpi.label}, last 12 weeks`}
-						trend={kpi.trend}
-						variant="area"
-					/>
-				</Flex>
+							View report
+						</Button>
+					}
+					hint={kpi.hint}
+					label={kpi.label}
+					loading={loading}
+					tone={kpi.tone}
+					trendPlacement="below"
+					value={kpi.value}
+				/>
 			</Card.Content>
 		</Card>
 	)
 }
 
 /**
- * The home page of the operation, in the usual order: what needs attention,
- * then the figures for the chosen period with the previous one beside them,
- * then the modules an operator checks every morning.
+ * A period with no payments: every figure a real zero, no delta (there is no
+ * base to compare with) and no sparkline to draw.
+ */
+const EMPTY_KPIS: Kpi[] = KPIS.map((kpi) => ({
+	...kpi,
+	delta: undefined,
+	hint: 'No movement in this period',
+	history: [],
+	tone: undefined,
+	value:
+		kpi.label === 'New customers' ? (
+			<NumberText
+				size="inherit"
+				value={0}
+				weight="inherit"
+			/>
+		) : (
+			<MoneyText
+				size="inherit"
+				value={0}
+				weight="inherit"
+			/>
+		),
+}))
+
+/** Desktop-only: four across at every width the back office supports. */
+function KpiRow({
+	editing,
+	kpis = KPIS,
+	loading,
+}: {
+	editing: boolean
+	kpis?: Kpi[]
+	loading?: boolean
+}) {
+	return (
+		<Grid
+			columns={4}
+			gap="md"
+		>
+			{kpis.map((kpi) => (
+				<KpiTile
+					editing={editing}
+					key={kpi.label}
+					kpi={kpi}
+					loading={loading}
+				/>
+			))}
+		</Grid>
+	)
+}
+
+/** How each block's read stands, per variant: every block loads alone. */
+const BLOCKS: Record<
+	DashboardVariant,
+	{
+		payouts: MockStatus
+		recent: MockStatus
+		volume: MockStatus
+	}
+> = {
+	'block-states': {
+		payouts: 'denied',
+		recent: 'pending',
+		volume: 'error',
+	},
+	customize: {
+		payouts: 'success',
+		recent: 'success',
+		volume: 'success',
+	},
+	'empty-period': {
+		payouts: 'empty',
+		recent: 'empty',
+		volume: 'success',
+	},
+	overview: {
+		payouts: 'success',
+		recent: 'success',
+		volume: 'success',
+	},
+}
+
+/** The period the page answers to, and the one it is compared with. */
+function PeriodLine() {
+	return (
+		<Flex
+			align="center"
+			gap="xs"
+			wrap="wrap"
+		>
+			<DateText
+				format="d MMM yyyy"
+				mode="range"
+				muted
+				size="sm"
+				value={{
+					from: new Date(2026, 8, 1),
+					to: new Date(2026, 8, 26),
+				}}
+			/>
+			<Typography
+				size="sm"
+				variant="muted"
+			>
+				compared to
+			</Typography>
+			<DateText
+				format="d MMM yyyy"
+				mode="range"
+				muted
+				size="sm"
+				value={{
+					from: new Date(2026, 7, 4),
+					to: new Date(2026, 7, 29),
+				}}
+			/>
+		</Flex>
+	)
+}
+
+/**
+ * The home page of the operation, in the usual order: what needs the
+ * operator, then the figures for the chosen period with the previous one
+ * beside them, then the modules an operator checks every morning. Every block
+ * loads inside its own `Loaded`, so one that fails shows its own error with a
+ * retry, one this role may not see shows why, and the rest of the page stays
+ * readable. It is a top-level page: no breadcrumb, no back link.
  *
  * `customize` is the same page with its widgets unlocked — a grip and a remove
  * control on each, a dashed slot to add one, and Apply / Cancel where the
- * period picker was.
+ * period picker was. `empty-period` is a period with no movement.
  */
 export function Dashboard({ variant }: { variant: DashboardVariant }) {
 	const editing = variant === 'customize'
+	const quiet = variant === 'empty-period'
+	const blocks = BLOCKS[variant]
+	const kpis = useMockOutcome(quiet ? EMPTY_KPIS : KPIS, 'success')
+	const volume = useMockOutcome(
+		quiet
+			? VOLUME.map((point) => ({
+					...point,
+					current: 0,
+					previous: 0,
+				}))
+			: VOLUME,
+		blocks.volume,
+	)
+	const payouts = useMockOutcome(
+		PAYOUTS,
+		blocks.payouts,
+		'Your role, Support specialist, cannot view payouts.',
+	)
+	const recent = useMockOutcome(PAYMENTS.slice(0, 4), blocks.recent)
 
 	return (
 		<BackofficeShell active="home">
 			<Layout.Content maxWidth="lg">
-				<Page>
+				<Page width="full">
 					<Page.Header
 						action={
 							editing ? (
@@ -521,7 +682,7 @@ export function Dashboard({ variant }: { variant: DashboardVariant }) {
 								>
 									<Button
 										size="sm"
-										variant="outline"
+										variant="ghost"
 									>
 										Cancel
 									</Button>
@@ -538,9 +699,11 @@ export function Dashboard({ variant }: { variant: DashboardVariant }) {
 							)
 						}
 						description={
-							editing
-								? 'Drag widgets to reorder them, or remove what you do not use.'
-								: '1 Sep – 26 Sep 2026, compared to 4 Aug – 29 Aug'
+							editing ? (
+								'Drag widgets to reorder them, or remove what you do not use.'
+							) : (
+								<PeriodLine />
+							)
 						}
 						title={editing ? 'Customize your overview' : 'Home'}
 					/>
@@ -552,38 +715,31 @@ export function Dashboard({ variant }: { variant: DashboardVariant }) {
 						</Page.Toolbar>
 					)}
 					<Page.Content>
-						{!editing && <AttentionStrip />}
+						{!editing && !quiet && <AttentionStrip items={NEEDS_YOU} />}
 
-						<Grid
-							cols={{
-								base: 1,
-								md: 2,
-								xl: 4,
-							}}
-							gap="md"
-						>
-							{KPIS.map((kpi) => (
-								<KpiTile
+						<Loaded
+							loadingSection={
+								<KpiRow
 									editing={editing}
-									key={kpi.label}
-									kpi={kpi}
+									loading
 								/>
-							))}
-						</Grid>
+							}
+							outcome={kpis}
+							size="sm"
+						>
+							{(figures) => (
+								<KpiRow
+									editing={editing}
+									kpis={figures}
+								/>
+							)}
+						</Loaded>
 
 						<Grid
-							cols={{
-								base: 1,
-								xl: 3,
-							}}
+							columns={3}
 							gap="md"
 						>
-							<Grid.Item
-								span={{
-									base: 1,
-									xl: 2,
-								}}
-							>
+							<Grid.Item span={2}>
 								<Widget
 									action={
 										<Button
@@ -597,35 +753,42 @@ export function Dashboard({ variant }: { variant: DashboardVariant }) {
 									editing={editing}
 									title="Gross volume by day"
 								>
-									<Chart
-										compare={{
-											key: 'previous',
-											label: 'Previous period',
-										}}
-										data={VOLUME}
-										description="Daily gross volume for the last four weeks, drawn over the four weeks before."
-										emptyText="No payments in this period"
-										height="md"
-										legend
-										loadingText="Loading gross volume"
-										series={[
-											{
-												color: 1,
-												key: 'current',
-												label: 'This period',
-											},
-										]}
-										title="Gross volume by day"
-										type="area"
-										valueFormat={compactMoney}
-										xKey="day"
-									/>
+									<Loaded
+										outcome={volume}
+										size="sm"
+									>
+										{(days) => (
+											<Chart
+												compare={{
+													key: 'previous',
+													label: 'Previous period',
+												}}
+												data={quiet ? [] : days}
+												description="Daily gross volume for the last four weeks, drawn over the four weeks before."
+												emptyText="No movement in this period"
+												height="md"
+												legend
+												loadingText="Loading gross volume"
+												series={[
+													{
+														color: 1,
+														key: 'current',
+														label: 'This period',
+													},
+												]}
+												title="Gross volume by day"
+												type="area"
+												valueFormat={axisMoney}
+												xKey="day"
+											/>
+										)}
+									</Loaded>
 								</Widget>
 							</Grid.Item>
 
 							<Flex
 								align="stretch"
-								direction="col"
+								direction="column"
 								gap="md"
 							>
 								<Widget
@@ -641,84 +804,123 @@ export function Dashboard({ variant }: { variant: DashboardVariant }) {
 									editing={editing}
 									title="Payouts"
 								>
-									<List
-										divided
-										gap="none"
-										itemKey="id"
-										items={PAYOUTS}
-										renderItem={(payout) => (
-											<Flex
-												align="center"
-												gap="sm"
-												justify="between"
-											>
-												<Flex
-													align="stretch"
-													direction="col"
-													gap="none"
-												>
-													<MoneyText
-														currency="brl"
-														size="sm"
-														value={payout.amount}
-														weight="medium"
-													/>
-													<DateText
-														format="d MMM yyyy"
-														muted
-														size="xs"
-														value={payout.at}
-													/>
-												</Flex>
-												<Typography
-													size="xs"
-													variant="muted"
-												>
-													{payout.status}
-												</Typography>
-											</Flex>
+									<Loaded
+										emptySection={
+											<EmptyState
+												description="Your next payout is scheduled two days after a sale."
+												size="sm"
+												title="No payouts in this period"
+											/>
+										}
+										loadingRows={3}
+										outcome={payouts}
+										size="sm"
+									>
+										{(items) => (
+											<List
+												divided
+												gap="none"
+												itemKey="id"
+												items={items}
+												renderItem={(payout) => (
+													<Flex
+														align="center"
+														gap="sm"
+														justify="between"
+													>
+														<Flex
+															align="stretch"
+															direction="column"
+															gap="none"
+														>
+															<MoneyText
+																size="sm"
+																value={payout.amount}
+																weight="medium"
+															/>
+															<DateText
+																format="d MMM yyyy"
+																muted
+																size="xs"
+																value={payout.at}
+															/>
+														</Flex>
+														{/* Paid and in transit are both the normal
+														    course of a payout: text, not a badge. */}
+														<Typography
+															size="sm"
+															variant="muted"
+														>
+															{payout.status}
+														</Typography>
+													</Flex>
+												)}
+											/>
 										)}
-									/>
+									</Loaded>
 								</Widget>
 
 								<Widget
+									action={
+										<Button
+											href="#payments"
+											size="sm"
+											variant="link-muted"
+										>
+											View all
+										</Button>
+									}
 									editing={editing}
 									title="Recent payments"
 								>
-									<List
-										divided
-										gap="none"
-										itemKey="id"
-										items={PAYMENTS.slice(0, 4)}
-										renderItem={(payment) => (
-											<Flex
-												align="center"
-												gap="sm"
-												justify="between"
-											>
-												<Flex
-													align="stretch"
-													direction="col"
-													gap="none"
-												>
-													<MoneyText
-														currency="brl"
-														size="sm"
-														value={payment.amount}
-														weight="medium"
-													/>
-													<Typography
-														size="xs"
-														truncate
-														variant="muted"
+									<Loaded
+										emptySection={
+											<EmptyState
+												description="Payments show up here the moment they are made."
+												size="sm"
+												title="No payments in this period"
+											/>
+										}
+										loadingRows={4}
+										outcome={recent}
+										size="sm"
+									>
+										{(items) => (
+											<List
+												divided
+												gap="none"
+												itemKey="id"
+												items={items}
+												renderItem={(payment) => (
+													<Flex
+														align="center"
+														gap="sm"
+														justify="between"
 													>
-														{payment.customer}
-													</Typography>
-												</Flex>
-												<PaymentStatusBadge status={payment.status} />
-											</Flex>
+														<Flex
+															align="stretch"
+															direction="column"
+															gap="none"
+														>
+															<MoneyText
+																size="sm"
+																value={payment.amount}
+																weight="medium"
+															/>
+															<Typography
+																size="xs"
+																truncate
+																variant="muted"
+															>
+																{payment.customer}
+															</Typography>
+														</Flex>
+														<PaymentStatusLabel status={payment.status} />
+													</Flex>
+												)}
+											/>
 										)}
-									/>
+									</Loaded>
 								</Widget>
 							</Flex>
 						</Grid>

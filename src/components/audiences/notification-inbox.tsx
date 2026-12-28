@@ -1,8 +1,14 @@
-import { CheckCheckIcon, EllipsisIcon } from '@turystack/react-icons'
 import {
+	BellOffIcon,
+	CheckCheckIcon,
+	CheckIcon,
+	Trash2Icon,
+} from '@turystack/react-icons'
+import {
+	ActionMenu,
 	Button,
 	Card,
-	DropdownMenu,
+	Confirm,
 	EmptyState,
 	Flex,
 	FormatProvider,
@@ -18,19 +24,19 @@ import {
 	Page,
 	Typography,
 	toast,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 /**
- * The notification plumbing the Backoffice, B2B and B2C audiences share: one
- * piece of local state (what is read, muted, deleted, loaded), the bell every
+ * The notification plumbing the Backoffice, B2B and Customer audiences share:
+ * one piece of local state (what is read, muted, deleted, loaded), the bell every
  * shell puts in its header, and the inbox page. Each audience brings its own
- * notifications, kinds and shell; everything painted is react-web's
+ * notifications, kinds and shell; everything painted is react-ui's
  * NotificationCenter, NotificationFilter and NotificationList.
  */
 
 /**
- * One notification as these screens keep it: react-web's `NotificationItem`
+ * One notification as these screens keep it: react-ui's `NotificationItem`
  * plus its category (`kind`, the filter's chip) and its topic (what the row's
  * "Mute" silences — "Payout paid", not every payout), with a plain-text title
  * and description so the search can match them.
@@ -49,9 +55,48 @@ export type InboxCategory = {
 
 /**
  * The category whose notifications cannot be muted — a new sign-in has to
- * reach the person — so its rows offer no "Mute".
+ * reach the person — so its rows keep "Mute", inert, with the reason.
  */
 const UNMUTABLE_KIND = 'security'
+
+const UNMUTABLE_REASON =
+	'Security notifications always reach you, so they cannot be muted.'
+
+/**
+ * The inbox's counts read (CTL-13): `GET /notifications/counts?by=read_state`.
+ * `by` holds both values, zero included, and `total` is the All tab. The
+ * bell, the card and the filter read these numbers — never the rows loaded,
+ * which are only the first page.
+ */
+export type InboxCounts = {
+	by: {
+		read: number
+		unread: number
+	}
+	field: 'read_state'
+	total: number
+}
+
+/** What a server holding exactly `entries` would answer to the counts read. */
+export function countsOf(entries: InboxEntry[]): InboxCounts {
+	const unread = entries.filter((entry) => !entry.read).length
+
+	return {
+		by: {
+			read: entries.length - unread,
+			unread,
+		},
+		field: 'read_state',
+		total: entries.length,
+	}
+}
+
+const numberFormat = new Intl.NumberFormat('en')
+
+/** "3 unread" — the count in the locale's digits; zero is its own sentence. */
+function unreadLabel(value: number): string {
+	return value === 0 ? 'Nothing unread' : `${numberFormat.format(value)} unread`
+}
 
 /** A moment `days` back at `hours:minutes` — so "Today" is always today. */
 export function daysAgo(days: number, hours: number, minutes = 0): Date {
@@ -68,18 +113,19 @@ export function minutesAgo(minutes: number): Date {
 
 /**
  * Every notification component here reads times in English words and a 24-hour
- * clock ("5 minutes ago", "Yesterday, 14:30", "22 Sept, 09:00"), matching the
- * copy around them — even inside the Backoffice, whose FormatProvider writes
- * its amounts the Brazilian way.
+ * clock ("5 minutes ago", "Yesterday, 14:30", "22 Sept, 09:00"), the same
+ * locale as the copy around them and as every shell that mounts the inbox.
  */
 const NOTIFICATION_FORMAT = {
 	locale: 'en-GB',
 } as const
 
-const LOAD_MORE_DELAY_MS = 800
+const LOAD_MORE_DELAY_MILLISECONDS = 800
 
 export type NotificationInboxState = {
 	categories: InboxCategory[]
+	/** The counts read, kept in step with each write the way a refetch would. */
+	counts: InboxCounts
 	hasMore: boolean
 	items: InboxEntry[]
 	loadingMore: boolean
@@ -88,21 +134,27 @@ export type NotificationInboxState = {
 	markRead: (id: string, read?: boolean) => void
 	mute: (topic: string) => void
 	remove: (id: string) => void
-	unreadCount: number
 }
 
 /**
  * The inbox as a server would hold it, faked in memory: `initial` is the first
  * page, `older` the pages the infinite list fetches — `pageSize` at a time,
  * after a short wait — as the reader scrolls towards the end.
+ *
+ * `counts` is the counts read's answer. Without it, the fake server answers
+ * for every notification it holds — `initial` and `older` together, loaded
+ * or not — which is what the read would count. Each write then moves the
+ * numbers as the refetch after it would.
  */
 export function useNotificationInbox({
 	categories = [],
+	counts: countsRead,
 	initial,
 	older = [],
 	pageSize = 3,
 }: {
 	categories?: InboxCategory[]
+	counts?: InboxCounts
 	initial: InboxEntry[]
 	older?: InboxEntry[]
 	pageSize?: number
@@ -111,6 +163,14 @@ export function useNotificationInbox({
 	const [pending, setPending] = useState(older)
 	const [loadingMore, setLoadingMore] = useState(false)
 	const [muted, setMuted] = useState<string[]>([])
+	const [counts, setCounts] = useState<InboxCounts>(
+		() =>
+			countsRead ??
+			countsOf([
+				...initial,
+				...older,
+			]),
+	)
 	const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
 	useEffect(() => () => clearTimeout(timer.current), [])
@@ -118,8 +178,22 @@ export function useNotificationInbox({
 	// A muted topic leaves the inbox, the rows already in it included.
 	const items = loaded.filter((entry) => !muted.includes(entry.topic))
 
+	/** Takes `entries` out of the counts, as deleting or muting them would. */
+	const subtract = (entries: InboxEntry[]) => {
+		const gone = countsOf(entries)
+		setCounts((current) => ({
+			...current,
+			by: {
+				read: Math.max(0, current.by.read - gone.by.read),
+				unread: Math.max(0, current.by.unread - gone.by.unread),
+			},
+			total: Math.max(0, current.total - gone.total),
+		}))
+	}
+
 	return {
 		categories,
+		counts,
 		hasMore: pending.length > 0,
 		items,
 		loadingMore,
@@ -135,27 +209,55 @@ export function useNotificationInbox({
 				])
 				setPending((current) => current.slice(pageSize))
 				setLoadingMore(false)
-			}, LOAD_MORE_DELAY_MS)
+			}, LOAD_MORE_DELAY_MILLISECONDS)
 		},
-		markAllRead: () =>
-			setLoaded((current) =>
+		markAllRead: () => {
+			const markRead = (current: InboxEntry[]) =>
 				current.map((entry) => ({
 					...entry,
 					read: true,
-				})),
-			),
-		markRead: (id, read = true) =>
+				}))
+			setLoaded(markRead)
+			setPending(markRead)
+			setCounts((current) => ({
+				...current,
+				by: {
+					read: current.total,
+					unread: 0,
+				},
+			}))
+		},
+		markRead: (id, read = true) => {
+			const entry = loaded.find((candidate) => candidate.id === id)
+			if (!entry || Boolean(entry.read) === read) {
+				return
+			}
 			setLoaded((current) =>
-				current.map((entry) =>
-					entry.id === id
+				current.map((candidate) =>
+					candidate.id === id
 						? {
-								...entry,
+								...candidate,
 								read,
 							}
-						: entry,
+						: candidate,
 				),
-			),
+			)
+			const step = read ? 1 : -1
+			setCounts((current) => ({
+				...current,
+				by: {
+					read: Math.max(0, current.by.read + step),
+					unread: Math.max(0, current.by.unread - step),
+				},
+			}))
+		},
 		mute: (topic) => {
+			subtract(
+				[
+					...loaded,
+					...pending,
+				].filter((entry) => entry.topic === topic && !muted.includes(topic)),
+			)
 			setMuted((current) => [
 				...current,
 				topic,
@@ -166,14 +268,18 @@ export function useNotificationInbox({
 			})
 		},
 		remove: (id) => {
+			subtract(loaded.filter((entry) => entry.id === id))
 			setLoaded((current) => current.filter((entry) => entry.id !== id))
 			toast.success('Notification deleted')
 		},
-		unreadCount: items.filter((entry) => !entry.read).length,
 	}
 }
 
-/** A row's own "…" menu: read or unread, mute its topic, delete it. */
+/**
+ * A row's own "…" menu: read or unread, mute its topic, delete it. Every item
+ * stays; "Mute" is inert with its reason on a security notification, and
+ * Delete — last, after a divider — asks first.
+ */
 function EntryActions({
 	entry,
 	inbox,
@@ -181,42 +287,55 @@ function EntryActions({
 	entry: NotificationItem
 	inbox: NotificationInboxState
 }) {
+	const [deleting, setDeleting] = useState(false)
 	const listed = inbox.items.find((item) => item.id === entry.id)
+	const title = String(entry.title)
 
 	return (
-		<DropdownMenu>
-			<DropdownMenu.Trigger asChild>
-				<Button
-					ariaLabel={`Actions for “${String(entry.title)}”`}
-					size="icon-sm"
-					variant="ghost"
-				>
-					<EllipsisIcon size={16} />
-				</Button>
-			</DropdownMenu.Trigger>
-			<DropdownMenu.Content
-				align="end"
-				width={220}
-			>
-				<DropdownMenu.Item
-					onClick={() => inbox.markRead(entry.id, !entry.read)}
-				>
-					{entry.read ? 'Mark as unread' : 'Mark as read'}
-				</DropdownMenu.Item>
-				{listed && listed.kind !== UNMUTABLE_KIND ? (
-					<DropdownMenu.Item onClick={() => inbox.mute(listed.topic)}>
-						Mute notifications like this
-					</DropdownMenu.Item>
-				) : null}
-				<DropdownMenu.Separator />
-				<DropdownMenu.Item
-					onClick={() => inbox.remove(entry.id)}
-					variant="destructive"
-				>
-					Delete
-				</DropdownMenu.Item>
-			</DropdownMenu.Content>
-		</DropdownMenu>
+		<>
+			<ActionMenu
+				actions={[
+					{
+						id: 'read',
+						label: entry.read ? 'Mark as unread' : 'Mark as read',
+						leftSection: <CheckIcon size={16} />,
+						onSelect: () => inbox.markRead(entry.id, !entry.read),
+					},
+					{
+						disabledReason:
+							listed?.kind === UNMUTABLE_KIND ? UNMUTABLE_REASON : undefined,
+						id: 'mute',
+						label: 'Mute notifications like this',
+						leftSection: <BellOffIcon size={16} />,
+						onSelect: () => {
+							if (listed) {
+								inbox.mute(listed.topic)
+							}
+						},
+					},
+					{
+						divided: true,
+						id: 'delete',
+						label: 'Delete',
+						leftSection: <Trash2Icon size={16} />,
+						onSelect: () => setDeleting(true),
+						variant: 'destructive',
+					},
+				]}
+				ariaLabel={`Options for “${title}”`}
+			/>
+			<Confirm
+				confirmProps={{
+					variant: 'destructive',
+				}}
+				confirmText="Delete notification"
+				description="It leaves your inbox for good. Others like it still arrive."
+				onClose={() => setDeleting(false)}
+				onConfirm={() => inbox.remove(entry.id)}
+				open={deleting}
+				title={`Delete “${title}”?`}
+			/>
+		</>
 	)
 }
 
@@ -224,7 +343,7 @@ function EntryActions({
 export type InboxBellOpen = 'popover' | 'sheet'
 
 /**
- * The header bell of a shell: react-web's NotificationCenter over the inbox
+ * The header bell of a shell: react-ui's NotificationCenter over the inbox
  * state. Clicking a notification marks it read (the app's decision, not the
  * component's); the sheet's rows carry the same "…" menu as the inbox page.
  */
@@ -269,6 +388,10 @@ export function InboxBell({
 	return (
 		<FormatProvider format={NOTIFICATION_FORMAT}>
 			<NotificationCenter
+				counts={{
+					all: inbox.counts.total,
+					unread: inbox.counts.by.unread,
+				}}
 				emptySection={emptySection}
 				endReachedSection={<EndOfInbox />}
 				hasMore={inbox.hasMore}
@@ -310,11 +433,9 @@ function EndOfInbox() {
 
 function matches(entry: InboxEntry, query: string): boolean {
 	const needle = query.trim().toLowerCase()
-	return (
-		needle === '' ||
-		entry.title.toLowerCase().includes(needle) ||
-		(entry.description ?? '').toLowerCase().includes(needle)
-	)
+	const inTitle = entry.title.toLowerCase().includes(needle)
+	const inDescription = (entry.description ?? '').toLowerCase().includes(needle)
+	return needle === '' || inTitle || inDescription
 }
 
 /**
@@ -323,6 +444,11 @@ function matches(entry: InboxEntry, query: string): boolean {
  * the kinds as a category chip) over the list grouped by day, with each row's
  * "…" menu and older pages loading as the end nears. `aside` puts a second
  * column beside it — delivery settings, say.
+ *
+ * The numbers come from the inbox's counts read. With a search or a kind
+ * applied, the read would be asked again with that filter; until it answers
+ * the options carry no number — the loaded rows are never counted instead.
+ * "Mark all as read" stays when nothing is unread, inert, saying so.
  */
 export function NotificationInbox({
 	actions,
@@ -341,13 +467,15 @@ export function NotificationInbox({
 	const [query, setQuery] = useState('')
 	const [category, setCategory] = useState<string>()
 
-	const scoped = inbox.items.filter(
-		(entry) => matches(entry, query) && (!category || entry.kind === category),
-	)
+	const scoped = inbox.items.filter((entry) => {
+		const matched = matches(entry, query)
+		return matched && (!category || entry.kind === category)
+	})
 	const unread = scoped.filter((entry) => !entry.read)
 	const shown = status === 'unread' ? unread : scoped
 	const searching = query.trim() !== ''
-	const filtered = searching || Boolean(category)
+	const filtered = searching || !!category
+	const nothingUnread = inbox.counts.by.unread === 0
 	const clearLabel = searching
 		? category
 			? 'Clear search and kind'
@@ -359,15 +487,13 @@ export function NotificationInbox({
 			<Card.Header bordered>
 				<Card.Title headingLevel={2}>Inbox</Card.Title>
 				<Card.Description>
-					{inbox.unreadCount === 0
-						? 'Nothing unread'
-						: `${inbox.unreadCount} unread`}
+					{unreadLabel(inbox.counts.by.unread)}
 				</Card.Description>
 			</Card.Header>
 			<Card.Content>
 				<Flex
 					align="stretch"
-					direction="col"
+					direction="column"
 					gap="md"
 				>
 					<NotificationFilter
@@ -375,10 +501,14 @@ export function NotificationInbox({
 							inbox.categories.length > 0 ? inbox.categories : undefined
 						}
 						category={category}
-						counts={{
-							all: scoped.length,
-							unread: unread.length,
-						}}
+						counts={
+							filtered
+								? undefined
+								: {
+										all: inbox.counts.total,
+										unread: inbox.counts.by.unread,
+									}
+						}
 						onCategoryChange={setCategory}
 						onStatusChange={setStatus}
 						search={{
@@ -432,7 +562,7 @@ export function NotificationInbox({
 
 	return (
 		<FormatProvider format={NOTIFICATION_FORMAT}>
-			<Page>
+			<Page width="detail">
 				<Page.Header
 					action={
 						<Flex
@@ -442,7 +572,7 @@ export function NotificationInbox({
 						>
 							{actions}
 							<Button
-								disabled={inbox.unreadCount === 0}
+								disabledReason={nothingUnread ? 'Nothing unread' : undefined}
 								leftSection={<CheckCheckIcon size={16} />}
 								onClick={inbox.markAllRead}
 								size="sm"
@@ -459,7 +589,7 @@ export function NotificationInbox({
 					{aside ? (
 						<Grid
 							align="start"
-							cols={{
+							columns={{
 								base: 1,
 								lg: 3,
 							}}

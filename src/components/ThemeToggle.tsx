@@ -1,13 +1,12 @@
-import { useColorScheme } from '@turystack/react-web'
+import { useColorScheme } from '@turystack/react-ui'
 import { Moon, Sun } from 'lucide-react'
 
 export function ThemeToggle() {
 	const { colorScheme, changeColorScheme } = useColorScheme()
 
+	const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
 	const isDark =
-		colorScheme === 'dark' ||
-		(colorScheme === 'system' &&
-			window.matchMedia('(prefers-color-scheme: dark)').matches)
+		colorScheme === 'dark' || (colorScheme === 'system' && systemDark)
 
 	return (
 		<button

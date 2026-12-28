@@ -9,36 +9,37 @@ import {
 import {
 	Avatar,
 	Badge,
-	type BadgeVariant,
 	Button,
 	Card,
 	CodeBlock,
 	CopyButton,
 	DateText,
 	DescriptionList,
+	EmptyState,
 	FilterBar,
 	FilterChip,
 	Flex,
 	Layout,
 	MoneyText,
+	NumberText,
 	Page,
 	Table,
 	type TableColumns,
 	Tabs,
 	Timeline,
 	Typography,
-} from '@turystack/react-web'
-import { useState } from 'react'
+} from '@turystack/react-ui'
+import { type ReactNode, useState } from 'react'
 
 import { OPEN_PAYMENT } from './data'
-import { PaymentStatusBadge } from './payments-table'
 import { BackofficeShell } from './shell'
 
 /**
- * - `timeline` — the history of one record, newest first
- * - `log`      — every API request, filterable, with the payload beside it
+ * - `timeline`       — the history of one record, newest first
+ * - `log`            — every API request, filterable, with the payload beside it
+ * - `log-no-results` — the log under filters that match no request
  */
-export type ActivityVariant = 'timeline' | 'log'
+export type ActivityVariant = 'timeline' | 'log' | 'log-no-results'
 
 type LogEntry = {
 	at: Date
@@ -125,7 +126,8 @@ const LOGS: LogEntry[] = [
 	},
 ]
 
-function statusVariant(status: number): BadgeVariant {
+/** Only a failure is an exception worth a badge: 5xx ours, 4xx the caller's. */
+function statusTone(status: number): 'destructive' | 'warning' | undefined {
 	if (status >= 500) {
 		return 'destructive'
 	}
@@ -134,7 +136,7 @@ function statusVariant(status: number): BadgeVariant {
 		return 'warning'
 	}
 
-	return 'success'
+	return undefined
 }
 
 const STATUS_TEXT: Record<number, string> = {
@@ -144,20 +146,41 @@ const STATUS_TEXT: Record<number, string> = {
 	503: 'Unavailable',
 }
 
-const LOG_COLUMNS: TableColumns<LogEntry> = [
-	{
-		key: 'status',
-		label: 'Status',
-		selector: (row) => (
-			<Badge
+/**
+ * A response's status: a success is plain text — the normal case of a log —
+ * and a failure a Badge in its temperature, so the column scans for errors.
+ */
+function ResponseStatus({ status }: { status: number }) {
+	const tone = statusTone(status)
+	const text = `${status} ${STATUS_TEXT[status]}`
+
+	if (!tone) {
+		return (
+			<Typography
+				noWrap
 				size="sm"
-				variant={statusVariant(row.status)}
+				variant="muted"
 			>
-				{row.status} {STATUS_TEXT[row.status]}
-			</Badge>
-		),
-		width: 150,
-	},
+				{text}
+			</Typography>
+		)
+	}
+
+	return (
+		<Badge
+			dot
+			size="sm"
+			variant={tone}
+		>
+			{text}
+		</Badge>
+	)
+}
+
+/** The log widths summed: below it the log scrolls sideways, never crushed. */
+const LOG_LAYOUT_WIDTH = 320 + 150 + 130 + 90
+
+const LOG_COLUMNS: TableColumns<LogEntry> = [
 	{
 		key: 'request',
 		label: 'Request',
@@ -166,12 +189,14 @@ const LOG_COLUMNS: TableColumns<LogEntry> = [
 				align="center"
 				gap="xs"
 			>
-				<Badge
-					size="sm"
-					variant="outline"
+				<Typography
+					noWrap
+					size="xs"
+					variant="muted"
+					weight="semibold"
 				>
 					{row.method}
-				</Badge>
+				</Typography>
 				<Typography
 					size="sm"
 					truncate
@@ -180,7 +205,15 @@ const LOG_COLUMNS: TableColumns<LogEntry> = [
 				</Typography>
 			</Flex>
 		),
+		// The request names the row: it stays while the rest scrolls.
+		sticky: 'left',
 		width: 320,
+	},
+	{
+		key: 'status',
+		label: 'Status',
+		selector: (row) => <ResponseStatus status={row.status} />,
+		width: 150,
 	},
 	{
 		key: 'source',
@@ -237,19 +270,14 @@ function Inspector({ entry }: { entry: LogEntry }) {
 			<Card.Header bordered>
 				<Flex
 					align="stretch"
-					direction="col"
+					direction="column"
 					gap="xs"
 				>
 					<Flex
 						align="center"
 						gap="sm"
 					>
-						<Badge
-							size="sm"
-							variant={statusVariant(entry.status)}
-						>
-							{entry.status} {STATUS_TEXT[entry.status]}
-						</Badge>
+						<ResponseStatus status={entry.status} />
 						<Card.Title headingLevel={2}>
 							{entry.method} {entry.path}
 						</Card.Title>
@@ -274,7 +302,7 @@ function Inspector({ entry }: { entry: LogEntry }) {
 			<Card.Content>
 				<Flex
 					align="stretch"
-					direction="col"
+					direction="column"
 					gap="md"
 				>
 					<DescriptionList
@@ -292,7 +320,13 @@ function Inspector({ entry }: { entry: LogEntry }) {
 							},
 							{
 								label: 'Duration',
-								value: `${entry.duration.toLocaleString('pt-BR')} ms`,
+								value: (
+									<NumberText
+										size="inherit"
+										unit="ms"
+										value={entry.duration}
+									/>
+								),
 							},
 							{
 								label: 'Source',
@@ -343,16 +377,55 @@ function Inspector({ entry }: { entry: LogEntry }) {
 	)
 }
 
+/**
+ * The rows the applied chips let through — the table reads exactly what the
+ * toolbar says, so a "Status: Failed" chip never sits over a 200.
+ */
+function matching(
+	entries: LogEntry[],
+	filters: {
+		endpoint?: string
+		method?: string
+		status?: string
+	},
+): LogEntry[] {
+	return entries.filter(
+		(entry) =>
+			(filters.status !== 'Failed' || entry.status >= 400) &&
+			(filters.method === undefined || entry.method === filters.method) &&
+			(filters.endpoint === undefined ||
+				entry.path.startsWith(filters.endpoint)),
+	)
+}
+
 /** Requests in a compact table, the selected one opened in the inspector. */
-function RequestLog() {
+function RequestLog({ empty }: { empty: boolean }) {
 	const [openId, setOpenId] = useState(LOGS[1].id)
-	const [status, setStatus] = useState<string | undefined>('Failed')
-	const open = LOGS.find((entry) => entry.id === openId) ?? LOGS[1]
+	const [status, setStatus] = useState<string | undefined>(
+		empty ? undefined : 'Failed',
+	)
+	const [endpoint, setEndpoint] = useState<string | undefined>(
+		empty ? '/v1/payouts' : undefined,
+	)
+	const [method, setMethod] = useState<string | undefined>(
+		empty ? 'DELETE' : undefined,
+	)
+	const rows = matching(LOGS, {
+		endpoint,
+		method,
+		status,
+	})
+	const open = rows.find((entry) => entry.id === openId) ?? rows[0]
+	const clear = () => {
+		setStatus(undefined)
+		setEndpoint(undefined)
+		setMethod(undefined)
+	}
 
 	return (
 		<>
 			<Layout.Content span={3}>
-				<Page>
+				<Page width="full">
 					<Page.Header
 						action={
 							<Button
@@ -367,14 +440,22 @@ function RequestLog() {
 						title="Logs"
 					/>
 					<Page.Toolbar>
-						<FilterBar onClear={() => setStatus(undefined)}>
+						<FilterBar onClear={clear}>
 							<FilterChip
 								label="Status"
 								onRemove={() => setStatus(undefined)}
 								value={status}
 							/>
-							<FilterChip label="Method" />
-							<FilterChip label="Endpoint" />
+							<FilterChip
+								label="Method"
+								onRemove={() => setMethod(undefined)}
+								value={method}
+							/>
+							<FilterChip
+								label="Endpoint"
+								onRemove={() => setEndpoint(undefined)}
+								value={endpoint}
+							/>
 							<FilterChip label="Source" />
 							<FilterChip
 								label="Date"
@@ -384,11 +465,27 @@ function RequestLog() {
 					</Page.Toolbar>
 					<Page.Content>
 						<Table
-							activeKey={openId}
+							activeKey={open?.id}
 							columns={LOG_COLUMNS}
 							density="compact"
+							emptySection={
+								<EmptyState
+									action={
+										<Button
+											onClick={clear}
+											size="sm"
+											variant="outline"
+										>
+											Clear filters
+										</Button>
+									}
+									description="No request today matches these filters."
+									title="No requests found"
+								/>
+							}
 							itemKey="id"
-							items={LOGS}
+							items={rows}
+							layoutWidth={LOG_LAYOUT_WIDTH}
 							onRowClick={(row) => setOpenId(row.id)}
 							pagination={{
 								hasNextPage: true,
@@ -403,9 +500,43 @@ function RequestLog() {
 				bg="muted"
 				span={2}
 			>
-				<Inspector entry={open} />
+				{open === undefined ? (
+					<EmptyState
+						bordered="dashed"
+						description="Pick a request in the log to see its bodies."
+						size="sm"
+						title="No request open"
+					/>
+				) : (
+					<Inspector entry={open} />
+				)}
 			</Layout.Content>
 		</>
+	)
+}
+
+/** When an entry happened, written by the formatter, and who did it. */
+function Meta({ at, by }: { at: Date; by?: ReactNode }) {
+	return (
+		<Flex
+			align="center"
+			gap="xs"
+		>
+			<DateText
+				format="d MMM yyyy, HH:mm"
+				muted
+				size="xs"
+				value={at}
+			/>
+			{by && (
+				<Typography
+					size="xs"
+					variant="muted"
+				>
+					· {by}
+				</Typography>
+			)}
+		</Flex>
 	)
 }
 
@@ -413,21 +544,12 @@ function RequestLog() {
 function RecordTimeline() {
 	return (
 		<Layout.Content maxWidth="md">
-			<Page>
+			<Page width="detail">
 				<Page.Header
-					breadcrumbs={[
-						{
-							href: '#payments',
-							label: 'Payments',
-						},
-						{
-							href: '#payment',
-							label: OPEN_PAYMENT.description,
-						},
-						{
-							label: 'Activity',
-						},
-					]}
+					back={{
+						href: '#payment',
+						label: OPEN_PAYMENT.description,
+					}}
 					description={`${OPEN_PAYMENT.customer}\u00a0· ${OPEN_PAYMENT.id}`}
 					title="Activity"
 				/>
@@ -437,13 +559,18 @@ function RecordTimeline() {
 							<Timeline>
 								<Timeline.Item
 									icon={<ShieldAlertIcon size={14} />}
-									meta={'26 Sep 2026, 10:51\u00a0· by the issuer'}
+									meta={
+										<Meta
+											at={new Date(2026, 8, 26, 10, 51)}
+											by="by the issuer"
+										/>
+									}
 									status="error"
 									title="Dispute opened: product not received"
 								>
 									<Flex
 										align="start"
-										direction="col"
+										direction="column"
 										gap="sm"
 									>
 										<Typography
@@ -455,7 +582,13 @@ function RecordTimeline() {
 												size="inherit"
 												value={OPEN_PAYMENT.amount}
 											/>{' '}
-											withheld until the dispute closes. Evidence is due 3 Oct.
+											withheld until the dispute closes. Evidence is due{' '}
+											<DateText
+												format="d MMM"
+												size="inherit"
+												value={new Date(2026, 9, 3)}
+											/>
+											.
 										</Typography>
 										<Button
 											size="sm"
@@ -467,7 +600,12 @@ function RecordTimeline() {
 								</Timeline.Item>
 								<Timeline.Item
 									icon={<RotateCcwIcon size={14} />}
-									meta={'25 Sep 2026, 16:40\u00a0· Ana Ribeiro'}
+									meta={
+										<Meta
+											at={new Date(2026, 8, 25, 16, 40)}
+											by="Alice Ramos"
+										/>
+									}
 									status="error"
 									title="Refund attempt declined"
 								>
@@ -480,13 +618,18 @@ function RecordTimeline() {
 								</Timeline.Item>
 								<Timeline.Item
 									icon={<MailIcon size={14} />}
-									meta={'25 Sep 2026, 16:28\u00a0· automatic'}
+									meta={
+										<Meta
+											at={new Date(2026, 8, 25, 16, 28)}
+											by="automatic"
+										/>
+									}
 									status="done"
 									title="Receipt sent to lucas.ferreira@example.com"
 								/>
 								<Timeline.Item
 									icon={<CreditCardIcon size={14} />}
-									meta="25 Sep 2026, 16:27"
+									meta={<Meta at={new Date(2026, 8, 25, 16, 27)} />}
 									status="done"
 									title="Payment succeeded"
 								>
@@ -494,7 +637,6 @@ function RecordTimeline() {
 										align="center"
 										gap="xs"
 									>
-										<PaymentStatusBadge status="succeeded" />
 										<Typography
 											size="sm"
 											variant="muted"
@@ -505,7 +647,7 @@ function RecordTimeline() {
 								</Timeline.Item>
 								<Timeline.Item
 									icon={<UserRoundIcon size={14} />}
-									meta="25 Sep 2026, 16:26"
+									meta={<Meta at={new Date(2026, 8, 25, 16, 26)} />}
 									status="done"
 									title="Customer created from checkout"
 								>
@@ -546,13 +688,13 @@ function RecordTimeline() {
  * request and response bodies.
  */
 export function Activity({ variant }: { variant: ActivityVariant }) {
-	if (variant === 'log') {
+	if (variant !== 'timeline') {
 		return (
 			<BackofficeShell
 				active="developers"
 				nav="collapsed"
 			>
-				<RequestLog />
+				<RequestLog empty={variant === 'log-no-results'} />
 			</BackofficeShell>
 		)
 	}

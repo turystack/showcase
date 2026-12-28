@@ -2,16 +2,32 @@ import { Entity } from '@turystack/entity'
 import { createExceptions } from '@turystack/exceptions'
 import {
 	BooleanSchema,
+	CursorPaginationSchema,
 	DateRangeSchema,
 	dateRangeToQuery,
-	FilterSchema,
+	fromSearchParameters,
+	IdsSchema,
 	ListSchema,
 	listToQuery,
+	MoneyRangeSchema,
+	PagePaginationSchema,
+	PaginatedResponseSchema,
+	PaginationSchema,
+	QuerySchema,
 	queryToDateRange,
 	queryToList,
 	queryToRange,
 	RangeSchema,
 	rangeToQuery,
+	resolveDateRange,
+	SearchSchema,
+	SortSchema,
+	searchToQuery,
+	sortToQuery,
+	TagsSchema,
+	TimezoneSchema,
+	tagsToQuery,
+	toSearchParameters,
 } from '@turystack/query-dsl'
 import { Saga, type SagaLogger } from '@turystack/saga'
 import z from 'zod'
@@ -46,35 +62,90 @@ export function verifyEntityContract() {
 }
 
 export function verifyQueryDslContract() {
-	const range = RangeSchema.parse('>=10;<=50')
-	const dateRange = DateRangeSchema.parse(
-		'>=2026-01-01T00:00:00.000Z;<=2026-12-31',
-	)
-	const list = ListSchema(
-		z.enum([
-			'active',
-			'inactive',
+	const shape = {
+		amount: MoneyRangeSchema,
+		assignee_id: IdsSchema({
+			max: 50,
+		}),
+		created_at: DateRangeSchema,
+		labels: TagsSchema(),
+		pagination: PaginationSchema({
+			maxLimit: 50,
+		}),
+		price: RangeSchema,
+		search: SearchSchema({
+			fields: [
+				'number',
+				'customer_email',
+			],
+		}),
+		sort: SortSchema(
+			[
+				'created_at',
+				'amount',
+			],
+			{
+				default: [
+					{
+						direction: 'desc',
+						field: 'created_at',
+					},
+				],
+			},
+		),
+		status: ListSchema([
+			'pending',
+			'paid',
+			'cancelled',
 		]),
-		[
-			'active',
-			'inactive',
-		] as const,
-	).safeParse('active,inactive')
+		tz: TimezoneSchema,
+		urgent: BooleanSchema,
+	}
+
+	const query = fromSearchParameters(
+		shape,
+		'status=!cancelled&amount=>=1000&created_at=>=now-30d&search=ana*&page=2',
+	)
+	const range = RangeSchema.parse('>=10;<=50')
+	const dateRange = DateRangeSchema.parse('<=2026-12-31')
 
 	return {
-		boolean: BooleanSchema.parse('true'),
-		dateRange,
-		dateRangeQuery: dateRange ? dateRangeToQuery(dateRange) : '',
-		filter: FilterSchema([
-			'name',
-			'email',
-		]).parse('john'),
-		list,
-		listQuery: listToQuery(queryToList<'active' | 'inactive'>('active')),
+		cursor: CursorPaginationSchema().parse({
+			next_cursor: 'abc',
+		}),
+		dateRangeQuery: dateRangeToQuery(dateRange),
+		listQuery: listToQuery(queryToList<'active' | 'inactive'>('!active')),
+		page: PagePaginationSchema().parse({
+			page: '2',
+		}),
 		parsedDateRange: queryToDateRange('>=2026-01-01'),
 		parsedRange: queryToRange('>=10'),
-		range,
+		query,
 		rangeQuery: rangeToQuery(range),
+		resolved: dateRange
+			? resolveDateRange(dateRange, {
+					now: new Date('2026-10-23T15:00:00Z'),
+					timeZone: query.tz,
+				})
+			: undefined,
+		response: PaginatedResponseSchema(
+			z.object({
+				id: z.string(),
+			}),
+		),
+		schema: QuerySchema(shape),
+		searchQuery: searchToQuery(query.search, [
+			'number',
+			'customer_email',
+		]),
+		sortQuery: sortToQuery(query.sort),
+		tagsQuery: tagsToQuery({
+			operator: 'all',
+			values: [
+				'vip',
+			],
+		}),
+		url: toSearchParameters(shape, query).toString(),
 	}
 }
 

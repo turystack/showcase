@@ -66,22 +66,17 @@ const scopeRows = [
 	[
 		'**/index.html',
 		'linted',
-		'Vite entry (web)',
+		'Vite entry',
 	],
 	[
 		'**/vite.config.ts',
 		'linted',
-		'Vite config (web)',
+		'Vite config',
 	],
 	[
 		'**/kubb.config.ts',
 		'linted',
 		'SDK generator config',
-	],
-	[
-		'**/app.config.ts',
-		'linted',
-		'Expo config (mobile)',
 	],
 	[
 		'!**/dist',
@@ -293,7 +288,7 @@ const pluginRows = [
 	],
 	[
 		'no-literal-visual-value',
-		'UIX-1',
+		'—',
 		'String literal hex colour or px value',
 	],
 	[
@@ -338,7 +333,7 @@ const pluginRows = [
 	],
 	[
 		'no-rewrite-api-message',
-		'ERR-2',
+		'ERR-9',
 		'Literal toast / setError text in a catch',
 	],
 	[
@@ -410,8 +405,8 @@ function Page() {
 					Biome preset
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					One lint + format preset for web and Expo apps, plus 31 GritQL rules
-					the app opts into.
+					One lint + format preset for web apps, plus 31 GritQL rules the app
+					opts into.
 				</p>
 			</div>
 
@@ -430,13 +425,11 @@ function Page() {
 					language="json"
 				/>
 				<p className="text-muted-foreground text-sm">
-					The preset lists no plugins: a plugin path in an extended config
-					resolves against the app&apos;s, not the preset&apos;s. List them in
-					the app.
+					The preset lists no plugins: a plugin path resolves against the
+					app&apos;s config. List them in the app.
 				</p>
 				<p className="text-muted-foreground text-sm">
-					"root": false only for a config nested in a monorepo. Same file for
-					web and mobile.
+					"root": false only for a config nested in a monorepo.
 				</p>
 			</div>
 

@@ -86,10 +86,10 @@ async function createOrderWithPayment(data: CreateOrderDto) {
 
   try {
     const order = await createOrder(data)
-    saga.addCompensation(() => deleteOrder(order.id))
+    saga.addCompensation(() => deleteOrder(order.order_id))
 
     const payment = await chargePayment(order)
-    saga.addCompensation(() => refundPayment(payment.id))
+    saga.addCompensation(() => refundPayment(payment.payment_id))
 
     return { order, payment }
   } catch (error) {

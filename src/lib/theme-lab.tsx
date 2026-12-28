@@ -1,3 +1,9 @@
+import { useLocation } from '@tanstack/react-router'
+import {
+	type ComponentDefaults,
+	ComponentDefaultsProvider,
+	PortalProvider,
+} from '@turystack/react-ui'
 import {
 	createContext,
 	type PropsWithChildren,
@@ -9,24 +15,30 @@ import {
 
 import {
 	CUSTOM_STARTER,
-	type ReactWebThemeMode,
+	type ReactUiThemeMode,
 	THEME_CSS,
+	THEME_DEFAULTS,
 	THEME_MODES,
-} from '@/data/react-web-themes'
+} from '@/data/react-ui-themes'
 
-const STYLE_ID = 'react-web-theme-lab'
+/** The one <style> the Theme Lab writes; the stage's frames copy it across. */
+export const THEME_LAB_STYLE_ID = 'react-ui-theme-lab'
 const MODE_KEY = 'tury.theme-lab.mode'
 const CSS_KEY = 'tury.theme-lab.css'
 
 type ThemeLabValue = {
-	mode: ReactWebThemeMode
-	setMode: (mode: ReactWebThemeMode) => void
+	mode: ReactUiThemeMode
+	setMode: (mode: ReactUiThemeMode) => void
 	/** The reader's own CSS. Kept even while another mode is showing. */
 	customCss: string
 	setCustomCss: (css: string) => void
 	/** What is on the page right now, whichever mode produced it. */
 	activeCss: string
+	/** The component defaults of that mode: the theme's behaviour, not its look. */
+	activeDefaults: ComponentDefaults
 	reset: () => void
+	/** The host the overlays of a themed surface portal into. */
+	portalHost: HTMLElement | null
 }
 
 const ThemeLabContext = createContext<ThemeLabValue | null>(null)
@@ -52,25 +64,34 @@ function write(key: string, value: string) {
 }
 
 /**
- * Wrap the reader's CSS so it lands inside react-web's scope.
+ * The class a surface wears to take the Theme Lab's CSS.
+ *
+ * It is not `.react-ui-surface`. That class restores the library's default
+ * palette, and this site's own chrome wears it too: the header library picker
+ * is a react-ui DropdownMenu, portalled into the root host, which is a surface.
+ * Theming every surface reskinned the picker along with the previews. Only the
+ * react-ui component previews, the audience stage and the host their overlays
+ * portal into wear this one, always beside `.react-ui-surface`.
+ */
+export const THEMED_SURFACE = 'react-ui-themed'
+
+/**
+ * Wrap the reader's CSS so it lands inside the themed scope.
  *
  * Native nesting is what makes one wrapper serve both shapes: bare declarations
  * (`--primary: red`) apply to the scope element itself, and nested rules
  * (`.button { … }`) become descendant selectors under it. Without the wrapper a
- * `:root` block would lose to `react-web-scope.css`, which declares the same
- * tokens on `.react-web-surface` — more specific, so it wins.
- *
- * `.react-web-surface` covers the previews and the portal host at the root, so
- * overlays are re-skinned along with everything else.
+ * `:root` block would lose to `react-ui-scope.css`, which declares the same
+ * tokens on `.react-ui-surface` — more specific, so it wins.
  *
  * `@import` and `@font-face` are lifted back out before the wrapper closes.
  * An import is only honoured ahead of every other rule in the sheet, and a
  * font-face nested under a selector is dropped without a word — a theme that
  * brought its own typeface would silently render in the old one.
  *
- * The class is repeated on purpose, three times. `react-web-scope.css`
- * declares the same tokens twice: on `.react-web-surface` `(0,1,0)` and, for
- * the dark scheme, on `.dark .react-web-surface` `(0,2,0)`. A tie goes to
+ * The class is repeated on purpose, three times. `react-ui-scope.css`
+ * declares the same tokens twice: on `.react-ui-surface` `(0,1,0)` and, for
+ * the dark scheme, on `.dark .react-ui-surface` `(0,2,0)`. A tie goes to
  * whichever stylesheet the browser saw last — decided by Vite's injection
  * order in dev and by a re-append on every HMR update. Doubled, the wrapper
  * tied the dark rule: a token a theme set once at the top (Slate's
@@ -88,7 +109,8 @@ const HOISTED =
 	/@import\s+(?:url\([^)]*\)|"[^"]*"|'[^']*')[^;]*;|@font-face\s*\{[^}]*\}/gi
 
 function scoped(css: string) {
-	if (!css.trim()) {
+	const trimmedCss = css.trim()
+	if (!trimmedCss) {
 		return ''
 	}
 
@@ -101,23 +123,46 @@ function scoped(css: string) {
 
 	return [
 		hoisted,
-		`.react-web-surface.react-web-surface.react-web-surface {\n${rest}\n}`,
+		`.${THEMED_SURFACE}.${THEMED_SURFACE}.${THEMED_SURFACE} {\n${rest}\n}`,
 	]
 		.filter(Boolean)
 		.join('\n\n')
 }
 
 export function ThemeLabProvider({ children }: PropsWithChildren) {
-	const [mode, setModeState] = useState<ReactWebThemeMode>(() => {
+	const [mode, setModeState] = useState<ReactUiThemeMode>(() => {
 		const saved = read(MODE_KEY, 'default')
 		// Storage can hold any string; an unknown mode has no CSS to look up.
-		return THEME_MODES.some((option) => option.id === saved)
-			? (saved as ReactWebThemeMode)
-			: 'default'
+		const knownMode = THEME_MODES.some((option) => option.id === saved)
+		return knownMode ? (saved as ReactUiThemeMode) : 'default'
 	})
 	const [customCss, setCustomCssState] = useState(() =>
 		read(CSS_KEY, CUSTOM_STARTER),
 	)
+	const [portalHost, setPortalHost] = useState<HTMLElement | null>(null)
+
+	/**
+	 * A device frame is another document on this origin: it hears the parent's
+	 * writes as `storage` events, so its mode — CSS and defaults — follows a
+	 * switch made on the docs page while it is open.
+	 */
+	useEffect(() => {
+		const follow = (event: StorageEvent) => {
+			if (event.key === MODE_KEY && event.newValue) {
+				const knownMode = THEME_MODES.some(
+					(option) => option.id === event.newValue,
+				)
+				if (knownMode) {
+					setModeState(event.newValue as ReactUiThemeMode)
+				}
+			}
+			if (event.key === CSS_KEY && event.newValue !== null) {
+				setCustomCssState(event.newValue)
+			}
+		}
+		window.addEventListener('storage', follow)
+		return () => window.removeEventListener('storage', follow)
+	}, [])
 
 	const activeCss = useMemo(() => {
 		if (mode === 'default') {
@@ -137,11 +182,13 @@ export function ThemeLabProvider({ children }: PropsWithChildren) {
 	 * would leave the cascade deciding between a dozen stale copies.
 	 */
 	useEffect(() => {
-		let tag = document.getElementById(STYLE_ID) as HTMLStyleElement | null
+		let tag = document.getElementById(
+			THEME_LAB_STYLE_ID,
+		) as HTMLStyleElement | null
 
 		if (!tag) {
 			tag = document.createElement('style')
-			tag.id = STYLE_ID
+			tag.id = THEME_LAB_STYLE_ID
 			document.head.append(tag)
 		}
 
@@ -153,8 +200,10 @@ export function ThemeLabProvider({ children }: PropsWithChildren) {
 	const value = useMemo<ThemeLabValue>(
 		() => ({
 			activeCss,
+			activeDefaults: THEME_DEFAULTS[mode],
 			customCss,
 			mode,
+			portalHost,
 			reset: () => {
 				setModeState('default')
 				setCustomCssState(CUSTOM_STARTER)
@@ -174,10 +223,20 @@ export function ThemeLabProvider({ children }: PropsWithChildren) {
 			activeCss,
 			customCss,
 			mode,
+			portalHost,
 		],
 	)
 
-	return <ThemeLabContext value={value}>{children}</ThemeLabContext>
+	return (
+		<ThemeLabContext value={value}>
+			{children}
+			{/* Overlays opened from a themed surface mount here, inside the theme. */}
+			<div
+				className={`react-ui-surface ${THEMED_SURFACE}`}
+				ref={setPortalHost}
+			/>
+		</ThemeLabContext>
+	)
 }
 
 export function useThemeLab() {
@@ -188,4 +247,47 @@ export function useThemeLab() {
 	}
 
 	return context
+}
+
+/**
+ * Whether the current page is one the Theme Lab may reach.
+ *
+ * Only `@turystack/react-ui` is themed: its component and hook pages and its
+ * audiences. Other libraries (react-charts, react-icons) reuse the same preview
+ * frame and must keep the library's default look.
+ */
+export function useThemedPage() {
+	return useLocation({
+		select: (location) =>
+			location.pathname === '/libs/react-ui' ||
+			location.pathname.startsWith('/libs/react-ui/'),
+	})
+}
+
+/**
+ * Sends the overlays of everything inside it to the themed host.
+ *
+ * The root `TuryProvider` points every portal at the chrome's host, which is
+ * deliberately unthemed. A Select or Modal opened from a preview has to leave
+ * that subtree and still wear the theme, so the preview re-points it here.
+ */
+export function ThemedPortals({ children }: PropsWithChildren) {
+	const { portalHost } = useThemeLab()
+
+	return <PortalProvider container={portalHost}>{children}</PortalProvider>
+}
+
+/**
+ * Hands the components inside a themed surface the active theme's defaults,
+ * as a product's `TuryProvider` hands them its theme's `defaults.json`: Jade's
+ * floating labels are behaviour, so they arrive here and never through CSS.
+ */
+export function ThemedDefaults({ children }: PropsWithChildren) {
+	const { activeDefaults } = useThemeLab()
+
+	return (
+		<ComponentDefaultsProvider defaults={activeDefaults}>
+			{children}
+		</ComponentDefaultsProvider>
+	)
 }

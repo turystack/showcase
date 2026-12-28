@@ -81,6 +81,73 @@ export const fiveSeriesByMonth = [
 	s5: 10 + index * 2,
 }))
 
+/** Monthly recurring revenue by plan, in reais — the donut's slices. */
+export const revenueByPlan = [
+	{
+		plan: 'Starter',
+		revenue: 18_400,
+	},
+	{
+		plan: 'Pro',
+		revenue: 42_900,
+	},
+	{
+		plan: 'Business',
+		revenue: 31_200,
+	},
+	{
+		plan: 'Enterprise',
+		revenue: 24_600,
+	},
+	{
+		plan: 'Agências',
+		revenue: 9_800,
+	},
+]
+
+/** The whole the donut splits: what its centre shows. */
+export const revenueTotal = revenueByPlan.reduce(
+	(total, row) => total + row.revenue,
+	0,
+)
+
+/**
+ * Bookings per property this month, best first — the ranking. Some names are
+ * long on purpose: the axis cuts them, the tooltip keeps them whole.
+ */
+export const bookingsByProperty = [
+	{
+		cancelled: 6,
+		confirmed: 184,
+		property: 'Pousada Vila do Mar — Ubatuba, pé na areia',
+	},
+	{
+		cancelled: 11,
+		confirmed: 152,
+		property: 'Hotel Centro Histórico',
+	},
+	{
+		cancelled: 4,
+		confirmed: 131,
+		property: 'Chalés da Serra da Mantiqueira',
+	},
+	{
+		cancelled: 9,
+		confirmed: 97,
+		property: 'Hostel Sul',
+	},
+	{
+		cancelled: 3,
+		confirmed: 74,
+		property: 'Fazenda Boa Vista — Turismo Rural',
+	},
+	{
+		cancelled: 2,
+		confirmed: 51,
+		property: 'Apart Hotel Jardins',
+	},
+]
+
 export const brl = new Intl.NumberFormat('pt-BR', {
 	currency: 'BRL',
 	maximumFractionDigits: 0,

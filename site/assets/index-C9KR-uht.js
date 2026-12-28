@@ -1,0 +1,17 @@
+import{j as e}from"./index-BGY4iCel.js";import{C as t}from"./CodeBlock-CHiW7IQ8.js";import"./highlight-rMeUU4VV.js";import"./copy-QK1_txKQ.js";function n(){return e.jsxs("div",{className:"space-y-10",children:[e.jsxs("div",{children:[e.jsx("h1",{className:"font-bold font-display text-3xl tracking-tight",children:"@turystack/nestjs-resilience"}),e.jsx("p",{className:"mt-3 text-lg text-muted-foreground",children:"Timeout, retry with backoff and circuit breaker for calls that leave the process."})]}),e.jsxs("div",{className:"space-y-3",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Installation"}),e.jsx(t,{tabs:[{code:"npm install @turystack/nestjs-resilience",label:"npm"},{code:"pnpm add @turystack/nestjs-resilience",label:"pnpm"},{code:"yarn add @turystack/nestjs-resilience",label:"yarn"},{code:"bun add @turystack/nestjs-resilience",label:"bun"}]})]}),e.jsxs("div",{className:"space-y-3",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Features"}),e.jsxs("ul",{className:"space-y-2 text-muted-foreground",children:[e.jsxs("li",{className:"flex items-start gap-2",children:[e.jsx("span",{className:"mt-1 text-lib",children:"→"}),e.jsx("span",{children:"@Timeout — a call that never settles fails as a 504 resilience.timeout"})]}),e.jsxs("li",{className:"flex items-start gap-2",children:[e.jsx("span",{className:"mt-1 text-lib",children:"→"}),e.jsx("span",{children:"@Retry — exponential backoff with full jitter, client errors never retried"})]}),e.jsxs("li",{className:"flex items-start gap-2",children:[e.jsx("span",{className:"mt-1 text-lib",children:"→"}),e.jsx("span",{children:"@CircuitBreaker — a degraded provider stops cascading into the caller"})]}),e.jsxs("li",{className:"flex items-start gap-2",children:[e.jsx("span",{className:"mt-1 text-lib",children:"→"}),e.jsx("span",{children:"Errors extend @turystack/exceptions; circuit and operation names stay out of the API body"})]})]})]}),e.jsxs("div",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Composition order is significant"}),e.jsx("p",{className:"text-muted-foreground",children:"Decorators apply bottom-up. In this order the breaker fails fast without spending retries, and each attempt has its own timeout."}),e.jsx(t,{code:`import {
+  CircuitBreaker,
+  Retry,
+  Timeout,
+} from '@turystack/nestjs-resilience'
+
+@Injectable()
+export class PaymentGatewayAdapter {
+  @CircuitBreaker({ failureThreshold: 5, resetTimeout: 30_000 })
+  @Retry({ attempts: 3, backoff: 'exponential' })
+  @Timeout(5_000)
+  async charge(input: ChargeInput) {
+    return this.client.charge(input)
+  }
+}`,filename:"payment-gateway.adapter.ts",language:"ts"}),e.jsx(t,{code:`CircuitBreaker   outermost — open circuit never reaches the retry loop
+  Retry          middle    — repeats while the failure looks transient
+    Timeout      innermost — budget per attempt, not per sequence`,filename:"nesting",language:"bash"}),e.jsx("p",{className:"text-muted-foreground text-sm",children:"Putting @Timeout on top instead would time out the whole retry sequence, which is almost never the intent."})]}),e.jsxs("div",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Retry demands idempotency"}),e.jsx("p",{className:"text-muted-foreground",children:"A retry may apply a non-idempotent mutation twice. Only decorate operations that are safe to repeat."})]})]})}export{n as component};

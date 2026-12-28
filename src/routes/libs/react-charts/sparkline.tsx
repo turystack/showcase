@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Sparkline } from '@turystack/react-charts'
-import { Card, MoneyText, NumberText, Stat } from '@turystack/react-web'
+import { Card, MoneyText, NumberText, Stat } from '@turystack/react-ui'
 
 import {
+	ChartSlotsTable,
 	CodeBlock,
 	ComponentPreview,
-	PlatformSlotsTable,
 	PropsTable,
 } from '@/components/docs'
 import {
@@ -21,7 +21,7 @@ export const Route = createFileRoute('/libs/react-charts/sparkline')({
 
 /**
  * Read from `react-charts/src/core/sparkline.types.ts` — every key of
- * `SparklineProps`, with the defaults both platforms apply.
+ * `SparklineProps`, with the defaults the component applies.
  */
 const sparklineProps = [
 	{
@@ -44,7 +44,7 @@ const sparklineProps = [
 	},
 	{
 		default: '"xs"',
-		description: 'xs is 24 px / pt tall, sm 40.',
+		description: 'xs is 24 px tall, sm 40.',
 		name: 'height',
 		type: '"xs" | "sm"',
 	},
@@ -55,47 +55,17 @@ const sparklineProps = [
 	},
 ]
 
-const platformCode = [
-	{
-		code: `import { Sparkline } from '@turystack/react-charts' // web build in the browser
+const colourCode = `import { Sparkline } from '@turystack/react-charts'
 
 // The marks paint with currentColor; trend sets the text colour.
-<Sparkline data={weekly} trend="up" />`,
-		label: 'Web',
-	},
-	{
-		code: `import { Sparkline } from '@turystack/react-charts/mobile'
+<Sparkline data={weekly} trend="up" />`
 
-// The marks paint with the success, destructive or mutedForeground token.
-<Sparkline data={weekly} trend="up" />`,
-		label: 'Mobile',
-	},
-]
-
-const themeCode = [
-	{
-		code: `/* A rising trend in the brand colour instead of --success */
+const themeCode = `/* A rising trend in the brand colour instead of --success */
 .sparkline[data-trend="up"] { color: var(--chart-1); }
-.sparkline[data-height="sm"] { height: 3rem; }`,
-		label: 'Web (CSS)',
-	},
-	{
-		code: `<ChartThemeProvider
-  tokens={{ light: { success: '#16a34a' } }}
-  styles={{
-    sparkline: {
-      root: ({ height }) => (height === 'sm' ? { height: 48 } : null),
-    },
-  }}
->
-  <Sparkline data={weekly} trend="up" height="sm" />
-</ChartThemeProvider>`,
-		label: 'Mobile (provider)',
-	},
-]
+.sparkline[data-height="sm"] { height: 3rem; }`
 
 const usageCode = `import { Sparkline } from '@turystack/react-charts'
-import { Card, MoneyText, NumberText, Stat } from '@turystack/react-web'
+import { Card, MoneyText, NumberText, Stat } from '@turystack/react-ui'
 
 // Decorative: the Stat beside it already says the number
 <Card>
@@ -153,20 +123,18 @@ function Page() {
 					Sparkline
 				</h1>
 				<p className="mt-3 max-w-prose text-lg text-muted-foreground">
-					An axis-free trend for a KPI tile — the same props on the web and in
-					React Native.
+					An axis-free trend for a KPI tile, drawn by ECharts.
 				</p>
 			</header>
 
 			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Web and mobile</h2>
+				<h2 className="font-display font-semibold text-xl">Colour</h2>
 				<p className="max-w-prose text-muted-foreground text-sm">
-					No tooltip, axes or animation on either. Only the colour source
-					differs.
+					No tooltip, axes or animation. The marks take the text colour.
 				</p>
 				<CodeBlock
+					code={colourCode}
 					language="tsx"
-					tabs={platformCode}
 				/>
 			</section>
 
@@ -336,8 +304,7 @@ function Page() {
 				<h2 className="font-display font-semibold text-xl">Label</h2>
 				<p className="max-w-prose text-muted-foreground text-sm">
 					With <Code>label</Code> it is one named image; without, it is hidden
-					from assistive tech — <Code>aria-hidden</Code> on the web, hidden
-					descendants on mobile.
+					from assistive tech with <Code>aria-hidden</Code>.
 				</p>
 				<ComponentPreview title="Labelled">
 					<div className="flex w-full max-w-md items-center gap-4">
@@ -358,16 +325,17 @@ function Page() {
 				<h2 className="font-display font-semibold text-xl">Slots</h2>
 				<p className="max-w-3xl text-muted-foreground text-sm">
 					One element: the root. Reach a trend or a height through its data
-					attributes, or by the variants on mobile.
+					attributes.
 				</p>
-				<PlatformSlotsTable slots={sparklineSlots} />
+				<ChartSlotsTable slots={sparklineSlots} />
 			</section>
 
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Theming</h2>
 				<CodeBlock
-					language="tsx"
-					tabs={themeCode}
+					code={themeCode}
+					filename="theme.css"
+					language="css"
 				/>
 			</section>
 

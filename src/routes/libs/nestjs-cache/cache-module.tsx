@@ -2,32 +2,15 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { CodeBlock } from '@/components/docs/CodeBlock'
 import { PropsTable } from '@/components/docs/PropsTable'
+import { storageClockOption, storageOptions } from '@/data/storage-options'
 
 export const Route = createFileRoute('/libs/nestjs-cache/cache-module')({
 	component: Page,
 })
 
 const options = [
-	{
-		description: 'The cache adapter to use.',
-		name: 'adapter',
-		required: true,
-		type: "'redis'",
-	},
-	{
-		description: 'The Redis connection URL.',
-		name: 'redis.url',
-		required: true,
-		type: 'string',
-	},
-	{
-		default: '"fail-open"',
-		description:
-			'Behaviour when the storage is unavailable. fail-open degrades keys, get, exists, set and del to a cache miss; fail-closed propagates every failure. incr and decr always propagate, on both settings.',
-		name: 'onError',
-		required: false,
-		type: "'fail-open' | 'fail-closed'",
-	},
+	...storageOptions('cache'),
+	storageClockOption,
 ]
 
 function Page() {
@@ -38,8 +21,8 @@ function Page() {
 					CacheModule
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					A NestJS DynamicModule that registers the cache service and its Redis
-					connection.
+					Registers the cache once, for the whole application, on DynamoDB or on
+					Redis.
 				</p>
 			</div>
 
@@ -67,24 +50,26 @@ CacheModule.register(
 					tabs={[
 						{
 							code: `import { CacheModule } from '@turystack/nestjs-cache'
+import { ConfigModule, defineConfigSchema, envSchema } from '@turystack/nestjs-config'
+
+const configSchema = defineConfigSchema({ ...envSchema('DYNAMODB_TABLE_PREFIX') })
 
 @Module({
   imports: [
-    CacheModule.register({
-      adapter: 'redis',
-      redis: { url: 'redis://localhost:6379' },
-    }),
+    ConfigModule.register({ schema: configSchema }),
+    CacheModule.register((config) => ({
+      dynamodb: { tablePrefix: config.get('DYNAMODB_TABLE_PREFIX') }, // dev-acme- → dev-acme-cache
+    })),
   ],
 })
 export class AppModule {}`,
-							label: 'Static',
+							label: 'DynamoDB',
 						},
 						{
 							code: `import { CacheModule } from '@turystack/nestjs-cache'
-import { ConfigModule, defineConfigSchema } from '@turystack/nestjs-config'
-import { z } from 'zod'
+import { ConfigModule, defineConfigSchema, envSchema } from '@turystack/nestjs-config'
 
-const configSchema = defineConfigSchema({ REDIS_URL: z.string() })
+const configSchema = defineConfigSchema({ ...envSchema('REDIS_URL') })
 
 @Module({
   imports: [
@@ -96,10 +81,15 @@ const configSchema = defineConfigSchema({ REDIS_URL: z.string() })
   ],
 })
 export class AppModule {}`,
-							label: 'From config',
+							label: 'Redis',
 						},
 					]}
 				/>
+				<p className="text-muted-foreground text-sm">
+					The adapter loads its own package:{' '}
+					<code>@aws-sdk/client-dynamodb</code> or <code>ioredis</code>. The
+					application does not start when the table is missing.
+				</p>
 			</div>
 
 			<div className="space-y-4">
@@ -107,38 +97,6 @@ export class AppModule {}`,
 					CacheModuleOptions
 				</h2>
 				<PropsTable props={options} />
-			</div>
-
-			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">
-					Behaviour when the storage is down
-				</h2>
-				<p className="text-muted-foreground">
-					Under the default <code>fail-open</code>, a Redis outage degrades the
-					cache instead of taking the route down with it. The fallback is chosen
-					per operation, because the same call means different things to
-					different callers.
-				</p>
-				<CodeBlock
-					code={`keys, get, exists   →  served as a miss ([], null, false)
-del                 →  reports 0 keys removed
-set                 →  reports false — not written
-incr, decr          →  always throws, even under fail-open`}
-					filename="fallbacks"
-					language="bash"
-				/>
-				<p className="text-muted-foreground text-sm">
-					<code>set</code> reporting <code>false</code> is what keeps{' '}
-					@turystack/nestjs-lock safe: it reads that return as "lock acquired",
-					so an outage denies the lock instead of granting it to every instance
-					at once.
-				</p>
-				<p className="text-muted-foreground text-sm">
-					<code>incr</code> and <code>decr</code> are excluded on purpose. They
-					back the counters of @turystack/nestjs-rate-limit, and a silent
-					fallback there would stop enforcing a limit rather than degrade a
-					cache — an availability setting must not turn into a security hole.
-				</p>
 			</div>
 		</div>
 	)

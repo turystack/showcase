@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * A props table is a claim about react-web's API. This makes the compiler check it.
+ * A props table is a claim about react-ui's API. This makes the compiler check it.
  *
  * These pages are written by reading `<name>.types.ts` and retyping what is
  * there, which is exactly the kind of copy that is correct the day it is
@@ -37,7 +37,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const PAGES = resolve(ROOT, 'src/routes/libs/react-web/components')
+const PAGES = resolve(ROOT, 'src/routes/libs/react-ui/components')
 
 /**
  * slug -> a type EXPRESSION whose keys the page's table must match.
@@ -48,8 +48,12 @@ const PAGES = resolve(ROOT, 'src/routes/libs/react-web/components')
  */
 const CONTRACT = {
 	accordion: 'PropsWithChildren<AccordionProps>',
+	'account-menu': 'AccountMenuProps',
+	'action-impact': 'ActionImpactProps',
+	'action-menu': 'ActionMenuProps',
 	alert: 'PropsWithChildren<AlertProps>',
 	'anchor-nav': 'AnchorNavProps',
+	'attention-strip': 'AttentionStripProps',
 	avatar: 'PropsWithChildren<AvatarProps>',
 	badge: 'PropsWithChildren<BadgeProps>',
 	board: 'BoardProps<{ id: string; stage: string }>',
@@ -67,6 +71,7 @@ const CONTRACT = {
 	collapsible: 'PropsWithChildren<CollapsibleProps>',
 	'color-picker': 'ColorPickerProps',
 	'color-scheme-switcher': 'ColorSchemeSwitcherProps',
+	'component-defaults-provider': 'ComponentDefaultsProviderProps',
 	confirm: 'ConfirmProps',
 	container: 'PropsWithChildren<ContainerProps>',
 	'copy-button': 'CopyButtonProps',
@@ -89,6 +94,7 @@ const CONTRACT = {
 	'filter-bar': 'PropsWithChildren<FilterBarProps>',
 	'filter-chip': 'PropsWithChildren<FilterChipProps>',
 	flex: 'PropsWithChildren<FlexProps>',
+	'floating-bar': 'FloatingBarProps',
 	form: 'PropsWithChildren<FormProps>',
 	'format-provider': 'FormatProviderProps',
 	grid: 'PropsWithChildren<GridProps>',
@@ -97,20 +103,25 @@ const CONTRACT = {
 	indicator: 'IndicatorProps',
 	input: 'InputProps',
 	label: 'PropsWithChildren<LabelProps>',
-	'labels-provider': 'LabelsProviderProps',
 	// Only the root table, `layoutProps`, is compared with this. Every other
 	// table on the page documents a part and is checked against it in
 	// PART_CONTRACTS; `partProps` names its rows `Layout.Sidebar.Header` and so
 	// on, which `documentable` drops, so the structural parts' one-line types
 	// are the only thing on the page no compiler reads.
 	layout: 'LayoutProps',
+	'layout-skeleton': 'LayoutSkeletonProps',
+	lightbox: 'LightboxProps',
 	loaded: 'LoadedProps<unknown>',
 	loader: 'LoaderProps',
 	'loading-bar': 'LoadingBarProps',
 	'loading-overlay': 'LoadingOverlayProps',
+	'map-view':
+		'MapViewProps<{ id: string; name: string; position: { latitude: number; longitude: number } }>',
 	'mask-input': 'MaskInputProps',
 	modal: 'PropsWithChildren<ModalProps>',
 	'money-text': 'MoneyTextProps',
+	'navigation-provider': 'NavigationProviderProps',
+	'notification-alert-card': 'NotificationAlertCardProps',
 	'notification-card': 'NotificationCardProps',
 	'notification-center': 'NotificationCenterProps',
 	'notification-filter': 'NotificationFilterProps',
@@ -120,6 +131,7 @@ const CONTRACT = {
 	'otp-input': 'OTPInputProps',
 	pagination: 'PaginationProps',
 	'password-input': 'PasswordInputProps',
+	'phone-frame': 'PropsWithChildren<PhoneFrameProps>',
 	'phone-input': 'PhoneInputProps',
 	'phone-text': 'PhoneTextProps',
 	popconfirm: 'PropsWithChildren<PopconfirmProps>',
@@ -129,14 +141,20 @@ const CONTRACT = {
 	protected: 'ProtectedProps',
 	'protected-provider': 'ProtectedProviderProps',
 	'qr-code': 'QrCodeProps',
+	'qr-scanner': 'QrScannerProps',
 	radio: 'RadioProps',
 	rating: 'RatingProps',
 	resizable: 'PropsWithChildren<ResizableProps>',
+	'rich-text': 'RichTextProps',
+	'rich-text-input': 'RichTextInputProps',
+	scheduler: 'SchedulerProps',
+	'scope-switcher': 'ScopeSwitcherProps<{ id: string; name: string }>',
 	'scroll-area': 'PropsWithChildren<ScrollAreaProps>',
 	search: 'SearchProps',
 	'segmented-control': 'SegmentedControlProps<{ id: string; name: string }>',
 	separator: 'SeparatorProps',
 	sheet: 'PropsWithChildren<SheetProps>',
+	'signature-pad': 'SignaturePadProps',
 	skeleton: 'SkeletonProps',
 	slider: 'SliderProps',
 	'spotlight-search': 'SpotlightSearchProps',
@@ -155,8 +173,10 @@ const CONTRACT = {
 	tooltip: 'PropsWithChildren<TooltipProps>',
 	tree: 'TreeProps<{ children?: unknown[]; id: string; name: string }>',
 	'truncated-text': 'TruncatedTextProps',
+	'tury-messages-provider': 'TuryMessagesProviderProps',
 	'tury-provider': 'TuryProviderProps',
 	typography: 'PropsWithChildren<TypographyProps>',
+	unavailable: 'UnavailableProps',
 	uploader: 'UploaderProps',
 }
 
@@ -227,17 +247,47 @@ const PARTS = new Set([
  * every table on it. A table named here is checked against its own part in
  * both directions, and is left out of the root comparison.
  *
- * `imports` names what the expression needs from react-web, because a type
- * like `DataTransferImportRecord` does not end in `Props` and would not be
+ * `imports` names what the expression needs from react-ui, because a type
+ * like `DataTransferRecord` does not end in `Props` and would not be
  * picked up from the expression alone.
  */
 const PART_CONTRACTS = {
+	'account-menu': {
+		itemProps: {
+			imports: [
+				'AccountMenuItem',
+			],
+			type: 'AccountMenuItem',
+		},
+		preferenceProps: {
+			imports: [
+				'AccountMenuPreference',
+			],
+			type: 'AccountMenuPreference',
+		},
+	},
+	'action-menu': {
+		itemProps: {
+			imports: [
+				'ActionMenuItem',
+			],
+			type: 'ActionMenuItem',
+		},
+	},
 	'anchor-nav': {
 		itemProps: {
 			imports: [
 				'AnchorNavItem',
 			],
 			type: 'AnchorNavItem',
+		},
+	},
+	'attention-strip': {
+		itemProps: {
+			imports: [
+				'AttentionStripItem',
+			],
+			type: 'AttentionStripItem',
 		},
 	},
 	board: {
@@ -264,6 +314,14 @@ const PART_CONTRACTS = {
 			type: 'ChecklistItem',
 		},
 	},
+	'component-defaults-provider': {
+		componentDefaultsProps: {
+			imports: [
+				'ComponentDefaults',
+			],
+			type: 'ComponentDefaults',
+		},
+	},
 	'data-transfer-export': {
 		downloadProps: {
 			imports: [
@@ -283,15 +341,15 @@ const PART_CONTRACTS = {
 	'data-transfer-import': {
 		recordShape: {
 			imports: [
-				'DataTransferImportRecord',
+				'DataTransferRecord',
 			],
-			type: 'DataTransferImportRecord<{ code: string; id: string }>',
+			type: 'DataTransferRecord<{ code: string; id: string }>',
 		},
 		recordsProps: {
 			imports: [
-				'DataTransferImportRecordsProps',
+				'DataTransferRecordsProps',
 			],
-			type: 'DataTransferImportRecordsProps<{ code: string; id: string }>',
+			type: 'DataTransferRecordsProps<{ code: string; id: string }>',
 		},
 	},
 	'description-list': {
@@ -453,6 +511,34 @@ const PART_CONTRACTS = {
 			type: 'SidebarContextValue',
 		},
 	},
+	lightbox: {
+		imageProps: {
+			imports: [
+				'LightboxImage',
+			],
+			type: 'LightboxImage',
+		},
+	},
+	modal: {
+		modalFooterProps: {
+			imports: [
+				'ModalFooterProps',
+			],
+			type: 'PropsWithChildren<ModalFooterProps>',
+		},
+		modalHeaderProps: {
+			imports: [
+				'ModalHeaderProps',
+			],
+			type: 'PropsWithChildren<ModalHeaderProps>',
+		},
+		modalRailProps: {
+			imports: [
+				'ModalRailProps',
+			],
+			type: 'PropsWithChildren<ModalRailProps>',
+		},
+	},
 	'notification-filter': {
 		searchProps: {
 			imports: [
@@ -469,6 +555,32 @@ const PART_CONTRACTS = {
 			type: 'NotificationItem',
 		},
 	},
+	scheduler: {
+		moveProps: {
+			imports: [
+				'SchedulerMove',
+			],
+			type: 'SchedulerMove',
+		},
+		rangeProps: {
+			imports: [
+				'SchedulerRange',
+			],
+			type: 'SchedulerRange',
+		},
+		resourceProps: {
+			imports: [
+				'SchedulerResource',
+			],
+			type: 'SchedulerResource',
+		},
+		slotProps: {
+			imports: [
+				'SchedulerSlot',
+			],
+			type: 'SchedulerSlot',
+		},
+	},
 	search: {
 		filterProps: {
 			imports: [
@@ -483,6 +595,32 @@ const PART_CONTRACTS = {
 			type: 'SearchItems<Record<string, unknown>>',
 		},
 	},
+	sheet: {
+		sheetBodyProps: {
+			imports: [
+				'SheetBodyProps',
+			],
+			type: 'PropsWithChildren<SheetBodyProps>',
+		},
+		sheetFooterProps: {
+			imports: [
+				'SheetFooterProps',
+			],
+			type: 'PropsWithChildren<SheetFooterProps>',
+		},
+		sheetHeaderProps: {
+			imports: [
+				'SheetHeaderProps',
+			],
+			type: 'PropsWithChildren<SheetHeaderProps>',
+		},
+		sheetRailProps: {
+			imports: [
+				'SheetRailProps',
+			],
+			type: 'PropsWithChildren<SheetRailProps>',
+		},
+	},
 	'spotlight-search': {
 		groupProps: {
 			imports: [
@@ -495,6 +633,14 @@ const PART_CONTRACTS = {
 				'SpotlightSearchItem',
 			],
 			type: 'SpotlightSearchItem',
+		},
+	},
+	stepper: {
+		stepProps: {
+			imports: [
+				'StepperStepProps',
+			],
+			type: 'PropsWithChildren<StepperStepProps>',
 		},
 	},
 }
@@ -729,7 +875,7 @@ for (const name of [
 ].sort()) {
 	lines.push(`\t${name},`)
 }
-lines.push(`} from '@turystack/react-web'`)
+lines.push(`} from '@turystack/react-ui'`)
 lines.push('')
 lines.push('type Assert<T extends never> = T')
 lines.push('')

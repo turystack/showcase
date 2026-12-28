@@ -1,7 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { uiLabelsEn } from '@turystack/react-i18n'
-
-import { CodeBlock } from '@/components/docs/CodeBlock'
+import { componentMessagesEn } from '@turystack/react-i18n'
 
 export const Route = createFileRoute('/libs/react-i18n/api')({
 	component: Page,
@@ -16,109 +14,214 @@ type Entry = {
 const FUNCTIONS: Entry[] = [
 	{
 		description:
-			'Declares the base dictionary. The inferred type is the contract.',
-		name: 'defineTranslations',
-		signature: '<T extends TranslationTree>(tree: T) => T',
-	},
-	{
-		description:
-			'Declares a complete language. A missing, invented, or wrongly typed key fails here.',
-		name: 'defineLocale',
-		signature: '<Base extends TranslationTree>(tree: Base) => Base',
-	},
-	{
-		description:
-			'Declares an unfinished language. What is missing falls back to the base.',
-		name: 'definePartialLocale',
+			"Serves the use-intl locale's messages to useComponentMessages.",
+		name: 'I18nProvider',
 		signature:
-			'<Base extends TranslationTree>(tree: DeepPartial<Base>) => DeepPartial<Base>',
+			'<L extends string = Locale>(props: { componentMessages? }) => ReactNode',
 	},
 	{
-		description:
-			'Binds a dictionary to a Provider and four hooks, already typed.',
-		name: 'defineI18n',
-		signature: '(config: { base, locales, ui? }) => I18nInstance<Base, Locale>',
+		description: "The active locale's messages, for TuryProvider.",
+		name: 'useComponentMessages',
+		signature: '() => ComponentMessages',
 	},
 	{
-		description:
-			'Builds the label set a UI package renders. A whole set, or a set plus changes.',
-		name: 'defineUiLabels',
+		description: 'The app set, else the shipped set of the language.',
+		name: 'resolveComponentMessages',
 		signature:
-			'(labels: UiLabels) => UiLabels\n(base: UiLabels, overrides: PartialUiLabels) => UiLabels',
+			'(locale: L, supplied?: Partial<Record<L, ComponentMessages>>) => ComponentMessages',
+	},
+	{
+		description: 'A whole set, or a set plus the strings to change.',
+		name: 'defineComponentMessages',
+		signature:
+			'(messages: ComponentMessages) => ComponentMessages\n(base: ComponentMessages, overrides: PartialComponentMessages) => ComponentMessages',
+	},
+	{
+		description: 'Owns locale and messages; wraps IntlProvider.',
+		name: 'LocaleProvider',
+		signature: '<TLocale, TMessages>(props) => ReactNode',
+	},
+	{
+		description: 'switchLocale, adoptLocale, adoptTimeZone.',
+		name: 'useLocaleSwitch',
+		signature: '<TLocale = Locale>() => LocaleSwitch<TLocale>',
+	},
+	{
+		description: 'Stored choice, then browser languages, then base.',
+		name: 'initialLocale',
+		signature: '(catalog) => TLocale',
+	},
+	{
+		description: 'An error in words; reasonOf for a verdict.',
+		name: 'useErrorText',
+		signature: '() => ErrorText',
+	},
+	{
+		description: 'DataOutcomeContext value: denied and not_found by code.',
+		name: 'useDataOutcomeConfig',
+		signature:
+			'(options?: { denialCodes?, notFoundCodes? }) => DeniedOutcomeConfig',
+	},
+	{
+		description: "iam.not_found → 'iam.errors.not_found'.",
+		name: 'errorKeyOf',
+		signature: '(code: string) => string',
+	},
+	{
+		description: 'The refusal an error carries, from the body or itself.',
+		name: 'apiExceptionOf',
+		signature: '(error: unknown) => ApiException | undefined',
 	},
 ]
 
 const VALUES: Entry[] = [
 	{
-		description:
-			'The shipped labels by language tag — the same objects as the three exports below.',
-		name: 'uiLabels',
-		signature: "{ en, es, 'pt-br' }",
+		description: 'The shipped sets by tag — the six below.',
+		name: 'componentMessages',
+		signature: "{ de, en, es, fr, it, 'pt-br' }",
 	},
 	{
-		description: 'The English label set. This is what react-web ships with.',
-		name: 'uiLabelsEn',
-		signature: 'UiLabels',
+		description: 'English. What react-ui renders with no provider.',
+		name: 'componentMessagesEn',
+		signature: 'ComponentMessages',
 	},
 	{
-		description: 'The Brazilian Portuguese label set.',
-		name: 'uiLabelsPtBr',
-		signature: 'UiLabels',
+		description: 'Brazilian Portuguese.',
+		name: 'componentMessagesPtBr',
+		signature: 'ComponentMessages',
 	},
 	{
-		description: 'The Spanish label set.',
-		name: 'uiLabelsEs',
-		signature: 'UiLabels',
+		description: 'Spanish.',
+		name: 'componentMessagesEs',
+		signature: 'ComponentMessages',
+	},
+	{
+		description: 'French.',
+		name: 'componentMessagesFr',
+		signature: 'ComponentMessages',
+	},
+	{
+		description: 'German.',
+		name: 'componentMessagesDe',
+		signature: 'ComponentMessages',
+	},
+	{
+		description: 'Italian.',
+		name: 'componentMessagesIt',
+		signature: 'ComponentMessages',
+	},
+	{
+		description: 'Backend library error words by tag.',
+		name: 'libraryErrorMessages',
+		signature: "{ de, en, es, fr, it, 'pt-br' }",
+	},
+	{
+		description: 'The six sets above, one by one.',
+		name: 'libraryErrorMessagesDe · En · Es · Fr · It · PtBr',
+		signature: 'LibraryErrorMessages',
+	},
+	{
+		description: 'Codes that always read as denied.',
+		name: 'LIBRARY_DENIAL_CODES',
+		signature: "['access.forbidden', 'FORBIDDEN']",
+	},
+	{
+		description: 'Codes that read as not_found, besides any *.not_found.',
+		name: 'LIBRARY_NOT_FOUND_CODES',
+		signature: "['NOT_FOUND']",
+	},
+	{
+		description: 'Suffix of a resource not-found code.',
+		name: 'NOT_FOUND_CODE_SUFFIX',
+		signature: "'.not_found'",
+	},
+	{
+		description: 'Entry for an error without a code.',
+		name: 'UNEXPECTED_ERROR_KEY',
+		signature: "'app.errors.unexpected'",
+	},
+	{
+		description: 'Entry for a refused verdict without words.',
+		name: 'UNPROCESSABLE_ENTITY_ERROR_KEY',
+		signature: "'app.errors.unprocessable_entity'",
+	},
+	{
+		description: 'Browser key of the last chosen locale.',
+		name: 'LOCALE_STORAGE_KEY',
+		signature: "'locale'",
 	},
 ]
 
 const TYPES: Entry[] = [
 	{
-		description: 'A string, or a function returning one.',
-		name: 'TranslationLeaf',
-		signature: 'string | ((...args: never[]) => string)',
-	},
-	{
-		description: 'The shape a dictionary is allowed to take.',
-		name: 'TranslationTree',
-		signature: '{ readonly [key: string]: TranslationLeaf | TranslationTree }',
-	},
-	{
-		description: 'Optional down the tree, but a string is either there or not.',
-		name: 'DeepPartial',
-		signature: 'DeepPartial<T>',
-	},
-	{
-		description:
-			'A language fetched instead of bundled. You write the import, so the bundler splits it its own way.',
-		name: 'LocaleLoader',
-		signature: '<T>() => Promise<T | { readonly default: T }>',
-	},
-	{
-		description: 'A tree, a partial tree, or a loader for one.',
-		name: 'LocaleSource',
-		signature: 'T | DeepPartial<T> | LocaleLoader<T>',
-	},
-	{
-		description:
-			'The languages that are bundled. `base` comes from this set, so a fetched base is a compile error.',
-		name: 'EagerKeys',
-		signature: 'EagerKeys<L>',
-	},
-	{
-		description: `${Object.values(uiLabelsEn).reduce((total, group) => total + Object.keys(group).length, 0)} strings in ${Object.keys(uiLabelsEn).length} groups — the words react-web renders on its own.`,
-		name: 'UiLabels',
-		signature: 'UiLabels',
+		description: `${Object.values(componentMessagesEn).reduce((total, group) => total + Object.keys(group).length, 0)} strings in ${Object.keys(componentMessagesEn).length} groups.`,
+		name: 'ComponentMessages',
+		signature: 'ComponentMessages',
 	},
 	{
 		description: 'The same tree with every string optional.',
-		name: 'PartialUiLabels',
-		signature: 'PartialUiLabels',
+		name: 'PartialComponentMessages',
+		signature: 'PartialComponentMessages',
 	},
 	{
-		description: 'The languages this package ships labels for.',
-		name: 'ShippedUiLocale',
-		signature: "'en' | 'es' | 'pt-br'",
+		description: 'The tags this package ships messages for.',
+		name: 'ShippedComponentMessagesLocale',
+		signature: "'de' | 'en' | 'es' | 'fr' | 'it' | 'pt-br'",
+	},
+	{
+		description: 'The locales of L whose language is not shipped.',
+		name: 'UntranslatedComponentMessagesLocale',
+		signature: 'UntranslatedComponentMessagesLocale<L>',
+	},
+	{
+		description: 'componentMessages prop: required if one is untranslated.',
+		name: 'ComponentMessagesProp',
+		signature: 'ComponentMessagesProp<L>',
+	},
+	{
+		description: 'The props of I18nProvider. L defaults to use-intl Locale.',
+		name: 'I18nProviderProps',
+		signature: 'I18nProviderProps<L = Locale>',
+	},
+	{
+		description: 'locales, baseLocale, localeTags, loadMessages.',
+		name: 'LocaleCatalog',
+		signature: 'LocaleCatalog<TLocale, TMessages>',
+	},
+	{
+		description: 'The props of LocaleProvider.',
+		name: 'LocaleProviderProps',
+		signature: 'LocaleProviderProps<TLocale, TMessages>',
+	},
+	{
+		description: 'What useLocaleSwitch returns.',
+		name: 'LocaleSwitch',
+		signature: 'LocaleSwitch<TLocale = Locale>',
+	},
+	{
+		description: 'The callable useErrorText returns.',
+		name: 'ErrorText',
+		signature: '((error: unknown) => string) & { reasonOf }',
+	},
+	{
+		description: 'One action: allowed, or the code of its reason.',
+		name: 'ActionVerdict',
+		signature: '{ allowed: boolean; reason: string | null }',
+	},
+	{
+		description: 'A refusal: code, message, metadata, status.',
+		name: 'ApiException',
+		signature: 'ApiException',
+	},
+	{
+		description: 'One namespace per backend library.',
+		name: 'LibraryErrorMessages',
+		signature: 'LibraryErrorMessages',
+	},
+	{
+		description: 'useDataOutcomeConfig result and options.',
+		name: 'DeniedOutcomeConfig · DataOutcomeConfigOptions',
+		signature: '{ denied, notFound } · { denialCodes?, notFoundCodes? }',
 	},
 ]
 
@@ -126,7 +229,7 @@ function Table({ entries, title }: { entries: Entry[]; title: string }) {
 	return (
 		<section className="space-y-4">
 			<h2 className="font-display font-semibold text-xl">{title}</h2>
-			<div className="overflow-hidden rounded-lg border border-border">
+			<div className="overflow-x-auto rounded-lg border border-border">
 				<table className="w-full text-sm">
 					<thead>
 						<tr className="border-border border-b bg-muted/50">
@@ -198,35 +301,10 @@ function Page() {
 			/>
 
 			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">
-					What defineI18n returns
-				</h2>
-				<CodeBlock
-					code={`type I18nInstance<Base, Locale> = {
-  I18nProvider: (props: I18nProviderProps<Locale>) => React.ReactNode
-  useI18n: () => {
-    t: Base
-    locale: Locale
-    locales: readonly Locale[]
-    setLocale: (locale: Locale) => void
-    loading: boolean
-  }
-  useTranslations: () => Base
-  useLocale: () => Omit<I18nValue<Base, Locale>, 't'>
-  useUiLabels: () => UiLabels
-}`}
-					filename="i18n-instance.ts"
-					language="ts"
-				/>
-			</section>
-
-			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Platform</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					The package is built without the DOM, so a stray{' '}
-					<code className="rounded bg-muted px-1 py-0.5">window</code> or{' '}
-					<code className="rounded bg-muted px-1 py-0.5">localStorage</code>{' '}
-					fails the build instead of the app at run time.
+					Built without the DOM: a stray window or localStorage fails the build,
+					not the app at run time.
 				</p>
 			</section>
 		</div>

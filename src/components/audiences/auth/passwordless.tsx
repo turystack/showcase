@@ -1,222 +1,137 @@
-import { Button, Card, Flex, Form, Input, OTPInput } from '@turystack/react-web'
-import type { FormEvent } from 'react'
+import { Button, Form, Input } from '@turystack/react-ui'
+import { type FormEvent, useState } from 'react'
 
 import {
-	AuthPrompt,
 	emailError,
-	useCooldown,
+	stay,
 	useFields,
-	usePending,
+	useSubmit,
 } from '@/components/audiences/auth/auth-form'
-import { AuthShell, settle, stay } from '@/components/audiences/auth/auth-shell'
+import {
+	AuthHeading,
+	AuthPrompt,
+	AuthShell,
+} from '@/components/audiences/auth/auth-shell'
+import { type CodeState, CodeStep } from '@/components/audiences/auth/code-step'
 
-export type PasswordlessVariant = 'email' | 'code'
+export type PasswordlessVariant = 'email' | 'code' | 'wrong-code'
 
-/** Six digits, shown as two groups of three. */
-const PATTERN = [
-	3,
-	3,
-]
-
-const LENGTH = 6
+const SAMPLE_EMAIL = 'rafael.moreira@example.com'
 
 /** Step one: the address alone, and the way back to a password. */
-function RequestCode() {
-	const fields = useFields({
-		email: '',
-	})
-	const submit = usePending()
+function RequestCode({
+	email,
+	onSent,
+}: {
+	email: string
+	onSent: (email: string) => void
+}) {
+	const fields = useFields(
+		{
+			email,
+		},
+		(values) => ({
+			email: emailError(values.email),
+		}),
+	)
+	const submit = useSubmit()
 
-	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
-		if (submit.pending) {
+		if (submit.pending || !fields.check()) {
 			return
 		}
-		if (
-			fields.check({
-				email: emailError(fields.values.email),
-			})
-		) {
-			void submit.run(settle)
+		const sent = await submit.send()
+		if (sent) {
+			onSent(fields.values.email.trim())
 		}
 	}
 
 	return (
-		<Card>
-			<Card.Header>
-				<Card.Title headingLevel={1}>Sign in</Card.Title>
-				<Card.Description>
-					We'll email you a code. No password to remember.
-				</Card.Description>
-			</Card.Header>
-			<Card.Content>
-				<Flex
-					direction="col"
-					gap="md"
+		<>
+			<AuthHeading title="Sign in with a code">
+				We'll email you a code — no password to remember
+			</AuthHeading>
+
+			<Form onSubmit={handleSubmit}>
+				<Form.Field
+					error={fields.errors.email}
+					label="Email"
 				>
-					<Form onSubmit={handleSubmit}>
-						<Form.Field
-							error={fields.errors.email}
-							label={{
-								content: 'Email',
-								required: true,
-							}}
-						>
-							<Input
-								autoComplete="email"
-								inputMode="email"
-								name="email"
-								onChange={fields.change('email')}
-								placeholder="you@example.com"
-								value={fields.values.email}
-							/>
-						</Form.Field>
+					<Input
+						autoComplete="email"
+						autoFocus
+						inputMode="email"
+						name="email"
+						onBlur={fields.blur('email')}
+						onChange={fields.change('email')}
+						placeholder="name@example.com"
+						value={fields.values.email}
+					/>
+				</Form.Field>
 
-						<Button
-							block
-							loading={submit.pending}
-							type="submit"
-						>
-							Send code
-						</Button>
-					</Form>
+				<Button
+					block
+					disabledReason={
+						fields.invalid ? 'Enter your email to get a code' : undefined
+					}
+					loading={submit.pending}
+					type="submit"
+				>
+					Send code
+				</Button>
+			</Form>
 
-					<AuthPrompt
-						action={
-							<Button
-								onClick={stay}
-								size="sm"
-								variant="link"
-							>
-								Sign in with password
-							</Button>
-						}
+			<AuthPrompt
+				action={
+					<Button
+						onClick={stay}
+						size="sm"
+						variant="link"
 					>
-						Prefer a password?
-					</AuthPrompt>
-				</Flex>
-			</Card.Content>
-		</Card>
+						Sign in with password
+					</Button>
+				}
+			>
+				Prefer a password?
+			</AuthPrompt>
+		</>
 	)
 }
 
 /**
- * Step two: the code, with the address on screen unmasked — the person typed
- * it a moment ago and needs to spot a typo.
- */
-function EnterCode() {
-	const fields = useFields({
-		code: '',
-	})
-	const submit = usePending()
-	const resend = usePending()
-	const cooldown = useCooldown(30)
-
-	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault()
-		if (submit.pending) {
-			return
-		}
-		const code = fields.values.code.replace(/\s/g, '')
-		const ok = fields.check({
-			code:
-				code.length === LENGTH ? undefined : `Enter the ${LENGTH}-digit code`,
-		})
-		if (ok) {
-			void submit.run(settle)
-		}
-	}
-
-	const handleResend = async () => {
-		if (cooldown.wait > 0) {
-			return
-		}
-		if (await resend.run(settle)) {
-			cooldown.restart()
-		}
-	}
-
-	return (
-		<Card>
-			<Card.Header>
-				<Card.Title headingLevel={1}>Enter your code</Card.Title>
-				<Card.Description>
-					{`We sent a ${LENGTH}-digit code to you@example.com`}
-				</Card.Description>
-			</Card.Header>
-			<Card.Content>
-				<Flex
-					direction="col"
-					gap="md"
-				>
-					<Form onSubmit={handleSubmit}>
-						<Form.Field
-							error={fields.errors.code}
-							label="Verification code"
-						>
-							<OTPInput
-								onChange={fields.change('code')}
-								pattern={PATTERN}
-								value={fields.values.code}
-							/>
-						</Form.Field>
-
-						<Button
-							block
-							loading={submit.pending}
-							type="submit"
-						>
-							Sign in
-						</Button>
-					</Form>
-
-					<AuthPrompt
-						action={
-							<Button
-								disabled={cooldown.wait > 0}
-								loading={resend.pending}
-								onClick={handleResend}
-								size="sm"
-								variant="link"
-							>
-								{cooldown.wait > 0 ? `Resend in ${cooldown.wait}s` : 'Resend'}
-							</Button>
-						}
-					>
-						Didn't receive the code?
-					</AuthPrompt>
-
-					<Flex
-						align="center"
-						direction="col"
-						gap="xs"
-					>
-						<Button
-							onClick={stay}
-							size="sm"
-							variant="link"
-						>
-							Use a different email
-						</Button>
-					</Flex>
-				</Flex>
-			</Card.Content>
-		</Card>
-	)
-}
-
-/**
- * Signing in with an address and a one-time code, in its two steps.
- *
- * The variants here are the steps, not competing designs — seeing step two
- * without step one hides the thing that makes it work: the address stays on
- * screen, unmasked, so the person can tell "the code has not arrived yet"
- * from "I typed my address wrong", which need different actions.
+ * Signing in with an address and a one-time code, both steps on one page.
+ * Sending the code turns the column into the code step; Cancel turns it
+ * back with the address still typed. The variant only decides which step
+ * the page opens on, and `wrong-code` is the code step after the server
+ * refused the six digits.
  */
 export function Passwordless({ variant }: { variant: PasswordlessVariant }) {
+	const [step, setStep] = useState<'email' | 'code'>(
+		variant === 'email' ? 'email' : 'code',
+	)
+	const [email, setEmail] = useState(variant === 'email' ? '' : SAMPLE_EMAIL)
+	const codeState: CodeState = variant === 'wrong-code' ? 'invalid' : 'waiting'
+
 	return (
 		<AuthShell>
-			{variant === 'email' ? <RequestCode /> : <EnterCode />}
+			{step === 'email' ? (
+				<RequestCode
+					email={email}
+					onSent={(sentTo) => {
+						setEmail(sentTo)
+						setStep('code')
+					}}
+				/>
+			) : (
+				<CodeStep
+					lead={`Enter the 6-digit code we sent to ${email}`}
+					onCancel={() => setStep('email')}
+					state={codeState}
+					submitLabel="Sign in"
+					title="Check your email"
+				/>
+			)}
 		</AuthShell>
 	)
 }

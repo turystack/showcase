@@ -31,7 +31,7 @@ type DocsSidebarProps = {
  * Three levels, told apart by three different things.
  *
  * The previous version separated a group from the links inside it by eight
- * pixels of padding and a little opacity. On the react-web sidebar that meant
+ * pixels of padding and a little opacity. On the react-ui sidebar that meant
  * sixty three component links under seven groups, all reading as one flat list
  * — the nesting was in the markup and nowhere on the screen.
  *

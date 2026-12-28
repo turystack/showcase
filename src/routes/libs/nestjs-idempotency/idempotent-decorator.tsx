@@ -34,7 +34,7 @@ Idempotent<T extends unknown[]>(
   options?: IdempotencyOptions,
 ): MethodDecorator
 
-// IdempotencyKeyResolver<T> — same engine as @Cache.* and @Lock:
+// IdempotencyKeyResolver<T>
 // a static string, or (args: T) => string | Promise<string>`}
 					filename="idempotent.decorator.d.ts"
 					language="ts"
@@ -46,18 +46,17 @@ Idempotent<T extends unknown[]>(
 					HTTP — the caller waits for a body
 				</h2>
 				<p className="text-muted-foreground">
-					The client sends an <code>Idempotency-Key</code> and retries with the
-					same one. <code>replay</code> — the default — returns the first
-					result, so the retry gets the response it lost.
+					The client retries with the same <code>Idempotency-Key</code>.{' '}
+					<code>replay</code>, the default, returns the first result it lost.
 				</p>
 				<CodeBlock
 					code={`@Controller({ path: 'payments', tag: 'Payments' })
 export class PaymentController {
-  constructor(private readonly idempotency: IdempotencyService) {}
+  constructor(private readonly idempotencyService: IdempotencyService) {}
 
   @Route({ method: 'POST', summary: 'Create Payment', description: 'Creates a payment.' })
   @Idempotent(([{ headers }]) => \`payment:\${headers['idempotency-key']}\`, {
-    ttl: 604_800,
+    timeToLiveSeconds: 604_800,
   })
   createPayment(@Request() { body, headers }) {
     return this.createPaymentUseCase.execute(body)
@@ -78,9 +77,9 @@ export class PaymentController {
 					result nobody will read.
 				</p>
 				<CodeBlock
-					code={`@Handler('EVENTBRIDGE-SQS', { event: PaymentRequested })
+					code={`@Handler('eventbridge-sqs', { event: PaymentRequested })
 export class ProcessPaymentHandler {
-  constructor(private readonly idempotency: IdempotencyService) {}
+  constructor(private readonly idempotencyService: IdempotencyService) {}
 
   @Idempotent(([event]) => \`payment:\${event.identifier}\`, { mode: 'skip' })
   async execute(event: PaymentRequested) {
@@ -91,19 +90,17 @@ export class ProcessPaymentHandler {
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					The key comes from the event's own stable identifier — the{' '}
-					<code>identifier</code> every published payload carries — not from
-					something generated on arrival.
+					The key is the event's stable <code>identifier</code>, carried by
+					every published payload — not generated on arrival.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Injection</h2>
 				<p className="text-muted-foreground">
-					The decorator reads <code>IdempotencyService</code> off the instance,
-					so the host has to inject it as <code>idempotency</code> or{' '}
-					<code>idempotencyService</code>. A missing injection fails with a
-					message naming the method rather than an undefined access.
+					The host injects <code>IdempotencyService</code> as{' '}
+					<code>idempotency</code> or <code>idempotencyService</code>; a missing
+					one fails naming the method.
 				</p>
 			</div>
 		</div>

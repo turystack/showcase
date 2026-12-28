@@ -1,0 +1,33 @@
+import{j as e}from"./index-BGY4iCel.js";import{C as t}from"./CodeBlock-CHiW7IQ8.js";import{P as i}from"./PropsTable-Gn_64syu.js";import"./highlight-rMeUU4VV.js";import"./copy-QK1_txKQ.js";const s=[{description:"domain.name; the rows' alert_id. Unique per app.",name:"id",required:!0,type:"string"},{description:"Groups the alert like a topic’s category.",name:"category",required:!0,type:"string"},{description:"The apps that show it, the same id answered to each. For one app, audience: string instead; never both.",name:"audiences",required:!0,type:"string[]"},{description:"The default level, for a row whose level is null or absent. Unset, every row must carry its own.",name:"level",required:!1,type:"'critical' | 'warning' | 'info'"},{description:"Validates each row’s variables.",name:"variables",required:!0,type:"z.ZodType"},{description:"subject:action, checked per person.",name:"permission",required:!1,type:"string"},{description:"The app’s vocabulary: { kind, to(alert) }.",name:"action",required:!1,type:"NotificationAlertAction"}],a=[{description:"One of the source’s alerts.",name:"alert_id",required:!0,type:"text"},{description:"What the alert is about.",name:"subject_id",required:!0,type:"text"},{description:"Since when it holds; null sorts last.",name:"since",required:!0,type:"timestamptz | null"},{description:"Must pass the alert’s schema.",name:"variables",required:!0,type:"jsonb"},{default:"the alert’s level",description:"critical, warning or info; it wins over the alert’s. One kind escalates as its condition worsens.",name:"level",required:!1,type:"text | null"}];function d(){return e.jsxs("div",{className:"space-y-10",children:[e.jsxs("div",{children:[e.jsx("h1",{className:"font-bold font-display text-3xl tracking-tight",children:"Alerts"}),e.jsx("p",{className:"mt-3 text-lg text-muted-foreground",children:"What is open for someone to do right now: an invoice past due, a document about to expire. Always calculated, never stored. A fact that happened once is a topic; a condition that holds while it lasts is an alert."})]}),e.jsxs("div",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"defineNotificationAlert"}),e.jsx("p",{className:"text-muted-foreground",children:"The kind. It holds no query."}),e.jsx(t,{code:`export const invoicePastDueAlert = defineNotificationAlert({
+  id: 'billing.invoice_past_due',
+  category: 'billing',
+  audiences: ['console', 'management'], // or audience: 'console'
+  level: 'warning', // the default; a row's level wins
+  permission: 'console:invoice.read',
+  variables: z.object({ invoice_number: z.string(), amount: z.number() }),
+  action: { kind: 'open', to: (alert) => \`/billing/invoices/\${alert.subject_id}\` },
+})
+
+// the person's side of the same id: other variables, so another definition
+export const invoicePastDueCustomerAlert = defineNotificationAlert({
+  id: 'billing.invoice_past_due',
+  category: 'billing',
+  audience: 'customer',
+  level: 'warning',
+  variables: z.object({ organization_name: z.string() }),
+})`,filename:"domains/billing/src/notifications/alerts/invoice-past-due.alert.ts",language:"ts"}),e.jsx(i,{props:s}),e.jsx("p",{className:"text-muted-foreground text-sm",children:"Two definitions may share an id when they serve different apps, in one source or two. The boot fails when both serve it to the same app."})]}),e.jsxs("div",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"defineNotificationAlertSource"}),e.jsx("p",{className:"text-muted-foreground",children:"The domain’s one SQL statement for all its alerts, with drizzle’s sql tag: the scope’s values are bound parameters, never concatenated."}),e.jsx(t,{code:`export const billingAlertSource = defineNotificationAlertSource({
+  alerts: [invoicePastDueAlert, paymentMethodExpiringAlert],
+  query: (scope) => sql\`
+    select 'billing.invoice_past_due' as alert_id, invoice_id as subject_id, due_at as since,
+           case when due_at < now() - interval '7 days' then 'critical' end as level,
+           jsonb_build_object('invoice_number', number, 'amount', amount_due) as variables
+      from invoice
+     where organization_id = \${scope.organization_id} and status = 'open' and due_at < now()
+    union all
+    select 'billing.payment_method_expiring', payment_method_id, null, null,
+           jsonb_build_object('last4', last4)
+      from payment_method
+     where organization_id = \${scope.organization_id} and expires_at < now() + interval '30 days'
+  \`,
+})`,filename:"domains/billing/src/notifications/billing.alerts.ts",language:"ts"}),e.jsx(i,{props:a}),e.jsxs("p",{className:"text-muted-foreground text-sm",children:["The scope is ","{ audience, organization_id, user_id, workspace_id }",". An alert of several apps runs the statement for the app asking: filter by scope.audience when one sees fewer rows. Joins with other domains’ tables are fine. Each source deserves a test on a real database."]})]}),e.jsxs("div",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"The list"}),e.jsx(t,{code:`notificationAlertService.list({ user_id, organization_id, workspace_id, audience, can })
+// [{ alert_id: 'billing.invoice_past_due:inv_1', id, category, level, since, variables, action }]`,filename:"NotificationAlertService",language:"ts"}),e.jsxs("ul",{className:"space-y-2 text-muted-foreground",children:[e.jsxs("li",{className:"flex items-start gap-2",children:[e.jsx("span",{className:"mt-1 text-lib",children:"→"}),e.jsx("span",{children:"One Promise.all runs the statement of every source that has an alert of the audience, on the project’s PostgreSQL."})]}),e.jsxs("li",{className:"flex items-start gap-2",children:[e.jsx("span",{className:"mt-1 text-lib",children:"→"}),e.jsx("span",{children:"The audience and the permission (can) filter; items come critical → warning → info by the row’s final level, oldest since first."})]}),e.jsxs("li",{className:"flex items-start gap-2",children:[e.jsx("span",{className:"mt-1 text-lib",children:"→"}),e.jsx("span",{children:"No cache, no timeout. A failing statement fails the whole list; a row naming an unknown alert, carrying another level (or none, without a default) or failing its checks fails it with notifications.alert_invalid (500). A row of an id the source serves only to other apps is skipped."})]}),e.jsxs("li",{className:"flex items-start gap-2",children:[e.jsx("span",{className:"mt-1 text-lib",children:"→"}),e.jsx("span",{children:"The boot fails on two sources with one id, two alerts serving one id to the same app, an alert in two sources, a source with no alert, and sources without a query runner."})]})]})]})]})}export{d as component};

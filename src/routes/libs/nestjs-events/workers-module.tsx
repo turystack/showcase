@@ -10,14 +10,14 @@ export const Route = createFileRoute('/libs/nestjs-events/workers-module')({
 const options = [
 	{
 		default: '—',
-		description: 'Event parsing and the publisher transport.',
+		description: "Publisher transport; 'memory' records (CI).",
 		name: 'adapter',
 		required: true,
-		type: "'aws'",
+		type: "'aws' | 'memory'",
 	},
 	{
 		default: '—',
-		description: 'With the stage, prefixes every name and SSM path.',
+		description: 'Prefixes every name with the stage. At most 16.',
 		name: 'project',
 		required: true,
 		type: 'string',
@@ -47,15 +47,8 @@ const options = [
 
 const infraOptions = [
 	{
-		default: "'events'",
-		description: 'The project bus: <stage>-<project>-<bus>.',
-		name: 'bus',
-		required: false,
-		type: 'string',
-	},
-	{
 		default: 'unset',
-		description: 'Project bucket, <stage>-<project>-<bucket>-<hash6>.',
+		description: 'Bucket: <stage>-<project>-<bucket>-<hash6>-bucket.',
 		name: 'bucket',
 		required: false,
 		type: 'string',
@@ -99,7 +92,7 @@ import { WorkersModule } from '@turystack/nestjs-events/workers'
 export const AcmeWorkersModule = WorkersModule.register({
   adapter: 'aws',
   project: 'acme',
-  infra: { bus: 'events', bucket: 'files' },
+  infra: { bucket: 'files' },
 })
 
 // apps/workers/src/orders/reserve-stock.handler.ts
@@ -129,8 +122,9 @@ class HandlerModule {}`}
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							<code>project</code>, <code>bus</code> and <code>bucket</code>:
-							lowercase letters, digits and <code>-</code>.
+							<code>project</code> and <code>bucket</code>: lowercase letters,
+							digits and <code>-</code>. The bus is always{' '}
+							<code>&lt;stage&gt;-&lt;project&gt;-bus</code>.
 						</span>
 					</li>
 				</ul>
@@ -146,7 +140,7 @@ class HandlerModule {}`}
 				</p>
 				<PropsTable props={infraOptions} />
 				<p className="text-muted-foreground text-sm">
-					Omit <code>bucket</code> and no bucket is created. S3 handlers need
+					Omit <code>bucket</code> and no bucket is created. s3 handlers need
 					it.
 				</p>
 			</div>
@@ -162,13 +156,13 @@ class HandlerModule {}`}
 				<CodeBlock
 					code={`import { Handler, PublisherService } from '@turystack/nestjs-events/workers'
 
-@Handler('EVENTBRIDGE-SQS', { event: OrderCreated })
+@Handler('eventbridge-sqs', { event: OrderCreated })
 class ReserveStockHandler {
-  constructor(private readonly publisher: PublisherService) {}
+  constructor(private readonly publisherService: PublisherService) {}
 
   async execute(event: EventPayload<typeof OrderCreated>) {
     // …
-    this.publisher.publish(StockReserved, { identifier: event.identifier })
+    this.publisherService.publish(StockReserved, { identifier: event.identifier })
   }
 }`}
 					filename="reserve-stock.handler.ts"

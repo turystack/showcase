@@ -1,222 +1,237 @@
+import { MailIcon } from '@turystack/react-icons'
 import {
-	Alert,
 	Avatar,
-	Badge,
 	Button,
 	Card,
 	Flex,
 	Form,
+	Identity,
 	Input,
 	PasswordInput,
-	Separator,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import { type FormEvent, useState } from 'react'
 
 import {
-	AuthPrompt,
+	MIN_PASSWORD,
+	newPasswordError,
+	stay,
 	useFields,
-	usePending,
+	useSubmit,
 } from '@/components/audiences/auth/auth-form'
-import { AuthShell, settle, stay } from '@/components/audiences/auth/auth-shell'
+import {
+	AuthHeading,
+	AuthPrompt,
+	AuthShell,
+	BackToSignIn,
+	FormError,
+} from '@/components/audiences/auth/auth-shell'
+import { ERRORS } from '@/components/audiences/auth/copy'
 
+/**
+ * The screen behind an invitation link, by who opens it and what is left of
+ * the invitation:
+ *
+ * - `signed-in` — signed in as the invited address: the screen is the
+ *   decision, Accept or Decline.
+ * - `split` — the same decision, beside the brand panel.
+ * - `new-account` — signed out, no account yet: the same context plus the
+ *   fields that create one, the address locked to the invited one.
+ * - `other-account` — signed in as someone else: the dictionary's
+ *   `invitation.email_mismatch`, and the two ways out — switch account, or
+ *   go back to the product as who they are.
+ * - `expired` — past `expires_at`: nothing to accept, so the way out is to
+ *   ask the inviter for a new one.
+ *
+ * The invitation itself (who, where to, as what) sits above every answer.
+ * An invite is the one screen where the person does not know what they are
+ * agreeing to, and a workspace name in small print is how people join the
+ * wrong one.
+ */
 export type InviteAcceptVariant =
-	| 'preview'
-	| 'accept'
+	| 'signed-in'
+	| 'split'
+	| 'new-account'
 	| 'other-account'
 	| 'expired'
 
-const MIN_PASSWORD = 8
-
-/** The fields `GET /invitations/:token` returns that the card shows. */
+/** The fields `GET /invitations/:token` returns that the screen shows. */
 const INVITATION = {
-	email: 'you@example.com',
+	email: 'rafael.moreira@example.com',
+	expired: '2 days ago',
 	expires: 'in 7 days',
-	inviter: 'Marina Costa',
-	organization: 'Acme Logistics',
+	inviter: 'Melissa Campos',
+	inviterEmail: 'melissa.campos@acmelogistics.com',
 	role: 'Operations manager',
+	workspace: 'Acme Logistics',
 }
 
-/** Who sent it, where to, and as what: the context every open invitation shows. */
-function InvitationContext() {
+const OTHER_ACCOUNT = 'joao@northwind.com'
+
+/**
+ * Where to, invited by whom, until when — the context of every answer. An
+ * expired invitation says when it ran out, not when it would have. The
+ * deadline is a line of its own that wraps, never cut by the Identity's
+ * truncated description.
+ */
+function InvitationCard({ expired = false }: { expired?: boolean }) {
 	return (
-		<>
-			<Flex
-				align="center"
-				gap="md"
-			>
-				<Avatar
-					alt={INVITATION.inviter}
-					variant="circle"
-				>
-					MC
-				</Avatar>
+		<Card size="sm">
+			<Card.Content>
 				<Flex
-					direction="col"
-					gap="xs"
+					align="stretch"
+					direction="column"
+					gap="sm"
 				>
+					<Identity
+						description={`Invited by ${INVITATION.inviter}`}
+						media={
+							<Avatar
+								alt={INVITATION.workspace}
+								decorative
+								size="md"
+								variant="square"
+							>
+								AL
+							</Avatar>
+						}
+						title={INVITATION.workspace}
+					/>
 					<Typography
 						component="p"
 						size="sm"
+						variant="muted"
 					>
-						{INVITATION.inviter} invited you to
-					</Typography>
-					<Typography
-						component="p"
-						size="sm"
-						weight="semibold"
-					>
-						{INVITATION.organization}
+						{expired
+							? `Expired ${INVITATION.expired}`
+							: `Expires ${INVITATION.expires}`}
 					</Typography>
 				</Flex>
-			</Flex>
-
-			<Flex
-				align="center"
-				gap="sm"
-			>
-				<Typography
-					component="span"
-					size="sm"
-					variant="muted"
-				>
-					Joining as
-				</Typography>
-				<Badge>{INVITATION.role}</Badge>
-			</Flex>
-
-			<Separator />
-		</>
+			</Card.Content>
+		</Card>
 	)
 }
 
-/** Signed in as the invited address: the card is the decision. */
+/** Signed in as the invited address: the screen is the decision. */
 function Decide() {
-	const action = usePending()
-	const [running, setRunning] = useState<'accept' | 'decline'>()
-
-	const answer = (next: 'accept' | 'decline') => {
-		setRunning(next)
-		void action.run(settle)
-	}
+	const accept = useSubmit()
+	const decline = useSubmit()
 
 	return (
-		<Flex
-			direction="col"
-			gap="sm"
-		>
+		<>
 			<Typography
+				align="center"
 				component="p"
 				size="sm"
 				variant="muted"
 			>
-				{`You'll join as ${INVITATION.email}.`}{' '}
-				{`The invitation expires ${INVITATION.expires}.`}
+				{`You'll join as ${INVITATION.email}`}
 			</Typography>
-			<Button
-				block
-				disabled={action.pending && running !== 'accept'}
-				loading={action.pending && running === 'accept'}
-				onClick={() => answer('accept')}
+			<Flex
+				align="stretch"
+				direction="column"
+				gap="sm"
 			>
-				Accept invitation
-			</Button>
-			<Button
-				block
-				disabled={action.pending && running !== 'decline'}
-				loading={action.pending && running === 'decline'}
-				onClick={() => answer('decline')}
-				variant="outline"
-			>
-				Decline
-			</Button>
-		</Flex>
+				<Button
+					block
+					disabled={decline.pending}
+					loading={accept.pending}
+					onClick={() => void accept.send()}
+				>
+					Accept invitation
+				</Button>
+				<Button
+					block
+					disabled={accept.pending}
+					loading={decline.pending}
+					onClick={() => void decline.send()}
+					variant="ghost"
+				>
+					Decline
+				</Button>
+			</Flex>
+		</>
 	)
 }
 
 /** Signed out: the fields that create the account, the address locked. */
 function CreateAccount() {
-	const fields = useFields({
-		name: '',
-		password: '',
-	})
-	const submit = usePending()
+	const fields = useFields(
+		{
+			name: '',
+			password: '',
+		},
+		({ name, password }) => ({
+			name: name.trim() ? undefined : 'Enter your name',
+			password: newPasswordError(password),
+		}),
+	)
+	const submit = useSubmit()
 
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
-		if (submit.pending) {
+		if (submit.pending || !fields.check()) {
 			return
 		}
-		const { name, password } = fields.values
-		const ok = fields.check({
-			name: name.trim() ? undefined : 'Enter your name',
-			password: !password
-				? 'Enter your password'
-				: password.length < MIN_PASSWORD
-					? `Use at least ${MIN_PASSWORD} characters`
-					: undefined,
-		})
-		if (ok) {
-			void submit.run(settle)
-		}
+		void submit.send()
 	}
 
 	return (
-		<Flex
-			direction="col"
-			gap="sm"
-		>
+		<>
 			<Form onSubmit={handleSubmit}>
 				<Form.Field
-					error={fields.errors.name}
-					label={{
-						content: 'Full name',
-						required: true,
-					}}
+					description="The invitation was sent to this address"
+					label="Email"
 				>
 					<Input
-						autoComplete="name"
-						name="name"
-						onChange={fields.change('name')}
-						placeholder="Your name"
-						value={fields.values.name}
-					/>
-				</Form.Field>
-
-				<Form.Field
-					label={{
-						content: 'Email',
-					}}
-				>
-					<Input
-						disabled
 						name="email"
+						readOnly
 						value={INVITATION.email}
 					/>
 				</Form.Field>
 
 				<Form.Field
+					error={fields.errors.name}
+					label="Full name"
+				>
+					<Input
+						autoComplete="name"
+						autoFocus
+						name="name"
+						onBlur={fields.blur('name')}
+						onChange={fields.change('name')}
+						placeholder="Rafael Moreira"
+						value={fields.values.name}
+					/>
+				</Form.Field>
+
+				<Form.Field
+					description={`At least ${MIN_PASSWORD} characters`}
 					error={fields.errors.password}
-					label={{
-						content: 'Password',
-						required: true,
-					}}
+					label="Password"
 				>
 					<PasswordInput
 						autoComplete="new-password"
 						name="password"
+						onBlur={fields.blur('password')}
 						onChange={fields.change('password')}
 						placeholder="••••••••"
+						showStrength
 						value={fields.values.password}
 					/>
 				</Form.Field>
 
 				<Button
 					block
+					disabledReason={
+						fields.invalid
+							? `Enter your name and a password of at least ${MIN_PASSWORD} characters`
+							: undefined
+					}
 					loading={submit.pending}
 					type="submit"
 				>
-					Accept and create account
+					Create account and join
 				</Button>
 			</Form>
 
@@ -233,100 +248,84 @@ function CreateAccount() {
 			>
 				Already have an account?
 			</AuthPrompt>
-		</Flex>
+		</>
 	)
 }
 
-/** Signed in as someone else: both addresses, and the only way on. */
+/** Signed in as someone else: why it cannot be accepted, and both ways out. */
 function SwitchAccount() {
+	const [switching, setSwitching] = useState(false)
+
 	return (
-		<Flex
-			direction="col"
-			gap="sm"
-		>
-			<Alert variant="warning">
-				<Alert.Description>
-					{`This invitation was sent to ${INVITATION.email}, but you're signed in as joao@northwind.com.`}
-				</Alert.Description>
-			</Alert>
-			<Button
-				block
-				onClick={stay}
+		<>
+			<FormError
+				code="invitation.email_mismatch"
+				extra={` You're signed in as ${OTHER_ACCOUNT}.`}
+			/>
+			<Flex
+				align="stretch"
+				direction="column"
+				gap="sm"
 			>
-				Switch account
-			</Button>
-		</Flex>
+				<Button
+					block
+					loading={switching}
+					onClick={() => setSwitching(true)}
+				>
+					Sign out and switch account
+				</Button>
+				<Button
+					block
+					disabled={switching}
+					onClick={stay}
+					variant="ghost"
+				>
+					{`Continue as ${OTHER_ACCOUNT}`}
+				</Button>
+			</Flex>
+		</>
 	)
 }
 
-/**
- * The screen behind an invitation link, composed from `Card`, `Avatar`,
- * `Badge`, `Separator` and, per variant, the answer below them.
- *
- * `preview` is someone signed in as the invited address: they are deciding,
- * so the card is the decision. `accept` is someone signed out: the same
- * context, plus the fields that create the account with the address locked.
- * `other-account` is signed in as someone else, and the only way on is to
- * switch. `expired` has nothing left to answer.
- *
- * The invitation details sit above the action rather than beside it. An
- * invite is the one screen where the person genuinely does not know what they
- * are agreeing to, and a workspace name in small print next to a green button
- * is how people join the wrong tenant.
- */
-export function InviteAccept({ variant }: { variant: InviteAcceptVariant }) {
-	if (variant === 'expired') {
-		return (
-			<AuthShell>
-				<Card>
-					<Card.Header>
-						<Card.Title headingLevel={1}>
-							This invitation has expired
-						</Card.Title>
-						<Card.Description>
-							Ask the person who invited you for a new invitation.
-						</Card.Description>
-					</Card.Header>
-					<Card.Content>
-						<Button
-							block
-							onClick={stay}
-						>
-							Continue
-						</Button>
-					</Card.Content>
-				</Card>
-			</AuthShell>
-		)
-	}
-
-	const creating = variant === 'accept'
-
+/** Past `expires_at`: nothing to accept, and who can send a new one. */
+function Expired() {
 	return (
 		<AuthShell>
-			<Card>
-				<Card.Header>
-					<Card.Title headingLevel={1}>
-						{creating ? 'Accept your invitation' : "You've been invited"}
-					</Card.Title>
-					<Card.Description>
-						{creating
-							? 'Set a password to finish creating your account.'
-							: 'Review the invitation before you join.'}
-					</Card.Description>
-				</Card.Header>
-				<Card.Content>
-					<Flex
-						direction="col"
-						gap="md"
-					>
-						<InvitationContext />
-						{variant === 'preview' ? <Decide /> : null}
-						{variant === 'accept' ? <CreateAccount /> : null}
-						{variant === 'other-account' ? <SwitchAccount /> : null}
-					</Flex>
-				</Card.Content>
-			</Card>
+			<AuthHeading title={ERRORS['invitation.expired'].title}>
+				{`${ERRORS['invitation.expired'].description} Ask ${INVITATION.inviter} to send you a new one.`}
+			</AuthHeading>
+			<InvitationCard expired />
+			<Button
+				block
+				href={`mailto:${INVITATION.inviterEmail}`}
+				leftSection={<MailIcon size={16} />}
+			>
+				{`Email ${INVITATION.inviter}`}
+			</Button>
+			<BackToSignIn label="Go to sign in" />
+		</AuthShell>
+	)
+}
+
+export function InviteAccept({ variant }: { variant: InviteAcceptVariant }) {
+	if (variant === 'expired') {
+		return <Expired />
+	}
+
+	const subtitle =
+		variant === 'other-account'
+			? `This invitation was sent to ${INVITATION.email}`
+			: `You're invited as ${INVITATION.role}`
+
+	return (
+		<AuthShell arrangement={variant === 'split' ? 'split' : 'centered'}>
+			<AuthHeading title={`Join ${INVITATION.workspace}`}>
+				{subtitle}
+			</AuthHeading>
+			<InvitationCard />
+			{variant === 'signed-in' || variant === 'split' ? <Decide /> : null}
+			{variant === 'new-account' ? <CreateAccount /> : null}
+			{variant === 'other-account' ? <SwitchAccount /> : null}
 		</AuthShell>
 	)
 }

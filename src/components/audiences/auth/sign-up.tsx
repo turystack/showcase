@@ -1,264 +1,256 @@
-import { FacebookColorIcon, GoogleColorIcon } from '@turystack/react-icons'
-import {
-	Button,
-	Card,
-	Flex,
-	Form,
-	Grid,
-	Input,
-	Layout,
-	PasswordInput,
-} from '@turystack/react-web'
+import { Button, Form, Input, PasswordInput } from '@turystack/react-ui'
 import { type FormEvent, useState } from 'react'
 
 import {
-	AuthPrompt,
 	emailError,
+	MIN_PASSWORD,
+	newPasswordError,
+	stay,
 	useFields,
-	usePending,
+	useSubmit,
 } from '@/components/audiences/auth/auth-form'
-import { AuthShell, settle, stay } from '@/components/audiences/auth/auth-shell'
-import { BrandPanel } from '@/components/audiences/auth/brand-panel'
+import {
+	AuthHeading,
+	AuthPrompt,
+	AuthShell,
+	CONFIGURED_PROVIDERS,
+	ProviderButtons,
+	type ProviderId,
+} from '@/components/audiences/auth/auth-shell'
+import { type CodeState, CodeStep } from '@/components/audiences/auth/code-step'
 
 /**
- * Sign up, in four comparable variants.
+ * Progressive sign-up: the address first (with the providers this
+ * deployment turned on), then the code sent to it, then the name and a
+ * password. A wall of fields scares people off; one field at a time does
+ * not, and the address is proven before anything else is asked.
  *
- * `simple` drops the confirmation field, `default` keeps it, `social` leads
- * with the providers, and `split` puts the form beside a marketing panel. Same
- * card — composed here from `Card`, `Form`, `Input`, `PasswordInput` and
- * `Button` — four product decisions. There is no terms checkbox: the product
- * has no terms of use to agree to.
+ * The three steps live on one page and the variant only decides which one
+ * it opens on — Continue moves forward, Cancel goes back with the address
+ * still typed. `code-expired` is the code step after the code ran out.
  */
-export type SignUpVariant = 'simple' | 'default' | 'social' | 'split'
+export type SignUpVariant =
+	| 'email'
+	| 'split'
+	| 'code'
+	| 'code-expired'
+	| 'details'
 
-const MIN_PASSWORD = 8
+type Step = 'email' | 'code' | 'details'
 
-/** `user_social_identity.provider` values offered, with the brand mark each shows. */
-const PROVIDERS = [
-	{
-		icon: GoogleColorIcon,
-		id: 'google',
-		name: 'Google',
-	},
-	{
-		icon: FacebookColorIcon,
-		id: 'facebook',
-		name: 'Facebook',
-	},
-]
+const SAMPLE_EMAIL = 'rafael.moreira@example.com'
 
-function passwordError(password: string): string | undefined {
-	if (!password) {
-		return 'Enter your password'
-	}
-	return password.length < MIN_PASSWORD
-		? `Use at least ${MIN_PASSWORD} characters`
-		: undefined
-}
+/** Step one: the address alone, and the providers as the alternative. */
+function EmailStep({
+	email,
+	onSent,
+}: {
+	email: string
+	onSent: (email: string) => void
+}) {
+	const fields = useFields(
+		{
+			email,
+		},
+		(values) => ({
+			email: emailError(values.email),
+		}),
+	)
+	const submit = useSubmit()
+	const social = useSubmit()
+	const [provider, setProvider] = useState<ProviderId>()
 
-function SignUpCard({ variant }: { variant: SignUpVariant }) {
-	const confirm = variant === 'default' || variant === 'split'
-	const fields = useFields({
-		confirmation: '',
-		email: '',
-		name: '',
-		password: '',
-	})
-	const submit = usePending()
-	const social = usePending()
-	const [provider, setProvider] = useState<string>()
-
-	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
-		if (submit.pending || social.pending) {
+		if (submit.pending || !fields.check()) {
 			return
 		}
-		const { confirmation, email, name, password } = fields.values
-		const ok = fields.check({
-			confirmation:
-				confirm && confirmation !== password
-					? "Passwords don't match"
-					: undefined,
-			email: emailError(email),
-			name: name.trim() ? undefined : 'Enter your name',
-			password: passwordError(password),
-		})
-		if (ok) {
-			void submit.run(settle)
+		const sent = await submit.send()
+		if (sent) {
+			onSent(fields.values.email.trim())
 		}
-	}
-
-	const signUpWith = (id: string) => {
-		setProvider(id)
-		void social.run(settle)
 	}
 
 	return (
-		<Card>
-			<Card.Header>
-				<Card.Title headingLevel={1}>Create your account</Card.Title>
-				<Card.Description>
-					Fill in the details below to get started
-				</Card.Description>
-			</Card.Header>
-			<Card.Content>
-				<Flex
-					direction="col"
-					gap="md"
+		<>
+			<AuthHeading title="Create your Acme account">
+				Start with your email — we'll send you a code
+			</AuthHeading>
+
+			<Form onSubmit={handleSubmit}>
+				<Form.Field
+					error={fields.errors.email}
+					label="Email"
 				>
-					{variant === 'social' ? (
-						<>
-							<Grid
-								cols={2}
-								gap="sm"
-							>
-								{PROVIDERS.map(({ icon: Icon, id, name }) => {
-									const active = social.pending && provider === id
-									return (
-										<Button
-											ariaLabel={`Continue with ${name}`}
-											disabled={(submit.pending || social.pending) && !active}
-											key={id}
-											leftSection={<Icon size={18} />}
-											loading={active}
-											onClick={() => signUpWith(id)}
-											variant="outline"
-										>
-											{name}
-										</Button>
-									)
-								})}
-							</Grid>
-							<Form.FieldSeparator surface="card">
-								or sign up with email
-							</Form.FieldSeparator>
-						</>
-					) : null}
+					<Input
+						autoComplete="email"
+						autoFocus
+						inputMode="email"
+						name="email"
+						onBlur={fields.blur('email')}
+						onChange={fields.change('email')}
+						placeholder="name@example.com"
+						value={fields.values.email}
+					/>
+				</Form.Field>
 
-					<Form onSubmit={handleSubmit}>
-						<Form.Field
-							error={fields.errors.name}
-							label={{
-								content: 'Full name',
-								required: true,
-							}}
-						>
-							<Input
-								autoComplete="name"
-								name="name"
-								onChange={fields.change('name')}
-								placeholder="Your name"
-								value={fields.values.name}
-							/>
-						</Form.Field>
+				<Button
+					block
+					disabled={social.pending}
+					disabledReason={
+						fields.invalid ? 'Enter your email to continue' : undefined
+					}
+					loading={submit.pending}
+					type="submit"
+				>
+					Continue
+				</Button>
+			</Form>
 
-						<Form.Field
-							error={fields.errors.email}
-							label={{
-								content: 'Email',
-								required: true,
-							}}
-						>
-							<Input
-								autoComplete="email"
-								inputMode="email"
-								name="email"
-								onChange={fields.change('email')}
-								placeholder="you@example.com"
-								value={fields.values.email}
-							/>
-						</Form.Field>
+			<ProviderButtons
+				busy={submit.pending || social.pending}
+				configured={CONFIGURED_PROVIDERS}
+				onPick={(id) => {
+					setProvider(id)
+					void social.send()
+				}}
+				picked={provider}
+			/>
 
-						<Form.Field
-							error={fields.errors.password}
-							label={{
-								content: 'Password',
-								required: true,
-							}}
-						>
-							<PasswordInput
-								autoComplete="new-password"
-								name="password"
-								onChange={fields.change('password')}
-								placeholder="••••••••"
-								value={fields.values.password}
-							/>
-						</Form.Field>
-
-						{confirm ? (
-							<Form.Field
-								error={fields.errors.confirmation}
-								label={{
-									content: 'Confirm password',
-									required: true,
-								}}
-							>
-								<PasswordInput
-									autoComplete="new-password"
-									name="confirmation"
-									onChange={fields.change('confirmation')}
-									placeholder="••••••••"
-									value={fields.values.confirmation}
-								/>
-							</Form.Field>
-						) : null}
-
-						<Button
-							block
-							disabled={social.pending}
-							loading={submit.pending}
-							type="submit"
-						>
-							Create account
-						</Button>
-					</Form>
-
-					<AuthPrompt
-						action={
-							<Button
-								onClick={stay}
-								size="sm"
-								variant="link"
-							>
-								Sign in
-							</Button>
-						}
+			<AuthPrompt
+				action={
+					<Button
+						onClick={stay}
+						size="sm"
+						variant="link"
 					>
-						Already have an account?
-					</AuthPrompt>
-				</Flex>
-			</Card.Content>
-		</Card>
+						Sign in
+					</Button>
+				}
+			>
+				Already have an account?
+			</AuthPrompt>
+		</>
 	)
 }
 
 /**
- * The split variant is a second `Layout.Content` beside the card, not a
- * hand-made grid.
+ * Step three: who they are and a password. The address is proven, so it is
+ * not asked again. One password field with Show — no confirmation field —
+ * and the length rule said before it refuses (FRM-12).
  */
-export function SignUp({ variant }: { variant: SignUpVariant }) {
-	if (variant === 'split') {
-		return (
-			<Layout
-				height="fill"
-				variant="centered"
-			>
-				<Layout.Main>
-					<Layout.Content span={3}>
-						<SignUpCard variant={variant} />
-					</Layout.Content>
+function DetailsStep() {
+	const fields = useFields(
+		{
+			name: '',
+			password: '',
+		},
+		({ name, password }) => ({
+			name: name.trim() ? undefined : 'Enter your name',
+			password: newPasswordError(password),
+		}),
+	)
+	const submit = useSubmit()
 
-					<BrandPanel title="Welcome aboard">
-						Join thousands of teams already building with Acme.
-					</BrandPanel>
-				</Layout.Main>
-			</Layout>
-		)
+	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault()
+		if (submit.pending || !fields.check()) {
+			return
+		}
+		void submit.send()
 	}
 
 	return (
-		<AuthShell>
-			<SignUpCard variant={variant} />
+		<>
+			<AuthHeading title="Finish your account">
+				Tell us your name and choose a password
+			</AuthHeading>
+
+			<Form onSubmit={handleSubmit}>
+				<Form.Field
+					error={fields.errors.name}
+					label="Full name"
+				>
+					<Input
+						autoComplete="name"
+						autoFocus
+						name="name"
+						onBlur={fields.blur('name')}
+						onChange={fields.change('name')}
+						placeholder="Rafael Moreira"
+						value={fields.values.name}
+					/>
+				</Form.Field>
+
+				<Form.Field
+					description={`At least ${MIN_PASSWORD} characters`}
+					error={fields.errors.password}
+					label="Password"
+				>
+					<PasswordInput
+						autoComplete="new-password"
+						name="password"
+						onBlur={fields.blur('password')}
+						onChange={fields.change('password')}
+						placeholder="••••••••"
+						showStrength
+						value={fields.values.password}
+					/>
+				</Form.Field>
+
+				<Button
+					block
+					disabledReason={
+						fields.invalid
+							? `Enter your name and a password of at least ${MIN_PASSWORD} characters`
+							: undefined
+					}
+					loading={submit.pending}
+					type="submit"
+				>
+					Create account
+				</Button>
+			</Form>
+		</>
+	)
+}
+
+export function SignUp({ variant }: { variant: SignUpVariant }) {
+	const [step, setStep] = useState<Step>(
+		variant === 'code-expired'
+			? 'code'
+			: variant === 'split'
+				? 'email'
+				: variant,
+	)
+	const [email, setEmail] = useState(
+		variant === 'email' || variant === 'split' ? '' : SAMPLE_EMAIL,
+	)
+	const codeState: CodeState =
+		variant === 'code-expired' ? 'expired' : 'waiting'
+
+	return (
+		<AuthShell arrangement={variant === 'split' ? 'split' : 'centered'}>
+			{step === 'email' ? (
+				<EmailStep
+					email={email}
+					onSent={(sentTo) => {
+						setEmail(sentTo)
+						setStep('code')
+					}}
+				/>
+			) : null}
+			{step === 'code' ? (
+				<CodeStep
+					lead={`Enter the 6-digit code we sent to ${email}`}
+					onCancel={() => setStep('email')}
+					onVerified={() => setStep('details')}
+					state={codeState}
+					submitLabel="Verify email"
+					title="Check your email"
+				/>
+			) : null}
+			{step === 'details' ? <DetailsStep /> : null}
 		</AuthShell>
 	)
 }

@@ -13,11 +13,9 @@ function Page() {
 					The flow
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					The whole path on one page: from an empty repository to tasks whose
-					every id is tied to the test that proved it, with the branch at each
-					step and the check that holds it. This is <code>flow/index.html</code>
-					, which ships with the skill — in a project it opens from{' '}
-					<code>.claude/skills/turystack-harness/flow/index.html</code>.
+					The three paths on one page, from the request to a reviewed delivery.
+					Ships as <code>.claude/skills/turystack-harness/flow/index.html</code>
+					.
 				</p>
 			</div>
 

@@ -31,22 +31,32 @@ const options = [
 	},
 	{
 		default: '5000',
-		description: 'Ceiling for a single delay, in milliseconds.',
+		description: 'Ceiling for one delay, in ms; never above 2^31-1.',
 		name: 'maxDelay',
 		required: false,
 		type: 'number',
 	},
 	{
 		default: 'true',
-		description:
-			'Randomises the delay so a fleet that failed together does not retry in lockstep.',
+		description: 'Randomises the delay so a fleet does not retry in lockstep.',
 		name: 'jitter',
 		required: false,
 		type: 'boolean',
 	},
 	{
-		description:
-			'Overrides which failures are retried. The default retries anything that is not a 4xx AppError.',
+		description: 'Delay a failure asks for; over maxDelay, no retry.',
+		name: 'delayFor',
+		required: false,
+		type: '(error: unknown, attempt: number) => number | undefined',
+	},
+	{
+		description: 'Aborting it cancels the wait between attempts.',
+		name: 'signal',
+		required: false,
+		type: 'AbortSignal',
+	},
+	{
+		description: 'Which failures are retried; default: all but a 4xx AppError.',
 		name: 'retryOn',
 		required: false,
 		type: '(error: unknown, attempt: number) => boolean',
@@ -119,12 +129,33 @@ export class ShippingAdapter {
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">
+					Without a decorator
+				</h2>
+				<p className="text-muted-foreground">
+					retry is the function behind @Retry. The operation gets the attempt
+					number, starting at 1.
+				</p>
+				<CodeBlock
+					code={`import { retry } from '@turystack/nestjs-resilience'
+
+retry<T>(operation: (attempt: number) => Promise<T>, options?: RetryOptions): Promise<T>
+
+const rate = await retry(() => fx.rate('BRL'), { attempts: 3 })`}
+					filename="retry.d.ts"
+					language="ts"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
 					The operation must be idempotent
 				</h2>
 				<p className="text-muted-foreground">
-					A retry cannot distinguish a lost response from a failed call. Without
-					idempotency, a repeated mutation may be applied twice — charge a card
-					twice, create two orders. Decorate reads and idempotent writes only.
+					A retry cannot tell a lost response from a failed call: a repeated
+					mutation may charge a card twice or create two orders.
+				</p>
+				<p className="text-muted-foreground">
+					Decorate reads and idempotent writes only.
 				</p>
 			</div>
 		</div>

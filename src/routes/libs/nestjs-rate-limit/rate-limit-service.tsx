@@ -17,7 +17,7 @@ const rateLimitOptions = [
 		type: 'number',
 	},
 	{
-		description: 'Time window in milliseconds.',
+		description: 'Time window in milliseconds. A positive number, kept exact.',
 		name: 'window',
 		required: true,
 		type: 'number',
@@ -80,12 +80,9 @@ export class PaymentService {
 					How the window behaves
 				</h2>
 				<p className="text-muted-foreground">
-					Fixed window. The window opens on the first request for a key and
-					closes <code className="text-sm">window</code> milliseconds later —
-					requests in between, <strong>including the rejected ones</strong>, do
-					not push it further away. A caller that keeps retrying while throttled
-					is let back in when the original window ends, not after they fall
-					silent for a full window.
+					Fixed window: it opens on a key's first request and closes{' '}
+					<code className="text-sm">window</code> ms later. Rejected requests
+					stay counted and do not extend it.
 				</p>
 				<CodeBlock
 					code={`limit: 2, window: 60_000
@@ -99,9 +96,9 @@ t=61s   request 5   allowed     new window`}
 					language="bash"
 				/>
 				<p className="text-muted-foreground text-sm">
-					The counter is a single key incremented atomically, and the expiry is
-					applied by the same operation that creates it — so two concurrent
-					first requests cannot produce a counter that never expires.
+					Counting the request and opening the window are one step, so a counter
+					never stays without an end. Two limits on one key see each other's
+					refusals: give each its own key.
 				</p>
 			</div>
 
@@ -110,9 +107,9 @@ t=61s   request 5   allowed     new window`}
 					RateLimitExceededError
 				</h2>
 				<p className="text-muted-foreground">
-					Extends <code className="text-sm">HttpException</code> (HTTP 429).
-					Thrown when the number of requests exceeds the configured limit within
-					the window.
+					A <code className="text-sm">TooManyRequestsError</code> (HTTP 429)
+					with code <code className="text-sm">rate_limit.exceeded</code>, thrown
+					over the limit. The key goes to the log line, never to the body.
 				</p>
 				<CodeBlock
 					code={`import { RateLimitExceededError, RateLimitService } from '@turystack/nestjs-rate-limit'
@@ -126,13 +123,33 @@ async charge(userId: string) {
     // proceed with charge
   } catch (error) {
     if (error instanceof RateLimitExceededError) {
-      // rate limit exceeded — 429 Too Many Requests
+      // 429, code 'rate_limit.exceeded'
+      // error.limiter    'charge'
+      // error.key        'charge:<userId>' — the key in full, logged as key
     }
   }
 }`}
 					filename="payment.service.ts"
 					language="ts"
 				/>
+				<p className="text-muted-foreground">
+					On the wire the refusal says how long to wait, in the body and in the
+					header:
+				</p>
+				<CodeBlock
+					code={`HTTP/1.1 429 Too Many Requests
+Retry-After: 19
+
+{ "status_code": 429, "code": "rate_limit.exceeded", "message": "Too many requests. Try again later.",
+  "retry_after": 19, "retry_at": "2026-12-08T20:00:19.000Z" }`}
+					filename="429"
+					language="bash"
+				/>
+				<p className="text-muted-foreground text-sm">
+					The count and the end of the window are read in the same step, so the
+					wait is always the one of the window that refused: rounded up, at
+					least one second, at most the whole window.
+				</p>
 			</div>
 		</div>
 	)

@@ -8,7 +8,7 @@ export const Route = createFileRoute('/libs/fields/')({
 
 const GAPS = [
 	{
-		fix: 'RequiredStringSchema sanitizes first and reports required, not tooShort',
+		fix: 'RequiredStringSchema sanitizes first and reports required, not too_short',
 		gap: 'z.string().min(1) accepts "   "',
 	},
 	{
@@ -16,7 +16,7 @@ const GAPS = [
 		gap: 'z.coerce.number().parse("") returns 0',
 	},
 	{
-		fix: 'MoneySchema assembles minor units from digits, never through a float',
+		fix: "MoneySchema assembles minor units from digits at the currency's ISO scale, never through a float",
 		gap: 'Math.round(value * 100) drops a cent',
 	},
 	{
@@ -41,19 +41,16 @@ function Page() {
 					@turystack/fields
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Zod schemas for entity fields — the ones a request body and a form
-					both send. Where <code>@turystack/query-dsl</code> types what arrives
-					in the query string, this types what arrives in the payload.
+					Zod schemas for entity fields. <code>@turystack/query-dsl</code> types
+					the query string; this types the payload.
 				</p>
 			</div>
 
 			<div className="space-y-3">
 				<h2 className="font-display font-semibold text-xl">Why it exists</h2>
 				<p className="text-muted-foreground">
-					Zod validates shapes. It does not know that a whitespace-only name is
-					empty, that a blank number field is not a zero, or that a date without
-					a time zone is not an instant. Every schema here exists because that
-					gap cost someone a bug.
+					Zod validates shapes, not meaning: a blank name, a blank number, a
+					date with no zone. Each schema here closes one such gap.
 				</p>
 				<ul className="space-y-3">
 					{GAPS.map((entry) => (
@@ -132,10 +129,17 @@ if (!result.success) {
 			</div>
 
 			<div className="space-y-3">
-				<h2 className="font-display font-semibold text-xl">Two entry points</h2>
+				<h2 className="font-display font-semibold text-xl">
+					Three entry points
+				</h2>
 				<p className="text-muted-foreground">
 					Brazilian documents live behind <code>@turystack/fields/br</code>, so
 					a bundle that never validates a CPF never carries the code that does.
+				</p>
+				<p className="text-muted-foreground">
+					<code>@turystack/fields/id</code> is the prefixed id without Zod:{' '}
+					<code>generateId</code>, <code>isId</code>, <code>idTimestamp</code>.{' '}
+					<code>PrefixedIdSchema</code> comes from the root.
 				</p>
 			</div>
 
@@ -144,10 +148,30 @@ if (!result.success) {
 					One taxonomy, both sides
 				</h2>
 				<p className="text-muted-foreground">
-					Every failure carries a stable <code>code</code>. The backend maps it
-					to an API error and the form maps it to a message, and neither ever
-					matches on Zod's English text — which changes with the library version
-					and cannot be translated.
+					Every failure carries a stable <code>code</code>. Backend and form map
+					it — never Zod's English text, which changes and cannot be translated.
+				</p>
+			</div>
+
+			<div className="space-y-3">
+				<h2 className="font-display font-semibold text-xl">
+					Rules in the OpenAPI document
+				</h2>
+				<p className="text-muted-foreground">
+					A refine is invisible to <code>z.toJSONSchema</code>. Each field
+					repeats its rules as keywords in <code>.meta()</code>, from the same
+					options.
+				</p>
+				<CodeBlock
+					code={`z.toJSONSchema(OtpCodeSchema())
+// { type: 'string', minLength: 6, maxLength: 6,
+//   pattern: '^\\\\d{6}$', example: '123456', … }`}
+					filename="json-schema.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground">
+					A test turns each document back into Zod and checks both agree. Rules
+					with no keyword, like password entropy, stay server-side.
 				</p>
 			</div>
 		</div>

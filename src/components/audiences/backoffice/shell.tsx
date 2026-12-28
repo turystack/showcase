@@ -2,26 +2,28 @@ import {
 	ArrowLeftRightIcon,
 	BanknoteIcon,
 	BookOpenIcon,
-	CircleHelpIcon,
+	Building2Icon,
+	ChevronDownIcon,
 	Code2Icon,
 	CreditCardIcon,
 	FileTextIcon,
 	HomeIcon,
-	LogOutIcon,
 	PackageIcon,
 	PinIcon,
+	PinOffIcon,
 	PlusIcon,
 	ScaleIcon,
 	SettingsIcon,
 	ShieldAlertIcon,
+	ShieldCheckIcon,
 	TestTubeIcon,
 	UserRoundIcon,
 	UsersIcon,
 	WalletIcon,
 } from '@turystack/react-icons'
 import {
+	AccountMenu,
 	Alert,
-	Avatar,
 	Box,
 	Button,
 	DropdownMenu,
@@ -30,11 +32,13 @@ import {
 	Layout,
 	SpotlightSearch,
 	type SpotlightSearchGroup,
-	Tooltip,
+	Toggle,
 	Typography,
-} from '@turystack/react-web'
+	useSidebar,
+} from '@turystack/react-ui'
 import { type ReactNode, useEffect, useState } from 'react'
 
+import { LOCALE } from './copy'
 import { CUSTOMERS, PAYMENTS } from './data'
 import {
 	NOTIFICATION_CATEGORIES,
@@ -42,6 +46,10 @@ import {
 	OLDER_NOTIFICATIONS,
 } from './notification-data'
 
+import {
+	type AccountSettingsGroup,
+	AccountSettingsModal,
+} from '@/components/audiences/account-settings-modal'
 import { AcmeMark } from '@/components/audiences/acme-logo'
 import {
 	InboxBell,
@@ -52,8 +60,8 @@ import {
 const Sidebar = Layout.Sidebar
 
 /**
- * - `sidebar`   — the rail, expanded: the default for an internal tool
- * - `collapsed` — the same rail reduced to icons, for a wide table
+ * - `sidebar`   — the rail, pinned open: the default for an internal tool
+ * - `collapsed` — the same rail unpinned: icons that open over the page on hover
  * - `topbar`    — navigation across the header, for a tool with five pages
  */
 export type ShellNav = 'sidebar' | 'collapsed' | 'topbar'
@@ -270,62 +278,135 @@ function BillingItem({ active }: { active: NavKey }) {
 	)
 }
 
+/** The operator signed in: the account menu's header and its trigger row. */
+const OPERATOR = {
+	email: 'alice.ramos@acme.example',
+	name: 'Alice Ramos',
+}
+
+/** The settings the operator's menu opens: their profile, then the account's. */
+const ACCOUNT_SETTINGS: AccountSettingsGroup[] = [
+	{
+		label: 'Personal',
+		sections: [
+			{
+				description: 'Your name, email and how you sign in.',
+				icon: <UserRoundIcon size={16} />,
+				id: 'profile',
+				label: 'Profile',
+			},
+		],
+	},
+	{
+		label: 'Account',
+		sections: [
+			{
+				description: 'Shown on invoices and receipts, and used for tax.',
+				icon: <Building2Icon size={16} />,
+				id: 'business',
+				label: 'Business details',
+			},
+			{
+				description: 'Who has access, and with which role.',
+				icon: <UsersIcon size={16} />,
+				id: 'team',
+				label: 'Team',
+			},
+			{
+				description: 'Rules every member of the team signs in under.',
+				icon: <ShieldCheckIcon size={16} />,
+				id: 'security',
+				label: 'Security',
+			},
+			{
+				description: 'Where the balance goes, and how often.',
+				icon: <BanknoteIcon size={16} />,
+				id: 'payouts',
+				label: 'Payouts',
+			},
+		],
+	},
+]
+
 /**
- * The operator's own menu, at the end of the header, where dashboards keep it. It used
- * to be a two-line row at the foot of the rail, and that row was the height
- * the rail's navigation ran out of.
+ * The operator's menu. In the rail it is the footer row — avatar, name over
+ * email — the way a back office shows who is signed in; over a topbar it is
+ * the round avatar at the end of the header. Profile and Settings open the
+ * settings modal over the page, each on its own section; settings also sit
+ * in the rail, never in the header.
  */
-function AccountMenu() {
+function OperatorMenu({ trigger }: { trigger: 'avatar' | 'row' }) {
+	const [settingsOpen, setSettingsOpen] = useState(false)
+	const [settingsSection, setSettingsSection] = useState('profile')
+
+	function openSettings(sectionId: string) {
+		setSettingsSection(sectionId)
+		setSettingsOpen(true)
+	}
+
 	return (
-		<DropdownMenu>
-			<DropdownMenu.Trigger asChild>
-				<Button
-					ariaLabel="Account: Ana Ribeiro"
-					size="icon-sm"
-					variant="ghost"
-				>
-					<Avatar
-						alt="Ana Ribeiro"
-						size="sm"
-					>
-						AR
-					</Avatar>
-				</Button>
-			</DropdownMenu.Trigger>
-			<DropdownMenu.Content
-				align="end"
-				width={200}
+		<>
+			<AccountMenu
+				items={[
+					{
+						id: 'profile',
+						label: 'Profile',
+						leftSection: <UserRoundIcon size={16} />,
+						onSelect: () => openSettings('profile'),
+					},
+					{
+						id: 'settings',
+						label: 'Settings',
+						leftSection: <SettingsIcon size={16} />,
+						onSelect: () => openSettings('business'),
+					},
+				]}
+				onSignOut={() => undefined}
+				trigger={trigger}
+				user={OPERATOR}
+			/>
+			<AccountSettingsModal
+				groups={ACCOUNT_SETTINGS}
+				onChange={setSettingsOpen}
+				onSectionChange={setSettingsSection}
+				open={settingsOpen}
+				sectionId={settingsSection}
+			/>
+		</>
+	)
+}
+
+/**
+ * Pins the hover rail open. Pinned is the rail's open state, so the toggle
+ * is pressed while the rail pushes the page; unpinned, the rail is icons and
+ * opens over the page on hover. Hidden on the icon strip.
+ */
+function PinToggle() {
+	const { open, setOpen } = useSidebar()
+
+	return (
+		<Sidebar.Expanded>
+			<Toggle
+				ariaLabel="Pin sidebar"
+				onChange={setOpen}
+				pressed={open}
+				size="sm"
 			>
-				<DropdownMenu.Label>
-					Ana Ribeiro&nbsp;· Operations lead
-				</DropdownMenu.Label>
-				<DropdownMenu.Item>
-					<UserRoundIcon size={16} />
-					Profile
-				</DropdownMenu.Item>
-				<DropdownMenu.Item>
-					<SettingsIcon size={16} />
-					Settings
-				</DropdownMenu.Item>
-				<DropdownMenu.Separator />
-				<DropdownMenu.Item variant="destructive">
-					<LogOutIcon size={16} />
-					Sign out
-				</DropdownMenu.Item>
-			</DropdownMenu.Content>
-		</DropdownMenu>
+				{open ? <PinOffIcon size={14} /> : <PinIcon size={14} />}
+			</Toggle>
+		</Sidebar.Expanded>
 	)
 }
 
 function Rail({ active }: { active: NavKey }) {
 	return (
 		<Sidebar
-			collapsible="icon"
+			collapsible="hover"
 			side="left"
 		>
 			<Sidebar.Header>
 				<Sidebar.Brand
-					action={<Sidebar.Trigger />}
+					action={<PinToggle />}
 					logo={<AcmeMark size={18} />}
 					subtitle="Sandbox"
 				>
@@ -365,7 +446,19 @@ function Rail({ active }: { active: NavKey }) {
 							<NavLabel>Developers</NavLabel>
 						</Sidebar.Menu.Button>
 					</Sidebar.Menu.Item>
+					<Sidebar.Menu.Item>
+						<Sidebar.Menu.Button
+							ariaLabel="Settings"
+							isActive={active === 'settings'}
+							size="sm"
+							tooltip="Settings"
+						>
+							<SettingsIcon size={16} />
+							<NavLabel>Settings</NavLabel>
+						</Sidebar.Menu.Button>
+					</Sidebar.Menu.Item>
 				</Sidebar.Menu>
+				<OperatorMenu trigger="row" />
 			</Sidebar.Footer>
 		</Sidebar>
 	)
@@ -526,7 +619,7 @@ function HeaderSearch({
 }
 
 /**
- * The bell every page shows unless it brings its own: react-web's
+ * The bell every page shows unless it brings its own: react-ui's
  * NotificationCenter over this shell's inbox, "View all" leading to the
  * notifications page.
  */
@@ -540,15 +633,20 @@ function ShellBell() {
 	return <InboxBell inbox={inbox} />
 }
 
-function CreateMenu() {
+/**
+ * What can be created from the home page. It is a page action now, not a
+ * header control: the header keeps only search and the bell.
+ */
+export function CreateMenu() {
 	return (
 		<DropdownMenu>
 			<DropdownMenu.Trigger asChild>
 				<Button
-					ariaLabel="Create"
-					size="icon-sm"
+					leftSection={<PlusIcon size={14} />}
+					rightSection={<ChevronDownIcon size={14} />}
+					size="sm"
 				>
-					<PlusIcon size={16} />
+					Create
 				</Button>
 			</DropdownMenu.Trigger>
 			<DropdownMenu.Content
@@ -578,36 +676,24 @@ function CreateMenu() {
 }
 
 /**
- * Settings lives here only: the gear marks itself current
- * on the settings page, and the rail keeps its height for navigation.
+ * The header's end: only the bell. Settings sit in the rail and the account
+ * menu, creating is a page action, and the account is the rail's footer row —
+ * except over a topbar, which has no rail, so the avatar menu comes back here.
  */
-function HeaderActions({ active, bell }: { active: NavKey; bell?: ReactNode }) {
+function HeaderActions({
+	bell,
+	topbar,
+}: {
+	bell?: ReactNode
+	topbar: boolean
+}) {
 	return (
 		<Flex
 			align="center"
 			gap="xs"
 		>
-			<Tooltip content="Help and keyboard shortcuts (?)">
-				<Button
-					ariaLabel="Help"
-					size="icon-sm"
-					variant="ghost"
-				>
-					<CircleHelpIcon size={16} />
-				</Button>
-			</Tooltip>
 			{bell ?? <ShellBell />}
-			<Button
-				ariaLabel="Settings"
-				current={active === 'settings' && 'page'}
-				href="#settings"
-				size="icon-sm"
-				variant="ghost"
-			>
-				<SettingsIcon size={16} />
-			</Button>
-			<CreateMenu />
-			<AccountMenu />
+			{topbar && <OperatorMenu trigger="avatar" />}
 		</Flex>
 	)
 }
@@ -632,23 +718,21 @@ export type BackofficeShellProps = {
 }
 
 /**
- * How every number in the Backoffice is written. The account is Brazilian —
- * it takes Pix and boleto, pays out to a Brazilian bank, settles in BRL — so
- * amounts and figures read the Brazilian way (R$ 1.284.310,00, 12,4%) whatever
- * the reader's browser says, while the words stay English. Dates keep English
- * month names: every date here is an explicit pattern, which does not follow
- * the locale.
+ * How every number in the Backoffice is written: in the app's one locale, the
+ * same as its words (R$1,284,310.00, 12.4%, 24-hour clock). The account is
+ * Brazilian — it takes Pix and boleto and settles in BRL — which sets the
+ * currency, never the separators.
  */
 const BACKOFFICE_FORMAT = {
 	currency: 'brl',
-	locale: 'pt-BR',
+	locale: LOCALE,
 } as const
 
 /**
- * The frame every Backoffice page sits in — a payments dashboard's: a rail
- * with the main sections, a Shortcuts group of pinned and recent pages and the
- * billing products; a header that is mostly search, with help, the bell,
- * settings and a create menu; and the environment banner above both.
+ * The frame every Backoffice page sits in: a hover rail with a pin, the main
+ * sections, a Shortcuts group and the billing products, and the operator's
+ * row at its foot; a header that holds only the ⌘K search and the bell; and
+ * the environment banner above both.
  *
  * Pages hand it their `Layout.Content`. Everything else — which item is
  * current, whether the bell or the search starts open, which banner is up —
@@ -664,6 +748,9 @@ export function BackofficeShell({
 	searchQuery,
 	searchShortcut = true,
 }: BackofficeShellProps) {
+	// Held here rather than read from the rail's cookie, so each variant opens
+	// the way it says: `sidebar` pinned, `collapsed` the hover rail.
+	const [pinned, setPinned] = useState(nav !== 'collapsed')
 	const header = (
 		<Layout.Header
 			bordered
@@ -707,8 +794,8 @@ export function BackofficeShell({
 			}
 			rightSection={
 				<HeaderActions
-					active={active}
 					bell={bell}
+					topbar={nav === 'topbar'}
 				/>
 			}
 			size="md"
@@ -734,8 +821,9 @@ export function BackofficeShell({
 			) : (
 				<Sidebar.Provider
 					banner={banner}
-					defaultOpen={nav !== 'collapsed'}
 					height="fill"
+					onOpenChange={setPinned}
+					open={pinned}
 					width="sm"
 				>
 					<Rail active={active} />

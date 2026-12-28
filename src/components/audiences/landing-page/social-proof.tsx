@@ -14,8 +14,9 @@ import {
 	Container,
 	Flex,
 	Grid,
+	NumberText,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 
 import {
 	Section,
@@ -31,42 +32,44 @@ import {
  * - `testimonials` — three short quotes in cards, each with a face, a name and
  *   a role
  *
- * The customer marks are not artwork: they are a react-icons glyph beside a
- * wordmark, set in the muted text colour so none shouts louder than another.
+ * Every quote carries a full name, a role, the company and its city — proof
+ * a visitor can place, never an anonymous "Happy customer". The customer
+ * marks are not artwork: they are a react-icons glyph beside a wordmark, set
+ * in the muted text colour so none shouts louder than another.
  */
 export type SocialProofVariant = 'logos' | 'featured' | 'testimonials'
 
 const CUSTOMERS = [
 	{
 		icon: CompassIcon,
-		name: 'Northwind',
+		name: 'Moura Móveis',
 	},
 	{
 		icon: LayersIcon,
-		name: 'Vertex',
+		name: 'Vértice Peças',
 	},
 	{
 		icon: SunIcon,
-		name: 'Lumen',
+		name: 'Lume Cosméticos',
 	},
 	{
 		icon: AtomIcon,
-		name: 'Orbital',
+		name: 'Orla Livros',
 	},
 	{
 		icon: LeafIcon,
-		name: 'Pinecrest',
+		name: 'Pinhal Cafés',
 	},
 	{
 		icon: SendIcon,
-		name: 'Kestrel',
+		name: 'Kairós Pet',
 	},
 ]
 
 function Logos() {
 	return (
 		<Flex
-			direction="col"
+			direction="column"
 			gap="lg"
 		>
 			<Typography
@@ -75,7 +78,13 @@ function Logos() {
 				size="sm"
 				variant="muted"
 			>
-				Trusted by 2.000+ operations teams across Brazil
+				Run on Acme by{' '}
+				<NumberText
+					inheritColor
+					size="inherit"
+					value={2140}
+				/>{' '}
+				shops and distributors across Brazil
 			</Typography>
 			<Flex
 				align="center"
@@ -120,7 +129,7 @@ function Person({
 			gap="sm"
 		>
 			<Avatar>{initials}</Avatar>
-			<Flex direction="col">
+			<Flex direction="column">
 				<Typography
 					size="sm"
 					weight="semibold"
@@ -143,7 +152,7 @@ function Featured() {
 		<Container maxWidth="md">
 			<Flex
 				align="center"
-				direction="col"
+				direction="column"
 				gap="lg"
 			>
 				<Typography
@@ -157,21 +166,24 @@ function Featured() {
 						gap="sm"
 					>
 						<WavesIcon size={22} />
-						Cascade
+						Cascata Bebidas
 					</Flex>
 				</Typography>
 				<Typography
 					align="center"
 					component="p"
-					size="3xl"
+					size={{
+						base: 'xl',
+						md: '3xl',
+					}}
 					weight="medium"
 				>
-					“We closed the month in two days instead of eight. Orders, invoices
+					“We closed September in two days instead of eight. Orders, invoices
 					and the numbers finally live in the same place.”
 				</Typography>
 				<Person
 					initials="CF"
-					jobTitle="Head of Operations, Cascade"
+					jobTitle="Head of operations, Cascata Bebidas · Joinville"
 					name="Camila Ferreira"
 				/>
 			</Flex>
@@ -182,40 +194,40 @@ function Featured() {
 const TESTIMONIALS = [
 	{
 		initials: 'RL',
-		name: 'Rafael Lima',
+		name: 'Renato Leal',
 		quote:
-			'Our three sales channels used to mean three spreadsheets. Now it is one queue, and stock stopped going negative.',
-		role: 'COO, Northwind',
+			'Our store, the marketplace and WhatsApp used to mean three spreadsheets. Now it is one queue, and stock stopped going negative.',
+		role: 'COO, Moura Móveis · Curitiba',
 	},
 	{
 		initials: 'JP',
 		name: 'Júlia Prado',
 		quote:
 			'Overdue invoices dropped by a third in the first quarter, and nobody on the team sends reminders by hand anymore.',
-		role: 'Finance Lead, Lumen',
+		role: 'Finance lead, Lume Cosméticos · Recife',
 	},
 	{
 		initials: 'TN',
 		name: 'Thiago Nunes',
 		quote:
 			'The audit trail sold it to our accountant. Every price change has a name and a time next to it.',
-		role: 'Founder, Kestrel',
+		role: 'Founder, Kairós Pet · Belo Horizonte',
 	},
 ]
 
 function Testimonials() {
 	return (
 		<Flex
-			direction="col"
+			direction="column"
 			gap="xl"
 		>
 			<SectionHeading
-				description="Teams that moved their operation to Acme, in their own words."
+				description="Shops and distributors that moved their operation to Acme, in their own words."
 				eyebrow="Customers"
 				title="Less copying, more closing"
 			/>
 			<Grid
-				cols={{
+				columns={{
 					base: 1,
 					md: 3,
 				}}
@@ -225,7 +237,7 @@ function Testimonials() {
 					<Card key={testimonial.name}>
 						<Card.Content>
 							<Flex
-								direction="col"
+								direction="column"
 								gap="md"
 							>
 								<Typography

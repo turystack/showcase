@@ -4,11 +4,12 @@
  * A locally linked package reaches this site through **two** steps, and either
  * one can be stale.
  *
- *     src/  ──build──▶  dist/  ──pnpm install──▶  node_modules/<name>/dist/
+ *     src/  ──build──▶  dist/  ──symlink──▶  node_modules/<name>/dist/
  *
- * The second arrow is the one that is easy to forget exists. A `file:`
- * dependency is **copied** into the store, not symlinked, so rebuilding the
- * package does nothing for a consumer that has already installed it. The site
+ * Every `@turystack/*` package is a hand-made symlink to its source, so the
+ * second arrow holds by itself. It still gets checked: a `pnpm install` turns
+ * each `file:` dependency back into a **copy** in the store, and rebuilding the
+ * package then does nothing for this site. The site
  * keeps serving the previous build, the fix "does not work", and every
  * explanation you reach for is about the code rather than about the copy.
  *
@@ -55,7 +56,10 @@ function walk(directory) {
 }
 
 function newestMtime(directory) {
-	return walk(directory).reduce(
+	// A test never reaches the build, so editing one leaves nothing stale.
+	return walk(directory)
+		.filter((file) => !/\.test\.[cm]?[jt]sx?$/.test(file))
+		.reduce(
 		(newest, file) => Math.max(newest, statSync(file).mtimeMs),
 		0,
 	)
@@ -146,7 +150,7 @@ for (const [name, version] of linked) {
 		installedPrint = fingerprint(installed)
 	} catch {
 		problems.push(
-			`${name} is not installed here — run \`pnpm install\` so the site has a copy to serve`,
+			`${name} is not linked here — \`ln -s ../../../${name.split('/')[1]} node_modules/${name}\``,
 		)
 		continue
 	}
@@ -155,7 +159,7 @@ for (const [name, version] of linked) {
 
 	if (builtPrint !== installedPrint) {
 		problems.push(
-			`${name}: the installed copy (${installedPrint}) is not the build on disk (${builtPrint}) — a \`file:\` dependency is copied, not linked, so run \`pnpm install\` after building it`,
+			`${name}: the installed copy (${installedPrint}) is not the build on disk (${builtPrint}) — it is a copy, not a symlink; replace it with \`ln -s ../../../${name.split('/')[1]} node_modules/${name}\``,
 		)
 	}
 }
@@ -169,7 +173,7 @@ if (problems.length > 0) {
 	process.exitCode = 1
 } else {
 	process.stdout.write(
-		`\n✓ ${checked} linked package(s): built from current source, and the installed copy is that build\n`,
+		`\n✓ ${checked} linked package(s): built from current source, and what the site loads is that build\n`,
 	)
 	process.stdout.write(
 		`✓ ${sourced} @source path(s) in src/index.css: all present, so Tailwind scans what it is aimed at\n\n`,

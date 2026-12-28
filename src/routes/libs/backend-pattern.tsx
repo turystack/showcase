@@ -7,7 +7,7 @@ import { backendPatternSections } from '@/data/search-items'
 function Page() {
 	return (
 		<LibraryLayout
-			githubUrl="https://github.com/turystack/backend-pattern"
+			githubUrl="https://github.com/turystack/backend-pattern-skill"
 			libraryName="@turystack/backend-pattern"
 			sections={backendPatternSections}
 		>

@@ -21,11 +21,11 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Signature</h2>
 				<CodeBlock
-					code={`import { Lock, type LockOptions } from '@turystack/nestjs-lock'
+					code={`import { Lock, type LockKeyResolver, type LockOptions } from '@turystack/nestjs-lock'
 
-Lock<T extends unknown[]>(key: CacheKeyResolver<T>, options?: LockOptions): MethodDecorator
+Lock<T extends unknown[]>(key: LockKeyResolver<T>, options?: LockOptions): MethodDecorator
 
-// CacheKeyResolver<T> — same engine as @Cache.*:
+// LockKeyResolver<T>
 // a static string, or (args: T) => string | Promise<string>`}
 					filename="lock.decorator.d.ts"
 					language="ts"
@@ -39,7 +39,7 @@ Lock<T extends unknown[]>(key: CacheKeyResolver<T>, options?: LockOptions): Meth
 
 @Injectable()
 export class OrderService {
-  @Lock(([orderId]) => \`order:\${orderId}\`, { ttl: 15_000 })
+  @Lock(([orderId]) => \`order:\${orderId}\`, { timeToLiveMilliseconds: 15_000 })
   async processOrder(orderId: string) {
     // automatically locked and unlocked
   }
@@ -51,6 +51,11 @@ export class OrderService {
 					filename="order.service.ts"
 					language="ts"
 				/>
+				<p className="text-muted-foreground text-sm">
+					The method has no handle to renew the lock. When it can outlast the
+					time to live, call <code>LockService.lock</code> and{' '}
+					<code>renew</code> between its steps.
+				</p>
 			</div>
 		</div>
 	)

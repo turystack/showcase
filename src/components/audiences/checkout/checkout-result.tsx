@@ -1,121 +1,101 @@
 import {
 	ArrowRightIcon,
+	BadgeCheckIcon,
 	CalendarIcon,
 	CircleCheckIcon,
-	DownloadIcon,
+	CircleXIcon,
+	CloudOffIcon,
+	HourglassIcon,
+	MailIcon,
+	MessageCircleIcon,
 	ReceiptIcon,
+	RefreshCwIcon,
+	SearchIcon,
 	Undo2Icon,
 } from '@turystack/react-icons'
 import {
 	Alert,
-	Box,
 	Button,
 	Card,
-	CopyButton,
 	DateText,
 	DescriptionList,
+	EmptyState,
 	Flex,
-	Input,
-	Layout,
+	Loader,
 	MoneyText,
-	Separator,
-	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import type { ReactNode } from 'react'
 
-import { AcmeLogo } from '@/components/audiences/acme-logo'
 import {
 	BUYER,
-	CheckoutFormat,
 	CUSTOMER,
+	MessageShell,
+	ResultHeadline,
 } from '@/components/audiences/checkout/checkout-shared'
+import { ERRORS, SUPPORT } from '@/components/audiences/checkout/copy'
 
 /**
- * How it ended, on a page of its own — the success URL. A declined card is not
- * here: it stays on the checkout with the error above the button, because the
- * person's next move is to fix a field, not to start over.
+ * How it ended, and the two pages that end it before it starts. Each says
+ * what happened and the next step, with one primary in the checkout's own
+ * button style (15-checkout): success ("Ir para o app"), processing (what to
+ * expect and when), an error with its reason ("Tentar de novo" and "Trocar
+ * método"), the bank's verification return ("Confirmando…"), a buyer who
+ * already subscribes, and the plan changes a customer confirmed.
  *
- * Everyone here signed in at `auth` before paying. A first purchase: paid, or
- * a boleto still waiting for the bank. A plan change: an upgrade that took
- * effect, or a downgrade that is scheduled.
+ * A declined card is not here: it stays on the checkout with the reason at
+ * the top of the payment column, because the next move is another card.
  */
 export type CheckoutResultVariant =
 	| 'confirmed'
+	| 'processing'
+	| 'error'
+	| 'bank-verification'
 	| 'boleto-awaiting'
+	| 'already-subscribed'
 	| 'upgrade-confirmed'
 	| 'downgrade-scheduled-confirmed'
+	| 'invalid-plan'
+	| 'unavailable'
 
-const BOLETO_LINE = '34191.79001 01043.510047 91020.150008 1 10480000106800'
+const BOLETO_DUE = '2026-11-26T12:00:00-03:00'
 
-function ResultShell({ children }: { children: ReactNode }) {
-	return (
-		<CheckoutFormat>
-			<Layout
-				height="fill"
-				variant="centered"
-			>
-				<Layout.Main>
-					<Layout.Content maxWidth="sm">
-						<Flex
-							align="stretch"
-							direction="col"
-							gap="lg"
-						>
-							<Flex justify="center">
-								<AcmeLogo />
-							</Flex>
-							{children}
-						</Flex>
-					</Layout.Content>
-				</Layout.Main>
-			</Layout>
-		</CheckoutFormat>
-	)
-}
-
-function Headline({
-	description,
-	icon,
-	title,
+/** One full-width primary, then the secondary under it. */
+function Actions({
+	primary,
+	secondary,
 }: {
-	description: ReactNode
-	icon: ReactNode
-	title: string
+	primary: ReactNode
+	secondary?: ReactNode
 }) {
 	return (
 		<Flex
-			align="center"
-			direction="col"
+			align="stretch"
+			direction="column"
 			gap="sm"
 		>
-			{icon}
-			<Typography
-				align="center"
-				component="h1"
-				size="2xl"
-				weight="bold"
-			>
-				{title}
-			</Typography>
-			<Typography
-				align="center"
-				component="p"
-				size="sm"
-				variant="muted"
-			>
-				{description}
-			</Typography>
+			{primary}
+			{secondary}
 		</Flex>
+	)
+}
+
+function GoToApp({ label = 'Ir para o app' }: { label?: string }) {
+	return (
+		<Button
+			block
+			rightSection={<ArrowRightIcon size={16} />}
+			size="lg"
+		>
+			{label}
+		</Button>
 	)
 }
 
 function Confirmed() {
 	return (
-		<ResultShell>
-			<Headline
-				description={
-					<>Enviamos o recibo para {BUYER.email}. Pedido nº 48213.</>
-				}
+		<MessageShell>
+			<ResultHeadline
+				description={`Enviamos o recibo para ${BUYER.email}. Pedido nº 48213.`}
 				icon={<CircleCheckIcon size={40} />}
 				title="Assinatura confirmada"
 			/>
@@ -133,20 +113,20 @@ function Confirmed() {
 								value: (
 									<MoneyText
 										size="inherit"
-										value={106800}
+										value={99000}
 									/>
 								),
 							},
 							{
 								label: 'Método',
-								value: 'Cartão •••• 4242',
+								value: 'Visa •••• 0002',
 							},
 							{
 								label: 'Próxima cobrança',
 								value: (
 									<DateText
 										size="inherit"
-										value="2027-09-26T12:00:00-03:00"
+										value="2027-11-23T12:00:00-03:00"
 									/>
 								),
 							},
@@ -155,107 +135,193 @@ function Confirmed() {
 					/>
 				</Card.Content>
 			</Card>
-			<Flex
-				direction="col"
-				gap="sm"
-			>
-				<Button
-					block
-					rightSection={<ArrowRightIcon size={16} />}
-				>
-					Ir para o painel
-				</Button>
-				<Button
-					block
-					variant="ghost"
-				>
-					Convidar usuários
-				</Button>
-			</Flex>
-		</ResultShell>
+			<Actions primary={<GoToApp />} />
+		</MessageShell>
+	)
+}
+
+function Processing() {
+	return (
+		<MessageShell>
+			<ResultHeadline
+				description="O banco ainda está confirmando. Costuma levar alguns minutos — avisamos por e-mail assim que cair, e nada é cobrado duas vezes."
+				icon={<HourglassIcon size={40} />}
+				title="Pagamento em processamento"
+			/>
+			<Actions
+				primary={<GoToApp label="Voltar para o Acme" />}
+				secondary={
+					<Button
+						block
+						size="lg"
+						variant="ghost"
+					>
+						Ver o status do pedido
+					</Button>
+				}
+			/>
+		</MessageShell>
+	)
+}
+
+/** A transient failure: the reason, a retry with the same key, another method. */
+function PaymentError() {
+	const text = ERRORS['payment.processor_unavailable']
+
+	return (
+		<MessageShell backLabel="Voltar ao checkout">
+			<ResultHeadline
+				description={text.description}
+				icon={<CircleXIcon size={40} />}
+				title={text.title}
+			/>
+			<Actions
+				primary={
+					<Button
+						block
+						leftSection={<RefreshCwIcon size={16} />}
+						size="lg"
+					>
+						Tentar de novo
+					</Button>
+				}
+				secondary={
+					<Button
+						block
+						size="lg"
+						variant="outline"
+					>
+						Trocar método
+					</Button>
+				}
+			/>
+		</MessageShell>
+	)
+}
+
+/** Back from the bank's verification (3-D Secure): confirming, in place. */
+function BankVerification() {
+	return (
+		<MessageShell>
+			<ResultHeadline
+				description="Você voltou da verificação do banco. Leva alguns segundos — esta tela avança sozinha; não feche a página."
+				icon={
+					<Loader
+						label="Confirmando com o seu banco"
+						size="lg"
+					/>
+				}
+				title="Confirmando…"
+			/>
+		</MessageShell>
 	)
 }
 
 function BoletoAwaiting() {
 	return (
-		<ResultShell>
-			<Headline
-				description="Assim que o banco confirmar — até 1 dia útil depois do pagamento — sua assinatura é ativada e você recebe um e-mail."
+		<MessageShell>
+			<ResultHeadline
+				description="O acesso começa quando o banco confirmar o pagamento, em até 1 dia útil. Avisamos por e-mail."
 				icon={<ReceiptIcon size={40} />}
-				title="Boleto gerado, aguardando pagamento"
+				title="Boleto gerado"
 			/>
 			<Card>
 				<Card.Content>
-					<Flex
-						direction="col"
-						gap="md"
-					>
-						<DescriptionList
-							columns={2}
-							items={[
-								{
-									label: 'Valor',
-									value: (
-										<MoneyText
-											size="inherit"
-											value={106800}
-										/>
-									),
-								},
-								{
-									label: 'Vencimento',
-									value: (
-										<DateText
-											size="inherit"
-											value="2026-09-29T12:00:00-03:00"
-										/>
-									),
-								},
-							]}
-						/>
-						<Input
-							ariaLabel="Linha digitável"
-							readOnly
-							rightSection={
-								<CopyButton value={BOLETO_LINE.replace(/\D/g, '')} />
-							}
-							value={BOLETO_LINE}
-						/>
-						<Button
-							block
-							leftSection={<DownloadIcon size={16} />}
-							variant="outline"
-						>
-							Baixar boleto em PDF
-						</Button>
-					</Flex>
+					<DescriptionList
+						dividers
+						items={[
+							{
+								label: 'Valor',
+								value: (
+									<MoneyText
+										size="inherit"
+										value={99000}
+									/>
+								),
+							},
+							{
+								label: 'Vencimento',
+								value: (
+									<DateText
+										size="inherit"
+										value={BOLETO_DUE}
+									/>
+								),
+							},
+							{
+								label: 'Enviado para',
+								value: BUYER.email,
+							},
+						]}
+						layout="inline"
+					/>
 				</Card.Content>
 			</Card>
-			<Alert variant="info">
-				<Alert.Title>Enquanto isso</Alert.Title>
-				<Alert.Description>
-					Enviamos o boleto para {BUYER.email}. Sua conta já está aberta; os
-					recursos do Pro liberam com a confirmação.
-				</Alert.Description>
-			</Alert>
-			<Button
-				block
-				rightSection={<ArrowRightIcon size={16} />}
-				variant="outline"
-			>
-				Ir para o painel
-			</Button>
-		</ResultShell>
+			<Actions
+				primary={
+					<Button
+						block
+						size="lg"
+					>
+						Baixar boleto em PDF
+					</Button>
+				}
+				secondary={
+					<Button
+						block
+						size="lg"
+						variant="ghost"
+					>
+						Voltar para o Acme
+					</Button>
+				}
+			/>
+		</MessageShell>
+	)
+}
+
+/** Whoever already subscribes does not pay again: the way into the product. */
+function AlreadySubscribed() {
+	return (
+		<MessageShell>
+			<ResultHeadline
+				description={
+					<>
+						A conta {BUYER.email} já tem o Acme Pro ativo até{' '}
+						<DateText
+							inheritColor
+							size="inherit"
+							value="2027-09-26T12:00:00-03:00"
+						/>
+						. Nada foi cobrado.
+					</>
+				}
+				icon={<BadgeCheckIcon size={40} />}
+				title="Você já é assinante"
+			/>
+			<Actions
+				primary={<GoToApp />}
+				secondary={
+					<Button
+						block
+						size="lg"
+						variant="ghost"
+					>
+						Gerenciar assinatura
+					</Button>
+				}
+			/>
+		</MessageShell>
 	)
 }
 
 function UpgradeConfirmed() {
 	return (
-		<ResultShell>
-			<Headline
-				description="Os recursos novos já estão liberados para toda a Padaria Estrela."
+		<MessageShell>
+			<ResultHeadline
+				description={`Os recursos novos já estão liberados para toda a Padaria Estrela. Recibo enviado para ${CUSTOMER.email}.`}
 				icon={<CircleCheckIcon size={40} />}
-				title="Você agora está no Pro"
+				title="Você agora está no Acme Pro"
 			/>
 			<Card>
 				<Card.Content>
@@ -264,17 +330,7 @@ function UpgradeConfirmed() {
 						items={[
 							{
 								label: 'Plano',
-								value: 'Starter → Pro · Mensal',
-							},
-							{
-								label: 'Crédito do Starter',
-								value: (
-									<MoneyText
-										colored
-										size="inherit"
-										value={-2287}
-									/>
-								),
+								value: 'Acme Starter → Acme Pro · Mensal',
 							},
 							{
 								label: 'Cobrado hoje',
@@ -296,144 +352,152 @@ function UpgradeConfirmed() {
 										em{' '}
 										<DateText
 											size="inherit"
-											value="2026-10-10T12:00:00-03:00"
+											value="2026-12-07T12:00:00-03:00"
 										/>
 									</>
 								),
-							},
-							{
-								label: 'Recibo',
-								value: CUSTOMER.email,
 							},
 						]}
 						layout="inline"
 					/>
 				</Card.Content>
 			</Card>
-			<Flex
-				direction="col"
-				gap="sm"
-			>
-				<Button
-					block
-					rightSection={<ArrowRightIcon size={16} />}
-				>
-					Ir para o painel
-				</Button>
-				<Button
-					block
-					variant="ghost"
-				>
-					Convidar usuários
-				</Button>
-			</Flex>
-		</ResultShell>
+			<Actions primary={<GoToApp />} />
+		</MessageShell>
 	)
 }
 
 function DowngradeScheduledConfirmed() {
 	return (
-		<ResultShell>
-			<Headline
+		<MessageShell>
+			<ResultHeadline
 				description={
 					<>
 						Nada muda até{' '}
 						<DateText
 							inheritColor
 							size="inherit"
-							value="2026-10-10T12:00:00-03:00"
+							value="2026-12-07T12:00:00-03:00"
 						/>
-						. Até lá, você continua com tudo o que o Pro oferece.
+						. Até lá, você continua com tudo o que o Acme Pro oferece.
 					</>
 				}
 				icon={<CalendarIcon size={40} />}
-				title="Downgrade agendado"
+				title="Mudança agendada"
 			/>
-			<Card>
-				<Card.Content>
-					<DescriptionList
-						dividers
-						items={[
-							{
-								label: 'Hoje',
-								value: 'Pro · Mensal',
-							},
-							{
-								label: 'A partir de 10/10/2026',
-								value: 'Starter · Mensal',
-							},
-							{
-								label: 'Cobrado hoje',
-								value: (
-									<MoneyText
-										size="inherit"
-										value={0}
-									/>
-								),
-							},
-							{
-								label: 'Próxima cobrança',
-								value: (
-									<>
-										<MoneyText
-											size="inherit"
-											value={4900}
-										/>{' '}
-										em{' '}
-										<DateText
-											size="inherit"
-											value="2026-10-10T12:00:00-03:00"
-										/>
-									</>
-								),
-							},
-						]}
-						layout="inline"
-					/>
-				</Card.Content>
-			</Card>
 			<Alert variant="warning">
-				<Alert.Title>Escolha quem fica antes de 10/10</Alert.Title>
+				<Alert.Title>Escolha quem fica antes de 07/12</Alert.Title>
 				<Alert.Description>
-					O Starter tem até 3 usuários e hoje há 5 ativos. Sem escolha, os 2
-					acessos mais recentes são suspensos.
+					O Acme Starter tem até 3 usuários e hoje há 5 ativos. Sem escolha, os
+					2 acessos mais recentes são suspensos.
 				</Alert.Description>
-				<Alert.Action>
+			</Alert>
+			<Actions
+				primary={
 					<Button
-						size="sm"
-						variant="outline"
+						block
+						size="lg"
 					>
 						Escolher usuários
 					</Button>
-				</Alert.Action>
-			</Alert>
-			<Separator />
-			<Flex
-				align="center"
-				gap="sm"
-				justify="between"
-				wrap="wrap"
-			>
-				<Button
-					leftSection={<Undo2Icon size={16} />}
-					variant="ghost"
-				>
-					Desfazer agendamento
-				</Button>
-				<Box>
-					<Button rightSection={<ArrowRightIcon size={16} />}>
-						Voltar para o painel
+				}
+				secondary={
+					<Button
+						block
+						leftSection={<Undo2Icon size={16} />}
+						size="lg"
+						variant="ghost"
+					>
+						Desfazer agendamento
 					</Button>
-				</Box>
-			</Flex>
-		</ResultShell>
+				}
+			/>
+		</MessageShell>
+	)
+}
+
+/** The link names a plan that does not exist: say so, and lead to the plans. */
+function InvalidPlan() {
+	const text = ERRORS['plan.not_found']
+
+	return (
+		<MessageShell backLabel="Voltar para Acme">
+			<EmptyState
+				action={
+					<Button
+						rightSection={<ArrowRightIcon size={16} />}
+						size="lg"
+					>
+						Ver planos
+					</Button>
+				}
+				description={text.description}
+				headingLevel={1}
+				icon={<SearchIcon size={32} />}
+				size="lg"
+				title={text.title}
+			/>
+		</MessageShell>
+	)
+}
+
+/** The checkout could not open: the reason, a retry and a person to reach. */
+function Unavailable() {
+	const text = ERRORS['checkout.unavailable']
+
+	return (
+		<MessageShell backLabel="Voltar para Acme">
+			<EmptyState
+				action={
+					<Flex
+						align="stretch"
+						direction="column"
+						gap="sm"
+					>
+						<Button
+							leftSection={<RefreshCwIcon size={16} />}
+							size="lg"
+						>
+							Tentar de novo
+						</Button>
+						<Button
+							href={`mailto:${SUPPORT.email}`}
+							leftSection={<MailIcon size={16} />}
+							size="lg"
+							variant="link"
+						>
+							{SUPPORT.email}
+						</Button>
+						<Button
+							href={`https://wa.me/${SUPPORT.phone.replace('+', '')}`}
+							leftSection={<MessageCircleIcon size={16} />}
+							size="lg"
+							variant="link"
+						>
+							{`WhatsApp ${SUPPORT.phoneLabel}`}
+						</Button>
+					</Flex>
+				}
+				description={text.description}
+				headingLevel={1}
+				icon={<CloudOffIcon size={32} />}
+				size="lg"
+				title={text.title}
+			/>
+		</MessageShell>
 	)
 }
 
 const RESULTS: Record<CheckoutResultVariant, () => ReactNode> = {
+	'already-subscribed': AlreadySubscribed,
+	'bank-verification': BankVerification,
 	'boleto-awaiting': BoletoAwaiting,
 	confirmed: Confirmed,
 	'downgrade-scheduled-confirmed': DowngradeScheduledConfirmed,
+	error: PaymentError,
+	'invalid-plan': InvalidPlan,
+	processing: Processing,
+	unavailable: Unavailable,
 	'upgrade-confirmed': UpgradeConfirmed,
 }
 

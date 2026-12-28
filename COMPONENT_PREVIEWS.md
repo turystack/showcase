@@ -296,6 +296,8 @@ Lista completa de componentes e seus previews disponíveis.
 4. Truncated text
 
 ## Uploader
-1. File uploader (demo — no real upload)
-2. Images only, max 2 MB, max 3 files
-3. Disabled uploader
+1. Every state, side by side (selected, uploading, failed, canceled, saved)
+2. Driven by the app: simulated transfers, cancel, retry, replace, Save waits
+3. Limits stated before the pick, refused files listed with reasons
+4. disabledReason: over quota
+5. maxFiles reached

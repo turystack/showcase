@@ -1,5 +1,5 @@
 import { BellOffIcon, SettingsIcon } from '@turystack/react-icons'
-import { Button, EmptyState, Layout } from '@turystack/react-web'
+import { Button, EmptyState, Layout } from '@turystack/react-ui'
 
 import { HomeOverview } from './app-shell'
 import { NOTICE_CATEGORIES } from './crm-data'
@@ -21,7 +21,11 @@ import {
  * announced by its label.) `sheet` is "View all" as a side sheet over the
  * page, and `page` the whole inbox, read and unread, filterable by kind.
  *
- * All of it is react-web's NotificationCenter, NotificationFilter and
+ * The page is reached from the bell's "View all", so it is a top-level page
+ * with no back link and nothing filled: "Mark all as read" and Preferences
+ * are both outline, because reading is the page's job, not an action.
+ *
+ * All of it is react-ui's NotificationCenter, NotificationFilter and
  * NotificationList over one inbox in local state: opening a notice or its "…"
  * menu marks it read or unread, mutes its topic or deletes it, and the bell's
  * count follows.
@@ -76,7 +80,7 @@ export function Notifications({ variant }: { variant: NotificationsVariant }) {
 					<NotificationInbox
 						actions={
 							<Button
-								leftSection={<SettingsIcon size={16} />}
+								leftSection={<SettingsIcon size={14} />}
 								size="sm"
 								variant="outline"
 							>
@@ -85,7 +89,7 @@ export function Notifications({ variant }: { variant: NotificationsVariant }) {
 						}
 						description="Replies, mentions and assignments across your records."
 						inbox={inbox}
-						searchPlaceholder="Search notices"
+						searchPlaceholder="Search by title or record"
 					/>
 				</Layout.Content>
 			) : (

@@ -9,81 +9,102 @@ export const Route = createFileRoute('/libs/nestjs-database/dynamodb')({
 
 const options = [
 	{
-		description: 'The AWS region the table lives in.',
+		description: 'The AWS region the tables live in',
 		name: 'dynamodb.region',
 		required: true,
 		type: 'string',
 	},
 	{
-		description:
-			'Prepended to every table name, so one account can hold many environments.',
+		description: 'Prepended to every table name, one per environment',
 		name: 'dynamodb.tablePrefix',
 		required: false,
 		type: 'string',
 	},
 	{
-		description:
-			'Points at DynamoDB Local in tests. Omitted in production, where the SDK resolves the real endpoint.',
+		description: 'DynamoDB Local in tests; omit in production',
 		name: 'dynamodb.endpoint',
 		required: false,
 		type: 'string',
 	},
 	{
-		description:
-			'Explicit credentials. Omitted when the runtime already provides a credential chain.',
+		description: 'Omit when the runtime provides a credential chain',
 		name: 'dynamodb.credentials',
 		required: false,
-		type: '{ accessKeyId: string; secretAccessKey: string }',
+		type: '{ accessKeyId; secretAccessKey }',
 	},
 	{
-		description:
-			'A function that receives the DynamoDB schema builder and returns the table definitions.',
+		description: 'Receives the DynamoDB builder, returns the tables',
 		name: 'schemaResolver',
 		required: true,
-		type: '(schema: DynamoSchemaBuilder) => DynamoSchemaResolverResult',
+		type: '(t: DynamoSchemaBuilder) => Tables',
 	},
 ]
 
 const methods = [
 	{
-		description:
-			'Reads one item. The key is the declared partition and sort attributes, nothing else.',
-		name: 'findById(key)',
-		type: 'Promise<Row | undefined>',
+		description: 'One item by its declared partition (and sort) key',
+		name: 'findById(key) · exists(key)',
+		type: 'Promise<Entity | undefined> · Promise<boolean>',
 	},
 	{
-		description:
-			'The list read. `index` accepts declared index names only, and paging is by cursor.',
+		description: 'The item that must exist; throws the error you pass',
+		name: 'findByIdOrThrow(key, error)',
+		type: 'Promise<Entity>',
+	},
+	{
+		description: 'BatchGetItem, 100 per call; order not guaranteed',
+		name: 'findManyByKeys(keys)',
+		type: 'Promise<Entity[]>',
+	},
+	{
+		description: 'Cursor mode only; query-dsl envelope',
+		name: 'findPage({ partition, index?, direction?, filter?, … })',
+		type: 'Promise<PaginatedResponse>',
+	},
+	{
+		description: 'The native Query; declared indexes only',
 		name: 'query({ index?, partition, sort?, direction?, limit?, cursor? })',
-		type: 'Promise<DynamoPage<Row>>',
+		type: 'Promise<DynamoPage>',
 	},
 	{
-		description:
-			'Counts within one partition. There is no table-wide count, because that is a table walk.',
+		description: 'One Query in one partition; undercounts past 1 MB',
 		name: 'count({ index?, partition, sort? })',
 		type: 'Promise<number>',
 	},
 	{
-		description: 'Existence by key.',
-		name: 'exists(key)',
-		type: 'Promise<boolean>',
+		description: 'ConflictError on an existing key; in a transaction, at flush',
+		name: 'insert(data)',
+		type: 'Promise<Entity>',
 	},
 	{
-		description:
-			'A put is already an upsert here; both names exist so the call site can say which it meant. Batches chunk at the engine limit of 25.',
-		name: 'create(data) · createMany(data[]) · upsert(data)',
-		type: 'Promise<Row | Row[]>',
+		description: 'BatchWriteItem, 25 per call; overwrites',
+		name: 'insertMany(data[])',
+		type: 'Promise<Entity[]>',
 	},
 	{
-		description:
-			'Optimistic locking lands as a condition on the write itself — the engine settles the conflict, with no read-then-write and no isolation level.',
-		name: 'updateById(key, data, { expectedVersion?, versionAttribute? })',
-		type: 'Promise<Row>',
+		description: 'One UpdateItem; keeps created_by, stamps updated_by',
+		name: 'upsert(data)',
+		type: 'Promise<Entity>',
 	},
 	{
-		description: 'Removes an item and returns what it removed.',
+		description: 'Plain SET; a missing key is created',
+		name: 'updateById(key, data)',
+		type: 'Promise<Entity>',
+	},
+	{
+		description: 'Removed item; RecordNotFoundError when absent',
 		name: 'deleteById(key)',
-		type: 'Promise<Row>',
+		type: 'Promise<Entity>',
+	},
+	{
+		description: 'BatchWriteItem, 25 per call; returns nothing',
+		name: 'deleteManyByKeys(keys)',
+		type: 'Promise<void>',
+	},
+	{
+		description: 'Hydrates an item read some other way',
+		name: 'toEntity(item)',
+		type: 'Entity',
 	},
 ]
 
@@ -95,36 +116,33 @@ function Page() {
 					DynamoDB adapter
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					A second engine behind the same module, with a deliberately smaller
-					repository. In PostgreSQL you declare columns and query whatever you
-					like; here you declare access paths and can only query those.
+					A smaller repository, on purpose. You declare access paths and can
+					only query those.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Registration</h2>
-				<p className="text-muted-foreground text-sm">
-					`adapter` is a discriminated union: each engine brings its own config
-					block and its own schema builder, so choosing one and passing the
-					other's schema does not compile.
-				</p>
 				<CodeBlock
-					code={`DatabaseModule.register((config) => ({
-  adapter: 'dynamodb',
-  dynamodb: {
-    region: config.get('AWS_REGION'),
-    tablePrefix: config.get('DYNAMODB_TABLE_PREFIX'),
-    endpoint: config.get('DYNAMODB_ENDPOINT'), // DynamoDB Local, in tests
-  },
-  schemaResolver: databaseSchema,
-}))`}
+					code={`DatabaseModule.register(
+  (config) => ({
+    adapter: 'dynamodb',
+    dynamodb: {
+      region: config.get('AWS_REGION'),
+      tablePrefix: config.get('DYNAMODB_TABLE_PREFIX'),
+      endpoint: config.get('DYNAMODB_ENDPOINT'), // DynamoDB Local, in tests
+    },
+    schemaResolver: databaseSchema,
+  }),
+  { tables: { ...auditTables } },
+)`}
 					filename="app.module.ts"
 					language="ts"
 				/>
 				<PropsTable props={options} />
 				<p className="text-muted-foreground text-sm">
-					`@aws-sdk/client-dynamodb` and `@aws-sdk/lib-dynamodb` are optional
-					peers, loaded lazily: an app on PostgreSQL never installs them.
+					<code>@aws-sdk/client-dynamodb</code> and{' '}
+					<code>@aws-sdk/lib-dynamodb</code> are optional peers, loaded lazily.
 				</p>
 			</div>
 
@@ -133,13 +151,12 @@ function Page() {
 					The schema declares the read paths
 				</h2>
 				<p className="text-muted-foreground text-sm">
-					A key-value store has no query planner to fall back on: a read either
-					walks a key path that exists or scans the table. So the paths are part
-					of the declaration, and the repository's type is derived from them.
+					No query planner to fall back on: a read walks a declared path, or it
+					is not in the type.
 				</p>
 				<CodeBlock
 					code={`export const databaseSchema = defineDynamoDatabaseSchema((t) => ({
-  auditEvents: t.table({
+  audit_event: t.table({
     attributes: {
       actor_id: t.string(),
       audit_event_id: t.string(),
@@ -151,7 +168,7 @@ function Page() {
     key: { partition: 'organization_id', sort: 'occurred_at' },
     // every other read path, declared
     indexes: {
-      byActor: { partition: 'organization_id', sort: 'actor_id' },
+      by_actor: { partition: 'organization_id', sort: 'actor_id' },
     },
   }),
 }))
@@ -164,8 +181,8 @@ declare module '@turystack/nestjs-database' {
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					A key naming an attribute that was never declared throws at boot, not
-					at the first empty page.
+					A key naming an undeclared attribute throws at boot. Entities register
+					with <code>defineDynamoDatabaseTables</code>.
 				</p>
 			</div>
 
@@ -173,12 +190,12 @@ declare module '@turystack/nestjs-database' {
 				<h2 className="font-display font-semibold text-xl">The repository</h2>
 				<PropsTable props={methods} />
 				<p className="text-muted-foreground text-sm">
-					Absent on purpose, because the engine has no cheap answer for them:
-					findMany and findFirst (an arbitrary relational read), update and
-					delete by predicate (there is no write-by-predicate), and a table-wide
-					count. Each of those, in an adapter that accepted everything and
-					degraded into a scan, is a line that passes review and shows up three
-					months later as a cost graph.
+					Absent: <code>findMany</code>, <code>findFirst</code>, writes by
+					predicate, a table-wide <code>count</code>, soft delete.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					No <code>upsertMany</code>: UpdateItem has no batch form. The bulk
+					path is <code>insertMany</code>, which overwrites.
 				</p>
 			</div>
 
@@ -187,51 +204,79 @@ declare module '@turystack/nestjs-database' {
 					Pagination is cursor-only
 				</h2>
 				<p className="text-muted-foreground text-sm">
-					There is no page, no offset and no totalItems. Not because they are
-					hard, but because the only honest way to produce them here is to walk
-					the table, and a number that costs a table walk is a trap rather than
-					a number. Pair it with CursorPaginationSchema and
-					CursorPaginatedResponseSchema from @turystack/query-dsl, which the
-					rest of the stack already understands.
+					No page, offset or total: each would cost a walk of the partition.
+					Pair with <code>CursorPaginationSchema</code>.
 				</p>
 				<CodeBlock
-					code={`const page = await this.db.auditEvents.query({
-  index: 'byActor',           // declared indexes only
-  partition: organizationId,
-  sort: { eq: actorId },
-  direction: 'desc',          // the sort key's order, forwards or backwards
-  limit: 20,
-  cursor: search.nextCursor,
+					filename="list-audit-events.ts"
+					language="ts"
+					tabs={[
+						{
+							code: `const page = await this.auditEventRepository.findPage({
+  partition: organization_id,
+  direction: 'desc',
+  filter: { occurred_at: query.occurred_at }, // DateRange on the sort key
+  pagination: query.pagination,
 })
 
-page.items       // Row[]
-page.nextCursor  // string | undefined
-page.hasMore     // boolean`}
-					filename="audit-event.repository.ts"
-					language="ts"
+page.data                // AuditEventEntity[]
+page.meta.next_cursor    // string | undefined
+page.meta.has_more       // boolean`,
+							label: 'findPage',
+						},
+						{
+							code: `const page = await this.auditEventRepository.query({
+  index: 'by_actor',          // declared indexes only
+  partition: organization_id,
+  sort: { eq: actor_id },
+  direction: 'desc',
+  limit: 20,
+  cursor,
+})
+
+page.items        // AuditEventEntity[]
+page.next_cursor  // opaque, path-bound; safe to put in a URL
+page.has_more     // boolean`,
+							label: 'query',
+						},
+					]}
 				/>
+				<p className="text-muted-foreground text-sm">
+					<code>findPage</code> reads on past the 1 MB stop. <code>query</code>{' '}
+					returns one native page.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					A number range on the key must be inclusive on both ends:{' '}
+					<code>&gt;=10;&lt;=20</code>.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">Batches</h2>
+				<p className="text-muted-foreground text-sm">
+					<code>findManyByKeys</code>, <code>insertMany</code> and{' '}
+					<code>deleteManyByKeys</code> resend unprocessed items with backoff.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					They give up after 30 s per batch call and say how much is left. A
+					repeated key is sent once.
+				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">
-					Transactions are a batch, not an open handle
+					Transactions are a batch
 				</h2>
 				<p className="text-muted-foreground text-sm">
-					TransactWriteItems is one atomic call built up front, so
-					@Transactional collects the writes and sends one batch before
-					returning.
-				</p>
-				<p className="text-muted-foreground text-sm">
-					Three things it refuses rather than approximates:
+					@Transactional collects the writes and sends one TransactWriteItems
+					before returning.
 				</p>
 				<CodeBlock
-					code={`// 1. A read inside the operation does not see the buffered writes, so the two
-//    methods whose contract is to return the resulting item refuse outright.
-await this.db.auditEvents.updateById(key, data)
+					code={`// 1. Reads do not see buffered writes, so these throw inside a transaction.
+await this.auditEventRepository.updateById(key, data)
 // Error: updateById cannot run inside @Transactional …
 
-// 2. Over 100 buffered writes fails, because splitting the batch would stop
-//    being atomic.
+// 2. Over 100 buffered writes fails: splitting would not be atomic.
 
 // 3. There are no isolation levels here.
 @Transactional('serializable')
@@ -239,11 +284,6 @@ await this.db.auditEvents.updateById(key, data)
 					filename="refusals.ts"
 					language="ts"
 				/>
-				<p className="text-muted-foreground text-sm">
-					Each of these is stated at the call rather than ignored, because a
-					silently different behaviour between two engines is the failure nobody
-					finds until production.
-				</p>
 			</div>
 
 			<div className="space-y-4">
@@ -251,10 +291,8 @@ await this.db.auditEvents.updateById(key, data)
 					Materializing the schema
 				</h2>
 				<p className="text-muted-foreground">
-					The factories live behind their own entry point, mirroring{' '}
-					<code className="text-lib">/postgresql</code>. An application that
-					registers one adapter never resolves the other's types, and never
-					installs the peer behind it.
+					The factories live behind <code className="text-lib">/dynamodb</code>,
+					mirroring <code className="text-lib">/postgresql</code>.
 				</p>
 				<CodeBlock
 					code={`import {
@@ -270,6 +308,10 @@ export const tables = materializeDynamoSchema(
 					filename="database.migration.ts"
 					language="ts"
 				/>
+				<p className="text-muted-foreground text-sm">
+					<code>DynamoRepository</code>, from <code>/dynamodb</code>, is the
+					runtime class, for instanceof checks.
+				</p>
 			</div>
 		</div>
 	)

@@ -27,11 +27,15 @@ const ROUTES = resolve(ROOT, 'src/routes/libs')
  */
 function checkCardNames(problems) {
 	const source = readFileSync(resolve(ROOT, 'src/data/libraries.tsx'), 'utf8')
-	const names = [
-		...source.matchAll(/name: '([^']+)',\n\t\ttagline/g),
-	].map((match) => match[1])
+	const cards = [
+		...source.matchAll(
+			/href: '\/libs\/([\w-]+)' as const,\n\t\ticon: [^\n]*\n\t\tname: '([^']+)',\n\t\ttagline/g,
+		),
+	].map((match) => ({
+		name: match[2],
+	}))
 
-	for (const name of names) {
+	for (const { name } of cards) {
 		if (!name.startsWith('@turystack/')) {
 			problems.push(
 				`card '${name}' is not a package name — every other card is '@turystack/…', and a reader cannot tell what to install from this one`,

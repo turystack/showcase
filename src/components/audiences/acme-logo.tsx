@@ -1,4 +1,4 @@
-import { Flex, Typography } from '@turystack/react-web'
+import { Flex, Typography } from '@turystack/react-ui'
 
 /**
  * Acme's mark: the letter A cut out of a rounded square.

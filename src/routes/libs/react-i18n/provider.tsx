@@ -13,48 +13,13 @@ function Page() {
 			<div>
 				<p className="font-medium text-lib text-sm">Runtime</p>
 				<h1 className="mt-2 font-bold font-display text-3xl tracking-tight">
-					Provider and hooks
+					Provider and locale sync
 				</h1>
 				<p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-					<code className="text-base">defineI18n</code> binds your dictionary to
-					a Provider and four hooks, already typed by the languages you passed.
+					I18nProvider holds no locale. It reads use-intl's useLocale, so it
+					sits inside IntlProvider.
 				</p>
 			</div>
-
-			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Wiring</h2>
-				<CodeBlock
-					code={`import { defineI18n } from '@turystack/react-i18n'
-
-import { en } from './locales/en'
-import { ptBR } from './locales/pt-br'
-
-export const {
-  I18nProvider,
-  useI18n,
-  useTranslations,
-  useLocale,
-  useUiLabels,
-} = defineI18n({
-  base: 'en',
-  locales: {
-    en,                             // bundled — the base must be
-    'pt-br': ptBR,                  // bundled
-    es: () => import('./locales/es'),  // fetched on first use
-  },
-})`}
-					filename="i18n.ts"
-					language="ts"
-				/>
-				<p className="max-w-3xl text-muted-foreground text-sm">
-					A language is either a tree or a function returning one. The base has
-					to be a tree, since everything else falls back to it — naming a
-					fetched language as{' '}
-					<code className="rounded bg-muted px-1 py-0.5">base</code> is a
-					compile error. A loader may resolve the tree or a module with the tree
-					as its <code className="rounded bg-muted px-1 py-0.5">default</code>.
-				</p>
-			</section>
 
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">I18nProvider</h2>
@@ -62,101 +27,123 @@ export const {
 					props={[
 						{
 							description:
-								'Controlled. Pass it and your router or store owns the language, not the Provider.',
-							name: 'locale',
-							type: 'Locale',
+								'Your message sets by locale; overrides shipped ones.',
+							name: 'componentMessages',
+							type: 'Partial<Record<L, ComponentMessages>>',
 						},
 						{
-							default: 'base',
-							description:
-								'Uncontrolled starting point. Ignored when `locale` is passed.',
-							name: 'defaultLocale',
-							type: 'Locale',
-						},
-						{
-							description:
-								'Fires on every change, including the one `setLocale` makes. Save it here.',
-							name: 'onLocaleChange',
-							type: '(locale: Locale) => void',
+							description: 'The tree that reads the messages.',
+							name: 'children',
+							type: 'ReactNode',
 						},
 					]}
 				/>
+				<p className="max-w-3xl text-muted-foreground text-sm">
+					L is the Locale you register in use-intl. componentMessages turns
+					required when a language is not en, es or pt.
+				</p>
 			</section>
 
 			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Reading</h2>
+				<h2 className="font-display font-semibold text-xl">Hooks</h2>
+				<PropsTable
+					props={[
+						{
+							description: 'The messages TuryProvider takes.',
+							name: 'useComponentMessages',
+							type: '() => ComponentMessages',
+						},
+					]}
+				/>
+				<p className="max-w-3xl text-muted-foreground text-sm">
+					It throws outside an I18nProvider. For the locale itself, use
+					use-intl's useLocale.
+				</p>
+			</section>
+
+			<section className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">LocaleProvider</h2>
+				<p className="max-w-3xl text-muted-foreground">
+					Owns the locale and its messages, and wraps IntlProvider and
+					I18nProvider. Generic over your locales and messages.
+				</p>
+				<PropsTable
+					props={[
+						{
+							description: 'locales, baseLocale, localeTags, loadMessages',
+							name: 'catalog',
+							required: true,
+							type: 'LocaleCatalog<TLocale, TMessages>',
+						},
+						{
+							description: 'The locale of the first render.',
+							name: 'locale',
+							required: true,
+							type: 'TLocale',
+						},
+						{
+							description: 'Its messages, loaded before the first render.',
+							name: 'messages',
+							required: true,
+							type: 'TMessages',
+						},
+						{
+							description: 'Message sets by locale, as I18nProvider takes.',
+							name: 'componentMessages',
+							type: 'ComponentMessagesProp<TLocale>',
+						},
+					]}
+				/>
 				<CodeBlock
-					code={`function Cart({ count }: { count: number }) {
-  const t = useTranslations()
+					code={`import { initialLocale, LocaleProvider } from '@turystack/react-i18n'
 
-  return <p>{count === 0 ? t.cart.empty : t.cart.items(count)}</p>
-}
+import { catalog } from '@/i18n'
 
-function LocalePicker() {
-  const { locale, locales, setLocale, loading } = useLocale()
+const locale = initialLocale(catalog) // stored choice, browser, then base
+const messages = await catalog.loadMessages(locale)
 
-  return (
-    <select
-      disabled={loading}
-      onChange={(event) => setLocale(event.target.value as typeof locale)}
-      value={locale}
-    >
-      {locales.map((tag) => (
-        <option key={tag} value={tag}>{tag}</option>
-      ))}
-    </select>
-  )
-}`}
-					filename="cart.tsx"
+createRoot(root).render(
+  <LocaleProvider catalog={catalog} locale={locale} messages={messages}>
+    <App />
+  </LocaleProvider>,
+)`}
+					filename="src/main.tsx"
 					language="tsx"
 				/>
-				<div className="rounded-lg border border-border bg-card p-5 text-muted-foreground text-sm">
-					<code className="rounded bg-muted px-1 py-0.5">useI18n()</code>{' '}
-					returns everything —{' '}
-					<code className="rounded bg-muted px-1 py-0.5">
-						{'{ t, locale, locales, setLocale, loading }'}
-					</code>
-					.{' '}
-					<code className="rounded bg-muted px-1 py-0.5">
-						useTranslations()
-					</code>{' '}
-					is the <code className="rounded bg-muted px-1 py-0.5">t</code> alone,{' '}
-					<code className="rounded bg-muted px-1 py-0.5">useLocale()</code> is
-					everything else. Outside the Provider they came from, all of them
-					throw.
-				</div>
 			</section>
 
 			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Loading</h2>
+				<h2 className="font-display font-semibold text-xl">Switching</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					While a fetched language is on its way,{' '}
-					<code className="rounded bg-muted px-1 py-0.5">t</code> serves the
-					base and <code className="rounded bg-muted px-1 py-0.5">loading</code>{' '}
-					is true, so the screen keeps its words. What has been loaded is kept,
-					so going back is instant.
+					Loads the next messages, then switches copy and component messages
+					together. A failed load keeps the current locale.
 				</p>
-			</section>
-
-			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Persistence</h2>
-				<p className="max-w-3xl text-muted-foreground">
-					The package saves nothing. Where the language is kept —{' '}
-					<code className="rounded bg-muted px-1 py-0.5">localStorage</code>, a
-					cookie, the URL — is the app's call, so it hands you the event and
-					stays out of the way.
-				</p>
+				<PropsTable
+					props={[
+						{
+							description: 'The person chose one; it is stored.',
+							name: 'switchLocale',
+							type: '(next: TLocale | null) => void',
+						},
+						{
+							description: 'Follows the profile, unless one was chosen.',
+							name: 'adoptLocale',
+							type: '(next: TLocale) => void',
+						},
+						{
+							description: "Formats dates in the profile's zone.",
+							name: 'adoptTimeZone',
+							type: '(timeZone: string) => void',
+						},
+					]}
+				/>
 				<CodeBlock
-					code={`// Controlled — your router or store owns the language.
-<I18nProvider locale={locale} onLocaleChange={setLocale}>
-  <App />
-</I18nProvider>
+					code={`import { useLocaleSwitch } from '@turystack/react-i18n'
 
-// Uncontrolled — read storage once, before mount.
-<I18nProvider defaultLocale={stored ?? 'en'} onLocaleChange={persist}>
-  <App />
-</I18nProvider>`}
-					filename="app.tsx"
+const { switchLocale } = useLocaleSwitch()
+
+<Select onChange={switchLocale} options={localeOptions} value={locale} />`}
+					filename="locale-picker.tsx"
 					language="tsx"
 				/>
 			</section>

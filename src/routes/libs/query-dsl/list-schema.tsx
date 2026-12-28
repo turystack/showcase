@@ -14,68 +14,101 @@ function Page() {
 					ListSchema
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Creates a Zod schema that parses a comma-separated string into a
-					deduplicated, validated array.
+					An allow-listed, comma-separated filter: include, exclude with{' '}
+					<code>!</code>, or test presence. Trimmed and deduped.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Signature</h2>
 				<CodeBlock
-					code={`function ListSchema<T extends string>(
-  schema: z.ZodSchema<T>,
-  list: readonly T[],
-): z.ZodPipe<z.ZodOptional<z.ZodString>, z.ZodTransform<List<T>, string | undefined>>`}
+					code={`const ListSchema: <const T extends string>(
+  values: readonly [T, ...T[]],
+) => z.ZodPipe<z.ZodOptional<z.ZodString>, z.ZodTransform<List<T> | undefined, string | undefined>>`}
 					filename="list.d.ts"
 					language="ts"
 				/>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Usage</h2>
+				<h2 className="font-display font-semibold text-xl">URL grammar</h2>
+				<CodeBlock
+					code={`?status=pending,paid        any of these
+?status=!cancelled,pending  none of these (! prefixes the whole list)
+?status=empty               column IS NULL
+?status=present             column IS NOT NULL`}
+					filename="grammar"
+					language="text"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					URL → parsed output
+				</h2>
 				<CodeBlock
 					code={`import { ListSchema } from '@turystack/query-dsl'
-import z from 'zod'
 
-const StatusEnum = z.enum(['active', 'inactive', 'pending'])
+const StatusSchema = ListSchema(['pending', 'paid', 'cancelled'])
 
-const schema = ListSchema(StatusEnum, ['active', 'inactive', 'pending'])
-
-schema.parse('active,pending')         // ['active', 'pending']
-schema.parse('active,active,pending')  // ['active', 'pending']
-schema.parse(undefined)                // []`}
+StatusSchema.parse('pending,paid')         // { operator: 'in', values: [ 'pending', 'paid' ] }
+StatusSchema.parse(' paid, paid ,pending') // { operator: 'in', values: [ 'paid', 'pending' ] }
+StatusSchema.parse('!cancelled')           // { operator: 'not_in', values: [ 'cancelled' ] }
+StatusSchema.parse('!cancelled,pending')   // { operator: 'not_in', values: [ 'cancelled', 'pending' ] }
+StatusSchema.parse('empty')                // { operator: 'empty' }
+StatusSchema.parse('present')              // { operator: 'present' }
+StatusSchema.parse(',,')                   // undefined
+StatusSchema.parse(undefined)              // undefined`}
 					filename="example.ts"
+					language="ts"
+				/>
+				<CodeBlock
+					code={`type List<T extends string> =
+  | { operator: 'in'; values: T[] }     // never empty, no duplicates
+  | { operator: 'not_in'; values: T[] }
+  | { operator: 'empty' }
+  | { operator: 'present' }`}
+					filename="list.d.ts"
 					language="ts"
 				/>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">How it works</h2>
-				<p className="text-muted-foreground">
-					Splits the input string by commas, trims each value, validates every
-					item against the provided Zod schema, and deduplicates using a{' '}
-					<code>Set</code>. If any value fails validation, a{' '}
-					<code>listInvalidValue</code> validation issue is returned with the
-					list of allowed values.
-				</p>
+				<h2 className="font-display font-semibold text-xl">Error codes</h2>
+				<CodeBlock
+					code={`StatusSchema.parse('refunded')
+StatusSchema.parse('paid,!cancelled')
+StatusSchema.parse('empty,paid')
+// params: { allowed: [ 'pending', 'paid', 'cancelled' ], code: 'list_invalid_value' }
+
+StatusSchema.parse('paid,'.repeat(20))
+// params: { code: 'list_too_long', max: 46 } — twice '!pending,paid,cancelled'
+
+ListSchema(['empty'])
+// throws Error: ListSchema: "empty" cannot be an allowed value — it is reserved,
+//   starts with a prefix (!), holds a comma, or is blank`}
+					filename="errors.ts"
+					language="ts"
+				/>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Helpers</h2>
 				<CodeBlock
-					code={`import { queryToList, listToQuery } from '@turystack/query-dsl'
+					code={`import { listToQuery, queryToList } from '@turystack/query-dsl'
 
-queryToList('active,,inactive,active') // ['active', 'inactive']
-queryToList(null)                      // []
+queryToList('!a, b,a') // { operator: 'not_in', values: [ 'a', 'b' ] }
+queryToList(',!a')     // undefined
+queryToList(null)      // undefined
 
-listToQuery(['active', 'inactive'])    // 'active,inactive'`}
+listToQuery({ operator: 'not_in', values: ['cancelled'] }) // '!cancelled'
+listToQuery({ operator: 'empty' })                         // 'empty'`}
 					filename="helpers.ts"
 					language="ts"
 				/>
 				<p className="text-muted-foreground">
-					<code>queryToList</code> and <code>listToQuery</code> are lightweight
-					converters for use on the client side where Zod validation is not
-					needed.
+					<code>queryToList</code> parses without an allow-list;{' '}
+					<code>listToQuery</code> also writes <code>Ids</code>.
 				</p>
 			</div>
 		</div>

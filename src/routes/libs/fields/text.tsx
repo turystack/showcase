@@ -23,10 +23,8 @@ function Page() {
 					The empty problem
 				</h2>
 				<p className="text-muted-foreground">
-					Three inputs a user considers empty pass{' '}
-					<code>z.string().min(1)</code>: a whitespace-only value when{' '}
-					<code>.trim()</code> comes after the bound, a zero-width space, and a
-					byte order mark. All three have a non-zero <code>length</code>.
+					<code>z.string().min(1)</code> passes three "empty" inputs: whitespace
+					before <code>.trim()</code>, a zero-width space, a byte order mark.
 				</p>
 				<CodeBlock
 					code={`import { RequiredStringSchema } from '@turystack/fields'
@@ -49,43 +47,41 @@ RequiredStringSchema().parse('  Ana   Maria ')  // 'Ana Maria'`}
 					props={[
 						{
 							description:
-								'Rejects blank and invisible-only input as required; sanitizes, then applies the bounds. Counts code points, matching how Postgres counts varchar.',
+								'Blank/invisible-only is required; bounds count code points.',
 							name: 'RequiredStringSchema',
 							type: '(options?: TextOptions) => ZodString',
 						},
 						{
-							description:
-								'Blank input becomes undefined instead of an empty string being written as if the user had typed something.',
+							description: 'Blank becomes undefined, not an empty string.',
 							name: 'OptionalStringSchema',
 							type: '(options?: TextOptions) => ZodType<string | undefined>',
 						},
 						{
-							description:
-								"Blank input becomes null, so a nullable column never has to tell '' and NULL apart.",
+							description: 'Blank becomes null for nullable columns.',
 							name: 'NullableStringSchema',
 							type: '(options?: TextOptions) => ZodType<string | null>',
 						},
 						{
 							description:
-								'Rejects line breaks instead of folding them — what a name field pasted from a PDF or a spreadsheet cell needs.',
+								'Single line: rejects line breaks instead of folding them.',
 							name: 'SingleLineSchema',
 							type: '(options?: TextOptions) => ZodString',
 						},
 						{
 							description:
-								'Keeps line breaks: normalizes CRLF, trims each line, collapses blank runs, caps line count and line length.',
+								'Multiline: normalizes CRLF, trims, caps lines and length.',
 							name: 'MultilineSchema',
 							type: '(options?: MultilineOptions) => ZodString',
 						},
 						{
 							description:
-								'Converts free text into a URL slug, or validates one in strict mode. Rejects route-colliding names, which a regex never catches.',
+								'Builds or validates a URL slug; blocks route names.',
 							name: 'SlugSchema',
 							type: '(options?: SlugOptions) => ZodString',
 						},
 						{
 							description:
-								'Account handle: must start with a letter, no separator at an edge or doubled up, reserved names blocked, case folded so a handle cannot be taken twice.',
+								'Handle: letter first, reserved names blocked, case folded.',
 							name: 'UsernameSchema',
 							type: '(options?: UsernameOptions) => ZodString',
 						},
@@ -119,14 +115,13 @@ RequiredStringSchema().parse('  Ana   Maria ')  // 'Ana Maria'`}
 						{
 							default: "'NFC'",
 							description:
-								'Unicode normalization form. Without it the two spellings of an accented name are two different rows.',
+								'Unicode normalization form, so one name is one row.',
 							name: 'unicode',
 							type: "'NFC' | 'NFD' | 'NFKC' | 'NFKD' | false",
 						},
 						{
 							default: 'false',
-							description:
-								'Keeps zero-width and bidi-override characters instead of stripping them.',
+							description: 'Keeps zero-width and bidi-override characters.',
 							name: 'allowInvisible',
 							type: 'boolean',
 						},
@@ -142,12 +137,12 @@ RequiredStringSchema().parse('  Ana   Maria ')  // 'Ana Maria'`}
 					code={`import { SlugSchema, UsernameSchema } from '@turystack/fields'
 
 SlugSchema().parse('  Ação   Rápida! ')          // 'acao-rapida'
-SlugSchema().safeParse('admin')                  // reservedValue
-SlugSchema({ strict: true }).safeParse('Ola')    // invalidSlug
+SlugSchema().safeParse('admin')                  // reserved_value
+SlugSchema({ strict: true }).safeParse('Ola')    // invalid_slug
 
 UsernameSchema().parse(' Ana.Maria ')            // 'ana.maria'
-UsernameSchema().safeParse('ana__maria')         // invalidUsername
-UsernameSchema().safeParse('_ana')               // invalidUsername`}
+UsernameSchema().safeParse('ana__maria')         // invalid_username
+UsernameSchema().safeParse('_ana')               // invalid_username`}
 					filename="slug-username.ts"
 					language="ts"
 				/>

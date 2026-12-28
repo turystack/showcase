@@ -75,7 +75,8 @@ function readStored(packageName: string): NpmInfo | undefined {
 
 	try {
 		const { at, ...info } = JSON.parse(raw) as StoredNpmInfo
-		return Date.now() - at < TTL ? info : undefined
+		const age = Date.now() - at
+		return age < TTL ? info : undefined
 	} catch {
 		return undefined
 	}

@@ -10,7 +10,7 @@ export const Route = createFileRoute('/libs/nestjs-server/request-decorator')({
 const requestSchemaProps = [
 	{
 		description: 'Zod schema to validate URL path parameters.',
-		name: 'params',
+		name: 'pathParameters',
 		required: false,
 		type: 'ZodType',
 	},
@@ -37,9 +37,9 @@ const requestSchemaProps = [
 const requestInputProps = [
 	{
 		description: 'Validated and typed path parameters.',
-		name: 'params',
+		name: 'pathParameters',
 		required: false,
-		type: 'z.infer<T["params"]>',
+		type: 'z.infer<T["pathParameters"]>',
 	},
 	{
 		description: 'Validated and typed query parameters.',
@@ -61,7 +61,7 @@ const requestInputProps = [
 	},
 	{
 		description:
-			'Client IP resolved from x-forwarded-for, falling back to the socket. Null when neither is available.',
+			'Client IP: request.ip with trust proxy (one hop), the same value the access log writes. The last x-forwarded-for hop, never a leading entry the client forged; the socket address without the header; else null.',
 		name: 'ip',
 		required: true,
 		type: 'string | null',
@@ -82,8 +82,8 @@ function Page() {
 					@Request
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Parameter decorator that validates params, query, body, and headers
-					with Zod. Invalid input throws a structured BadRequestException.
+					Validates the path parameters, query, body and headers with Zod;
+					invalid input throws a structured BadRequestException.
 				</p>
 			</div>
 
@@ -93,13 +93,13 @@ function Page() {
 					code={`import { Request, createRequestSchema, type RequestInput } from '@turystack/nestjs-server'
 
 const schema = createRequestSchema({
-  params?: ZodType,
+  pathParameters?: ZodType,
   query?: ZodType,
   body?: ZodType,
   headers?: ZodType,
 })
 
-@Request(schema) req: RequestInput<typeof schema>`}
+@Request(schema) request: RequestInput<typeof schema>`}
 					filename="request.d.ts"
 					language="ts"
 				/>
@@ -108,11 +108,12 @@ const schema = createRequestSchema({
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
-					code={`import { Controller, Route, Request, createRequestSchema, type RequestInput } from '@turystack/nestjs-server'
+					code={`import { PrefixedIdSchema } from '@turystack/fields'
+import { Controller, Route, Request, createRequestSchema, type RequestInput } from '@turystack/nestjs-server'
 import { z } from 'zod'
 
 const schema = createRequestSchema({
-  params: z.object({ id: z.string().uuid() }),
+  pathParameters: z.object({ user_id: PrefixedIdSchema('usr') }),
   body: z.object({ name: z.string(), email: z.string().email() }),
 })
 
@@ -120,17 +121,17 @@ const schema = createRequestSchema({
 class UsersController {
   @Route({
     method: 'PUT',
-    path: ':id',
+    path: ':user_id',
     summary: 'Update User',
     description: 'Updates a user by ID',
-    parameters: { params: schema.params, body: schema.body },
+    parameters: { pathParameters: schema.pathParameters, body: schema.body },
     responses: { 200: UserResponseSchema },
   })
-  async update(@Request(schema) req: RequestInput<typeof schema>) {
-    req.params.id    // string (validated UUID)
-    req.body.name    // string (validated)
-    req.body.email   // string (validated email)
-    req.rawBody      // Buffer
+  async update(@Request(schema) request: RequestInput<typeof schema>) {
+    request.pathParameters.user_id // PrefixedId<'usr'> (validated usr_…)
+    request.body.name // string (validated)
+    request.body.email // string (validated email)
+    request.rawBody // Buffer
   }
 }`}
 					filename="users.controller.ts"
@@ -148,16 +149,18 @@ class UsersController {
 					correct types.
 				</p>
 				<CodeBlock
-					code={`import { createRequestSchema } from '@turystack/nestjs-server'
+					code={`import { PrefixedIdSchema } from '@turystack/fields'
+import { createRequestSchema } from '@turystack/nestjs-server'
+import { PaginationSchema, QuerySchema } from '@turystack/query-dsl'
 import { z } from 'zod'
 
 const schema = createRequestSchema({
-  params: z.object({ id: z.string().uuid() }),
-  query: z.object({ page: z.coerce.number().default(1) }),
+  pathParameters: z.object({ user_id: PrefixedIdSchema('usr') }),
+  query: QuerySchema({ pagination: PaginationSchema() }),
   body: z.object({ name: z.string(), email: z.string().email() }),
 })
 
-schema.params
+schema.pathParameters
 schema.query
 schema.body`}
 					filename="schema.ts"
@@ -187,13 +190,15 @@ schema.body`}
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Validates params, query, body, and headers independently using Zod
+							Validates path parameters, query, body, and headers independently
+							using Zod
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Throws a structured BadRequestException with field-level errors
+							Throws a 400 coded validation.invalid_payload, with field-level
+							errors
 						</span>
 					</li>
 					<li className="flex items-start gap-2">

@@ -1,8 +1,15 @@
+import {
+	componentGroups as nativeComponentGroups,
+	components as nativeComponents,
+} from '@turystack/native-ui/contract'
+
 import type { SidebarSection } from '@/components/docs/DocsSidebar'
+import { categories, libraries } from '@/data/libraries'
+import { nativeAudiences } from '@/data/native-ui-audiences'
 import { reactHookGroups } from '@/data/react-hooks-docs'
-import { audiences } from '@/data/react-web-audiences'
-import { componentGroups } from '@/data/react-web-components'
-import { hookGroups } from '@/data/react-web-hooks'
+import { audiences } from '@/data/react-ui-audiences'
+import { componentGroups } from '@/data/react-ui-components'
+import { hookGroups } from '@/data/react-ui-hooks'
 
 export type SearchItem = {
 	label: string
@@ -16,7 +23,7 @@ export const uiSections: SidebarSection[] = [
 		items: [
 			{
 				label: 'Introduction',
-				to: '/libs/react-web',
+				to: '/libs/react-ui',
 			},
 		],
 		title: 'Getting Started',
@@ -25,7 +32,7 @@ export const uiSections: SidebarSection[] = [
 		items: [
 			{
 				label: 'Overview',
-				to: '/libs/react-web/audiences',
+				to: '/libs/react-ui/audiences',
 			},
 			...audiences.map((audience) => ({
 				label: audience.title,
@@ -38,13 +45,13 @@ export const uiSections: SidebarSection[] = [
 		items: [
 			{
 				label: 'Overview',
-				to: '/libs/react-web/components',
+				to: '/libs/react-ui/components',
 			},
 		],
 		subsections: componentGroups.map((group) => ({
 			items: group.components.map((component) => ({
 				label: component.name,
-				to: `/libs/react-web/components/${component.slug}`,
+				to: `/libs/react-ui/components/${component.slug}`,
 			})),
 			title: group.title,
 		})),
@@ -54,13 +61,13 @@ export const uiSections: SidebarSection[] = [
 		items: [
 			{
 				label: 'Overview',
-				to: '/libs/react-web/hooks',
+				to: '/libs/react-ui/hooks',
 			},
 		],
 		subsections: hookGroups.map((group) => ({
 			items: group.hooks.map((hook) => ({
 				label: hook.name,
-				to: `/libs/react-web/hooks/${hook.slug}`,
+				to: `/libs/react-ui/hooks/${hook.slug}`,
 			})),
 			title: group.title,
 		})),
@@ -151,6 +158,10 @@ export const nestjsConfigSections: SidebarSection[] = [
 				label: 'ConfigService',
 				to: '/libs/nestjs-config/config-service',
 			},
+			{
+				label: 'readEnvironment',
+				to: '/libs/nestjs-config/read-environment',
+			},
 		],
 		title: 'Module',
 	},
@@ -160,8 +171,21 @@ export const nestjsConfigSections: SidebarSection[] = [
 				label: 'Schema & Typing',
 				to: '/libs/nestjs-config/schema-and-typing',
 			},
+			{
+				label: 'Env catalog',
+				to: '/libs/nestjs-config/env-catalog',
+			},
 		],
 		title: 'Typing',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/nestjs-config/architecture',
+			},
+		],
+		title: 'Architecture',
 	},
 ]
 
@@ -195,11 +219,24 @@ export const nestjsCacheSections: SidebarSection[] = [
 				to: '/libs/nestjs-cache/cache-get',
 			},
 			{
-				label: 'Cache.Del',
-				to: '/libs/nestjs-cache/cache-del',
+				label: 'Cache.Delete',
+				to: '/libs/nestjs-cache/cache-delete',
+			},
+			{
+				label: 'Cache.DeleteGroups',
+				to: '/libs/nestjs-cache/cache-delete-groups',
 			},
 		],
 		title: 'Decorators',
+	},
+	{
+		items: [
+			{
+				label: 'Storage',
+				to: '/libs/nestjs-cache/storage',
+			},
+		],
+		title: 'Storage',
 	},
 ]
 
@@ -223,6 +260,10 @@ export const nestjsContextSections: SidebarSection[] = [
 				label: 'ContextService',
 				to: '/libs/nestjs-context/context-service',
 			},
+			{
+				label: 'Reader',
+				to: '/libs/nestjs-context/reader',
+			},
 		],
 		title: 'Module',
 	},
@@ -234,6 +275,15 @@ export const nestjsContextSections: SidebarSection[] = [
 			},
 		],
 		title: 'Decorators',
+	},
+	{
+		items: [
+			{
+				label: 'Testing',
+				to: '/libs/nestjs-context/testing',
+			},
+		],
+		title: 'Reference',
 	},
 ]
 
@@ -269,6 +319,19 @@ export const nestjsIdempotencySections: SidebarSection[] = [
 		],
 		title: 'Decorators',
 	},
+	{
+		items: [
+			{
+				label: 'Stores',
+				to: '/libs/nestjs-idempotency/stores',
+			},
+			{
+				label: 'Event deduplication',
+				to: '/libs/nestjs-idempotency/event-deduplication',
+			},
+		],
+		title: 'Storage',
+	},
 ]
 
 export const nestjsResilienceSections: SidebarSection[] = [
@@ -300,6 +363,140 @@ export const nestjsResilienceSections: SidebarSection[] = [
 	},
 ]
 
+export const nestjsHttpSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-http',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'HttpModule',
+				to: '/libs/nestjs-http/http-module',
+			},
+			{
+				label: 'HttpClient',
+				to: '/libs/nestjs-http/http-client',
+			},
+			{
+				label: 'Retry and idempotency',
+				to: '/libs/nestjs-http/retry',
+			},
+			{
+				label: 'Streaming a body',
+				to: '/libs/nestjs-http/stream',
+			},
+			{
+				label: 'Absolute URLs',
+				to: '/libs/nestjs-http/absolute-urls',
+			},
+		],
+		title: 'API',
+	},
+	{
+		items: [
+			{
+				label: 'Errors',
+				to: '/libs/nestjs-http/errors',
+			},
+			{
+				label: 'Logs and metrics',
+				to: '/libs/nestjs-http/logs-and-metrics',
+			},
+			{
+				label: 'Testing',
+				to: '/libs/nestjs-http/testing',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
+export const nestjsI18nSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-i18n',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'I18nModule',
+				to: '/libs/nestjs-i18n/i18n-module',
+			},
+			{
+				label: 'I18nService',
+				to: '/libs/nestjs-i18n/i18n-service',
+			},
+		],
+		title: 'API',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/nestjs-i18n/architecture',
+			},
+		],
+		title: 'Architecture',
+	},
+]
+
+export const nestjsNotificationsSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-notifications',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Topics & sending',
+				to: '/libs/nestjs-notifications/topics',
+			},
+			{
+				label: 'Channels',
+				to: '/libs/nestjs-notifications/channels',
+			},
+			{
+				label: 'Realtime',
+				to: '/libs/nestjs-notifications/realtime',
+			},
+			{
+				label: 'Alerts',
+				to: '/libs/nestjs-notifications/alerts',
+			},
+		],
+		title: 'Notifications',
+	},
+	{
+		items: [
+			{
+				label: 'Persistence & routes',
+				to: '/libs/nestjs-notifications/persistence',
+			},
+			{
+				label: 'Environment',
+				to: '/libs/nestjs-notifications/environment',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
 export const nestjsDatabaseSections: SidebarSection[] = [
 	{
 		items: [
@@ -321,11 +518,32 @@ export const nestjsDatabaseSections: SidebarSection[] = [
 				to: '/libs/nestjs-database/database-module',
 			},
 			{
+				label: 'Entities & soft delete',
+				to: '/libs/nestjs-database/entities',
+			},
+			{
 				label: 'DatabaseService',
 				to: '/libs/nestjs-database/database-service',
 			},
 		],
 		title: 'Module',
+	},
+	{
+		items: [
+			{
+				label: 'Repositories',
+				to: '/libs/nestjs-database/repositories',
+			},
+			{
+				label: 'findPage',
+				to: '/libs/nestjs-database/find-page',
+			},
+			{
+				label: 'Readers',
+				to: '/libs/nestjs-database/readers',
+			},
+		],
+		title: 'Repositories',
 	},
 	{
 		items: [
@@ -360,11 +578,33 @@ export const nestjsDatabaseSections: SidebarSection[] = [
 	{
 		items: [
 			{
+				label: 'Translation',
+				to: '/libs/nestjs-database/translation',
+			},
+		],
+		title: 'Content i18n',
+	},
+	{
+		items: [
+			{
 				label: 'Types & Errors',
 				to: '/libs/nestjs-database/types-and-errors',
 			},
+			{
+				label: 'Testing',
+				to: '/libs/nestjs-database/testing',
+			},
 		],
 		title: 'Reference',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/nestjs-database/architecture',
+			},
+		],
+		title: 'Architecture',
 	},
 ]
 
@@ -400,6 +640,15 @@ export const nestjsLockSections: SidebarSection[] = [
 		],
 		title: 'Decorators',
 	},
+	{
+		items: [
+			{
+				label: 'Storage',
+				to: '/libs/nestjs-lock/storage',
+			},
+		],
+		title: 'Storage',
+	},
 ]
 
 export const nestjsLoggerSections: SidebarSection[] = [
@@ -422,8 +671,21 @@ export const nestjsLoggerSections: SidebarSection[] = [
 				label: 'LoggerService',
 				to: '/libs/nestjs-logger/logger-service',
 			},
+			{
+				label: 'Redact',
+				to: '/libs/nestjs-logger/redact',
+			},
 		],
 		title: 'Module',
+	},
+	{
+		items: [
+			{
+				label: 'CloudWatch',
+				to: '/libs/nestjs-logger/cloudwatch',
+			},
+		],
+		title: 'Adapters',
 	},
 ]
 
@@ -497,6 +759,15 @@ export const nestjsRateLimitSections: SidebarSection[] = [
 		],
 		title: 'Decorators',
 	},
+	{
+		items: [
+			{
+				label: 'Storage',
+				to: '/libs/nestjs-rate-limit/storage',
+			},
+		],
+		title: 'Storage',
+	},
 ]
 
 export const nestjsServerSections: SidebarSection[] = [
@@ -514,6 +785,10 @@ export const nestjsServerSections: SidebarSection[] = [
 			{
 				label: 'Factory',
 				to: '/libs/nestjs-server/server-create',
+			},
+			{
+				label: 'Shutdown',
+				to: '/libs/nestjs-server/shutdown',
 			},
 		],
 		title: 'Factory',
@@ -534,6 +809,53 @@ export const nestjsServerSections: SidebarSection[] = [
 			},
 		],
 		title: 'Decorators',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/nestjs-server/architecture',
+			},
+		],
+		title: 'Architecture',
+	},
+]
+
+export const nestjsServerlessSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-serverless',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'defineServerless',
+				to: '/libs/nestjs-serverless/define-serverless',
+			},
+			{
+				label: 'Build',
+				to: '/libs/nestjs-serverless/build',
+			},
+		],
+		title: 'Functions',
+	},
+	{
+		items: [
+			{
+				label: 'Deploy',
+				to: '/libs/nestjs-serverless/deploy',
+			},
+			{
+				label: 'Limits',
+				to: '/libs/nestjs-serverless/limits',
+			},
+		],
+		title: 'Run',
 	},
 ]
 
@@ -579,6 +901,10 @@ export const nestjsEventsSections: SidebarSection[] = [
 				label: 'Factory',
 				to: '/libs/nestjs-events/serverless-create',
 			},
+			{
+				label: 'DynamoDB Streams',
+				to: '/libs/nestjs-events/dynamodb-streams',
+			},
 		],
 		title: 'Workers',
 	},
@@ -590,6 +916,109 @@ export const nestjsEventsSections: SidebarSection[] = [
 			},
 		],
 		title: 'Deploy',
+	},
+	{
+		items: [
+			{
+				label: 'Invoking handlers',
+				to: '/libs/nestjs-events/testing',
+			},
+		],
+		title: 'Testing',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/nestjs-events/architecture',
+			},
+		],
+		title: 'Architecture',
+	},
+]
+
+export const nestjsOauthSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-oauth',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Contract',
+				to: '/libs/nestjs-oauth/contract',
+			},
+			{
+				label: 'The store',
+				to: '/libs/nestjs-oauth/store',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
+export const nestjsTestingSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-testing',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Runs and routes',
+				to: '/libs/nestjs-testing/test-audience',
+			},
+			{
+				label: 'Safety rules',
+				to: '/libs/nestjs-testing/safety',
+			},
+			{
+				label: 'Test inbox',
+				to: '/libs/nestjs-testing/test-inbox',
+			},
+		],
+		title: 'Test audience',
+	},
+	{
+		items: [
+			{
+				label: 'Resource cleaners',
+				to: '/libs/nestjs-testing/cleaners',
+			},
+		],
+		title: 'Providers',
+	},
+	{
+		items: [
+			{
+				label: 'Database cases',
+				to: '/libs/nestjs-testing/database-cases',
+			},
+		],
+		title: 'Database',
+	},
+	{
+		items: [
+			{
+				label: 'Writing a suite',
+				to: '/libs/nestjs-testing/e2e',
+			},
+			{
+				label: 'Targets and scripts',
+				to: '/libs/nestjs-testing/e2e-config',
+			},
+		],
+		title: 'E2E',
 	},
 ]
 
@@ -618,12 +1047,12 @@ export const nestjsSocialAuthSections: SidebarSection[] = [
 	},
 ]
 
-export const nestjsIamSections: SidebarSection[] = [
+export const nestjsAccessSections: SidebarSection[] = [
 	{
 		items: [
 			{
 				label: 'Introduction',
-				to: '/libs/nestjs-iam',
+				to: '/libs/nestjs-access',
 			},
 		],
 		title: 'Getting Started',
@@ -631,8 +1060,8 @@ export const nestjsIamSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'IamModule',
-				to: '/libs/nestjs-iam/iam-module',
+				label: 'AccessModule',
+				to: '/libs/nestjs-access/access-module',
 			},
 		],
 		title: 'Module',
@@ -641,15 +1070,15 @@ export const nestjsIamSections: SidebarSection[] = [
 		items: [
 			{
 				label: '@Auth',
-				to: '/libs/nestjs-iam/auth-decorator',
+				to: '/libs/nestjs-access/auth-decorator',
 			},
 			{
 				label: '@ACL',
-				to: '/libs/nestjs-iam/acl-decorator',
+				to: '/libs/nestjs-access/acl-decorator',
 			},
 			{
 				label: '@Profile',
-				to: '/libs/nestjs-iam/authenticated-profile-decorator',
+				to: '/libs/nestjs-access/authenticated-profile-decorator',
 			},
 		],
 		title: 'Decorators',
@@ -657,12 +1086,16 @@ export const nestjsIamSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'IamAclService',
-				to: '/libs/nestjs-iam/acl-service',
+				label: 'AccessService',
+				to: '/libs/nestjs-access/acl-service',
 			},
 			{
-				label: 'IamTokenService',
-				to: '/libs/nestjs-iam/token-service',
+				label: 'AccessTokenService',
+				to: '/libs/nestjs-access/token-service',
+			},
+			{
+				label: 'Required actions',
+				to: '/libs/nestjs-access/required-actions',
 			},
 		],
 		title: 'Services',
@@ -682,45 +1115,65 @@ export const queryDslSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'BooleanSchema',
-				to: '/libs/query-dsl/boolean-schema',
-			},
-			{
-				label: 'FilterSchema',
-				to: '/libs/query-dsl/filter-schema',
-			},
-			{
-				label: 'ListSchema',
-				to: '/libs/query-dsl/list-schema',
-			},
-		],
-		title: 'Schemas',
-	},
-	{
-		items: [
-			{
 				label: 'RangeSchema',
 				to: '/libs/query-dsl/range-schema',
+			},
+			{
+				label: 'MoneyRangeSchema',
+				to: '/libs/query-dsl/money-range-schema',
 			},
 			{
 				label: 'DateRangeSchema',
 				to: '/libs/query-dsl/date-range-schema',
 			},
+			{
+				label: 'TimezoneSchema',
+				to: '/libs/query-dsl/timezone-schema',
+			},
+			{
+				label: 'ListSchema',
+				to: '/libs/query-dsl/list-schema',
+			},
+			{
+				label: 'IdsSchema',
+				to: '/libs/query-dsl/ids-schema',
+			},
+			{
+				label: 'TagsSchema',
+				to: '/libs/query-dsl/tags-schema',
+			},
+			{
+				label: 'BooleanSchema',
+				to: '/libs/query-dsl/boolean-schema',
+			},
 		],
-		title: 'Range',
+		title: 'Filters',
 	},
 	{
 		items: [
 			{
-				label: 'Pagination',
-				to: '/libs/query-dsl/pagination-schema',
+				label: 'SearchSchema',
+				to: '/libs/query-dsl/search-schema',
 			},
 			{
 				label: 'SortSchema',
 				to: '/libs/query-dsl/sort-schema',
 			},
+			{
+				label: 'Pagination',
+				to: '/libs/query-dsl/pagination-schema',
+			},
 		],
-		title: 'Pagination & Sort',
+		title: 'Search, Sort & Pagination',
+	},
+	{
+		items: [
+			{
+				label: 'QuerySchema & codec',
+				to: '/libs/query-dsl/query-schema',
+			},
+		],
+		title: 'Endpoint',
 	},
 ]
 
@@ -750,11 +1203,189 @@ export const openapiSdkSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'Client',
-				to: '/libs/openapi-sdk/client',
+				label: 'Generated SDK',
+				to: '/libs/openapi-sdk/generated-sdk',
 			},
 		],
 		title: 'Use',
+	},
+]
+
+export const reactQuerySdkSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/react-query-sdk',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Configuration',
+				to: '/libs/react-query-sdk/configuration',
+			},
+		],
+		title: 'Generate',
+	},
+	{
+		items: [
+			{
+				label: 'Hooks and operations',
+				to: '/libs/react-query-sdk/operations',
+			},
+			{
+				label: 'Client and cache',
+				to: '/libs/react-query-sdk/runtime',
+			},
+			{
+				label: 'Invalidation',
+				to: '/libs/react-query-sdk/invalidation',
+			},
+		],
+		title: 'Use',
+	},
+]
+
+export const pipelineSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/pipeline',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Pull Request',
+				to: '/libs/pipeline/pull-request',
+			},
+			{
+				label: 'All five',
+				to: '/libs/pipeline/workflows',
+			},
+			{
+				label: 'Native apps',
+				to: '/libs/pipeline/native-apps',
+			},
+		],
+		title: 'Workflows',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/pipeline/architecture',
+			},
+		],
+		title: 'Architecture',
+	},
+]
+
+export const awsAppsyncEventsEmulatorSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/aws-appsync-events-emulator',
+			},
+			{
+				label: 'Docker Compose',
+				to: '/libs/aws-appsync-events-emulator/docker-compose',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Connecting apps',
+				to: '/libs/aws-appsync-events-emulator/connecting-apps',
+			},
+			{
+				label: 'Configuration',
+				to: '/libs/aws-appsync-events-emulator/configuration',
+			},
+			{
+				label: 'Lambda authorizer',
+				to: '/libs/aws-appsync-events-emulator/authorizer',
+			},
+		],
+		title: 'Setup',
+	},
+	{
+		items: [
+			{
+				label: 'Protocol',
+				to: '/libs/aws-appsync-events-emulator/protocol',
+			},
+			{
+				label: 'Differences from AWS',
+				to: '/libs/aws-appsync-events-emulator/differences',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
+export const infraSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/infra',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Commands',
+				to: '/libs/infra/commands',
+			},
+			{
+				label: 'Artifacts and config',
+				to: '/libs/infra/artifacts',
+			},
+			{
+				label: 'Blueprint on Amplify',
+				to: '/libs/infra/blueprint',
+			},
+		],
+		title: 'Deploy',
+	},
+	{
+		items: [
+			{
+				label: 'OIDC roles',
+				to: '/libs/infra/roles',
+			},
+		],
+		title: 'Access',
+	},
+	{
+		items: [
+			{
+				label: 'Test inbox',
+				to: '/libs/infra/test-inbox',
+			},
+		],
+		title: 'Stage',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/infra/architecture',
+			},
+		],
+		title: 'Architecture',
 	},
 ]
 
@@ -795,8 +1426,16 @@ export const fieldsSections: SidebarSection[] = [
 				to: '/libs/fields/files',
 			},
 			{
+				label: 'Coordinates',
+				to: '/libs/fields/coordinates',
+			},
+			{
 				label: 'Collections and identifiers',
 				to: '/libs/fields/collections',
+			},
+			{
+				label: 'Action outcomes',
+				to: '/libs/fields/action-outcomes',
 			},
 		],
 		title: 'Fields',
@@ -825,6 +1464,64 @@ export const fieldsSections: SidebarSection[] = [
 	},
 ]
 
+export const utilsSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/utils',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Functions',
+				to: '/libs/utils/functions',
+			},
+			{
+				label: 'Edge cases',
+				to: '/libs/utils/edge-cases',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
+export const unitsSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/units',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Duration',
+				to: '/libs/units/duration',
+			},
+			{
+				label: 'Money',
+				to: '/libs/units/money',
+			},
+			{
+				label: 'Geo',
+				to: '/libs/units/geo',
+			},
+			{
+				label: 'Size',
+				to: '/libs/units/size',
+			},
+		],
+		title: 'Units',
+	},
+]
+
 export const nestjsStorageSections: SidebarSection[] = [
 	{
 		items: [
@@ -845,8 +1542,267 @@ export const nestjsStorageSections: SidebarSection[] = [
 				label: 'StorageService',
 				to: '/libs/nestjs-storage/storage-service',
 			},
+			{
+				label: 'Multipart uploads',
+				to: '/libs/nestjs-storage/multipart',
+			},
+			{
+				label: 'Adapter',
+				to: '/libs/nestjs-storage/adapter',
+			},
 		],
 		title: 'Module',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/nestjs-storage/architecture',
+			},
+		],
+		title: 'Architecture',
+	},
+]
+
+export const nestjsAiSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-ai',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'AiModule',
+				to: '/libs/nestjs-ai/ai-module',
+			},
+			{
+				label: 'AiService',
+				to: '/libs/nestjs-ai/ai-service',
+			},
+			{
+				label: 'Testing',
+				to: '/libs/nestjs-ai/testing',
+			},
+		],
+		title: 'Module',
+	},
+]
+
+export const nestjsPostalAddressSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-postal-address',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'PostalAddressModule',
+				to: '/libs/nestjs-postal-address/postal-address-module',
+			},
+			{
+				label: 'PostalAddressService',
+				to: '/libs/nestjs-postal-address/postal-address-service',
+			},
+			{
+				label: 'Adapter',
+				to: '/libs/nestjs-postal-address/adapter',
+			},
+		],
+		title: 'Module',
+	},
+]
+
+export const nestjsFileTransferSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-file-transfer',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'FileTransferModule',
+				to: '/libs/nestjs-file-transfer/file-transfer-module',
+			},
+		],
+		title: 'Setup',
+	},
+	{
+		items: [
+			{
+				label: 'Importing',
+				to: '/libs/nestjs-file-transfer/importing',
+			},
+			{
+				label: 'Exporting',
+				to: '/libs/nestjs-file-transfer/exporting',
+			},
+			{
+				label: 'Splitting',
+				to: '/libs/nestjs-file-transfer/splitting',
+			},
+		],
+		title: 'Jobs',
+	},
+	{
+		items: [
+			{
+				label: 'Formats and mapping',
+				to: '/libs/nestjs-file-transfer/formats',
+			},
+			{
+				label: 'Reader and writer',
+				to: '/libs/nestjs-file-transfer/reader-and-writer',
+			},
+		],
+		title: 'Building blocks',
+	},
+	{
+		items: [
+			{
+				label: 'Resuming across invocations',
+				to: '/libs/nestjs-file-transfer/resuming',
+			},
+			{
+				label: 'Reference worker',
+				to: '/libs/nestjs-file-transfer/reference-worker',
+			},
+		],
+		title: 'Running on Lambda',
+	},
+	{
+		items: [
+			{
+				label: 'Data-transfer contract',
+				to: '/libs/nestjs-file-transfer/contract',
+			},
+			{
+				label: 'Errors',
+				to: '/libs/nestjs-file-transfer/errors',
+			},
+			{
+				label: 'Testing',
+				to: '/libs/nestjs-file-transfer/testing',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
+export const nestjsAuditSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-audit',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Catalogue',
+				to: '/libs/nestjs-audit/catalogue',
+			},
+			{
+				label: 'Table',
+				to: '/libs/nestjs-audit/table',
+			},
+		],
+		title: 'Declare',
+	},
+	{
+		items: [
+			{
+				label: 'Who acted',
+				to: '/libs/nestjs-audit/actor',
+			},
+			{
+				label: 'Worker',
+				to: '/libs/nestjs-audit/worker',
+			},
+		],
+		title: 'Record',
+	},
+	{
+		items: [
+			{
+				label: 'History',
+				to: '/libs/nestjs-audit/history',
+			},
+		],
+		title: 'Read',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/nestjs-audit/architecture',
+			},
+		],
+		title: 'Architecture',
+	},
+]
+
+export const nestjsSearchSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/nestjs-search',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Indexes',
+				to: '/libs/nestjs-search/indexes',
+			},
+			{
+				label: 'Querying',
+				to: '/libs/nestjs-search/querying',
+			},
+		],
+		title: 'Guides',
+	},
+	{
+		items: [
+			{
+				label: 'Adapters',
+				to: '/libs/nestjs-search/adapters',
+			},
+			{
+				label: 'Reindex',
+				to: '/libs/nestjs-search/reindex',
+			},
+		],
+		title: 'Engines',
+	},
+	{
+		items: [
+			{
+				label: 'Architecture',
+				to: '/libs/nestjs-search/architecture',
+			},
+		],
+		title: 'Architecture',
 	},
 ]
 
@@ -906,6 +1862,40 @@ export const reactHooksSections: SidebarSection[] = [
 	},
 ]
 
+export const i18nSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/i18n',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Locale resolution',
+				to: '/libs/i18n/resolution',
+			},
+			{
+				label: 'Locale messages',
+				to: '/libs/i18n/messages',
+			},
+		],
+		title: 'Guides',
+	},
+	{
+		items: [
+			{
+				label: 'API',
+				to: '/libs/i18n/api',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
 export const reactI18nSections: SidebarSection[] = [
 	{
 		items: [
@@ -919,30 +1909,184 @@ export const reactI18nSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'Base and locales',
-				to: '/libs/react-i18n/dictionary',
-			},
-			{
-				label: 'Provider and hooks',
+				label: 'Provider and locale sync',
 				to: '/libs/react-i18n/provider',
 			},
+			{
+				label: 'App translations',
+				to: '/libs/react-i18n/app-translations',
+			},
 		],
-		title: 'Translations',
+		title: 'Locale',
 	},
 	{
 		items: [
 			{
 				label: 'The words the components own',
-				to: '/libs/react-i18n/ui-labels',
+				to: '/libs/react-i18n/component-messages',
 			},
 		],
-		title: 'UI labels',
+		title: 'Component messages',
+	},
+	{
+		items: [
+			{
+				label: 'Error text',
+				to: '/libs/react-i18n/error-text',
+			},
+			{
+				label: 'Action outcome',
+				to: '/libs/react-i18n/action-outcome',
+			},
+		],
+		title: 'Errors',
 	},
 	{
 		items: [
 			{
 				label: 'API',
 				to: '/libs/react-i18n/api',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
+export const nativeUiSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/native-ui',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Overview',
+				to: '/libs/native-ui/audiences',
+			},
+			...nativeAudiences.map((audience) => ({
+				label: audience.title,
+				to: `/libs/native-ui/audiences/${audience.slug}`,
+			})),
+		],
+		title: 'Audiences',
+	},
+	{
+		items: [
+			{
+				label: 'Overview',
+				to: '/libs/native-ui/components',
+			},
+		],
+		subsections: nativeComponentGroups.map((group) => ({
+			items: nativeComponents
+				.filter((component) => component.group === group.id)
+				.map((component) => ({
+					label: component.name,
+					to: `/libs/native-ui/components/${component.name.toLowerCase()}`,
+				})),
+			title: group.title,
+		})),
+		title: 'Components',
+	},
+	{
+		items: [
+			{
+				label: 'Tokens',
+				to: '/libs/native-ui/tokens',
+			},
+			{
+				label: 'Icons',
+				to: '/libs/native-ui/icons',
+			},
+		],
+		title: 'Foundations',
+	},
+]
+
+export const nativeI18nSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/native-i18n',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'TuryMessages',
+				to: '/libs/native-i18n/labels',
+			},
+			{
+				label: 'TuryErrorText',
+				to: '/libs/native-i18n/error-text',
+			},
+		],
+		title: 'Usage',
+	},
+	{
+		items: [
+			{
+				label: 'Keys',
+				to: '/libs/native-i18n/keys',
+			},
+			{
+				label: 'Generator and divergence',
+				to: '/libs/native-i18n/generator',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
+export const nativeMoldaSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/native-molda',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Configuration',
+				to: '/libs/native-molda/configuration',
+			},
+		],
+		title: 'Generate',
+	},
+	{
+		items: [
+			{
+				label: 'Client and server state',
+				to: '/libs/native-molda/client',
+			},
+			{
+				label: 'Validation and labels',
+				to: '/libs/native-molda/validation',
+			},
+			{
+				label: 'Logging and offline cache',
+				to: '/libs/native-molda/logging',
+			},
+		],
+		title: 'Use',
+	},
+	{
+		items: [
+			{
+				label: 'Conformance and status',
+				to: '/libs/native-molda/status',
 			},
 		],
 		title: 'Reference',
@@ -1008,11 +2152,19 @@ export const cliSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'Stack & Structure',
+				label: 'Root & Workspace',
+				to: '/libs/cli/monorepo',
+			},
+			{
+				label: 'API',
 				to: '/libs/cli/api',
 			},
+			{
+				label: 'Web apps',
+				to: '/libs/cli/web',
+			},
 		],
-		title: 'API',
+		title: 'What create writes',
 	},
 ]
 
@@ -1060,6 +2212,10 @@ export const frontendPatternSections: SidebarSection[] = [
 			{
 				label: 'Tables & Detail Surfaces',
 				to: '/libs/frontend-pattern/06-data-surfaces',
+			},
+			{
+				label: 'List Filters',
+				to: '/libs/frontend-pattern/17-list-filters',
 			},
 			{
 				label: 'UI States & Feedback',
@@ -1111,16 +2267,106 @@ export const frontendPatternSections: SidebarSection[] = [
 	},
 ]
 
-export const modelingSections: SidebarSection[] = [
+export const uxPatternSections: SidebarSection[] = [
 	{
 		items: [
 			{
 				label: 'Introduction',
-				to: '/libs/modeling',
+				to: '/libs/ux-pattern',
+			},
+			{
+				label: 'Foundations',
+				to: '/libs/ux-pattern/00-foundations',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Authentication',
+				to: '/libs/ux-pattern/01-auth',
+			},
+			{
+				label: 'Dashboard',
+				to: '/libs/ux-pattern/02-dashboard',
+			},
+			{
+				label: 'Lists & tables',
+				to: '/libs/ux-pattern/03-list',
+			},
+			{
+				label: 'Grids & feed',
+				to: '/libs/ux-pattern/04-grid-feed',
+			},
+			{
+				label: 'Detail & profile',
+				to: '/libs/ux-pattern/05-detail',
+			},
+			{
+				label: 'Forms',
+				to: '/libs/ux-pattern/06-form',
+			},
+			{
+				label: 'Wizards',
+				to: '/libs/ux-pattern/07-wizard',
+			},
+			{
+				label: 'Overlays',
+				to: '/libs/ux-pattern/08-overlays',
+			},
+			{
+				label: 'Settings',
+				to: '/libs/ux-pattern/09-settings',
+			},
+			{
+				label: 'Conversations',
+				to: '/libs/ux-pattern/10-chat',
+			},
+			{
+				label: 'Editor & canvas',
+				to: '/libs/ux-pattern/12-editor',
+			},
+			{
+				label: 'Checkout',
+				to: '/libs/ux-pattern/15-checkout',
+			},
+			{
+				label: 'Landing page',
+				to: '/libs/ux-pattern/16-landing',
+			},
+		],
+		title: 'Screen types',
+	},
+	{
+		items: [
+			{
+				label: 'Empty, error & loading states',
+				to: '/libs/ux-pattern/11-states',
+			},
+			{
+				label: 'Native mobile',
+				to: '/libs/ux-pattern/13-mobile',
+			},
+			{
+				label: 'Critique',
+				to: '/libs/ux-pattern/14-critique',
+			},
+		],
+		title: 'Across screens',
+	},
+]
+
+export const modelingPatternSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/modeling-pattern',
 			},
 			{
 				label: 'The pattern',
-				to: '/libs/modeling/01-pattern',
+				to: '/libs/modeling-pattern/01-pattern',
 			},
 		],
 		title: 'Getting Started',
@@ -1129,27 +2375,23 @@ export const modelingSections: SidebarSection[] = [
 		items: [
 			{
 				label: 'IAM',
-				to: '/libs/modeling/10-model-iam',
+				to: '/libs/modeling-pattern/10-model-iam',
 			},
 			{
 				label: 'Billing',
-				to: '/libs/modeling/11-model-billing',
+				to: '/libs/modeling-pattern/11-model-billing',
 			},
 			{
-				label: 'Notifications',
-				to: '/libs/modeling/12-model-notifications',
-			},
-			{
-				label: 'Storage',
-				to: '/libs/modeling/13-model-storage',
+				label: 'Notification',
+				to: '/libs/modeling-pattern/12-model-notification',
 			},
 			{
 				label: 'Data Transfer',
-				to: '/libs/modeling/14-model-data-transfer',
+				to: '/libs/modeling-pattern/14-model-data-transfer',
 			},
 			{
 				label: 'Audit Trail',
-				to: '/libs/modeling/15-model-audit-trail',
+				to: '/libs/modeling-pattern/15-model-audit-trail',
 			},
 		],
 		title: 'Domain models',
@@ -1287,6 +2529,14 @@ export const backendPatternSections: SidebarSection[] = [
 				label: 'Events',
 				to: '/libs/backend-pattern/09-events',
 			},
+			{
+				label: 'Search',
+				to: '/libs/backend-pattern/16-search',
+			},
+			{
+				label: 'Storage',
+				to: '/libs/backend-pattern/17-storage',
+			},
 		],
 		title: 'Integration & Delivery',
 	},
@@ -1329,8 +2579,8 @@ export const harnessSections: SidebarSection[] = [
 				to: '/libs/harness',
 			},
 			{
-				label: 'Overview',
-				to: '/libs/harness/00-overview',
+				label: 'Entry',
+				to: '/libs/harness/01-entry',
 			},
 		],
 		title: 'Getting Started',
@@ -1338,40 +2588,36 @@ export const harnessSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'Entry',
-				to: '/libs/harness/01-entry',
+				label: 'Docs',
+				to: '/libs/harness/02-docs',
 			},
 			{
-				label: 'Design Source',
-				to: '/libs/harness/02-design-source',
-			},
-			{
-				label: 'Blueprint Bootstrap',
-				to: '/libs/harness/04-blueprint-bootstrap',
-			},
-			{
-				label: 'UI/UX Bootstrap',
-				to: '/libs/harness/03-uiux-bootstrap',
+				label: 'Design',
+				to: '/libs/harness/03-design',
 			},
 			{
 				label: 'Board',
-				to: '/libs/harness/05-board',
+				to: '/libs/harness/04-board',
 			},
 		],
-		title: 'Bootstrap',
+		title: 'Before the code',
 	},
 	{
 		items: [
 			{
 				label: 'Implementation',
-				to: '/libs/harness/06-implementation',
+				to: '/libs/harness/05-implementation',
 			},
 			{
-				label: 'Routine',
-				to: '/libs/harness/07-routine',
+				label: 'Catalog',
+				to: '/libs/harness/catalog',
+			},
+			{
+				label: 'Catalog rules',
+				to: '/libs/harness/06-catalog',
 			},
 		],
-		title: 'Every session after',
+		title: 'The code',
 	},
 	{
 		items: [
@@ -1391,10 +2637,6 @@ export const proofModeSections: SidebarSection[] = [
 				label: 'Introduction',
 				to: '/libs/proof-mode',
 			},
-			{
-				label: 'Overview',
-				to: '/libs/proof-mode/00-overview',
-			},
 		],
 		title: 'Getting Started',
 	},
@@ -1405,36 +2647,24 @@ export const proofModeSections: SidebarSection[] = [
 				to: '/libs/proof-mode/01-context',
 			},
 			{
-				label: 'Plan',
-				to: '/libs/proof-mode/02-plan',
-			},
-			{
 				label: 'Build',
-				to: '/libs/proof-mode/03-build',
-			},
-			{
-				label: 'Gates',
-				to: '/libs/proof-mode/04-gates',
-			},
-			{
-				label: 'Evidence',
-				to: '/libs/proof-mode/05-evidence',
+				to: '/libs/proof-mode/02-build',
 			},
 			{
 				label: 'Delivery',
-				to: '/libs/proof-mode/06-delivery',
+				to: '/libs/proof-mode/03-delivery',
 			},
 		],
 		title: 'Sections',
 	},
 ]
 
-export const blueprintTemplateSections: SidebarSection[] = [
+export const productDiscoverySections: SidebarSection[] = [
 	{
 		items: [
 			{
 				label: 'Introduction',
-				to: '/libs/blueprint-template',
+				to: '/libs/product-discovery',
 			},
 		],
 		title: 'Getting Started',
@@ -1442,99 +2672,36 @@ export const blueprintTemplateSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'Product',
-				to: '/libs/blueprint-template/index',
+				label: 'Problem',
+				to: '/libs/product-discovery/01-problem',
 			},
 			{
-				label: 'Glossary',
-				to: '/libs/blueprint-template/glossary',
+				label: 'Edge cases',
+				to: '/libs/product-discovery/02-edge-cases',
 			},
 			{
-				label: 'Modeling conventions',
-				to: '/libs/blueprint-template/conventions',
+				label: 'Experience',
+				to: '/libs/product-discovery/03-experience',
 			},
 			{
-				label: 'Entity relationships',
-				to: '/libs/blueprint-template/erd',
-			},
-			{
-				label: 'Cross-domain rules',
-				to: '/libs/blueprint-template/cross-domain',
+				label: 'Conversation',
+				to: '/libs/product-discovery/04-conversation',
 			},
 		],
-		title: 'Product',
-	},
-	{
-		items: [
-			{
-				label: 'Overview',
-				to: '/libs/blueprint-template/domain-overview',
-			},
-			{
-				label: 'Rules',
-				to: '/libs/blueprint-template/domain-rules',
-			},
-			{
-				label: 'Model',
-				to: '/libs/blueprint-template/domain-model',
-			},
-			{
-				label: 'Events & schedules',
-				to: '/libs/blueprint-template/domain-flows',
-			},
-		],
-		title: 'Domain skeleton',
-	},
-	{
-		items: [
-			{
-				label: 'Product & domains',
-				to: '/libs/blueprint-template/guide-domain',
-			},
-			{
-				label: 'Rules',
-				to: '/libs/blueprint-template/guide-rules',
-			},
-			{
-				label: 'Model',
-				to: '/libs/blueprint-template/guide-model',
-			},
-			{
-				label: 'Events & schedules',
-				to: '/libs/blueprint-template/guide-flows',
-			},
-			{
-				label: 'Tasks',
-				to: '/libs/blueprint-template/guide-task',
-			},
-			{
-				label: 'Bootstrapping',
-				to: '/libs/blueprint-template/guide-filling',
-			},
-		],
-		title: 'Guide',
-	},
-	{
-		items: [
-			{
-				label: 'Board example',
-				to: '/libs/blueprint-template/board',
-			},
-		],
-		title: 'Live',
+		title: 'Sections',
 	},
 ]
 
-export const uiuxTemplateSections: SidebarSection[] = [
+export const codeReviewSections: SidebarSection[] = [
 	{
 		items: [
 			{
 				label: 'Introduction',
-				to: '/libs/uiux-template',
+				to: '/libs/code-review',
 			},
 			{
 				label: 'Overview',
-				to: '/libs/uiux-template/00-overview',
+				to: '/libs/code-review/00-overview',
 			},
 		],
 		title: 'Getting Started',
@@ -1542,44 +2709,60 @@ export const uiuxTemplateSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'Brand',
-				to: '/libs/uiux-template/01-brand',
+				label: 'Scope',
+				to: '/libs/code-review/01-scope',
 			},
 			{
-				label: 'Layout',
-				to: '/libs/uiux-template/02-layout',
+				label: 'Lenses',
+				to: '/libs/code-review/02-lenses',
 			},
 			{
-				label: 'Copy',
-				to: '/libs/uiux-template/03-copy',
+				label: 'Verification',
+				to: '/libs/code-review/03-verification',
 			},
 			{
-				label: 'Components',
-				to: '/libs/uiux-template/04-components',
-			},
-			{
-				label: 'Assets',
-				to: '/libs/uiux-template/05-assets',
-			},
-			{
-				label: 'Filling',
-				to: '/libs/uiux-template/06-filling',
-			},
-			{
-				label: 'Theme',
-				to: '/libs/uiux-template/07-theme',
+				label: 'Report',
+				to: '/libs/code-review/04-report',
 			},
 		],
 		title: 'Sections',
 	},
+]
+
+export const blueprintSections: SidebarSection[] = [
 	{
 		items: [
 			{
-				label: 'Theme example',
-				to: '/libs/uiux-template/theme',
+				label: 'Introduction',
+				to: '/libs/blueprint',
+			},
+			{
+				label: 'Overview',
+				to: '/libs/blueprint/01-overview',
 			},
 		],
-		title: 'Live',
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Domains',
+				to: '/libs/blueprint/02-domains',
+			},
+			{
+				label: 'Data Modelling',
+				to: '/libs/blueprint/03-data-modelling',
+			},
+			{
+				label: 'Generated tabs & Board',
+				to: '/libs/blueprint/04-generated',
+			},
+			{
+				label: 'Where each section comes from',
+				to: '/libs/blueprint/05-sources',
+			},
+		],
+		title: 'Tabs',
 	},
 ]
 
@@ -1678,6 +2861,90 @@ export const frontendConfigSections: SidebarSection[] = [
 	},
 ]
 
+export const reactTestingSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/react-testing',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'E2E suite',
+				to: '/libs/react-testing/e2e',
+			},
+		],
+		title: 'Testing',
+	},
+]
+
+export const reactReviewerSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/react-reviewer',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Records',
+				to: '/libs/react-reviewer/records',
+			},
+		],
+		title: 'Working with marks',
+	},
+	{
+		items: [
+			{
+				label: 'Test cases',
+				to: '/libs/react-reviewer/cases',
+			},
+		],
+		title: 'Working with cases',
+	},
+]
+
+export const nativeReviewerSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/native-reviewer',
+			},
+		],
+		title: 'Getting Started',
+	},
+]
+
+export const nativeTestingSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/native-testing',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'E2E over Maestro',
+				to: '/libs/native-testing/e2e',
+			},
+		],
+		title: 'Testing',
+	},
+]
+
 export const backendConfigSections: SidebarSection[] = [
 	{
 		items: [
@@ -1703,16 +2970,24 @@ export const backendConfigSections: SidebarSection[] = [
 	},
 ]
 
-export const allSearchItems: SearchItem[] = [
+/** The home page's order: the category, then the card's place in it. */
+const LIBRARY_ORDER = new Map(
+	categories
+		.flatMap((category) => libraries.filter((lib) => lib.category === category))
+		.map((lib, index) => [
+			lib.name,
+			index,
+		]),
+)
+
+const searchItems: SearchItem[] = [
 	...flattenSections(harnessSections, '@turystack/harness'),
 	...flattenSections(proofModeSections, '@turystack/proof-mode'),
-	...flattenSections(
-		blueprintTemplateSections,
-		'@turystack/blueprint-template',
-	),
-	...flattenSections(uiuxTemplateSections, '@turystack/uiux-template'),
+	...flattenSections(productDiscoverySections, '@turystack/product-discovery'),
+	...flattenSections(codeReviewSections, '@turystack/code-review'),
+	...flattenSections(blueprintSections, '@turystack/blueprint'),
 	...flattenSections(proofModeGatesSections, '@turystack/proof-mode-gates'),
-	...flattenSections(uiSections, '@turystack/react-web'),
+	...flattenSections(uiSections, '@turystack/react-ui'),
 	...flattenSections(entitySections, '@turystack/entity'),
 	...flattenSections(exceptionsSections, '@turystack/exceptions'),
 	...flattenSections(sagaSections, '@turystack/saga'),
@@ -1729,22 +3004,55 @@ export const allSearchItems: SearchItem[] = [
 	...flattenSections(nestjsRateLimitSections, '@turystack/nestjs-rate-limit'),
 	...flattenSections(nestjsContextSections, '@turystack/nestjs-context'),
 	...flattenSections(nestjsResilienceSections, '@turystack/nestjs-resilience'),
+	...flattenSections(nestjsHttpSections, '@turystack/nestjs-http'),
+	...flattenSections(
+		nestjsNotificationsSections,
+		'@turystack/nestjs-notifications',
+	),
+	...flattenSections(nestjsI18nSections, '@turystack/nestjs-i18n'),
 	...flattenSections(
 		nestjsIdempotencySections,
 		'@turystack/nestjs-idempotency',
 	),
 	...flattenSections(nestjsServerSections, '@turystack/nestjs-server'),
-	...flattenSections(nestjsIamSections, '@turystack/nestjs-iam'),
+	...flattenSections(nestjsServerlessSections, '@turystack/nestjs-serverless'),
+	...flattenSections(nestjsAccessSections, '@turystack/nestjs-access'),
+	...flattenSections(nestjsOauthSections, '@turystack/nestjs-oauth'),
+	...flattenSections(nestjsTestingSections, '@turystack/nestjs-testing'),
 	...flattenSections(nestjsSocialAuthSections, '@turystack/nestjs-social-auth'),
 	...flattenSections(nestjsStorageSections, '@turystack/nestjs-storage'),
+	...flattenSections(nestjsAiSections, '@turystack/nestjs-ai'),
+	...flattenSections(
+		nestjsPostalAddressSections,
+		'@turystack/nestjs-postal-address',
+	),
+	...flattenSections(
+		nestjsFileTransferSections,
+		'@turystack/nestjs-file-transfer',
+	),
+	...flattenSections(nestjsSearchSections, '@turystack/nestjs-search'),
+	...flattenSections(nestjsAuditSections, '@turystack/nestjs-audit'),
 	...flattenSections(fieldsSections, '@turystack/fields'),
+	...flattenSections(unitsSections, '@turystack/units'),
+	...flattenSections(utilsSections, '@turystack/utils'),
 	...flattenSections(queryDslSections, '@turystack/query-dsl'),
 	...flattenSections(openapiSdkSections, '@turystack/openapi-sdk'),
+	...flattenSections(reactQuerySdkSections, '@turystack/react-query-sdk'),
 	...flattenSections(reactHooksSections, '@turystack/react-hooks'),
+	...flattenSections(i18nSections, '@turystack/i18n'),
 	...flattenSections(reactI18nSections, '@turystack/react-i18n'),
+	...flattenSections(nativeUiSections, '@turystack/native-ui'),
+	...flattenSections(nativeI18nSections, '@turystack/native-i18n'),
+	...flattenSections(nativeMoldaSections, '@turystack/native-molda'),
 	...flattenSections(reactIconsSections, '@turystack/react-icons'),
 	...flattenSections(reactChartsSections, '@turystack/react-charts'),
 	...flattenSections(cliSections, '@turystack/cli'),
+	...flattenSections(pipelineSections, '@turystack/pipeline'),
+	...flattenSections(infraSections, '@turystack/infra'),
+	...flattenSections(
+		awsAppsyncEventsEmulatorSections,
+		'@turystack/aws-appsync-events-emulator',
+	),
 	...flattenSections(frontendPatternSections, '@turystack/frontend-pattern'),
 	...flattenSections(
 		architecturePatternSections,
@@ -1756,6 +3064,17 @@ export const allSearchItems: SearchItem[] = [
 		'@turystack/frontend-primitives-pattern',
 	),
 	...flattenSections(frontendConfigSections, '@turystack/frontend-config'),
+	...flattenSections(reactTestingSections, '@turystack/react-testing'),
+	...flattenSections(reactReviewerSections, '@turystack/react-reviewer'),
+	...flattenSections(nativeReviewerSections, '@turystack/native-reviewer'),
+	...flattenSections(nativeTestingSections, '@turystack/native-testing'),
 	...flattenSections(backendConfigSections, '@turystack/backend-config'),
-	...flattenSections(modelingSections, '@turystack/modeling'),
+	...flattenSections(modelingPatternSections, '@turystack/modeling-pattern'),
+	...flattenSections(uxPatternSections, '@turystack/ux-pattern'),
 ]
+
+export const allSearchItems: SearchItem[] = searchItems.sort(
+	(left, right) =>
+		(LIBRARY_ORDER.get(left.library) ?? 0) -
+		(LIBRARY_ORDER.get(right.library) ?? 0),
+)

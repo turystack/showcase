@@ -55,7 +55,7 @@ const routeOptionsProps = [
 const routeParametersProps = [
 	{
 		description: 'Zod schema for URL path parameters.',
-		name: 'params',
+		name: 'pathParameters',
 		required: false,
 		type: 'ZodObject',
 	},
@@ -99,11 +99,31 @@ const routeResponsesProps = [
 		type: '{ description: string }',
 	},
 	{
-		description:
-			'Exception classes from the @turystack/exceptions catalog this route can return — status, code, and OpenAPI examples are derived from the classes; every error response references the named Exception model in components.schemas, so the SDK generates a single Exception type.',
+		description: 'Exception classes it may return; OpenAPI derives from them.',
 		name: 'exceptions',
 		required: false,
 		type: 'RouteExceptionClass[]',
+	},
+]
+
+const routeAccessProps = [
+	{
+		description: '401, 403 and the pending step, when the app has one.',
+		name: '@ACL',
+		required: false,
+		type: "'permission'",
+	},
+	{
+		description: '401 alone, when beside @Public().',
+		name: '@Auth',
+		required: false,
+		type: "'session'",
+	},
+	{
+		description: 'Neither: no guard runs, no token is read.',
+		name: '@Public',
+		required: false,
+		type: "'public'",
 	},
 ]
 
@@ -142,18 +162,19 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
-					code={`import { Controller, Route, Request, createRequestSchema, type RequestInput } from '@turystack/nestjs-server'
+					code={`import { PrefixedIdSchema } from '@turystack/fields'
+import { Controller, Route, Request, createRequestSchema, type RequestInput } from '@turystack/nestjs-server'
 import { z } from 'zod'
 
 import { exceptions } from './exceptions'
 
 const UserResponse = z.object({
-  id: z.string().uuid(),
+  user_id: PrefixedIdSchema('usr'),
   name: z.string(),
 })
 
 const schema = createRequestSchema({
-  params: z.object({ id: z.string().uuid() }),
+  pathParameters: z.object({ user_id: PrefixedIdSchema('usr') }),
   body: z.object({ name: z.string() }),
 })
 
@@ -161,18 +182,18 @@ const schema = createRequestSchema({
 class UsersController {
   @Route({
     method: 'PUT',
-    path: ':id',
+    path: ':user_id',
     summary: 'Update User',
     description: 'Updates a user by ID',
-    parameters: { params: schema.params, body: schema.body },
+    parameters: { pathParameters: schema.pathParameters, body: schema.body },
     responses: {
       200: UserResponse,
       exceptions: [exceptions.user.notFound],
     },
   })
-  async update(@Request(schema) req: RequestInput<typeof schema>) {
-    // req.params.id is a validated UUID
-    // req.body.name is a validated string
+  async update(@Request(schema) request: RequestInput<typeof schema>) {
+    // request.pathParameters.user_id is a validated usr_… id
+    // request.body.name is a validated string
   }
 }`}
 					filename="users.controller.ts"
@@ -185,25 +206,22 @@ class UsersController {
 					Custom methods — actions use ::verb
 				</h2>
 				<p className="text-muted-foreground">
-					A business action on a resource is never a path segment — it is a
-					custom method, always POST. Declare it with the turystack syntax{' '}
-					<code>::verb</code>: the decorator converts it internally to the
-					escaped form the Express 5 path matcher requires (the pattern NestJS
-					documents for reserved characters), so no escape ever appears in
-					project code. The final URL keeps a single colon.
+					A business action is a custom method, always POST. Write{' '}
+					<code>::verb</code>; the decorator escapes it for Express 5. The URL
+					keeps one colon.
 				</p>
 				<CodeBlock
 					code={`import { exceptions } from './exceptions'
 
 @Route({
   method: 'POST',
-  path: ':invoice_id::pay',   // matches POST /invoices/inv-123:pay
+  path: ':invoice_id::pay',   // matches POST /invoices/inv_00VcSw3dLl22WLbtStzBfjYI:pay
   summary: 'Pay Invoice',
   description: 'Pays an invoice.',
-  parameters: { params: schema.params },
+  parameters: { pathParameters: schema.pathParameters },
   responses: { 200: InvoiceResponse, exceptions: [exceptions.invoice.notFound] },
 })
-async pay(@Request(schema) req: RequestInput<typeof schema>) {}
+async pay(@Request(schema) request: RequestInput<typeof schema>) {}
 
 @Route({
   method: 'POST',
@@ -250,11 +268,43 @@ async generate() {}`}
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">RouteResponses</h2>
 				<p className="mb-4 text-muted-foreground">
-					Response schemas keyed by HTTP status code, passed via the{' '}
-					<code>responses</code> option. Default 400 and 500 error responses are
-					always included automatically.
+					Response schemas keyed by status, via the <code>responses</code>{' '}
+					option. Default 400 and 500 responses are always included.
+				</p>
+				<p className="mb-4 text-muted-foreground text-sm">
+					A failed schema answers 400 with code{' '}
+					<code>validation.invalid_payload</code> and <code>errors[]</code>,
+					each with the issue's stable code.
 				</p>
 				<PropsTable props={routeResponsesProps} />
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">401 and 403</h2>
+				<p className="mb-4 text-muted-foreground">
+					Never listed on the route: both derive from its access decorators,
+					with <code>security</code>.
+				</p>
+				<PropsTable props={routeAccessProps} />
+				<p className="text-muted-foreground">
+					The contract derives the same from the audiences{' '}
+					<code>AccessModule</code> receives.
+				</p>
+				<CodeBlock
+					code={`import { AUDIENCE_ACCESS } from '@acme/iam'
+import { defineContract, defineRoute } from '@turystack/nestjs-server/contract'
+
+export const contract = defineContract({
+  access: AUDIENCE_ACCESS, // what AccessModule.register({ audiences }) receives
+  routes: [...orderRoutes, ...sessionRoutes],
+  title: 'Acme',
+})
+
+// Only a route unlike its audience says so: @Public() on the console.
+defineRoute({ access: 'public', audience: 'console', path: 'session:sign-out', /* … */ })`}
+					filename="contract.ts"
+					language="ts"
+				/>
 			</div>
 
 			<div className="space-y-4">

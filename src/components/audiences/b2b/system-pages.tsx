@@ -1,8 +1,9 @@
 import {
 	ArrowLeftIcon,
-	CloudOffIcon,
+	DownloadIcon,
 	HelpIcon,
 	LockIcon,
+	OfflineIcon,
 	RotateCwIcon,
 	ServerIcon,
 	SettingsIcon,
@@ -13,26 +14,40 @@ import {
 	Button,
 	Card,
 	CopyButton,
+	DateText,
 	EmptyState,
 	Flex,
+	Identity,
 	Layout,
+	Page,
 	Typography,
-} from '@turystack/react-web'
-import type { ReactNode } from 'react'
+} from '@turystack/react-ui'
+import { type ReactNode, useState } from 'react'
 
+import { DEAL_STAGE_COUNTS, DEALS, TODAY } from './crm-data'
 import { CrmShell } from './crm-shell'
+import {
+	DEFAULT_DEAL_FILTERS,
+	DealFilters,
+	DealsHeader,
+	DealsTable,
+	StageTabs,
+} from './deals'
+import { useMockOutcome } from './outcome'
 
 import { AcmeLogo } from '@/components/audiences/acme-logo'
 
 /**
  * The pages shown instead of the one asked for.
  *
- * The signed-in ones keep the shell, so the person is still somewhere they
- * know and the navigation is still the way out. 403 names who can grant
- * access — "ask your admin" is useless without the admin's name. 500 gives a
- * reference to quote to support. `maintenance` has no shell, because nothing
- * behind it works; `offline` keeps the shell and says so in a banner, because
- * what is already on screen still reads.
+ * - `forbidden`    — 403: the role may not open Reports; names the admin who
+ *   can grant it, one filled action
+ * - `not-found`    — 404: the link points at nothing; the way back and a
+ *   search, never a retry (retrying finds nothing)
+ * - `server-error` — 500: failed on our side; a retry and a reference
+ * - `maintenance`  — down on purpose, no shell, and until when
+ * - `offline`      — the connection dropped: what loaded stays, dated, and
+ *   every write is inert with "No connection"; nothing is queued (UST-12)
  */
 export type SystemPagesVariant =
 	| 'forbidden'
@@ -46,7 +61,7 @@ function Centred({ children }: { children: ReactNode }) {
 		<Layout.Content maxWidth="sm">
 			<Flex
 				align="stretch"
-				direction="col"
+				direction="column"
 				gap="md"
 			>
 				{children}
@@ -66,7 +81,8 @@ function Forbidden() {
 					>
 						<Button>Request access</Button>
 						<Button
-							leftSection={<ArrowLeftIcon size={16} />}
+							href="#home"
+							leftSection={<ArrowLeftIcon size={14} />}
 							variant="ghost"
 						>
 							Back to Home
@@ -81,47 +97,20 @@ function Forbidden() {
 			/>
 			<Card size="sm">
 				<Card.Content>
-					<Flex
-						align="center"
-						gap="md"
-						justify="between"
-					>
-						<Flex
-							align="center"
-							gap="sm"
-						>
+					<Identity
+						description="Workspace admin · alice.ramos@acme.example"
+						media={
 							<Avatar
 								alt=""
 								size="sm"
 							>
 								AR
 							</Avatar>
-							<Flex
-								align="stretch"
-								direction="col"
-								gap="none"
-							>
-								<Typography
-									size="sm"
-									weight="medium"
-								>
-									Ana Ribeiro
-								</Typography>
-								<Typography
-									size="xs"
-									variant="muted"
-								>
-									Workspace admin · ana.ribeiro@acme.example
-								</Typography>
-							</Flex>
-						</Flex>
-						<Button
-							size="sm"
-							variant="outline"
-						>
-							Ask Ana
-						</Button>
-					</Flex>
+						}
+						size="sm"
+						title="Alice Ramos"
+						variant="compact"
+					/>
 				</Card.Content>
 			</Card>
 		</Centred>
@@ -137,11 +126,11 @@ function NotFound() {
 						align="center"
 						gap="sm"
 					>
-						<Button>Go to Deals</Button>
+						<Button href="#deals">Go to Deals</Button>
 						<Button variant="ghost">Search for it</Button>
 					</Flex>
 				}
-				description="The deal D-0987 may have been deleted, merged into another, or the link is mistyped. Deleted deals stay in the recycle bin for 15 days."
+				description="This deal does not exist, or it is not in this organization. Deleted deals are gone for good."
 				headingLevel={1}
 				icon={<HelpIcon size={28} />}
 				size="lg"
@@ -160,7 +149,7 @@ function ServerError() {
 						align="center"
 						gap="sm"
 					>
-						<Button leftSection={<RotateCwIcon size={16} />}>Try again</Button>
+						<Button leftSection={<RotateCwIcon size={14} />}>Try again</Button>
 						<Button variant="ghost">Status page</Button>
 					</Flex>
 				}
@@ -201,7 +190,7 @@ function Maintenance() {
 				<Layout.Content maxWidth="sm">
 					<Flex
 						align="stretch"
-						direction="col"
+						direction="column"
 						gap="lg"
 					>
 						<Flex justify="center">
@@ -213,7 +202,7 @@ function Maintenance() {
 									action={
 										<Button variant="outline">Follow on the status page</Button>
 									}
-									description="We’re upgrading the database. Acme is back by 03:00 (São Paulo time), Saturday 27 September. Nothing you saved is affected."
+									description="We’re upgrading the database. Acme is back by 03:00 (São Paulo time) on Saturday 27 September. Nothing you saved is affected."
 									headingLevel={1}
 									icon={<SettingsIcon size={28} />}
 									title="Acme is down for scheduled maintenance"
@@ -224,6 +213,80 @@ function Maintenance() {
 				</Layout.Content>
 			</Layout.Main>
 		</Layout>
+	)
+}
+
+/** When the list last arrived from the network: what the offline page dates. */
+const LAST_UPDATED = new Date(
+	TODAY.getFullYear(),
+	TODAY.getMonth(),
+	TODAY.getDate(),
+	10,
+	42,
+)
+
+const NO_CONNECTION = 'No connection'
+
+/**
+ * Offline keeps what the reader already saw: the deals list as it last
+ * arrived, dated, with every write inert and saying why. Nothing is kept to
+ * send later, and nothing is resent on its own when the connection returns —
+ * the reads simply fetch again.
+ */
+function Offline() {
+	const list = useMockOutcome(DEALS, 'success')
+	const [filters, setFilters] = useState(DEFAULT_DEAL_FILTERS)
+
+	return (
+		<Layout.Content maxWidth="lg">
+			<Page width="full">
+				<DealsHeader
+					display="table"
+					lockReason={NO_CONNECTION}
+				/>
+				<Page.Toolbar>
+					<StageTabs counts={DEAL_STAGE_COUNTS} />
+					<DealFilters
+						onChange={setFilters}
+						trailing={
+							<Button
+								disabledReason={NO_CONNECTION}
+								leftSection={<DownloadIcon size={14} />}
+								size="sm"
+								variant="outline"
+							>
+								Export
+							</Button>
+						}
+						value={filters}
+					/>
+				</Page.Toolbar>
+				<Page.Content>
+					<Flex
+						align="center"
+						gap="xs"
+					>
+						<Typography
+							size="xs"
+							variant="muted"
+						>
+							Last updated
+						</Typography>
+						<DateText
+							format="HH:mm"
+							muted
+							size="xs"
+							value={LAST_UPDATED}
+						/>
+					</Flex>
+					<DealsTable
+						lockReason={NO_CONNECTION}
+						outcome={list}
+						total={DEAL_STAGE_COUNTS.total}
+					/>
+				</Page.Content>
+			</Page>
+		</Layout.Content>
 	)
 }
 
@@ -242,29 +305,16 @@ export function SystemPages({ variant }: { variant: SystemPagesVariant }) {
 						variant="warning"
 					>
 						<Alert.Icon>
-							<CloudOffIcon />
+							<OfflineIcon />
 						</Alert.Icon>
 						<Alert.Title>You’re offline</Alert.Title>
 						<Alert.Description>
-							Changes are saved on this device and sync when you reconnect.
+							What you loaded stays; changes are paused until you reconnect.
 						</Alert.Description>
 					</Alert>
 				}
 			>
-				<Centred>
-					<EmptyState
-						action={
-							<Button leftSection={<RotateCwIcon size={16} />}>
-								Try again
-							</Button>
-						}
-						description="Deals couldn’t load without a connection. Records you opened recently are still available."
-						headingLevel={1}
-						icon={<CloudOffIcon size={28} />}
-						size="lg"
-						title="No connection"
-					/>
-				</Centred>
+				<Offline />
 			</CrmShell>
 		)
 	}

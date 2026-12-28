@@ -10,10 +10,10 @@ type PropsTableProps = {
 	props: Prop[]
 }
 
-export function PropsTable({ props }: PropsTableProps) {
+export function PropsTable({ props: properties }: PropsTableProps) {
 	return (
-		<div className="overflow-hidden rounded-lg border border-border">
-			<table className="w-full text-sm">
+		<div className="overflow-x-auto rounded-lg border border-border">
+			<table className="w-full min-w-[40rem] text-sm">
 				<thead>
 					<tr className="border-border border-b bg-muted/50">
 						<th className="px-4 py-3 text-left font-medium text-muted-foreground">
@@ -31,7 +31,7 @@ export function PropsTable({ props }: PropsTableProps) {
 					</tr>
 				</thead>
 				<tbody>
-					{props.length === 0 && (
+					{properties.length === 0 && (
 						<tr>
 							<td
 								className="px-4 py-5 text-center text-muted-foreground"
@@ -41,9 +41,11 @@ export function PropsTable({ props }: PropsTableProps) {
 							</td>
 						</tr>
 					)}
-					{props.map((prop, i) => (
+					{properties.map((prop, index) => (
 						<tr
-							className={i < props.length - 1 ? 'border-border border-b' : ''}
+							className={
+								index < properties.length - 1 ? 'border-border border-b' : ''
+							}
 							key={prop.name}
 						>
 							<td className="px-4 py-3">

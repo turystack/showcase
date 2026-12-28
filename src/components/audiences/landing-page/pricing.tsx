@@ -5,42 +5,56 @@ import {
 	Button,
 	Card,
 	Collapsible,
+	Container,
 	Flex,
-	FormatProvider,
 	Grid,
 	MoneyText,
 	SegmentedControl,
 	Separator,
 	Table,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import { type ReactNode, useState } from 'react'
 
 import {
-	PRIMARY_CTA,
+	type BillingCycle,
+	checkoutHref,
+	HREF,
 	Section,
 	SectionHeading,
 } from '@/components/audiences/landing-page/section'
 
 /**
- * Plans and what each costs.
+ * Plans and what each costs — and, on every plan, the button that buys it.
+ *
+ * Every price is a `MoneyText` in reais under the Section's
+ * `FormatProvider`, in the page's one locale (`TXT-8`); every saving is
+ * written in money, not only a percent; every card says how it recurs in a
+ * sentence ("R$990.00 charged every year, renewed automatically") — the
+ * plan, price and recurrence the checkout sells (00-foundations › the same
+ * name, the same value); and every plan has its own button, "Choose Acme
+ * Pro", which hands the visitor to the checkout on that plan and the cycle
+ * they were looking at (`checkoutHref`) — nobody scrolls back up to find it
+ * (16-landing › price with a button, 15-checkout). Buying a plan is not the
+ * trial: the checkout charges today, so a plan button never says "Start free
+ * trial" or "days free" — that label is the sign-up's, with no card
+ * (16-landing › one action, one label).
  *
  * - `tiers` — three plan cards, the middle one recommended (ringed, and
  *   badged "Recommended" in words too), with the monthly or yearly switch
- *   above them. The switch is part of the tiers, not a layout of its own: it
- *   changes the figures, not the arrangement. Business is sold by a person:
- *   "Talk to sales"
+ *   above them. Business is sold by a person: "Talk to sales". From `md` the
+ *   cards sit side by side; on a phone they stack in reading order
+ * - `cycles` — one plan, its two cycles side by side from `md` and stacked
+ *   on a phone, the yearly one with the saving in money
  * - `comparison` — the feature-by-plan table, for the visitor who reads every
- *   row before paying
+ *   row before paying; its last row carries each plan's button
  *
- * The full page shows the tiers with the table folded underneath them
- * (`compare`), so the long read is one click away and not in the way.
+ * The section is a screen of its own, so the recommended plan's button is
+ * the screen's one filled button; the others are outlined.
  */
-export type PricingVariant = 'tiers' | 'comparison'
+export type PricingVariant = 'tiers' | 'cycles' | 'comparison'
 
-type Interval = 'month' | 'year'
-
-/** A plan as the catalogue returns it; prices in BRL cents per month. */
+/** A plan as the catalogue returns it; prices in BRL cents. */
 type Tier = {
 	id: string
 	name: string
@@ -51,11 +65,9 @@ type Tier = {
 	/** Bought on the site; otherwise sold by a person. */
 	selfServe: boolean
 	monthly: number
-	/** The yearly price, divided by twelve. */
-	yearlyPerMonth: number
+	/** The price of a year, paid once. */
+	yearly: number
 }
-
-const TRIAL_DAYS = 14
 
 const TIERS: Tier[] = [
 	{
@@ -67,27 +79,27 @@ const TIERS: Tier[] = [
 			'Email support',
 		],
 		highlighted: false,
-		id: 'starter',
+		id: 'acme-starter',
 		monthly: 4900,
-		name: 'Starter',
+		name: 'Acme Starter',
 		selfServe: true,
-		yearlyPerMonth: 3900,
+		yearly: 49_000,
 	},
 	{
 		description: 'For teams selling on several channels.',
 		features: [
-			'Up to 15 users',
+			'Up to 10 users',
 			'Unlimited orders',
 			'Marketplace and messaging channels',
-			'Automations and reports',
-			'Chat support in business hours',
+			'Automations and advanced reports',
+			'Priority chat support',
 		],
 		highlighted: true,
-		id: 'pro',
-		monthly: 12900,
-		name: 'Pro',
+		id: 'acme-pro',
+		monthly: 9900,
+		name: 'Acme Pro',
 		selfServe: true,
-		yearlyPerMonth: 10300,
+		yearly: 99_000,
 	},
 	{
 		description: 'For teams that need audit and a contract.',
@@ -96,41 +108,105 @@ const TIERS: Tier[] = [
 			'Roles, SSO and audit trail',
 			'Custom integrations via API',
 			'Dedicated account manager',
-			'99,9% uptime SLA',
+			'99.9% uptime SLA',
 		],
 		highlighted: false,
-		id: 'business',
-		monthly: 34900,
-		name: 'Business',
+		id: 'acme-business',
+		monthly: 34_900,
+		name: 'Acme Business',
 		selfServe: false,
-		yearlyPerMonth: 27900,
+		yearly: 349_000,
 	},
 ]
 
-/** The whole percent paying yearly saves against paying monthly. */
+const PRO = TIERS[1] as Tier
+
+/** What a year paid at once saves against twelve months, in cents. */
 function savingOf(tier: Tier): number {
-	return Math.round((1 - tier.yearlyPerMonth / tier.monthly) * 100)
+	return tier.monthly * 12 - tier.yearly
 }
 
-const BEST_SAVING = Math.max(...TIERS.map(savingOf))
-
-const INTERVALS = [
+/** The yearly price is ten months: two months free, as the checkout says. */
+const CYCLES = [
 	{
 		label: 'Monthly',
-		value: 'month',
+		value: 'monthly',
 	},
 	{
-		label: `Yearly · Save ${BEST_SAVING}%`,
-		value: 'year',
+		label: 'Yearly · 2 months free',
+		value: 'annual',
 	},
 ]
 
+/** An amount inside a sentence, in the sentence's colour and size. */
+function Money({ value }: { value: number }) {
+	return (
+		<MoneyText
+			inheritColor
+			size="inherit"
+			value={value}
+			weight="inherit"
+		/>
+	)
+}
+
 /**
- * One plan: name and pitch, the monthly-equivalent price and how it is
- * billed, the saving and the trial, the call to action, and what it includes.
+ * The recurrence, in words: what is charged, how often, and that it can
+ * stop — the same sentence the checkout repeats under its total.
  */
-function TierCard({ interval, tier }: { interval: Interval; tier: Tier }) {
-	const yearly = interval === 'year'
+function Recurrence({ cycle, tier }: { cycle: BillingCycle; tier: Tier }) {
+	return (
+		<Typography
+			component="p"
+			size="sm"
+			variant="muted"
+		>
+			{cycle === 'annual' ? (
+				<>
+					<Money value={tier.yearly} /> charged every year, renewed
+					automatically. Cancel anytime.
+				</>
+			) : (
+				<>
+					<Money value={tier.monthly} /> charged every month, renewed
+					automatically. Cancel anytime.
+				</>
+			)}
+		</Typography>
+	)
+}
+
+/**
+ * The plan's own button: "Choose Acme Pro" into the checkout on this plan and
+ * cycle, or "Talk to sales" for the plan a person sells.
+ */
+function PlanButton({
+	cycle,
+	filled,
+	tier,
+}: {
+	cycle: BillingCycle
+	filled: boolean
+	tier: Tier
+}) {
+	return (
+		<Button
+			block
+			href={tier.selfServe ? checkoutHref(tier.id, cycle) : HREF.contactSales}
+			size="lg"
+			variant={filled ? 'default' : 'outline'}
+		>
+			{tier.selfServe ? `Choose ${tier.name}` : 'Talk to sales'}
+		</Button>
+	)
+}
+
+/**
+ * One plan: name and pitch, the price and its period, the recurrence
+ * sentence, the saving in money, the button, and what it includes.
+ */
+function TierCard({ cycle, tier }: { cycle: BillingCycle; tier: Tier }) {
+	const yearly = cycle === 'annual'
 
 	return (
 		<Card
@@ -150,77 +226,42 @@ function TierCard({ interval, tier }: { interval: Interval; tier: Tier }) {
 			</Card.Header>
 			<Card.Content>
 				<Flex
-					direction="col"
+					direction="column"
 					gap="lg"
 				>
 					<Flex
-						direction="col"
-						gap="xs"
+						direction="column"
+						gap="sm"
 					>
-						<Flex
-							align="baseline"
-							gap="xs"
-						>
-							<MoneyText
-								size="4xl"
-								value={yearly ? tier.yearlyPerMonth : tier.monthly}
-								weight="bold"
-							/>
-							<Typography
-								component="span"
-								variant="muted"
-							>
-								/month
-							</Typography>
-						</Flex>
-						<Typography
-							component="p"
-							size="sm"
-							variant="muted"
-						>
-							{yearly ? (
-								<>
-									<MoneyText
-										inheritColor
-										size="inherit"
-										value={tier.yearlyPerMonth * 12}
-									/>{' '}
-									billed yearly
-								</>
-							) : (
-								'Billed monthly'
-							)}
-						</Typography>
-						<Flex
-							align="center"
-							gap="xs"
-							wrap="wrap"
-						>
-							{yearly && (
+						<MoneyText
+							rightSection={yearly ? '/ year' : '/ month'}
+							size="4xl"
+							value={yearly ? tier.yearly : tier.monthly}
+							weight="bold"
+						/>
+						<Recurrence
+							cycle={cycle}
+							tier={tier}
+						/>
+						{yearly ? (
+							<Flex>
 								<Badge
 									size="sm"
 									variant="success"
 								>
-									Save {savingOf(tier)}%
+									Save <Money value={savingOf(tier)} /> a year
 								</Badge>
-							)}
-							<Badge
-								size="sm"
-								variant="secondary"
-							>
-								{TRIAL_DAYS} days free
-							</Badge>
-						</Flex>
+							</Flex>
+						) : null}
 					</Flex>
-					<Button
-						block
-						variant={tier.highlighted ? 'default' : 'outline'}
-					>
-						{tier.selfServe ? PRIMARY_CTA : 'Talk to sales'}
-					</Button>
+					<PlanButton
+						cycle={cycle}
+						filled={tier.highlighted}
+						tier={tier}
+					/>
 					<Separator />
 					<Flex
-						direction="col"
+						direction="column"
 						gap="sm"
 					>
 						{tier.features.map((feature) => (
@@ -245,27 +286,31 @@ function TierCard({ interval, tier }: { interval: Interval; tier: Tier }) {
 	)
 }
 
-/** The monthly or yearly switch, and the three plans priced on it. */
+/**
+ * The monthly or yearly switch, and the three plans priced on it. Yearly is
+ * where it starts: the switch is a choice, and the saving is the reason to
+ * make it.
+ */
 function TierCards() {
-	const [interval, setCadence] = useState<Interval>('year')
+	const [cycle, setCycle] = useState<BillingCycle>('annual')
 
 	return (
 		<Flex
-			direction="col"
+			direction="column"
 			gap="xl"
 		>
 			<Flex justify="center">
 				<SegmentedControl
-					ariaLabel="Billing period"
-					onChange={(value) => setCadence(value as Interval)}
+					ariaLabel="Billing cycle"
+					onChange={(value) => setCycle(value as BillingCycle)}
 					optionLabel="label"
-					options={INTERVALS}
+					options={CYCLES}
 					optionValue="value"
-					value={interval}
+					value={cycle}
 				/>
 			</Flex>
 			<Grid
-				cols={{
+				columns={{
 					base: 1,
 					md: 3,
 				}}
@@ -273,13 +318,121 @@ function TierCards() {
 			>
 				{TIERS.map((tier) => (
 					<TierCard
-						interval={interval}
+						cycle={cycle}
 						key={tier.id}
 						tier={tier}
 					/>
 				))}
 			</Grid>
 		</Flex>
+	)
+}
+
+/**
+ * One plan's two cycles, each a card with its own button. Yearly is ringed:
+ * it is the one the page recommends, and its saving is written in money
+ * against twelve monthly payments.
+ */
+function CycleCard({ cycle }: { cycle: BillingCycle }) {
+	const yearly = cycle === 'annual'
+
+	return (
+		<Card
+			height="full"
+			highlighted={yearly}
+		>
+			<Card.Header>
+				<Flex
+					align="center"
+					gap="sm"
+					justify="between"
+				>
+					<Card.Title headingLevel={3}>
+						{yearly ? 'Yearly' : 'Monthly'}
+					</Card.Title>
+					{yearly ? (
+						<Badge variant="success">
+							Save <Money value={savingOf(PRO)} />
+						</Badge>
+					) : null}
+				</Flex>
+			</Card.Header>
+			<Card.Content>
+				<Flex
+					direction="column"
+					gap="lg"
+				>
+					<Flex
+						direction="column"
+						gap="sm"
+					>
+						<MoneyText
+							rightSection={yearly ? '/ year' : '/ month'}
+							size="4xl"
+							value={yearly ? PRO.yearly : PRO.monthly}
+							weight="bold"
+						/>
+						<Recurrence
+							cycle={cycle}
+							tier={PRO}
+						/>
+						{yearly ? (
+							<Typography
+								component="p"
+								size="sm"
+							>
+								Twelve monthly payments add up to{' '}
+								<Money value={PRO.monthly * 12} />; the year costs{' '}
+								<Money value={PRO.yearly} />.
+							</Typography>
+						) : (
+							<Typography
+								component="p"
+								size="sm"
+							>
+								Pay as you go. Switch to yearly whenever you like.
+							</Typography>
+						)}
+					</Flex>
+					<PlanButton
+						cycle={cycle}
+						filled={yearly}
+						tier={PRO}
+					/>
+				</Flex>
+			</Card.Content>
+		</Card>
+	)
+}
+
+function Cycles() {
+	return (
+		<Container maxWidth="md">
+			<Flex
+				direction="column"
+				gap="lg"
+			>
+				<Grid
+					columns={{
+						base: 1,
+						md: 2,
+					}}
+					gap="lg"
+				>
+					<CycleCard cycle="monthly" />
+					<CycleCard cycle="annual" />
+				</Grid>
+				<Typography
+					align="center"
+					component="p"
+					size="sm"
+					variant="muted"
+				>
+					Every feature of Acme Pro on both cycles. Prices in reais, taxes
+					included.
+				</Typography>
+			</Flex>
+		</Container>
 	)
 }
 
@@ -310,11 +463,45 @@ const NO = (
 	/>
 )
 
+/** A monthly price in a table cell, its period beside it. */
+function MonthlyPrice({ tier }: { tier: Tier }) {
+	return (
+		<MoneyText
+			rightSection="/ month"
+			value={tier.monthly}
+			weight="semibold"
+		/>
+	)
+}
+
+/** The table's last row: each plan's own button, monthly by default. */
+function ButtonCell({ tier }: { tier: Tier }) {
+	return (
+		<PlanButton
+			cycle="monthly"
+			filled={tier.highlighted}
+			tier={tier}
+		/>
+	)
+}
+
+const [STARTER, , BUSINESS] = TIERS as [
+	Tier,
+	Tier,
+	Tier,
+]
+
 const COMPARISON: Row[] = [
+	{
+		business: <MonthlyPrice tier={BUSINESS} />,
+		feature: 'Price',
+		pro: <MonthlyPrice tier={PRO} />,
+		starter: <MonthlyPrice tier={STARTER} />,
+	},
 	{
 		business: 'Unlimited',
 		feature: 'Users',
-		pro: '15',
+		pro: '10',
 		starter: '3',
 	},
 	{
@@ -368,21 +555,27 @@ const COMPARISON: Row[] = [
 	{
 		business: 'Dedicated manager',
 		feature: 'Support',
-		pro: 'Chat, business hours',
+		pro: 'Priority chat',
 		starter: 'Email',
+	},
+	{
+		business: <ButtonCell tier={BUSINESS} />,
+		feature: 'Choose a plan',
+		pro: <ButtonCell tier={PRO} />,
+		starter: <ButtonCell tier={STARTER} />,
 	},
 ]
 
 /**
  * Column widths are shares, sized in pixels so they can also set a floor: the
- * feature names take 260, each plan 150, so the three plan columns are equal
- * at any width. `layoutWidth` is their sum — below it (a phone) the table
- * scrolls sideways instead of crushing the plans, and the feature column is
- * pinned (`sticky: 'left'`) so every row keeps its name while the plans
- * scroll under it.
+ * feature names take 240, each plan 170 — room for a 44px plan button — so
+ * the three plan columns are equal at any width. `layoutWidth` is their sum —
+ * below it (a phone) the table scrolls sideways instead of crushing the
+ * plans, and the feature column is pinned (`sticky: 'left'`) so every row
+ * keeps its name while the plans scroll under it (`RSP-3`).
  */
-const FEATURE_WIDTH = 260
-const PLAN_WIDTH = 150
+const FEATURE_WIDTH = 240
+const PLAN_WIDTH = 170
 function ComparisonTable() {
 	return (
 		<Table
@@ -396,21 +589,21 @@ function ComparisonTable() {
 				{
 					align: 'center',
 					key: 'starter',
-					label: 'Starter',
+					label: 'Acme Starter',
 					selector: (row) => row.starter,
 					width: PLAN_WIDTH,
 				},
 				{
 					align: 'center',
 					key: 'pro',
-					label: 'Pro',
+					label: 'Acme Pro',
 					selector: (row) => row.pro,
 					width: PLAN_WIDTH,
 				},
 				{
 					align: 'center',
 					key: 'business',
-					label: 'Business',
+					label: 'Acme Business',
 					selector: (row) => row.business,
 					width: PLAN_WIDTH,
 				},
@@ -422,36 +615,24 @@ function ComparisonTable() {
 	)
 }
 
-function Tiers({ compare = false }: { compare?: boolean }) {
+function Tiers({ compare }: { compare: boolean }) {
 	return (
 		<Flex
-			direction="col"
+			direction="column"
 			gap="xl"
 		>
-			<SectionHeading
-				description="Every plan starts with 14 days free. Prices in reais, taxes included, no setup fee."
-				eyebrow="Pricing"
-				title="Pay for the size of your team"
-			/>
-			{/* Prices are reais, written the Brazilian way; the copy stays English. */}
-			<FormatProvider
-				format={{
-					currency: 'brl',
-					locale: 'pt-BR',
-				}}
-			>
-				<TierCards />
-			</FormatProvider>
+			<TierCards />
 			{compare ? (
 				<Collapsible>
 					<Flex
-						direction="col"
+						direction="column"
 						gap="lg"
 					>
 						<Flex justify="center">
 							<Collapsible.Trigger asChild>
 								<Button
 									rightSection={<ChevronDownIcon />}
+									size="lg"
 									variant="ghost"
 								>
 									Compare every feature
@@ -468,32 +649,48 @@ function Tiers({ compare = false }: { compare?: boolean }) {
 	)
 }
 
+const HEADING = {
+	comparison: {
+		description: 'Every limit and every feature, plan by plan.',
+		title: 'Compare the plans',
+	},
+	cycles: {
+		description:
+			'One plan with every feature. Pay monthly, or yearly and save.',
+		title: 'One price for the whole team',
+	},
+	tiers: {
+		description: 'Prices in reais, taxes included, no setup fee.',
+		title: 'Pay for the size of your team',
+	},
+} as const
+
 export function Pricing({
 	compare = false,
 	id,
 	variant,
 }: {
+	/** Folds the comparison table under the tiers. */
 	compare?: boolean
 	id?: string
 	variant: PricingVariant
 }) {
 	return (
 		<Section id={id}>
-			{variant === 'tiers' ? (
-				<Tiers compare={compare} />
-			) : (
-				<Flex
-					direction="col"
-					gap="xl"
-				>
-					<SectionHeading
-						description="Every limit and every feature, plan by plan."
-						eyebrow="Pricing"
-						title="Compare the plans"
-					/>
-					<ComparisonTable />
-				</Flex>
-			)}
+			<Flex
+				direction="column"
+				gap="xl"
+			>
+				<SectionHeading
+					description={HEADING[variant].description}
+					eyebrow="Pricing"
+					title={HEADING[variant].title}
+				/>
+				{/* Section's FormatProvider writes the reais in the page's locale. */}
+				{variant === 'tiers' ? <Tiers compare={compare} /> : null}
+				{variant === 'cycles' ? <Cycles /> : null}
+				{variant === 'comparison' ? <ComparisonTable /> : null}
+			</Flex>
 		</Section>
 	)
 }

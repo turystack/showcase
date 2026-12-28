@@ -1,22 +1,22 @@
-import type { PlatformSlot } from '@/data/react-charts-slots'
-import { reactWebSlots } from '@/data/react-web-slots'
+import type { ChartSlotRow } from '@/data/react-charts-slots'
+import { reactUiSlots } from '@/data/react-ui-slots'
 
 /**
  * The classes a theme can reach on one component.
  *
  * Props say what a component accepts; slots say what it *paints*. A reader who
- * wants to restyle react-web needs the second list and could not get it from
+ * wants to restyle react-ui needs the second list and could not get it from
  * the first — the names live in `tv()` calls in the library's source, and
  * before this table the only way to find one was to open the DOM inspector and
  * read a class list.
  *
- * The names are checked against react-web's source by `check:slots-table`, in
+ * The names are checked against react-ui's source by `check:slots-table`, in
  * both directions: a slot the library dropped and a slot nobody documented are
  * both build failures. Descriptions are the one thing that cannot be derived,
  * so they are the only thing written by hand here.
  */
 export function SlotsTable({ slug }: { slug: string }) {
-	const slots = reactWebSlots[slug]
+	const slots = reactUiSlots[slug]
 
 	if (!slots || slots.length === 0) {
 		return (
@@ -94,24 +94,17 @@ export function SlotsSection({ slug }: { slug: string }) {
 }
 
 /**
- * The same table for a library that ships to two platforms.
- *
- * react-charts restyles through one set of slot names: a class on the web, a
- * key of `ChartThemeProvider` on mobile. A dash says the slot does not exist
- * on that platform — the web's hidden caption and tooltip, the `Text` mobile
- * needs because React Native text does not inherit from its view.
+ * The same table for react-charts, whose slot names come from its own
+ * exports rather than react-ui's source.
  */
-export function PlatformSlotsTable({ slots }: { slots: PlatformSlot[] }) {
+export function ChartSlotsTable({ slots }: { slots: ChartSlotRow[] }) {
 	return (
 		<div className="overflow-x-auto rounded-lg border border-border">
 			<table className="w-full text-sm">
 				<thead>
 					<tr className="border-border border-b bg-muted/50">
 						<th className="px-4 py-3 text-left font-medium text-muted-foreground">
-							Web class
-						</th>
-						<th className="px-4 py-3 text-left font-medium text-muted-foreground">
-							Mobile key
+							Slot
 						</th>
 						<th className="px-4 py-3 text-left font-medium text-muted-foreground">
 							Element
@@ -127,34 +120,16 @@ export function PlatformSlotsTable({ slots }: { slots: PlatformSlot[] }) {
 							className={
 								index < slots.length - 1 ? 'border-border border-b' : ''
 							}
-							key={slot.key}
+							key={slot.className}
 						>
 							<td className="px-4 py-3 align-top">
-								{slot.className ? (
-									<code className="whitespace-nowrap rounded-lg bg-muted px-1.5 py-0.5 font-medium text-foreground text-xs">
-										.{slot.className}
-									</code>
-								) : (
-									<span className="text-muted-foreground">—</span>
-								)}
-							</td>
-							<td className="px-4 py-3 align-top">
-								{slot.element.mobile ? (
-									<code className="whitespace-nowrap rounded-lg bg-muted px-1.5 py-0.5 font-medium text-foreground text-xs">
-										{slot.key}
-									</code>
-								) : (
-									<span className="text-muted-foreground">—</span>
-								)}
+								<code className="whitespace-nowrap rounded-lg bg-muted px-1.5 py-0.5 font-medium text-foreground text-xs">
+									.{slot.className}
+								</code>
 							</td>
 							<td className="px-4 py-3 align-top">
 								<code className="whitespace-nowrap text-lib text-xs">
-									{[
-										slot.element.web,
-										slot.element.mobile,
-									]
-										.filter(Boolean)
-										.join(' · ')}
+									{slot.element}
 								</code>
 							</td>
 							<td className="px-4 py-3 align-top text-muted-foreground">

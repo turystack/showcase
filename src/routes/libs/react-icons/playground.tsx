@@ -72,10 +72,11 @@ const categoryCounts = iconEntries.reduce<Record<string, number>>(
  * `astronomy` — six icons of planets ahead of the ninety-seven interface ones
  * people are actually looking for.
  */
-const CATEGORIES = Object.keys(categoryCounts).sort(
-	(left, right) =>
-		categoryCounts[right] - categoryCounts[left] || left.localeCompare(right),
-) as IconCategory[]
+const CATEGORIES = Object.keys(categoryCounts).sort((left, right) => {
+	const byCount = categoryCounts[right] - categoryCounts[left]
+	const byName = left.localeCompare(right)
+	return byCount || byName
+}) as IconCategory[]
 
 const labelOf = (category: IconCategory) =>
 	CATEGORY_LABEL[category] ??
@@ -103,18 +104,20 @@ function Page() {
 	const visibleIcons = useMemo(() => {
 		const normalizedQuery = deferredQuery.trim().toLowerCase()
 
-		return iconEntries.filter(
-			(entry) =>
-				(deferredCategory === 'all' || entry.category === deferredCategory) &&
-				(!normalizedQuery || entry.haystack.includes(normalizedQuery)),
-		)
+		return iconEntries.filter((entry) => {
+			const inCategory =
+				deferredCategory === 'all' || entry.category === deferredCategory
+			const matchesQuery = entry.haystack.includes(normalizedQuery)
+			return inCategory && (!normalizedQuery || matchesQuery)
+		})
 	}, [
 		deferredCategory,
 		deferredQuery,
 	])
 
 	const stale = deferredQuery !== query || deferredCategory !== category
-	const colorPickerValue = /^#[0-9a-f]{6}$/i.test(color) ? color : '#18181b'
+	const hexColor = /^#[0-9a-f]{6}$/i.test(color)
+	const colorPickerValue = hexColor ? color : '#18181b'
 
 	const resetPlayground = () => {
 		setAccessibilityLabel(defaultPlaygroundProps.accessibilityLabel)
@@ -131,10 +134,6 @@ function Page() {
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
 					Tune shared props and compare all {iconEntries.length} icons at once.
-				</p>
-				<p className="mt-1 text-muted-foreground text-sm">
-					Previews render the web build. React Native exports the same names and
-					props.
 				</p>
 			</div>
 
@@ -210,7 +209,8 @@ function Page() {
 						) : (
 							<div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
 								{visibleIcons.map(({ Component, name }) => {
-									const resolvedAccessibilityLabel = accessibilityLabel.trim()
+									const trimmedAccessibilityLabel = accessibilityLabel.trim()
+									const resolvedAccessibilityLabel = trimmedAccessibilityLabel
 										? accessibilityLabel.replaceAll('{name}', name)
 										: undefined
 

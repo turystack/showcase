@@ -1,26 +1,32 @@
+import type { DataOutcome } from '@turystack/react-hooks'
 import {
 	ArrowLeftIcon,
 	CircleAlertIcon,
 	CreditCardIcon,
+	DownloadIcon,
+	EyeIcon,
 	GiftIcon,
-	MoreIcon,
 	PixIcon,
 	PlusIcon,
 	ReceiptIcon,
 	RotateCcwIcon,
+	StarIcon,
+	Trash2Icon,
 } from '@turystack/react-icons'
 import {
+	ActionImpact,
+	type ActionImpactData,
+	ActionMenu,
 	Alert,
 	Avatar,
 	Badge,
-	type BadgeVariant,
 	Box,
 	Button,
 	Card,
+	Confirm,
 	DateText,
 	DescriptionList,
 	DocumentInput,
-	DropdownMenu,
 	EmptyState,
 	Flex,
 	Form,
@@ -38,16 +44,16 @@ import {
 	Table,
 	Textarea,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import { type ReactNode, useState } from 'react'
 
 import { AcmeLogo } from '@/components/audiences/acme-logo'
-import { PaymentMethods } from '@/components/audiences/checkout/checkout'
 import {
+	CardFields,
 	CheckoutFormat,
 	CUSTOMER,
-	formatCents,
 } from '@/components/audiences/checkout/checkout-shared'
+import { plural, REASONS } from '@/components/audiences/checkout/copy'
 
 /**
  * The billing portal: where a signed-in customer manages what they already
@@ -65,6 +71,7 @@ export type BillingPortalVariant =
 	| 'invoices'
 	| 'cancel-reason'
 	| 'cancel-retention-offer'
+	| 'cancel-confirm'
 	| 'canceled-grace'
 	| 'canceled-final'
 
@@ -80,6 +87,8 @@ type Invoice = {
 	invoice_id: string
 	number: number
 	description: string
+	/** What the line covers, when the name alone does not say it. */
+	detail?: string
 	issued_at: string
 	total: number
 	status: 'paid' | 'open'
@@ -90,7 +99,7 @@ type Invoice = {
 const INVOICES: Invoice[] = [
 	{
 		description: 'Acme Pro · Anual',
-		invoice_id: '01932b31-1ec5-70d6-a2e3-5d6e7f8a9b00',
+		invoice_id: 'inv_00VWL3xNAVnSw6gDa364oIvh',
 		issued_at: '2026-09-26T12:00:00-03:00',
 		last_payment: {
 			kind: 'card',
@@ -99,11 +108,12 @@ const INVOICES: Invoice[] = [
 		},
 		number: 1042,
 		status: 'paid',
-		total: 106800,
+		total: 99000,
 	},
 	{
-		description: 'Upgrade Starter → Pro (pró-rata)',
-		invoice_id: '01932a10-0c4d-7e5f-8a60-7b8c9d0e1f00',
+		description: 'Upgrade para Acme Pro',
+		detail: 'Pró-rata',
+		invoice_id: 'inv_00VV1Cb9kiEwukb5pvL0vce2',
 		issued_at: '2026-09-12T12:00:00-03:00',
 		last_payment: {
 			kind: 'card',
@@ -116,7 +126,7 @@ const INVOICES: Invoice[] = [
 	},
 	{
 		description: 'Acme Starter · Mensal',
-		invoice_id: '01931f02-6b7c-7d8e-9f00-1a2b3c4d5e00',
+		invoice_id: 'inv_00VRuFFmySM3bfFnbw6kBgfR',
 		issued_at: '2026-08-10T12:00:00-03:00',
 		last_payment: {
 			kind: 'pix_automatic',
@@ -128,7 +138,7 @@ const INVOICES: Invoice[] = [
 	},
 	{
 		description: 'Acme Starter · Mensal',
-		invoice_id: '01931c01-5a6b-7c7d-8e9f-0a1b2c3d4e00',
+		invoice_id: 'inv_00VOyyxayaz4WxUvVI901gx6',
 		issued_at: '2026-07-10T12:00:00-03:00',
 		last_payment: {
 			kind: 'boleto',
@@ -140,7 +150,7 @@ const INVOICES: Invoice[] = [
 	},
 	{
 		description: 'Acme Starter · Mensal',
-		invoice_id: '01931900-4f5a-7b6c-8d7e-9f0a1b2c3d00',
+		invoice_id: 'inv_00VM9ZBzMqOZkI4w67Hs8du8',
 		issued_at: '2026-06-10T12:00:00-03:00',
 		last_payment: {
 			kind: 'boleto',
@@ -150,6 +160,57 @@ const INVOICES: Invoice[] = [
 		status: 'paid',
 		total: 4900,
 	},
+]
+
+/**
+ * The ids of the 18 Starter months below, newest first — each one's time part
+ * is the month it was issued, as the repository would have made it.
+ */
+const HISTORY_INVOICE_IDS = [
+	'inv_00VJEItnMLYWxg9lD0kw8ldZ',
+	'inv_00VGOt8Bk9F1hVMujoPW86Xe',
+	'inv_00VDTcpzk7fd9WTPyCf0MgmN',
+	'inv_00VApu7YueISseX5Q8UYWHJ2',
+	'inv_00V7udpMuCMAmrWn4q4HFDyF',
+	'inv_00V4zNXAu9bZkYecaB2gK0Oc',
+	'inv_00V29xlZI5lzbakLThxqZy0r',
+	'inv_00UzEhTNI1ZMQCqFUrXJBNSk',
+	'inv_00UwPHhlg98tBzrWnBkoSqmx',
+	'inv_00UtU1PZgq57N2mNCyWeg8lC',
+	'inv_00UqYl7NgA69GRg3lGt6VZEy',
+	'inv_00UnjLLm4jgzP2AA287NzFOJ',
+	'inv_00Uko53a4pC1bSdKPuHrcojX',
+	'inv_00UhyfHySQwhjhSaUxH3wdrc',
+	'inv_00Uf3OzmSZSSwW7O6rcWmew0',
+	'inv_00UcPgHLcBoWLVqikXqUvuyB',
+	'inv_00UZUPz9cRozgAY1BCoAY2Mb',
+	'inv_00UWZ9gxcWSRJXPA9p1RsJgc',
+]
+
+/**
+ * The whole history the Invoices page pages through: the five above, then the
+ * Starter months before them, oldest last — 23 invoices, as `GET /invoices`
+ * counts them. The pager's range and the rows both come from this array.
+ */
+const INVOICE_HISTORY: Invoice[] = [
+	...INVOICES,
+	...HISTORY_INVOICE_IDS.map((invoice_id, index): Invoice => {
+		const month = new Date(Date.UTC(2026, 4 - index, 10, 15))
+		const iso = month.toISOString().slice(0, 10)
+
+		return {
+			description: 'Acme Starter · Mensal',
+			invoice_id,
+			issued_at: `${iso}T12:00:00-03:00`,
+			last_payment: {
+				kind: index % 2 === 0 ? 'boleto' : 'pix_automatic',
+				status: 'succeeded',
+			},
+			number: 850 - index * 47,
+			status: 'paid',
+			total: 4900,
+		}
+	}),
 ]
 
 /**
@@ -169,6 +230,13 @@ const PAST_DUE_INVOICES: Invoice[] = [
 	...INVOICES.slice(1),
 ]
 
+/**
+ * The portal's column is the checkout's column: `Layout.Content maxWidth="sm"`
+ * with `padding="lg"`, the same box `CheckoutShell` gives each pane. Every
+ * screen here — the hub, a form, the invoice table, the closing note — sits
+ * in it, so moving between them never widens or narrows the page. It used to
+ * pick a Page width per screen, and the invoice table ran edge to edge.
+ */
 function PortalShell({ children }: { children: ReactNode }) {
 	return (
 		<CheckoutFormat>
@@ -223,7 +291,7 @@ function PortalShell({ children }: { children: ReactNode }) {
 				/>
 				<Layout.Main>
 					<Layout.Content
-						maxWidth="md"
+						maxWidth="sm"
 						padding="lg"
 					>
 						<Page>{children}</Page>
@@ -252,11 +320,16 @@ function statusOf(invoice: Invoice): InvoiceStatus {
 	return invoice.status
 }
 
+/**
+ * The status an invoice shows. Only the exceptions are pills — failed (it
+ * already happened) and open (it waits on someone); paid and refunded are
+ * the resting states, plain text (foundations › status language).
+ */
 const INVOICE_STATUS: Record<
 	InvoiceStatus,
 	{
 		label: string
-		variant: BadgeVariant
+		variant?: 'destructive' | 'warning'
 	}
 > = {
 	failed: {
@@ -269,15 +342,24 @@ const INVOICE_STATUS: Record<
 	},
 	paid: {
 		label: 'Paga',
-		variant: 'success',
 	},
 	refunded: {
 		label: 'Estornada',
-		variant: 'secondary',
 	},
 }
 
 /** "Cartão •••• 4242", "Pix Automático", "Boleto". */
+/**
+ * The line under an invoice's name: what it covers, then how it was paid —
+ * "Pró-rata · Cartão •••• 4242". A table cell never wraps, so
+ * the name stays short and the detail rides here instead of being cut.
+ */
+function detailOf(invoice: Invoice): string {
+	const paid = paidWith(invoice.last_payment)
+
+	return invoice.detail ? `${invoice.detail} · ${paid}` : paid
+}
+
 function paidWith({ kind, last4 }: InvoicePayment): string {
 	if (kind === 'card') {
 		return last4 ? `Cartão •••• ${last4}` : 'Cartão'
@@ -286,54 +368,145 @@ function paidWith({ kind, last4 }: InvoicePayment): string {
 	return kind === 'boleto' ? 'Boleto' : 'Pix Automático'
 }
 
-/** Pay while there is something to pay, then view and download. */
+/**
+ * View, download and pay. Pay is always in the menu: on a paid or refunded
+ * invoice it stays, inert, with the reason (UST-8), instead of vanishing.
+ */
 function InvoiceMenu({ invoice }: { invoice: Invoice }) {
 	const status = statusOf(invoice)
 	const payable = status === 'open' || status === 'failed'
 
 	return (
-		<DropdownMenu>
-			<DropdownMenu.Trigger asChild>
-				<Button
-					ariaLabel={`Ações da fatura nº ${invoice.number}`}
-					size="icon-xs"
-					variant="ghost"
-				>
-					<MoreIcon size={16} />
-				</Button>
-			</DropdownMenu.Trigger>
-			<DropdownMenu.Content
-				align="end"
-				width={200}
-			>
-				{payable && (
-					<>
-						<DropdownMenu.Item>
-							{status === 'failed' ? 'Tentar pagar de novo' : 'Pagar'}
-						</DropdownMenu.Item>
-						<DropdownMenu.Separator />
-					</>
-				)}
-				<DropdownMenu.Item>Ver fatura</DropdownMenu.Item>
-				<DropdownMenu.Item>Baixar</DropdownMenu.Item>
-			</DropdownMenu.Content>
-		</DropdownMenu>
+		<ActionMenu
+			actions={[
+				{
+					id: 'view',
+					label: 'Ver fatura',
+					leftSection: <EyeIcon size={16} />,
+					onSelect: () => undefined,
+				},
+				{
+					id: 'download',
+					label: 'Baixar PDF',
+					leftSection: <DownloadIcon size={16} />,
+					onSelect: () => undefined,
+				},
+				{
+					disabledReason: payable ? undefined : REASONS.invoicePaid,
+					divided: true,
+					id: 'pay',
+					label: status === 'failed' ? 'Tentar pagar de novo' : 'Pagar',
+					leftSection: <CreditCardIcon size={16} />,
+					onSelect: () => undefined,
+				},
+			]}
+			ariaLabel={`Opções da fatura nº ${invoice.number}`}
+		/>
 	)
 }
 
-/** Design widths; their sum is the width below which phones scroll sideways. */
+/**
+ * Design widths; their sum is the width below which the table scrolls sideways.
+ * They fit the portal's column inside a card (568px), so the method rides
+ * under the description instead of taking a column of its own.
+ */
+/** Invoices per page in the table, and per "Carregar mais" in the list. */
+const PAGE_SIZE = 10
+
 const INVOICE_WIDTHS = {
 	actions: 56,
 	date: 96,
-	description: 208,
-	method: 128,
-	status: 72,
-	total: 80,
+	description: 224,
+	status: 88,
+	total: 96,
+}
+
+/** An invoice's status: a pill for the exceptions, plain text at rest. */
+function InvoiceStatusText({ invoice }: { invoice: Invoice }) {
+	const status = INVOICE_STATUS[statusOf(invoice)]
+
+	return status.variant ? (
+		<Badge
+			dot
+			size="sm"
+			variant={status.variant}
+		>
+			{status.label}
+		</Badge>
+	) : (
+		<Typography
+			component="span"
+			noWrap
+			size="sm"
+			variant="muted"
+		>
+			{status.label}
+		</Typography>
+	)
 }
 
 /**
- * The invoices as a compact Table: date, description, how it was paid, the
- * amount, the derived status, and a menu pinned to the right edge.
+ * One invoice as a phone row: the date and the description, wrapping, on the
+ * left; the amount and the status on the right, never truncated; the menu.
+ */
+function InvoiceRow({ invoice }: { invoice: Invoice }) {
+	return (
+		<Flex
+			align="start"
+			gap="sm"
+			justify="between"
+		>
+			<Flex
+				align="stretch"
+				direction="column"
+				gap="none"
+			>
+				<DateText
+					muted
+					size="xs"
+					value={invoice.issued_at}
+				/>
+				<Typography
+					component="span"
+					size="sm"
+					weight="medium"
+				>
+					{invoice.description}
+				</Typography>
+				<Typography
+					component="span"
+					size="xs"
+					variant="muted"
+				>
+					{detailOf(invoice)}
+				</Typography>
+			</Flex>
+			<Flex
+				align="start"
+				gap="xs"
+			>
+				<Flex
+					align="end"
+					direction="column"
+					gap="xs"
+				>
+					<MoneyText
+						size="sm"
+						tabular
+						value={invoice.total}
+						weight="medium"
+					/>
+					<InvoiceStatusText invoice={invoice} />
+				</Flex>
+				<InvoiceMenu invoice={invoice} />
+			</Flex>
+		</Flex>
+	)
+}
+
+/**
+ * The invoices, responsive: a stacked list below `md`, where a table would
+ * push the amount and the status off-screen, and the table from `md` up.
  */
 function InvoiceList({
 	invoices,
@@ -342,8 +515,53 @@ function InvoiceList({
 	invoices: Invoice[]
 	paginated?: boolean
 }) {
+	// The phone list loads ten at a time from the same history the table pages.
+	const [shown, setShown] = useState(PAGE_SIZE)
+	const listed = paginated ? invoices.slice(0, shown) : invoices
+
+	return (
+		<>
+			<Box hideAbove="md">
+				<List<Invoice>
+					ariaLabel="Faturas"
+					divided
+					infinite={
+						paginated
+							? {
+									hasMore: shown < invoices.length,
+									loadMoreText: 'Carregar mais',
+									onLoadMore: () => setShown((count) => count + PAGE_SIZE),
+								}
+							: undefined
+					}
+					itemKey="invoice_id"
+					items={listed}
+					renderItem={(invoice) => <InvoiceRow invoice={invoice} />}
+				/>
+			</Box>
+			<Box hideBelow="md">
+				<InvoiceTable
+					invoices={invoices}
+					paginated={paginated}
+				/>
+			</Box>
+		</>
+	)
+}
+
+/**
+ * The invoices as a compact Table: date, description, how it was paid, the
+ * amount, the derived status, and a menu pinned to the right edge.
+ */
+function InvoiceTable({
+	invoices,
+	paginated,
+}: {
+	invoices: Invoice[]
+	paginated?: boolean
+}) {
 	const [page, setPage] = useState(1)
-	const [rows, setRows] = useState(10)
+	const [rows, setRows] = useState(PAGE_SIZE)
 
 	return (
 		<Table<Invoice>
@@ -362,13 +580,27 @@ function InvoiceList({
 				{
 					key: 'description',
 					label: 'Descrição',
+					selector: (row) => (
+						<Flex
+							direction="column"
+							gap="none"
+						>
+							<Typography
+								component="span"
+								size="inherit"
+							>
+								{row.description}
+							</Typography>
+							<Typography
+								component="span"
+								size="xs"
+								variant="muted"
+							>
+								{detailOf(row)}
+							</Typography>
+						</Flex>
+					),
 					width: INVOICE_WIDTHS.description,
-				},
-				{
-					key: 'method',
-					label: 'Método',
-					selector: (row) => paidWith(row.last_payment),
-					width: INVOICE_WIDTHS.method,
 				},
 				{
 					align: 'right',
@@ -385,18 +617,7 @@ function InvoiceList({
 				{
 					key: 'status',
 					label: 'Status',
-					selector: (row) => {
-						const status = INVOICE_STATUS[statusOf(row)]
-
-						return (
-							<Badge
-								size="sm"
-								variant={status.variant}
-							>
-								{status.label}
-							</Badge>
-						)
-					},
+					selector: (row) => <InvoiceStatusText invoice={row} />,
 					width: INVOICE_WIDTHS.status,
 				},
 				{
@@ -411,7 +632,9 @@ function InvoiceList({
 			density="compact"
 			hidePagination={!paginated}
 			itemKey="invoice_id"
-			items={invoices}
+			items={
+				paginated ? invoices.slice((page - 1) * rows, page * rows) : invoices
+			}
 			layoutWidth={Object.values(INVOICE_WIDTHS).reduce(
 				(sum, width) => sum + width,
 				0,
@@ -421,10 +644,13 @@ function InvoiceList({
 					? {
 							mode: 'offset',
 							onPageChange: setPage,
-							onRowsPerPageChange: setRows,
+							onRowsPerPageChange: (next) => {
+								setRows(next)
+								setPage(1)
+							},
 							page,
 							rowsPerPage: rows,
-							total: 23,
+							total: invoices.length,
 						}
 					: undefined
 			}
@@ -439,7 +665,8 @@ const PLAN_STATUS: Record<
 	PlanState,
 	{
 		badge: string
-		variant: BadgeVariant
+		/** A pill only for the exceptions; the resting "Ativa" is text. */
+		variant?: 'warning' | 'destructive'
 		sentence: ReactNode
 	}
 > = {
@@ -457,12 +684,11 @@ const PLAN_STATUS: Record<
 				<MoneyText
 					inheritColor
 					size="inherit"
-					value={106800}
+					value={99000}
 				/>
 				.
 			</>
 		),
-		variant: 'success',
 	},
 	grace: {
 		badge: 'Cancelada',
@@ -518,13 +744,23 @@ function PlanCard({ state }: { state: PlanState }) {
 					justify="between"
 				>
 					<Card.Title headingLevel={2}>Acme Pro · Anual</Card.Title>
-					<Badge variant={status.variant}>{status.badge}</Badge>
+					{status.variant ? (
+						<Badge variant={status.variant}>{status.badge}</Badge>
+					) : (
+						<Typography
+							component="span"
+							size="sm"
+							variant="muted"
+						>
+							{status.badge}
+						</Typography>
+					)}
 				</Flex>
 				<Card.Description>Até 10 usuários · 5 em uso</Card.Description>
 			</Card.Header>
 			<Card.Content>
 				<Flex
-					direction="col"
+					direction="column"
 					gap="sm"
 				>
 					<Flex
@@ -534,7 +770,7 @@ function PlanCard({ state }: { state: PlanState }) {
 					>
 						<MoneyText
 							size="2xl"
-							value={106800}
+							value={99000}
 							weight="bold"
 						/>
 						<Typography
@@ -542,13 +778,7 @@ function PlanCard({ state }: { state: PlanState }) {
 							size="sm"
 							variant="muted"
 						>
-							por ano ·{' '}
-							<MoneyText
-								inheritColor
-								size="inherit"
-								value={8900}
-							/>
-							/mês
+							por ano · 2 meses grátis
 						</Typography>
 					</Flex>
 					<Typography
@@ -562,9 +792,13 @@ function PlanCard({ state }: { state: PlanState }) {
 			</Card.Content>
 			<Card.Footer bordered>
 				{state === 'grace' ? (
-					<Button leftSection={<RotateCcwIcon size={16} />}>
-						Reativar assinatura
-					</Button>
+					<Typography
+						component="span"
+						size="sm"
+						variant="muted"
+					>
+						Reative acima para manter o plano.
+					</Typography>
 				) : (
 					<Flex gap="sm">
 						<Button variant="outline">Mudar plano</Button>
@@ -593,25 +827,30 @@ const SAVED_METHODS: SavedMethod[] = [
 		is_default: true,
 		kind: 'card',
 		name: 'Visa •••• 4242',
-		payment_method_id: '01932b31-3ae7-72f8-84a5-7f8a9b0c1d00',
+		payment_method_id: 'pmt_00VWL3xNAvkrtgeX8wSeZkgt',
 	},
 	{
 		detail: 'Vence 03/2027',
 		is_default: false,
 		kind: 'card',
 		name: 'Mastercard •••• 1881',
-		payment_method_id: '01932b31-3ae7-72f8-84a5-7f8a9b0c1d01',
+		payment_method_id: 'pmt_00VWL3xNAOg4TxUW8e3hj3Bk',
 	},
 	{
-		detail: `Itaú · autorizado até ${formatCents(200000)}`,
+		detail: 'Itaú · renova a autorização a cada cobrança',
 		is_default: false,
 		kind: 'pix_automatic',
 		name: 'Pix Automático',
-		payment_method_id: '01932b31-3ae7-72f8-84a5-7f8a9b0c1d02',
+		payment_method_id: 'pmt_00VWL3xNABqLsKPzAK9972jw',
 	},
 ]
 
-/** One saved method: icon, name and detail, the default badge, its menu. */
+/**
+ * One saved method: icon, name and detail, "Padrão" as plain text (a resting
+ * fact, not news), and its menu. Each item is enabled or inert with the
+ * reason the method's state gives (UST-8): the default is already the
+ * default, and cannot be removed while it is the one renewals charge.
+ */
 function MethodRow({
 	method,
 	onRemove,
@@ -629,16 +868,22 @@ function MethodRow({
 			gap="sm"
 			justify="between"
 		>
+			{/* A method's detail must read whole (00-foundations): wrapped. */}
 			<Identity
 				description={
-					<Typography
-						component="span"
-						destructive={refused}
-						size="xs"
-						variant={refused ? 'default' : 'muted'}
-					>
-						{refused ? 'Recusado em 26/09/2026' : method.detail}
-					</Typography>
+					refused ? (
+						<Typography
+							component="span"
+							destructive
+							size="xs"
+						>
+							Recusado em 26/09/2026
+						</Typography>
+					) : method.is_default ? (
+						`Padrão · ${method.detail}`
+					) : (
+						method.detail
+					)
 				}
 				media={
 					<Avatar
@@ -655,73 +900,43 @@ function MethodRow({
 				}
 				size="sm"
 				title={method.name}
+				truncate={false}
 			/>
-			<Flex
-				align="center"
-				gap="xs"
-			>
-				{method.is_default && (
-					<Badge
-						size="sm"
-						variant="secondary"
-					>
-						Padrão
-					</Badge>
-				)}
-				<DropdownMenu>
-					<DropdownMenu.Trigger asChild>
-						<Button
-							ariaLabel={`Ações de ${method.name}`}
-							size="icon-xs"
-							variant="ghost"
-						>
-							<MoreIcon size={16} />
-						</Button>
-					</DropdownMenu.Trigger>
-					<DropdownMenu.Content
-						align="end"
-						width={220}
-					>
-						<DropdownMenu.Item
-							disabled={method.is_default}
-							onClick={onSetDefault}
-						>
-							Definir como padrão
-						</DropdownMenu.Item>
-						<DropdownMenu.Item>Editar</DropdownMenu.Item>
-						<DropdownMenu.Separator />
-						<DropdownMenu.Item
-							disabled={method.is_default}
-							onClick={onRemove}
-							variant="destructive"
-						>
-							Remover
-						</DropdownMenu.Item>
-						{method.is_default && (
-							<DropdownMenu.Label>
-								<Typography
-									component="span"
-									size="xs"
-									variant="muted"
-								>
-									Defina outra forma como padrão antes de remover esta.
-								</Typography>
-							</DropdownMenu.Label>
-						)}
-					</DropdownMenu.Content>
-				</DropdownMenu>
-			</Flex>
+			<ActionMenu
+				actions={[
+					{
+						disabledReason: method.is_default ? REASONS.isDefault : undefined,
+						id: 'default',
+						label: 'Definir como padrão',
+						leftSection: <StarIcon size={16} />,
+						onSelect: onSetDefault,
+					},
+					{
+						disabledReason: method.is_default
+							? REASONS.defaultMethod
+							: undefined,
+						divided: true,
+						id: 'remove',
+						label: 'Remover',
+						leftSection: <Trash2Icon size={16} />,
+						onSelect: onRemove,
+						variant: 'destructive',
+					},
+				]}
+				ariaLabel={`Opções de ${method.name}`}
+			/>
 		</Flex>
 	)
 }
 
 /**
  * Every saved method, the default first-class: it is the one renewals charge,
- * so it carries the badge, and "Definir como padrão" moves that role to
- * another. The default cannot be removed — there has to be one to charge.
+ * and "Definir como padrão" moves that role to another. Removing confirms
+ * first, saying what it does and that it cannot be undone (UST-7).
  */
 function MethodCard({ failed }: { failed?: boolean }) {
 	const [methods, setMethods] = useState(SAVED_METHODS)
+	const [removing, setRemoving] = useState<SavedMethod | null>(null)
 
 	return (
 		<Card height="full">
@@ -739,14 +954,7 @@ function MethodCard({ failed }: { failed?: boolean }) {
 					renderItem={(method) => (
 						<MethodRow
 							method={method}
-							onRemove={() =>
-								setMethods((current) =>
-									current.filter(
-										(item) =>
-											item.payment_method_id !== method.payment_method_id,
-									),
-								)
-							}
+							onRemove={() => setRemoving(method)}
 							onSetDefault={() =>
 								setMethods((current) =>
 									current.map((item) => ({
@@ -757,7 +965,7 @@ function MethodCard({ failed }: { failed?: boolean }) {
 								)
 							}
 							refused={
-								Boolean(failed) &&
+								!!failed &&
 								method.payment_method_id === SAVED_METHODS[0].payment_method_id
 							}
 						/>
@@ -765,13 +973,34 @@ function MethodCard({ failed }: { failed?: boolean }) {
 				/>
 			</Card.Content>
 			<Card.Footer bordered>
+				{/* Outline even when the charge failed: Pagar agora in the alert is the one primary. */}
 				<Button
 					leftSection={<PlusIcon size={16} />}
-					variant={failed ? 'default' : 'outline'}
+					variant="outline"
 				>
 					Adicionar forma de pagamento
 				</Button>
 			</Card.Footer>
+			{removing ? (
+				<Confirm
+					confirmProps={{
+						variant: 'destructive',
+					}}
+					confirmText="Remover forma de pagamento"
+					description="Ela sai da conta e não é mais oferecida nas compras. Para usá-la de novo, você cadastra outra vez."
+					onClose={() => setRemoving(null)}
+					onConfirm={() => {
+						setMethods((current) =>
+							current.filter(
+								(item) => item.payment_method_id !== removing.payment_method_id,
+							),
+						)
+						setRemoving(null)
+					}}
+					open
+					title={`Remover ${removing.name}?`}
+				/>
+			) : null}
 		</Card>
 	)
 }
@@ -854,11 +1083,14 @@ function DangerZone() {
 			<Card.Header>
 				<Card.Title headingLevel={2}>Cancelar assinatura</Card.Title>
 				<Card.Description>
-					Você continua com o Pro até o fim do período pago. Nada é apagado.
+					Você continua com o Acme Pro até o fim do período pago. Nada é
+					apagado.
 				</Card.Description>
 			</Card.Header>
 			<Card.Footer bordered>
-				<Button variant="destructive">Cancelar assinatura</Button>
+				{/* It opens the way out (reason, offer, confirmation), not the
+				    cancellation itself — so it is red, but never the filled one. */}
+				<Button variant="outline-destructive">Cancelar assinatura</Button>
 			</Card.Footer>
 		</Card>
 	)
@@ -876,49 +1108,75 @@ function Overview({ state }: { state: PlanState }) {
 			/>
 			<Page.Content>
 				<Flex
-					direction="col"
+					direction="column"
 					gap="lg"
 				>
 					{state === 'past-due' && (
-						<Alert variant="destructive">
+						<Alert
+							actionPlacement="auto"
+							variant="destructive"
+						>
 							<Alert.Icon>
 								<CircleAlertIcon />
 							</Alert.Icon>
 							<Alert.Title>Não conseguimos cobrar a renovação</Alert.Title>
 							<Alert.Description>
-								O cartão •••• 4242 recusou R$ 1.068,00 em 26/09. Pague a fatura
-								em aberto ou troque o método até 03/10 para não perder o acesso.
+								O cartão •••• 4242 recusou{' '}
+								<MoneyText
+									inheritColor
+									size="inherit"
+									value={99000}
+								/>{' '}
+								em{' '}
+								<DateText
+									inheritColor
+									size="inherit"
+									value="2026-09-26T12:00:00-03:00"
+								/>
+								. Pague a fatura em aberto ou troque o método até{' '}
+								<DateText
+									inheritColor
+									size="inherit"
+									value="2026-10-03T12:00:00-03:00"
+								/>{' '}
+								para não perder o acesso.
 							</Alert.Description>
 							<Alert.Action>
-								<Button size="sm">Pagar agora</Button>
+								<Button>Pagar agora</Button>
 							</Alert.Action>
 						</Alert>
 					)}
 					{state === 'grace' && (
-						<Alert variant="warning">
+						<Alert
+							actionPlacement="auto"
+							variant="warning"
+						>
 							<Alert.Icon>
 								<CircleAlertIcon />
 							</Alert.Icon>
-							<Alert.Title>Sua assinatura termina em 26/09/2027</Alert.Title>
+							<Alert.Title>
+								Sua assinatura termina em{' '}
+								<DateText
+									inheritColor
+									size="inherit"
+									value="2027-09-26T12:00:00-03:00"
+								/>
+							</Alert.Title>
 							<Alert.Description>
 								Mudou de ideia? Reative até lá e nada muda — mesmo plano, mesmo
 								preço, mesma data.
 							</Alert.Description>
 							<Alert.Action>
-								<Button size="sm">Reativar</Button>
+								<Button leftSection={<RotateCcwIcon size={16} />}>
+									Reativar assinatura
+								</Button>
 							</Alert.Action>
 						</Alert>
 					)}
-					<Grid
-						cols={{
-							base: 1,
-							md: 2,
-						}}
-						gap="lg"
-					>
-						<PlanCard state={state} />
-						<MethodCard failed={state === 'past-due'} />
-					</Grid>
+					{/* Stacked, not side by side: in the checkout's column two cards
+					    abreast leave each about 280px, and the method rows crowd. */}
+					<PlanCard state={state} />
+					<MethodCard failed={state === 'past-due'} />
 					<BillingCard />
 					<InvoicesCard invoices={invoices} />
 					{state === 'active' && <DangerZone />}
@@ -954,9 +1212,12 @@ function SubPageHeader({
 
 function FormActions({
 	cancel = 'Cancelar',
+	disabledReason,
 	submit,
 }: {
 	cancel?: string
+	/** Why the submit is inert until the form can be sent (UST-8). */
+	disabledReason?: string
 	submit: string
 }) {
 	return (
@@ -965,18 +1226,27 @@ function FormActions({
 			justify="end"
 		>
 			<Button variant="ghost">{cancel}</Button>
-			<Button type="submit">{submit}</Button>
+			<Button
+				disabledReason={disabledReason}
+				type="submit"
+			>
+				{submit}
+			</Button>
 		</Flex>
 	)
 }
 
+/**
+ * The card renewals charge, replaced. Only a card renews by itself — Pix and
+ * boleto are paid per period — so the new method is a card.
+ */
 function UpdateMethod() {
-	const [method, setMethod] = useState<'pix' | 'card' | 'boleto'>('card')
+	const [cardComplete, setCardComplete] = useState(false)
 
 	return (
 		<>
 			<SubPageHeader
-				description="O novo método vale a partir da próxima cobrança, em 26/09/2027."
+				description="O novo cartão vale a partir da próxima cobrança, em 26/09/2027."
 				title="Atualizar forma de pagamento"
 			/>
 			<Page.Content>
@@ -991,44 +1261,46 @@ function UpdateMethod() {
 							<Flex
 								align="center"
 								gap="sm"
-								justify="between"
 							>
+								<CreditCardIcon size={18} />
 								<Flex
-									align="center"
-									gap="sm"
+									align="stretch"
+									direction="column"
+									gap="none"
 								>
-									<CreditCardIcon size={18} />
 									<Typography
 										component="span"
 										size="sm"
+										weight="medium"
 									>
-										Atual: Cartão •••• 4242 · vence 08/2028
+										Visa •••• 4242 · vence 08/2028
+									</Typography>
+									<Typography
+										component="span"
+										size="xs"
+										variant="muted"
+									>
+										Atual — será substituído pelo novo cartão
 									</Typography>
 								</Flex>
-								<Badge
-									size="sm"
-									variant="secondary"
-								>
-									Será substituído
-								</Badge>
 							</Flex>
 						</Card.Content>
 					</Card>
 					<Typography
+						component="h2"
 						size="base"
 						weight="semibold"
 					>
-						Nova forma de pagamento
+						Novo cartão
 					</Typography>
-					<PaymentMethods
-						amount={106800}
-						every="Anual"
-						headingLevel={2}
-						method={method}
-						onChange={setMethod}
-					/>
+					<CardFields onCompleteChange={setCardComplete} />
 					<Separator />
-					<FormActions submit="Salvar forma de pagamento" />
+					<FormActions
+						disabledReason={
+							cardComplete ? undefined : REASONS.cardIncompleteSave
+						}
+						submit="Salvar cartão"
+					/>
 				</Form>
 			</Page.Content>
 		</>
@@ -1037,7 +1309,7 @@ function UpdateMethod() {
 
 type TaxKind = 'cpf' | 'cnpj'
 
-/** The billing account as the form edits it. */
+/** The billing buyer as the form edits it. */
 type Account = {
 	tax_number_kind: TaxKind
 	legal_name: string
@@ -1089,8 +1361,13 @@ function validate(account: Account): Partial<Record<AccountField, string>> {
 	const errors: Partial<Record<AccountField, string>> = {}
 	const blank = (field: AccountField) => !account[field].trim()
 	const taxDigits = digits(account.tax_number).length
+	const legalNameBlank = blank('legal_name')
+	const emailBlank = blank('email')
+	const emailShaped = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(account.email.trim())
+	const addressStarted = ADDRESS_FIELDS.some((field) => !blank(field))
+	const postalCodeDigits = digits(account.postal_code).length
 
-	if (blank('legal_name')) {
+	if (legalNameBlank) {
 		errors.legal_name = 'Obrigatório.'
 	}
 	if (taxDigits === 0) {
@@ -1100,18 +1377,19 @@ function validate(account: Account): Partial<Record<AccountField, string>> {
 	} else if (account.tax_number_kind === 'cnpj' && taxDigits !== 14) {
 		errors.tax_number = 'O CNPJ tem 14 dígitos.'
 	}
-	if (blank('email')) {
+	if (emailBlank) {
 		errors.email = 'Obrigatório.'
-	} else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(account.email.trim())) {
+	} else if (!emailShaped) {
 		errors.email = 'Informe um e-mail válido.'
 	}
-	if (ADDRESS_FIELDS.some((field) => !blank(field))) {
+	if (addressStarted) {
 		for (const field of ADDRESS_FIELDS) {
-			if (blank(field)) {
+			const fieldBlank = blank(field)
+			if (fieldBlank) {
 				errors[field] = 'Obrigatório.'
 			}
 		}
-		if (!errors.postal_code && digits(account.postal_code).length !== 8) {
+		if (!errors.postal_code && postalCodeDigits !== 8) {
 			errors.postal_code = 'O CEP tem 8 dígitos.'
 		}
 	}
@@ -1135,7 +1413,7 @@ const TAX_KINDS = [
  * once started) and where they are sent. Each field clears its error as it is
  * edited; Save checks them all.
  */
-function BillingAccountFields() {
+function BillingBuyerFields() {
 	const [account, setAccount] = useState(ACCOUNT)
 	const [errors, setErrors] = useState<Partial<Record<AccountField, string>>>(
 		{},
@@ -1182,7 +1460,7 @@ function BillingAccountFields() {
 				value={kind}
 			/>
 			<Grid
-				cols={{
+				columns={{
 					base: 1,
 					sm: 2,
 				}}
@@ -1214,11 +1492,11 @@ function BillingAccountFields() {
 				</Form.Field>
 			</Grid>
 			<Flex
-				direction="col"
+				direction="column"
 				gap="md"
 			>
 				<Grid
-					cols={{
+					columns={{
 						base: 1,
 						sm: 3,
 					}}
@@ -1256,7 +1534,7 @@ function BillingAccountFields() {
 					</Grid.Item>
 				</Grid>
 				<Grid
-					cols={{
+					columns={{
 						base: 1,
 						sm: 3,
 					}}
@@ -1292,7 +1570,7 @@ function BillingAccountFields() {
 					</Grid.Item>
 				</Grid>
 				<Grid
-					cols={{
+					columns={{
 						base: 1,
 						sm: 3,
 					}}
@@ -1368,7 +1646,7 @@ function UpdateBillingInfo() {
 				title="Dados de cobrança"
 			/>
 			<Page.Content>
-				<BillingAccountFields />
+				<BillingBuyerFields />
 			</Page.Content>
 		</>
 	)
@@ -1385,7 +1663,7 @@ function Invoices() {
 				<Card>
 					<Card.Content>
 						<InvoiceList
-							invoices={INVOICES}
+							invoices={INVOICE_HISTORY}
 							paginated
 						/>
 					</Card.Content>
@@ -1480,10 +1758,79 @@ function CancelReason({ onContinue }: { onContinue: () => void }) {
  * The offer to stay, answering the reason: 50% off the next renewal, what
  * it saves, and the decline that cancels after all.
  */
-function CancelOffer({ onBack }: { onBack: () => void }) {
+/**
+ * What canceling reaches, as the subscription's impact read answers it: the
+ * members who lose the Pro at the end of the period, and the report credits
+ * that expire with it. Reversible until that date (Reativar).
+ */
+const CANCEL_IMPACT: DataOutcome<ActionImpactData> = {
+	data: {
+		action: 'cancel',
+		blocking: [],
+		impacted: [
+			{
+				count: 5,
+				kind: 'member',
+				sample: [
+					{
+						id: 'u1',
+						label: 'Ana Souza',
+					},
+					{
+						id: 'u2',
+						label: 'Bruno Lima',
+					},
+					{
+						id: 'u3',
+						label: 'Carla Dias',
+					},
+				],
+			},
+			{
+				count: 120,
+				kind: 'credit',
+				sample: [],
+			},
+		],
+		notice:
+			'Nada muda até 26/09/2027. Depois, os 5 usuários voltam ao plano gratuito e os 120 créditos de relatório não usados expiram. Você pode reativar até lá.',
+		reversible: true,
+	},
+	refreshing: false,
+	retry: () => undefined,
+	status: 'success',
+}
+
+/** The noun for each kind the cancel impact counts. */
+function cancelKindLabel(kind: string, total: number): string | undefined {
+	if (kind === 'member') {
+		return plural(total, {
+			one: 'usuário perde o Acme Pro',
+			other: 'usuários perdem o Acme Pro',
+		})
+	}
+	if (kind === 'credit') {
+		return plural(total, {
+			one: 'crédito de relatório expira',
+			other: 'créditos de relatório expiram',
+		})
+	}
+
+	return undefined
+}
+
+function CancelOffer({
+	confirming: initiallyConfirming = false,
+	onBack,
+}: {
+	confirming?: boolean
+	onBack: () => void
+}) {
+	const [confirming, setConfirming] = useState(initiallyConfirming)
+
 	return (
 		<Flex
-			direction="col"
+			direction="column"
 			gap="lg"
 		>
 			<Card>
@@ -1514,13 +1861,15 @@ function CancelOffer({ onBack }: { onBack: () => void }) {
 									<Flex
 										align="center"
 										gap="sm"
+										justify="end"
+										wrap="wrap"
 									>
 										<MoneyText
 											muted
-											value={106800}
+											value={99000}
 										/>
 										<MoneyText
-											value={53400}
+											value={49500}
 											weight="semibold"
 										/>
 									</Flex>
@@ -1532,7 +1881,7 @@ function CancelOffer({ onBack }: { onBack: () => void }) {
 								value: (
 									<MoneyText
 										size="inherit"
-										value={53400}
+										value={49500}
 									/>
 								),
 							},
@@ -1562,8 +1911,30 @@ function CancelOffer({ onBack }: { onBack: () => void }) {
 				>
 					Voltar
 				</Button>
-				<Button variant="destructive">Não, cancelar assinatura</Button>
+				<Button
+					onClick={() => setConfirming(true)}
+					variant="ghost-destructive"
+				>
+					Não, cancelar assinatura
+				</Button>
 			</Flex>
+			{confirming ? (
+				<ActionImpact
+					action="cancel"
+					cancelText="Manter assinatura"
+					confirmProps={{
+						variant: 'destructive',
+					}}
+					confirmText="Cancelar assinatura"
+					description="A renovação de 26/09/2027 não acontece. Até lá, nada muda."
+					impact={CANCEL_IMPACT}
+					kindLabel={cancelKindLabel}
+					onClose={() => setConfirming(false)}
+					onConfirm={() => setConfirming(false)}
+					open
+					title="Cancelar a assinatura do Acme Pro?"
+				/>
+			) : null}
 		</Flex>
 	)
 }
@@ -1572,8 +1943,10 @@ function CancelOffer({ onBack }: { onBack: () => void }) {
  * The way out in two steps: the reason, then the offer to stay. Each variant
  * opens on its step; Continue and Back move between them like the real page.
  */
-function Cancel({ step }: { step: 'reason' | 'offer' }) {
-	const [current, setCurrent] = useState(step)
+function Cancel({ step }: { step: 'reason' | 'offer' | 'confirm' }) {
+	const [current, setCurrent] = useState<'reason' | 'offer'>(
+		step === 'reason' ? 'reason' : 'offer',
+	)
 
 	return (
 		<>
@@ -1587,12 +1960,50 @@ function Cancel({ step }: { step: 'reason' | 'offer' }) {
 			/>
 			<Page.Content>
 				{current === 'offer' ? (
-					<CancelOffer onBack={() => setCurrent('reason')} />
+					<CancelOffer
+						confirming={step === 'confirm'}
+						onBack={() => setCurrent('reason')}
+					/>
 				) : (
 					<CancelReason onContinue={() => setCurrent('offer')} />
 				)}
 			</Page.Content>
 		</>
+	)
+}
+
+/**
+ * Deleting the account is irreversible: a red text button, apart, and a
+ * Confirm that has the person tick what it destroys before it unlocks.
+ */
+function DeleteAccount() {
+	const [open, setOpen] = useState(false)
+
+	return (
+		<Box>
+			<Button
+				leftSection={<Trash2Icon size={16} />}
+				onClick={() => setOpen(true)}
+				variant="ghost-destructive"
+			>
+				Excluir conta e dados agora
+			</Button>
+			{open ? (
+				<Confirm
+					acknowledgement="Entendo que as faturas, os relatórios e os usuários da Padaria Estrela serão apagados para sempre."
+					confirmProps={{
+						variant: 'destructive',
+					}}
+					confirmText="Excluir conta"
+					description="A conta e todos os dados saem hoje, e não dá para desfazer. As notas fiscais emitidas continuam com a Receita."
+					mode="acknowledge"
+					onClose={() => setOpen(false)}
+					onConfirm={() => setOpen(false)}
+					open
+					title="Excluir a conta da Padaria Estrela?"
+				/>
+			) : null}
+		</Box>
 	)
 }
 
@@ -1606,7 +2017,7 @@ function CanceledFinal() {
 			/>
 			<Page.Content>
 				<Flex
-					direction="col"
+					direction="column"
 					gap="lg"
 				>
 					<EmptyState
@@ -1628,14 +2039,7 @@ function CanceledFinal() {
 							<InvoiceList invoices={INVOICES} />
 						</Card.Content>
 					</Card>
-					<Box>
-						<Button
-							size="sm"
-							variant="link-muted"
-						>
-							Excluir conta e dados agora
-						</Button>
-					</Box>
+					<DeleteAccount />
 				</Flex>
 			</Page.Content>
 		</>
@@ -1663,6 +2067,9 @@ export function BillingPortal({ variant }: { variant: BillingPortalVariant }) {
 			break
 		case 'cancel-retention-offer':
 			content = <Cancel step="offer" />
+			break
+		case 'cancel-confirm':
+			content = <Cancel step="confirm" />
 			break
 		case 'canceled-grace':
 			content = <Overview state="grace" />

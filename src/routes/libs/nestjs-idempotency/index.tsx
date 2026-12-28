@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { CodeBlock } from '@/components/docs/CodeBlock'
+import { StorageBullets } from '@/components/docs/StorageSection'
 
 export const Route = createFileRoute('/libs/nestjs-idempotency/')({
 	component: Page,
@@ -41,66 +42,46 @@ function Page() {
 						},
 					]}
 				/>
+				<p className="text-muted-foreground text-sm">
+					Plus the package of the adapter: <code>@aws-sdk/client-dynamodb</code>{' '}
+					for DynamoDB, <code>ioredis</code> for Redis.
+				</p>
 			</div>
 
 			<div className="space-y-3">
 				<h2 className="font-display font-semibold text-xl">Features</h2>
-				<ul className="space-y-2 text-muted-foreground">
-					<li className="flex items-start gap-2">
-						<span className="mt-1 text-lib">→</span>
-						<span>
-							Replay the first result for an HTTP caller, or skip silently for a
-							queue handler
-						</span>
-					</li>
-					<li className="flex items-start gap-2">
-						<span className="mt-1 text-lib">→</span>
-						<span>
-							Concurrent callers of the same key wait instead of running twice
-						</span>
-					</li>
-					<li className="flex items-start gap-2">
-						<span className="mt-1 text-lib">→</span>
-						<span>
-							A key reused with a different payload is reported, not served the
-							wrong result
-						</span>
-					</li>
-					<li className="flex items-start gap-2">
-						<span className="mt-1 text-lib">→</span>
-						<span>
-							Built on @turystack/nestjs-cache storage and
-							@turystack/nestjs-lock mutual exclusion
-						</span>
-					</li>
-				</ul>
+				<StorageBullets
+					items={[
+						'Replay the first result for an HTTP caller, or skip silently for a queue handler',
+						'Concurrent callers of the same key wait instead of running twice',
+						'A key reused with a different payload is reported, not served the wrong result',
+						<>
+							A table of its own,{' '}
+							<code>&lt;stage&gt;-&lt;project&gt;-idempotent-requests</code>, or
+							Redis by name, or memory for tests
+						</>,
+					]}
+				/>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Why it is needed</h2>
 				<p className="text-muted-foreground">
-					Delivery is at-least-once. A queue redelivers, a client retries a
-					timed-out request, a lambda is invoked again — none of them can tell a
-					lost response from a failed call. Without a key, the effect is applied
-					twice.
+					Delivery is at-least-once: queues redeliver, clients retry, lambdas
+					rerun. Without a key, the effect is applied twice.
 				</p>
 			</div>
 
 			<div className="space-y-3">
 				<h2 className="font-display font-semibold text-xl">Quick Usage</h2>
 				<CodeBlock
-					code={`import { CacheModule } from '@turystack/nestjs-cache'
-import { LockModule } from '@turystack/nestjs-lock'
-import { IdempotencyModule } from '@turystack/nestjs-idempotency'
+					code={`import { IdempotencyModule } from '@turystack/nestjs-idempotency'
 
 @Module({
   imports: [
-    CacheModule.register({
-      adapter: 'redis',
-      redis: { url: 'redis://localhost:6379' },
-    }),
-    LockModule.register(),
-    IdempotencyModule.register({ ttl: 604_800 }),
+    IdempotencyModule.register((config) => ({
+      dynamodb: { tablePrefix: config.get('DYNAMODB_TABLE_PREFIX') }, // dev-acme- → dev-acme-idempotent-requests
+    })),
   ],
 })
 export class AppModule {}`}

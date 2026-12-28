@@ -1,10 +1,47 @@
-import type { BadgeVariant } from '@turystack/react-web'
-
 /**
  * The records every Backoffice screen reads: one small, consistent data set,
  * so the list, the detail, the search and the log all talk about the same
  * payments and the same people.
+ *
+ * Each record carries the shapes the contract would hand the screen: a `can`
+ * verdict per verb (ENT-9) that decides every action — enabled, or inert with
+ * its reason, never hidden — and, beside the lists, the counts read
+ * (`{ field, total, by }`, CTL-13) the tabs read their numbers from.
  */
+
+/** One verb's verdict on one record: allowed, or refused with the reason. */
+export type Verdict =
+	| {
+			allowed: true
+	  }
+	| {
+			allowed: false
+			reason: string
+	  }
+
+const ALLOWED: Verdict = {
+	allowed: true,
+}
+
+const refused = (reason: string): Verdict => ({
+	allowed: false,
+	reason,
+})
+
+/** The reason an action is inert, or nothing when the verdict allows it. */
+export function reasonOf(verdict: Verdict): string | undefined {
+	return verdict.allowed ? undefined : verdict.reason
+}
+
+/**
+ * The counts read of a list (CTL-13): `by` holds every value of the sliced
+ * field, zero included, and `total` is the list without a filter on it.
+ */
+export type CountsRead<Value extends string> = {
+	by: Record<Value, number>
+	field: string
+	total: number
+}
 
 export type PaymentStatus =
 	| 'succeeded'
@@ -14,8 +51,83 @@ export type PaymentStatus =
 	| 'disputed'
 	| 'failed'
 
+/**
+ * The status as the screen writes it. Only an exception has a `tone` — it is
+ * painted as a Badge; a resting status is plain text (the exception stands
+ * out, the normal does not).
+ */
+export const PAYMENT_STATUS: Record<
+	PaymentStatus,
+	{
+		label: string
+		tone?: 'warning' | 'destructive'
+	}
+> = {
+	disputed: {
+		label: 'Disputed',
+		tone: 'warning',
+	},
+	failed: {
+		label: 'Failed',
+		tone: 'destructive',
+	},
+	pending: {
+		label: 'Pending',
+	},
+	refunded: {
+		label: 'Refunded',
+	},
+	succeeded: {
+		label: 'Succeeded',
+	},
+	uncaptured: {
+		label: 'Uncaptured',
+		tone: 'warning',
+	},
+}
+
+/** The verbs a payment publishes a verdict for. */
+export type PaymentCan = {
+	capture: Verdict
+	refund: Verdict
+	respond: Verdict
+}
+
+/** What the backend would answer for each status: catalogue sentences. */
+function paymentCan(status: PaymentStatus): PaymentCan {
+	const refund: Record<PaymentStatus, Verdict> = {
+		disputed: refused(
+			'A disputed payment can be refunded once the dispute closes.',
+		),
+		failed: refused(
+			'A failed payment moved no money, so there is nothing to refund.',
+		),
+		pending: refused('Wait for the payment to succeed before refunding it.'),
+		refunded: refused('This payment was already refunded in full.'),
+		succeeded: ALLOWED,
+		uncaptured: refused(
+			'Nothing was captured yet. Cancel the authorization instead.',
+		),
+	}
+
+	return {
+		capture:
+			status === 'uncaptured'
+				? ALLOWED
+				: refused(
+						'Only an authorized payment waiting for capture can be captured.',
+					),
+		refund: refund[status],
+		respond:
+			status === 'disputed'
+				? ALLOWED
+				: refused('Only a disputed payment has a dispute to respond to.'),
+	}
+}
+
 export type Payment = {
 	amount: number // integer cents
+	can: PaymentCan
 	createdAt: Date
 	customer: string
 	description: string
@@ -25,40 +137,9 @@ export type Payment = {
 	status: PaymentStatus
 }
 
-export const PAYMENT_STATUS: Record<
-	PaymentStatus,
-	{
-		label: string
-		variant: BadgeVariant
-	}
-> = {
-	disputed: {
-		label: 'Disputed',
-		variant: 'warning',
-	},
-	failed: {
-		label: 'Failed',
-		variant: 'destructive',
-	},
-	pending: {
-		label: 'Pending',
-		variant: 'info',
-	},
-	refunded: {
-		label: 'Refunded',
-		variant: 'secondary',
-	},
-	succeeded: {
-		label: 'Succeeded',
-		variant: 'success',
-	},
-	uncaptured: {
-		label: 'Uncaptured',
-		variant: 'outline',
-	},
-}
+type PaymentRow = Omit<Payment, 'can'>
 
-export const PAYMENTS: Payment[] = [
+const PAYMENT_ROWS: PaymentRow[] = [
 	{
 		amount: 489_900,
 		createdAt: new Date(2026, 8, 26, 10, 42),
@@ -161,7 +242,47 @@ export const PAYMENTS: Payment[] = [
 	},
 ]
 
+export const PAYMENTS: Payment[] = PAYMENT_ROWS.map((row) => ({
+	...row,
+	can: paymentCan(row.status),
+}))
+
+/**
+ * `GET /payments/counts?by=status` under the list's other filters: every
+ * status as a key, zero included, and the unfiltered total for "All".
+ */
+export const PAYMENT_STATUS_COUNTS: CountsRead<PaymentStatus> = {
+	by: {
+		disputed: 2,
+		failed: 29,
+		pending: 17,
+		refunded: 41,
+		succeeded: 1180,
+		uncaptured: 15,
+	},
+	field: 'status',
+	total: 1284,
+}
+
+/** The list route's paging, as its query-dsl declaration publishes it. */
+export const PAYMENT_PAGING = {
+	defaultLimit: 20,
+	limits: [
+		20,
+		50,
+		100,
+	],
+}
+
+/** The verbs a customer publishes a verdict for. */
+export type CustomerCan = {
+	delete: Verdict
+	edit: Verdict
+	invoice: Verdict
+}
+
 export type Customer = {
+	can: CustomerCan
 	country: string
 	createdAt: Date
 	email: string
@@ -173,6 +294,11 @@ export type Customer = {
 
 export const CUSTOMERS: Customer[] = [
 	{
+		can: {
+			delete: ALLOWED,
+			edit: ALLOWED,
+			invoice: ALLOWED,
+		},
 		country: 'Brazil',
 		createdAt: new Date(2025, 2, 14),
 		email: 'mariana.costa@example.com',
@@ -182,6 +308,13 @@ export const CUSTOMERS: Customer[] = [
 		spent: 2_148_300,
 	},
 	{
+		can: {
+			delete: refused(
+				'A customer with an active subscription cannot be deleted.',
+			),
+			edit: ALLOWED,
+			invoice: ALLOWED,
+		},
 		country: 'Brazil',
 		createdAt: new Date(2024, 10, 2),
 		email: 'finance@northwind.example',
@@ -191,6 +324,11 @@ export const CUSTOMERS: Customer[] = [
 		spent: 41_870_000,
 	},
 	{
+		can: {
+			delete: ALLOWED,
+			edit: ALLOWED,
+			invoice: refused('Add a billing address before sending an invoice.'),
+		},
 		country: 'Portugal',
 		createdAt: new Date(2026, 0, 21),
 		email: 'lucas.ferreira@example.com',
@@ -200,6 +338,19 @@ export const CUSTOMERS: Customer[] = [
 		spent: 224_970,
 	},
 ]
+
+/** The customers list's total, as its page read returns it. */
+export const CUSTOMER_TOTAL = 312
+
+/**
+ * The record read of one customer publishes how many records each of its
+ * collections holds, so the tabs never count rows they loaded.
+ */
+export const CUSTOMER_COLLECTION_COUNTS = {
+	invoices: 2,
+	payments: 3,
+	subscriptions: 1,
+}
 
 /** The same payment the detail page, the split preview and the log open. */
 export const OPEN_PAYMENT = PAYMENTS[3]

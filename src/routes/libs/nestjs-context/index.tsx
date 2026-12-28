@@ -79,10 +79,8 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">What it is for</h2>
 				<p className="text-muted-foreground">
-					One operation crosses many layers, and every one of them wants the
-					same few facts: which request am I part of, who is acting, which
-					tenant. Passing them down as parameters pollutes every signature
-					between the entrypoint and the code that actually needs them.
+					Every layer of an operation wants the same facts: which request, who
+					acts, which tenant. Passing them as parameters pollutes signatures.
 				</p>
 				<CodeBlock
 					code={`HTTP Request → Use Case → Event → Handler → External API
@@ -109,10 +107,10 @@ export class AppModule {}`}
 
 @Injectable()
 export class CancelOrderUseCase {
-  constructor(private readonly context: ContextService) {}
+  constructor(private readonly contextService: ContextService) {}
 
   async execute(input: CancelOrderInput) {
-    const { correlationId, actor } = this.context.require()
+    const { correlationId, actor } = this.contextService.require()
   }
 }`}
 					filename="cancel-order.ts"

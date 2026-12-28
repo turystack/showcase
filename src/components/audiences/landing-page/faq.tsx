@@ -1,31 +1,39 @@
+import { MailIcon } from '@turystack/react-icons'
 import {
 	Accordion,
-	Container,
+	Badge,
+	Button,
 	Flex,
 	Grid,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 
 import {
+	HREF,
 	Section,
-	SectionHeading,
+	SUPPORT_EMAIL,
 } from '@/components/audiences/landing-page/section'
 
 /**
- * The objections, answered.
+ * The objections, answered — an accordion, one question open at a time
+ * (`type="single"`), with the way to a person beside it: the support address
+ * as a real `mailto:` link, so the visitor whose question is not on the list
+ * still has somewhere to go.
  *
- * - `accordion` — for a long list or long answers: one open at a time, the
- *   first one open, so the section never looks empty on arrival. `size="lg"`
- *   is the marketing scale: base-size questions and answers, roomier rows
- * - `two-column-open` — every answer visible, in two columns. Preferred on a
- *   desktop page with six or fewer short answers: nothing to click to read
+ * From `lg` the heading and the contact take the left third and the
+ * questions the right two; on a phone they stack, heading and contact first.
+ * `size="lg"` is the marketing scale: base-size questions and answers,
+ * roomier rows that are well past 44px to tap.
+ *
+ * - `closed` — every question closed, the list scanned by its questions
+ * - `one-open` — one answer open; opening another closes it
  */
-export type FaqVariant = 'accordion' | 'two-column-open'
+export type FaqVariant = 'closed' | 'one-open'
 
 const QUESTIONS = [
 	{
 		answer:
-			'Fourteen days of the Pro plan, with every feature. No card is asked for, and nothing is charged when it ends unless you choose a plan.',
+			'Fourteen days of Acme Pro, with every feature. No card is asked for, and nothing is charged when it ends unless you choose a plan.',
 		question: 'How does the free trial work?',
 	},
 	{
@@ -35,7 +43,7 @@ const QUESTIONS = [
 	},
 	{
 		answer:
-			'PIX, card and boleto. Plans can be paid monthly or once a year, and the yearly price is 20% lower.',
+			'Pix, card and boleto. Plans can be paid monthly or once a year, and a year costs ten months: two months free.',
 		question: 'Which payment methods do you accept?',
 	},
 	{
@@ -45,12 +53,12 @@ const QUESTIONS = [
 	},
 	{
 		answer:
-			'Data is stored in São Paulo, encrypted at rest and in transit, and we follow the LGPD. Business adds SSO and an audit trail.',
+			'Data is stored in São Paulo, encrypted at rest and in transit, and we follow the LGPD. Acme Business adds SSO and an audit trail.',
 		question: 'Where is my data kept?',
 	},
 	{
 		answer:
-			'Email on every plan, chat in business hours on Pro, and a named account manager on Business.',
+			'Email on every plan, priority chat on Acme Pro, and a named account manager on Acme Business.',
 		question: 'What support do I get?',
 	},
 	{
@@ -65,70 +73,64 @@ const QUESTIONS = [
 	},
 ]
 
-function Heading() {
+function Contact() {
 	return (
-		<SectionHeading
-			description="Anything else? Our team answers in under a business day."
-			eyebrow="FAQ"
-			title="Questions before you start"
-		/>
+		<Flex
+			align="start"
+			direction="column"
+			gap="md"
+		>
+			<Badge variant="outline">FAQ</Badge>
+			<Typography
+				component="h2"
+				size={{
+					base: '3xl',
+					md: '4xl',
+				}}
+				weight="bold"
+			>
+				Questions before you start
+			</Typography>
+			<Typography
+				component="p"
+				variant="muted"
+			>
+				Not on the list? Write to us — a person answers within one business day.
+			</Typography>
+			<Button
+				href={HREF.support}
+				leftSection={<MailIcon />}
+				size="lg"
+				variant="outline"
+			>
+				{SUPPORT_EMAIL}
+			</Button>
+		</Flex>
 	)
 }
 
 export function Faq({ id, variant }: { id?: string; variant: FaqVariant }) {
-	if (variant === 'two-column-open') {
-		return (
-			<Section id={id}>
-				<Flex
-					direction="col"
-					gap="xl"
-				>
-					<Heading />
-					<Grid
-						cols={{
-							base: 1,
-							md: 2,
-						}}
-						gap="xl"
-					>
-						{QUESTIONS.slice(0, 6).map(({ answer, question }) => (
-							<Flex
-								direction="col"
-								gap="sm"
-								key={question}
-							>
-								<Typography
-									component="h3"
-									size="lg"
-									weight="semibold"
-								>
-									{question}
-								</Typography>
-								<Typography
-									component="p"
-									variant="muted"
-								>
-									{answer}
-								</Typography>
-							</Flex>
-						))}
-					</Grid>
-				</Flex>
-			</Section>
-		)
-	}
-
 	return (
 		<Section id={id}>
-			<Flex
-				direction="col"
+			<Grid
+				columns={{
+					base: 1,
+					lg: 3,
+				}}
 				gap="xl"
 			>
-				<Heading />
-				<Container maxWidth="md">
+				<Contact />
+				<Grid.Item
+					span={{
+						base: 1,
+						lg: 2,
+					}}
+				>
 					<Accordion
 						collapsible
-						defaultValue={QUESTIONS[0]?.question}
+						defaultValue={
+							variant === 'one-open' ? QUESTIONS[0]?.question : undefined
+						}
 						size="lg"
 						type="single"
 					>
@@ -149,8 +151,8 @@ export function Faq({ id, variant }: { id?: string; variant: FaqVariant }) {
 							</Accordion.Item>
 						))}
 					</Accordion>
-				</Container>
-			</Flex>
+				</Grid.Item>
+			</Grid>
 		</Section>
 	)
 }

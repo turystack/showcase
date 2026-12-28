@@ -1,39 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { CodeBlock } from '@/components/docs/CodeBlock'
-import { PropsTable } from '@/components/docs/PropsTable'
 
 export const Route = createFileRoute('/libs/query-dsl/range-schema')({
 	component: Page,
 })
-
-const rangeProps = [
-	{
-		description: 'Equal to value',
-		name: 'eq',
-		type: 'number',
-	},
-	{
-		description: 'Greater than value',
-		name: 'gt',
-		type: 'number',
-	},
-	{
-		description: 'Greater than or equal to value',
-		name: 'gte',
-		type: 'number',
-	},
-	{
-		description: 'Less than value',
-		name: 'lt',
-		type: 'number',
-	},
-	{
-		description: 'Less than or equal to value',
-		name: 'lte',
-		type: 'number',
-	},
-]
 
 function Page() {
 	return (
@@ -43,65 +14,94 @@ function Page() {
 					RangeSchema
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Zod schema that parses a semicolon-separated range string (e.g.{' '}
-					<code>{'>=10;<=50'}</code>) into a <code>Range</code> object with
-					numeric comparison operators.
+					A numeric filter in one param: bounds joined by <code>;</code>, an
+					exact value, or <code>empty</code> / <code>present</code>.
 				</p>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Signature</h2>
+				<h2 className="font-display font-semibold text-xl">URL grammar</h2>
 				<CodeBlock
-					code="const RangeSchema: z.ZodPipe<z.ZodString, z.ZodTransform<Range, string>>"
+					code={`?price=>=10;<=50   lower and upper bound (>, >=, <, <=)
+?price=>-1.5       one bound; plain decimal notation only
+?price==42         exact value; alone, never with a bound
+?price=empty       column IS NULL
+?price=present     column IS NOT NULL`}
+					filename="grammar"
+					language="text"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					URL → parsed output
+				</h2>
+				<CodeBlock
+					code={`import { RangeSchema } from '@turystack/query-dsl'
+
+RangeSchema.parse('>=10;<=50') // { operator: 'range', greaterThanOrEqual: 10, lessThanOrEqual: 50 }
+RangeSchema.parse('>-1.5')     // { operator: 'range', greaterThan: -1.5 }
+RangeSchema.parse('=42')       // { operator: 'equal', value: 42 }
+RangeSchema.parse('=-0')       // { operator: 'equal', value: 0 }
+RangeSchema.parse('>=5;<=5')   // { operator: 'range', greaterThanOrEqual: 5, lessThanOrEqual: 5 }
+RangeSchema.parse('empty')     // { operator: 'empty' }
+RangeSchema.parse('present')   // { operator: 'present' }
+RangeSchema.parse('')          // undefined
+RangeSchema.parse(undefined)   // undefined`}
+					filename="example.ts"
+					language="ts"
+				/>
+				<CodeBlock
+					code={`type Range = BoundsFilter<number>
+
+type BoundsFilter<T> =
+  | ({ operator: 'range' } & { greaterThan?: T; greaterThanOrEqual?: T; lessThan?: T; lessThanOrEqual?: T })
+  | { operator: 'equal'; value: T }
+  | { operator: 'empty' }
+  | { operator: 'present' }`}
 					filename="number-range.d.ts"
 					language="ts"
 				/>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Usage</h2>
+				<h2 className="font-display font-semibold text-xl">Error codes</h2>
+				<p className="text-muted-foreground">
+					Each issue is a Zod <code>custom</code> issue with an empty message;
+					the code is in <code>params.code</code>.
+				</p>
 				<CodeBlock
-					code={`import { RangeSchema } from '@turystack/query-dsl'
-
-RangeSchema.parse('>=10;<=50')  // { gte: 10, lte: 50 }
-RangeSchema.parse('=42')        // { eq: 42 }
-RangeSchema.parse('>0;<100')    // { gt: 0, lt: 100 }`}
-					filename="example.ts"
+					code={`'abc'                    // range_invalid_format
+'>=1e3'                  // range_invalid_format
+'=1000000000000000000000' // range_invalid_format (prints as 1e21)
+'>1;>2'                  // range_duplicated_operator
+'>5;>=6'                 // range_conflicting_bounds
+'=5;>1'                  // range_conflicting_bounds
+'>5;<3'                  // range_empty
+'>5;<5'                  // range_empty
+'x'.repeat(101)          // range_too_long (max 100)`}
+					filename="errors.ts"
 					language="ts"
 				/>
-			</div>
-
-			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Range object</h2>
-				<PropsTable props={rangeProps} />
-			</div>
-
-			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">How it works</h2>
-				<p className="text-muted-foreground">
-					The input string is first validated against a regex, then split by{' '}
-					<code>;</code>. Each segment is matched for an operator (
-					<code>{'>=, <=, >, <, ='}</code>) and a numeric value. Duplicate
-					operators return a <code>rangeDuplicatedOperator</code> validation
-					issue.
-				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Helpers</h2>
 				<CodeBlock
-					code={`import { rangeToQuery, queryToRange } from '@turystack/query-dsl'
+					code={`import { queryToRange, rangeToQuery } from '@turystack/query-dsl'
 
-rangeToQuery({ gte: 10, lte: 50 })  // '>=10;<=50'
+rangeToQuery({ operator: 'range', greaterThanOrEqual: 10, lessThanOrEqual: 50 }) // '>=10;<=50'
+rangeToQuery({ operator: 'equal', value: 42 })           // '=42'
 
-queryToRange('>=10;<=50')            // { gte: 10, lte: 50 }`}
+queryToRange('>=10;<=50') // { operator: 'range', greaterThanOrEqual: 10, lessThanOrEqual: 50 }
+queryToRange('>5;<3')     // undefined
+queryToRange(null)        // undefined`}
 					filename="helpers.ts"
 					language="ts"
 				/>
 				<p className="text-muted-foreground">
-					<code>rangeToQuery</code> serializes a <code>Range</code> object back
-					to the query-string format. <code>queryToRange</code> parses the
-					string without Zod validation, useful on the client side.
+					<code>queryToRange</code> runs the schema and returns{' '}
+					<code>undefined</code> on invalid input instead of throwing.
 				</p>
 			</div>
 		</div>

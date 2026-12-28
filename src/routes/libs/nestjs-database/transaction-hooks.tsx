@@ -16,8 +16,8 @@ function Page() {
 					Transaction hooks
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Attach work and state to the transaction in flight, without threading
-					the handle through every signature.
+					Attach work and state to the transaction in flight, without passing
+					the handle around.
 				</p>
 			</div>
 
@@ -26,25 +26,15 @@ function Page() {
 					The same hooks, a different commit
 				</h2>
 				<p className="text-muted-foreground text-sm">
-					The hooks are AsyncLocalStorage, so any engine runs them; what they
-					write against differs.
+					On PostgreSQL a before-commit hook writes through the open handle; a
+					rollback discards it.
 				</p>
 				<p className="text-muted-foreground text-sm">
-					On PostgreSQL a before-commit hook writes through the open handle, so
-					a rollback discards it.
+					On DynamoDB it appends to the unsent batch; a throw before the flush
+					sends nothing.
 				</p>
 				<p className="text-muted-foreground text-sm">
-					On DynamoDB it appends to the unsent batch, so a throw before the
-					flush sends nothing.
-				</p>
-				<p className="text-muted-foreground text-sm">
-					Either way, the hook's write shares the fate of the write that queued
-					it.
-				</p>
-				<p className="text-muted-foreground text-sm">
-					After-commit hooks behave identically on both: they run once the data
-					is durable, and a failure there is reported and swallowed, because it
-					cannot undo a commit that already happened.
+					After-commit hooks run once the data is durable, on both engines.
 				</p>
 			</div>
 
@@ -52,46 +42,45 @@ function Page() {
 				<h2 className="font-display font-semibold text-xl">Signature</h2>
 				<CodeBlock
 					code={`import {
-  getCurrentTx,
+  getCurrentTransaction,
   onAfterCommit,
   onBeforeCommit,
   transactionState,
-  type AfterCommitHook,
-  type BeforeCommitHook,
 } from '@turystack/nestjs-database'
 
-// BeforeCommitHook — receives the transaction handle in flight
-onBeforeCommit(hook: (tx: ResolvedDatabase) => Promise<void> | void): boolean
+// receives the transaction handle in flight
+onBeforeCommit(hook: (transaction: ResolvedDatabase) => Promise<void> | void): boolean
 
-// AfterCommitHook — takes nothing; the transaction is already gone
+// takes nothing; the transaction is already gone
 onAfterCommit(hook: () => Promise<void> | void): boolean
 
 transactionState<T>(key: symbol, create: () => T): T | undefined
-getCurrentTx(): ResolvedDatabase | undefined`}
+getCurrentTransaction(): ResolvedDatabase | undefined`}
 					filename="transaction-context.d.ts"
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					All of them report <code>false</code>/<code>undefined</code> outside a
-					transaction, so a caller can fall back to acting immediately instead
-					of guarding first.
+					Outside a transaction they return <code>false</code> or{' '}
+					<code>undefined</code>, so the caller can act at once.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">onBeforeCommit</h2>
 				<p className="text-muted-foreground">
-					Runs on the transaction handle, immediately before the commit. The
-					write lands atomically with everything else the operation did — a
-					rollback discards both.
+					Runs on the transaction handle just before the commit, atomic with the
+					rest.
 				</p>
 				<CodeBlock
 					code={`@Transactional()
 async execute(input: CancelOrderInput) {
-  const order = await this.orders.updateById(input.orderId, { status: 'cancelled' })
+  const found = await this.orderRepository.findByIdOrThrow(input.order_id, notFound)
+  found.checkIfBelongsToOrganization(input.organization_id)
 
-  onBeforeCommit(async (tx) => {
-    await insertAuditRow(tx, toAuditEntry(order))
+  const order = await this.orderRepository.updateById(found.order_id, { status: 'cancelled' })
+
+  onBeforeCommit(async (transaction) => {
+    await insertAuditRow(transaction, toAuditEntry(order))
   })
 
   return order
@@ -100,37 +89,37 @@ async execute(input: CancelOrderInput) {
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					A hook that throws fails the transaction: if the audit row cannot be
-					written, the order write does not land either.
+					A hook that throws fails the transaction: the order write does not
+					land either.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">onAfterCommit</h2>
 				<p className="text-muted-foreground">
-					Runs once the commit succeeded — for effects that need durable data:
-					publishing an event, warming a cache.
+					Runs after a successful commit: warm a cache, drop a stale entry.
 				</p>
 				<CodeBlock
 					code={`onAfterCommit(() => {
-  // Durable now: a consumer that reads the order will find it.
-  this.publisher.publish(OrderCancelled, { identifier: order.order_id })
+  // Durable now: the next read finds the new row.
+  this.cacheService.delete(orderCacheKey(order.order_id))
 })`}
 					filename="usage"
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					A failure here is reported and swallowed. The data is already
-					committed and the hook cannot undo it, so turning a successful
-					operation into a thrown error would misreport what happened.
+					A failure here is swallowed: the commit already happened.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Never for an event: <code>publish()</code> inside the transaction
+					already writes the outbox and sends after the commit.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">transactionState</h2>
 				<p className="text-muted-foreground">
-					Scratch space scoped to the transaction, created on first access. Lets
-					a consumer accumulate across an operation and act once.
+					Scratch space scoped to the transaction, created on first access.
 				</p>
 				<CodeBlock
 					code={`const BUFFER = Symbol.for('app.audit.buffer')
@@ -140,7 +129,7 @@ const buffer = transactionState(BUFFER, () => {
 
   // Registered on first access, so one commit costs one batched insert
   // no matter how many rows the operation produced.
-  onBeforeCommit((tx) => insertAll(tx, rows))
+  onBeforeCommit((transaction) => insertAll(transaction, rows))
 
   return rows
 })
@@ -150,9 +139,7 @@ buffer?.push(row)`}
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Instance-level state would be wrong here: two operations run
-					concurrently in the same process and would share the buffer, mixing
-					one transaction's rows into another's.
+					Not instance state: two concurrent operations would mix their rows.
 				</p>
 			</div>
 
@@ -165,7 +152,7 @@ before-commit hooks   (on the transaction handle)
    ↓
 COMMIT
    ↓
-after-commit hooks    (failures reported, never rethrown)`}
+after-commit hooks    (failures swallowed, never rethrown)`}
 					filename="lifecycle"
 					language="bash"
 				/>

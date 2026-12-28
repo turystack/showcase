@@ -49,9 +49,8 @@ class MetricsService {
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					count emits unit 'Count' (value defaults to 1), gauge emits a
-					point-in-time value with unit 'None', duration emits milliseconds with
-					unit 'Milliseconds'.
+					count emits 'Count' (default 1), gauge a point-in-time 'None',
+					duration 'Milliseconds'.
 				</p>
 			</div>
 
@@ -61,19 +60,23 @@ class MetricsService {
 					tabs={[
 						{
 							code: `import { Injectable } from '@nestjs/common'
+import { InjectRepository, type Repository } from '@turystack/nestjs-database'
 import { MetricsService } from '@turystack/nestjs-observability'
 
 @Injectable()
-export class OrderService {
-  constructor(private readonly metrics: MetricsService) {}
+export class CreateOrderUseCase {
+  constructor(
+    private readonly metricsService: MetricsService,
+    @InjectRepository('order') private readonly orderRepository: Repository<'order'>,
+  ) {}
 
-  async create(input: CreateOrderInput) {
+  async execute(input: CreateOrderInput) {
     const startedAt = Date.now()
-    const order = await this.repository.save(input)
+    const order = await this.orderRepository.insert(input)
 
-    this.metrics.count('OrderCreated', 1, { paymentMethod: input.paymentMethod })
-    this.metrics.duration('OrderCreate', Date.now() - startedAt)
-    this.metrics.gauge('OrderQueueDepth', await this.queue.size())
+    this.metricsService.count('OrderCreated', 1, { paymentMethod: input.payment_method })
+    this.metricsService.duration('OrderCreate', Date.now() - startedAt)
+    this.metricsService.gauge('OrderQueueDepth', await this.queue.size())
 
     return order
   }
@@ -101,28 +104,22 @@ metrics.count('Unknown', 1) // compile error once MetricMap is augmented`,
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Fire-and-forget by design: the adapter call is wrapped in
-							try/catch and errors are swallowed — a broken metric backend
-							cannot break the app or add latency to the request path
+							Fire-and-forget: adapter errors are swallowed, so a broken metric
+							backend cannot break or slow the app
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							MetricMap is an empty interface the consumer augments via declare
-							module — it types metric names and per-name dimensions on both
-							MetricsService and @Measure. Without augmentation any string name
-							is accepted and dimensions are Record&lt;string, string&gt;
+							Augment MetricMap via declare module to type names and dimensions;
+							without it, any name and Record&lt;string, string&gt;
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Low-cardinality rule: every distinct dimension-value combination
-							is a separate CloudWatch metric (and a separate charge).
-							Dimensions are for slicing — env, service, domain, operation,
-							status — never ids (userId, orderId, requestId). Ids belong in
-							logs, not dimensions
+							Low cardinality: each dimension combination is a billed metric.
+							Slice by env, service, status — never ids; ids go in logs
 						</span>
 					</li>
 				</ul>

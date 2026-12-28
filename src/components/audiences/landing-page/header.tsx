@@ -6,8 +6,9 @@ import {
 	Layout,
 	Separator,
 	Sheet,
-} from '@turystack/react-web'
-import { useState } from 'react'
+	useIsMobile,
+} from '@turystack/react-ui'
+import { useEffect, useState } from 'react'
 
 import { AcmeLogo } from '@/components/audiences/acme-logo'
 import { Features } from '@/components/audiences/landing-page/features'
@@ -16,33 +17,41 @@ import {
 	HREF,
 	PRIMARY_CTA,
 	pathOf,
+	SIGN_IN,
 } from '@/components/audiences/landing-page/section'
 import { SocialProof } from '@/components/audiences/landing-page/social-proof'
 
 /**
- * The marketing header: logo, four links, "Sign in" as a text link and one
- * filled button. No mega-menu, no search, no language picker — whatever is cut
- * from here lives in the footer.
+ * The marketing header: the logo, four links, "Sign in" as a text link
+ * (tertiary) and the page's one action outlined — the hero below holds the
+ * screen's filled button, so the bar repeats the label without competing
+ * with it. No mega-menu, no search, no language picker: whatever is cut from
+ * here lives in the footer.
+ *
+ * Every variant is sticky and condenses once the page scrolls
+ * (`condenseOnScroll`): the bar drops from 64 to 48px and shows its border.
+ * Its background is always the page's solid colour (`bg-background`), so
+ * nothing that scrolls under it shows through and the links keep their
+ * contrast over any section.
  *
  * - `minimal` — links beside the logo, actions at the far end
  * - `centered` — links on the bar's true centre (`Layout.Header
  *   centerSection`), however wide the logo and the actions either side are
- * - `sticky-condensing` — the minimal bar that condenses as the page scrolls
- *   (`condenseOnScroll`): once the content leaves its top the bar drops from
- *   64 to 48px and shows its border, and at the top it restores both. It is
- *   never hidden on scroll
+ * - `scrolled` — the minimal bar after the page has scrolled: condensed,
+ *   bordered, solid, over the content
+ * - `menu-open` — the phone menu, open. Below 768px (`md`) the four links and
+ *   "Sign in" leave the bar (`hideBelow="md"`) and a 44px menu button takes
+ *   their place (`hideAbove="md"`). It opens a sheet from the right whose
+ *   backdrop dims the rest of the page — never a half-screen panel with the
+ *   hero cut below it — that closes with ✕ and Esc and ends on the primary
+ *   action. On a wide screen there is no menu: the links sit in the bar
  *
- * Below 768px (`md`) the four links and "Sign in" leave the bar
- * (`hideBelow="md"`) and a menu button takes their place (`hideAbove="md"`),
- * opening a sheet that lists them; the logo and the filled button stay, so
- * the bar fits a 360px phone without clipping.
- *
- * In all three the bar sits outside `Layout.Content`, the one box that
- * scrolls, so it stays on screen without being sticky itself. The links are
- * real links (`Button href`): the three in-page ones jump to the sections of
- * the full page, Docs leaves it.
+ * The bar sits outside `Layout.Content`, the one box that scrolls, so it stays
+ * on screen without being sticky itself. The links are real links
+ * (`Button href`): the three in-page ones jump to the sections of the full
+ * page, Docs leaves it.
  */
-export type HeaderVariant = 'minimal' | 'centered' | 'sticky-condensing'
+export type HeaderVariant = 'minimal' | 'centered' | 'scrolled' | 'menu-open'
 
 const LINKS = [
 	{
@@ -84,29 +93,43 @@ function NavLinks() {
 }
 
 /**
- * The phone menu: an icon button that only exists below `md`, and the sheet
- * it opens with the same links stacked, then "Sign in" and the trial button.
+ * The phone menu: a 44px icon button that only exists below `md`, and the
+ * sheet it opens with the same links as full-width 44px rows, then "Sign in"
+ * and the primary action, filled — inside the sheet it is the one action.
  * Following a link closes the sheet, so an in-page jump lands on its section
  * instead of behind the backdrop.
+ *
+ * `startOpen` is the `menu-open` state: the sheet opens on arrival, but only
+ * where the menu exists — on a wide screen the button is gone and there is
+ * nothing to open.
  */
-function MobileMenu() {
+function MobileMenu({ startOpen = false }: { startOpen?: boolean }) {
+	const isMobile = useIsMobile()
 	const [open, setOpen] = useState(false)
 	const close = () => setOpen(false)
+
+	useEffect(() => {
+		setOpen(startOpen && isMobile)
+	}, [
+		startOpen,
+		isMobile,
+	])
 
 	return (
 		<Box hideAbove="md">
 			<Button
 				ariaLabel="Open menu"
 				onClick={() => setOpen(true)}
-				size="icon-md"
+				size="icon-lg"
 				variant="ghost"
 			>
-				<MenuIcon size={20} />
+				<MenuIcon size={22} />
 			</Button>
 			<Sheet
 				onChange={setOpen}
 				open={open}
 				side="right"
+				size="full"
 			>
 				<Sheet.Header
 					bordered
@@ -116,20 +139,22 @@ function MobileMenu() {
 				</Sheet.Header>
 				<Sheet.Body>
 					<Flex
-						direction="col"
+						direction="column"
 						gap="md"
 					>
 						<Flex
-							align="start"
-							direction="col"
-							gap="md"
+							direction="column"
+							gap="xs"
 						>
 							{LINKS.map(({ href, label }) => (
 								<Button
+									align="start"
+									block
 									href={href}
 									key={label}
 									onClick={close}
-									variant="link-muted"
+									size="lg"
+									variant="ghost"
 								>
 									{label}
 								</Button>
@@ -140,14 +165,16 @@ function MobileMenu() {
 							block
 							href={HREF.signIn}
 							onClick={close}
+							size="lg"
 							variant="outline"
 						>
-							Sign in
+							{SIGN_IN}
 						</Button>
 						<Button
 							block
 							href={HREF.signUp}
 							onClick={close}
+							size="lg"
 						>
 							{PRIMARY_CTA}
 						</Button>
@@ -158,11 +185,11 @@ function MobileMenu() {
 	)
 }
 
-function Actions() {
+function Actions({ menuOpen = false }: { menuOpen?: boolean }) {
 	return (
 		<Flex
 			align="center"
-			gap="md"
+			gap="sm"
 			justify="end"
 		>
 			<Box hideBelow="md">
@@ -170,31 +197,47 @@ function Actions() {
 					href={HREF.signIn}
 					variant="link-muted"
 				>
-					Sign in
+					{SIGN_IN}
 				</Button>
 			</Box>
-			<Button href={HREF.signUp}>{PRIMARY_CTA}</Button>
-			<MobileMenu />
+			<Button
+				href={HREF.signUp}
+				size="lg"
+				variant="outline"
+			>
+				{PRIMARY_CTA}
+			</Button>
+			<MobileMenu startOpen={menuOpen} />
 		</Flex>
 	)
 }
 
 /**
- * The bar alone, for the full page to reuse.
+ * The bar alone, for the full page, the 404 and the legal page to reuse.
  *
  * The row variants cap the bar's content at the sections' width
  * (`maxWidth="lg"`, padding `md`), the same edges as every section's
  * `Container maxWidth="lg" paddingX="md"`, so the logo lines up with the
  * headings below. The centred one is the header's three-column bar, which
  * spans the whole width with the shell's gutter.
+ *
+ * On a phone the bar keeps the logo, the outlined action (44px tall) and the
+ * menu button — 320px of a 390px screen, so nothing clips.
  */
-export function SiteHeader({ variant }: { variant: HeaderVariant }) {
+export function SiteHeader({
+	menuOpen = false,
+	variant = 'minimal',
+}: {
+	menuOpen?: boolean
+	variant?: 'minimal' | 'centered'
+}) {
 	if (variant === 'centered') {
 		return (
 			<Layout.Header
 				centerSection={<NavLinks />}
+				condenseOnScroll
 				leftSection={<AcmeLogo />}
-				rightSection={<Actions />}
+				rightSection={<Actions menuOpen={menuOpen} />}
 				size="lg"
 			/>
 		)
@@ -202,7 +245,7 @@ export function SiteHeader({ variant }: { variant: HeaderVariant }) {
 
 	return (
 		<Layout.Header
-			condenseOnScroll={variant === 'sticky-condensing'}
+			condenseOnScroll
 			leftSection={
 				<Flex
 					align="center"
@@ -214,35 +257,57 @@ export function SiteHeader({ variant }: { variant: HeaderVariant }) {
 			}
 			maxWidth="lg"
 			padding="md"
-			rightSection={<Actions />}
+			rightSection={<Actions menuOpen={menuOpen} />}
 			size="lg"
 		/>
 	)
 }
 
+/** The pane the `scrolled` state starts part-way down. */
+const SCROLLED_PANE = 'landing-header-scrolled'
+
 /**
- * The header over the page it heads, so it is judged in place: at the top of
- * the hero for the first two, and over content long enough to scroll for the
- * condensing bar — scroll the stage to watch it condense.
+ * The `scrolled` state, reached the way a visitor reaches it: the pane is
+ * moved down once on arrival, and the bar condenses on that scroll like on
+ * any other. Scroll back to the top to see it restore.
+ */
+function useStartScrolled(enabled: boolean) {
+	useEffect(() => {
+		if (!enabled) {
+			return
+		}
+		document.getElementById(SCROLLED_PANE)?.scrollTo({
+			top: 720,
+		})
+	}, [
+		enabled,
+	])
+}
+
+/**
+ * The header over the page it heads, so it is judged in place: over the
+ * hero, with sections enough below it to scroll and watch it condense.
  */
 export function Header({ variant }: { variant: HeaderVariant }) {
+	useStartScrolled(variant === 'scrolled')
+
 	return (
 		<Layout height="fill">
-			<SiteHeader variant={variant} />
+			<SiteHeader
+				menuOpen={variant === 'menu-open'}
+				variant={variant === 'centered' ? 'centered' : 'minimal'}
+			/>
 			<Layout.Main>
-				<Layout.Content padding="none">
-					{variant === 'sticky-condensing' ? (
-						<>
-							<Hero variant="centered" />
-							<Features
-								bg="muted"
-								variant="grid"
-							/>
-							<SocialProof variant="testimonials" />
-						</>
-					) : (
-						<Hero variant="centered" />
-					)}
+				<Layout.Content
+					id={SCROLLED_PANE}
+					padding="none"
+				>
+					<Hero variant="centered" />
+					<Features
+						bg="muted"
+						variant="grid"
+					/>
+					<SocialProof variant="testimonials" />
 				</Layout.Content>
 			</Layout.Main>
 		</Layout>

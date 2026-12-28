@@ -17,15 +17,13 @@ const options = [
 		type: "'cloudwatch' | 'local'",
 	},
 	{
-		description:
-			"CloudWatch metric namespace (e.g. 'MyApp'). Only with adapter: 'cloudwatch'.",
+		description: "CloudWatch namespace (e.g. 'MyApp'); cloudwatch only.",
 		name: 'cloudwatch.namespace',
 		required: true,
 		type: 'string',
 	},
 	{
-		description:
-			'Dimensions attached to every metric (e.g. env, service). They form the first EMF dimension set.',
+		description: 'Dimensions on every metric (e.g. env, service).',
 		name: 'defaultDimensions',
 		type: 'Record<string, string>',
 	},
@@ -56,10 +54,9 @@ ObservabilityModule.register(
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					The factory form injects the ConfigService from
-					@turystack/nestjs-config — requires ConfigModule.register({'{'} schema{' '}
-					{'}'}) in the app. The module is global: register it once in the root
-					module and inject MetricsService anywhere, no imports needed.
+					The factory form injects the ConfigService (needs
+					ConfigModule.register). The module is global: register once, inject
+					anywhere.
 				</p>
 			</div>
 
@@ -69,13 +66,11 @@ ObservabilityModule.register(
 					tabs={[
 						{
 							code: `import { Module } from '@nestjs/common'
-import { ConfigModule, defineConfigSchema } from '@turystack/nestjs-config'
+import { ConfigModule, defineConfigSchema, envSchema } from '@turystack/nestjs-config'
 import { ObservabilityModule } from '@turystack/nestjs-observability'
-import { z } from 'zod'
 
 const configSchema = defineConfigSchema({
-  METRICS_NAMESPACE: z.string(),
-  NODE_ENV: z.string(),
+  ...envSchema('METRICS_NAMESPACE', 'NODE_ENV'),
 })
 
 @Module({
@@ -126,35 +121,29 @@ export class AppModule {}`,
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							The 'cloudwatch' adapter uses EMF (Embedded Metric Format): each
-							metric is ONE bare JSON line written straight to process.stdout —
-							never through a logger, which would wrap the line and break EMF
-							parsing. CloudWatch Logs extracts the metric from the envelope, so
-							emitting costs zero API calls, zero SDK and zero request latency
+							'cloudwatch' writes one bare EMF JSON line to stdout, never via a
+							logger — zero API calls, SDK or latency
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Dimension sets: defaultDimensions alone form one set; when a
-							metric also carries its own dimensions, a second set combines both
-							— so the metric can be queried at either granularity
+							defaultDimensions form one set; a metric's own dimensions add a
+							combined set — query at either granularity
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							The 'local' adapter is for dev/standalone runs: metrics are logged
-							through the LoggerService from @turystack/nestjs-logger under the
-							'Metrics' context instead of being shipped anywhere
+							'local' is for dev: metrics go through the nestjs-logger
+							LoggerService under the 'Metrics' context
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Custom backends implement IObservabilityAdapter (record(input):
-							void — synchronous, never throws) and bind to the
-							OBSERVABILITY_ADAPTER token
+							Custom backends implement ObservabilityAdapter (sync, never
+							throws) bound to OBSERVABILITY_ADAPTER
 						</span>
 					</li>
 				</ul>

@@ -7,6 +7,35 @@ export const Route = createFileRoute('/libs/openapi-sdk/config')({
 	component: Page,
 })
 
+const validateProps = [
+	{
+		default: 'false',
+		description: "Checks request bodies before sending, like 'request'",
+		name: 'request',
+		type: 'boolean',
+	},
+	{
+		default: 'false',
+		description: "Checks success (2xx) bodies, like 'response'",
+		name: 'response',
+		type: 'boolean',
+	},
+	{
+		default: 'false',
+		description:
+			'Checks declared non-2xx bodies (status, 4XX or default); a mismatch throws AcmeValidationError',
+		name: 'errors',
+		type: 'boolean',
+	},
+	{
+		default: 'false',
+		description:
+			'Undeclared keys at any depth throw, naming each path; resolves the body as sent. Turns response on',
+		name: 'strict',
+		type: 'boolean',
+	},
+]
+
 const configProps = [
 	{
 		description: 'Names the factory and types: createAcme, AcmeError',
@@ -28,9 +57,10 @@ const configProps = [
 	},
 	{
 		default: 'false',
-		description: 'zod checks: request bodies, success bodies, or both',
+		description:
+			'zod checks: request bodies, success bodies, both, or the object form',
 		name: 'validate',
-		type: "boolean | 'request' | 'response'",
+		type: "boolean | 'request' | 'response' | ValidateOptions",
 	},
 	{
 		description: 'Sent when fetching a URL input',
@@ -82,6 +112,30 @@ export default defineSdk([
 			</div>
 
 			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">Validation</h2>
+				<PropsTable props={validateProps} />
+				<CodeBlock
+					code={`defineSdk({
+  name: 'acme',
+  input: '../../apps/api/openapi/console.json',
+  output: './test/~sdk',
+  validate: { request: true, response: true, errors: true, strict: true },
+})
+
+// GET /orders/{id} answered 200 with a body the document does not allow:
+//   - seller.secret: not declared by the document`}
+					filename="openapi-sdk.config.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground">
+					<code>'response'</code> and <code>true</code> resolve the parsed copy:
+					defaults filled, undeclared keys dropped. With <code>strict</code> the
+					call resolves the body as the server sent it, so a leaked field fails
+					instead of disappearing.
+				</p>
+			</div>
+
+			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">CLI</h2>
 				<CodeBlock
 					code={`openapi-sdk generate                      # openapi-sdk.config.{ts,mts,js,mjs}
@@ -110,7 +164,7 @@ openapi-sdk generate --config sdk.config.ts`}
 
 const { files, operations } = await generate(
   { name: 'acme', input: spec, output: 'src/~sdk' },
-  { cwd: process.cwd() },
+  { workingDirectory: process.cwd() },
 )`}
 					filename="build.ts"
 					language="ts"

@@ -10,16 +10,14 @@ export const Route = createFileRoute('/libs/nestjs-context/context-module')({
 const options = [
 	{
 		default: '"x-correlation-id"',
-		description:
-			'Header carrying an inbound correlation id, so a chain that started upstream keeps its identifier.',
+		description: 'Inbound correlation id header, kept across the chain.',
 		name: 'header',
 		required: false,
 		type: 'string',
 	},
 	{
 		default: 'true',
-		description:
-			'Attaches correlationId, actorId and tenantId to every line logged through @turystack/nestjs-logger. No-op when the logger is not installed.',
+		description: 'Adds request_id, trace_id, organization_id, actor_id to logs',
 		name: 'enrichLogs',
 		required: false,
 		type: 'boolean',
@@ -113,18 +111,21 @@ export class AppModule {}`,
 					caller passing them.
 				</p>
 				<CodeBlock
-					code={`logger.info('Order cancelled', { orderId: 'o1' })
+					code={`logger.info('Order cancelled', { order_id: 'o1' })
 
 // what the adapter receives:
-{ correlationId: 'req-42', actorId: 'user-9', orderId: 'o1' }`}
+{ request_id: 'req-42', trace_id: '4bf9…', organization_id: 'org-1', actor_id: 'user-9', order_id: 'o1' }`}
 					filename="enrichment"
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					An explicit argument always wins a key collision — the caller is more
-					specific than the ambient value. The dependency points one way: the
-					logger knows nothing about this package, and this module pushes the
-					reader into it, so the two never form a cycle.
+					The context wins a key collision; your value moves under
+					caller_fields. The logger knows nothing of this package; this module
+					pushes the reader in.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					request_id is the correlation id. organization_id is the actor's, else
+					the tenant. An absent field is left out.
 				</p>
 			</div>
 
@@ -133,7 +134,7 @@ export class AppModule {}`,
 					Who opens the scope
 				</h2>
 				<CodeBlock
-					code={`@turystack/nestjs-server       HTTP request — honours x-correlation-id, echoes it back
+					code={`@turystack/nestjs-server       HTTP request — honours x-correlation-id, reads traceparent
 @turystack/nestjs-events       one scope per record or scheduled tick, inheriting the publisher's id
 @WithContext()                 anything else — CLI, custom entrypoint`}
 					filename="entrypoints"

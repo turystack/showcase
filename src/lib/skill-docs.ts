@@ -37,7 +37,16 @@ const harnessModules = import.meta.glob('../../../harness-skill/*.md', {
 	query: '?raw',
 }) as Record<string, string>
 
-const modelingModules = import.meta.glob('../../../modeling-skill/*.md', {
+const modelingPatternModules = import.meta.glob(
+	'../../../modeling-pattern-skill/*.md',
+	{
+		eager: true,
+		import: 'default',
+		query: '?raw',
+	},
+) as Record<string, string>
+
+const uxPatternModules = import.meta.glob('../../../ux-pattern-skill/*.md', {
 	eager: true,
 	import: 'default',
 	query: '?raw',
@@ -49,20 +58,14 @@ const proofModeModules = import.meta.glob('../../../proof-mode-skill/*.md', {
 	query: '?raw',
 }) as Record<string, string>
 
-/**
- * The blueprint is a Mintlify project, so its pages nest: product pages at the
- * root, the domain skeleton under `domains/_domain/` and the writing guide under
- * `guide/`. `example/` is deliberately outside the glob — it is a filled acme
- * blueprint, shown through the board page, not a section of the template.
- */
-const BLUEPRINT_ROOT = '../../../blueprint-template-skill/'
+const codeReviewModules = import.meta.glob('../../../code-review-skill/*.md', {
+	eager: true,
+	import: 'default',
+	query: '?raw',
+}) as Record<string, string>
 
-const blueprintTemplateModules = import.meta.glob(
-	[
-		'../../../blueprint-template-skill/*.md',
-		'../../../blueprint-template-skill/guide/*.md',
-		'../../../blueprint-template-skill/domains/_domain/*.md',
-	],
+const productDiscoveryModules = import.meta.glob(
+	'../../../product-discovery-skill/*.md',
 	{
 		eager: true,
 		import: 'default',
@@ -70,14 +73,11 @@ const blueprintTemplateModules = import.meta.glob(
 	},
 ) as Record<string, string>
 
-const uiuxTemplateModules = import.meta.glob(
-	'../../../uiux-template-skill/*.md',
-	{
-		eager: true,
-		import: 'default',
-		query: '?raw',
-	},
-) as Record<string, string>
+const blueprintModules = import.meta.glob('../../../blueprint-skill/*.md', {
+	eager: true,
+	import: 'default',
+	query: '?raw',
+}) as Record<string, string>
 
 export type SkillDoc = {
 	content: string
@@ -119,6 +119,8 @@ const BACKEND_TITLES: Record<string, string> = {
 	'13-telemetry': 'Telemetry Policy',
 	'14-resilience': 'Resilience',
 	'15-idempotency': 'Idempotency',
+	'16-search': 'Search',
+	'17-storage': 'Storage',
 	SKILL: 'How to use',
 }
 
@@ -140,6 +142,7 @@ const FRONTEND_TITLES: Record<string, string> = {
 	'14-telemetry': 'Telemetry',
 	'15-performance': 'Performance',
 	'16-file-uploads': 'File Uploads',
+	'17-list-filters': 'List Filters',
 	SKILL: 'How to use',
 }
 
@@ -157,117 +160,82 @@ const PRIMITIVES_TITLES: Record<string, string> = {
 }
 
 const HARNESS_TITLES: Record<string, string> = {
-	'00-overview': 'Overview',
 	'01-entry': 'Entry',
-	'02-design-source': 'Design Source',
-	'03-uiux-bootstrap': 'UI/UX Bootstrap',
-	'04-blueprint-bootstrap': 'Blueprint Bootstrap',
-	'05-board': 'Board',
-	'06-implementation': 'Implementation',
-	'07-routine': 'Routine',
+	'02-docs': 'Docs',
+	'03-design': 'Design',
+	'04-board': 'Board',
+	'05-implementation': 'Implementation',
+	'06-catalog': 'Catalog',
 	SKILL: 'How to use',
 }
 
 const DELIVERY_TITLES: Record<string, string> = {
-	'00-overview': 'Overview',
 	'01-context': 'Context',
-	'02-plan': 'Plan',
-	'03-build': 'Build',
-	'04-gates': 'Gates',
-	'05-evidence': 'Evidence',
-	'06-delivery': 'Delivery',
+	'02-build': 'Build',
+	'03-delivery': 'Delivery',
 	SKILL: 'How to use',
 }
 
-const MODELING_TITLES: Record<string, string> = {
+const PRODUCT_DISCOVERY_TITLES: Record<string, string> = {
+	'01-problem': 'Problem',
+	'02-edge-cases': 'Edge cases',
+	'03-experience': 'Experience',
+	'04-conversation': 'Conversation',
+	SKILL: 'SKILL.md',
+}
+
+const CODE_REVIEW_TITLES: Record<string, string> = {
+	'00-overview': 'Overview',
+	'01-scope': 'Scope',
+	'02-lenses': 'Lenses',
+	'03-verification': 'Verification',
+	'04-report': 'Report',
+	SKILL: 'How to use',
+}
+
+const MODELING_PATTERN_TITLES: Record<string, string> = {
 	'01-pattern': 'The pattern',
 	'10-model-iam': 'Model · IAM',
 	'11-model-billing': 'Model · Billing',
-	'12-model-notifications': 'Model · Notifications',
-	'13-model-storage': 'Model · Storage',
+	'12-model-notification': 'Model · Notification',
 	'14-model-data-transfer': 'Model · Data Transfer',
 	'15-model-audit-trail': 'Model · Audit Trail',
 	SKILL: 'How to use',
 }
 
-const BLUEPRINT_TEMPLATE_TITLES: Record<string, string> = {
-	conventions: 'Modeling conventions',
-	'cross-domain': 'Cross-domain rules',
-	'domain-flows': 'Domain · Events & schedules',
-	'domain-model': 'Domain · Model',
-	'domain-overview': 'Domain · Overview',
-	'domain-rules': 'Domain · Rules',
-	erd: 'Entity relationships',
-	glossary: 'Glossary',
-	'guide-domain': 'Guide · Product & domains',
-	'guide-filling': 'Guide · Bootstrapping',
-	'guide-flows': 'Guide · Events & schedules',
-	'guide-model': 'Guide · Model',
-	'guide-rules': 'Guide · Rules',
-	'guide-task': 'Guide · Tasks',
-	index: 'Product',
+const UX_PATTERN_TITLES: Record<string, string> = {
+	'00-foundations': 'Foundations',
+	'01-auth': 'Authentication',
+	'02-dashboard': 'Dashboard',
+	'03-list': 'Lists & tables',
+	'04-grid-feed': 'Grids & feed',
+	'05-detail': 'Detail & profile',
+	'06-form': 'Forms',
+	'07-wizard': 'Wizards',
+	'08-overlays': 'Overlays',
+	'09-settings': 'Settings',
+	'10-chat': 'Conversations',
+	'11-states': 'Empty, error & loading states',
+	'12-editor': 'Editor & canvas',
+	'13-mobile': 'Native mobile',
+	'14-critique': 'Critique',
+	'15-checkout': 'Checkout',
+	'16-landing': 'Landing page',
 	SKILL: 'How to use',
 }
 
-const UIUX_TEMPLATE_TITLES: Record<string, string> = {
-	'00-overview': 'Overview',
-	'01-brand': 'Brand',
-	'02-layout': 'Layout',
-	'03-copy': 'Copy',
-	'04-components': 'Components',
-	'05-assets': 'Assets',
-	'06-filling': 'Filling',
-	'07-theme': 'Theme',
+const BLUEPRINT_TITLES: Record<string, string> = {
+	'01-overview': 'Overview',
+	'02-domains': 'Domains',
+	'03-data-modelling': 'Data Modelling',
+	'04-generated': 'Generated tabs & Board',
+	'05-sources': 'Where each section comes from',
 	SKILL: 'How to use',
-}
-
-/**
- * The start-here comments a materialized skill ships with.
- *
- * They are instructions for whoever just ran `turystack skills`, addressed to a
- * project that does not exist here — and a markdown renderer ends an HTML block
- * at the first blank line, so what reached this page was the comment's contents
- * as prose, above the section's own title.
- *
- * The blueprint is a Mintlify project and writes the same block as an MDX
- * comment, `{/* turystack:howto … *\/}`, which markdown does not hide at all.
- *
- * `turystack:unfilled` markers are deliberately left in: the skills document
- * that mechanism inside fenced blocks, and stripping by pattern would delete
- * the documentation along with the marker.
- */
-function stripHowto(content: string): string {
-	return content
-		.replace(/[^\S\n]*<!--\s*turystack:howto[\s\S]*?-->\n?/g, '')
-		.replace(/[^\S\n]*\{\/\*\s*turystack:howto[\s\S]*?\*\/\}\n?/g, '')
-}
-
-/**
- * The MDX form of the unfilled marker, `{/* turystack:unfilled *\/}`.
- *
- * An HTML comment never reached the page, so the old marker was invisible here
- * as it is in a materialized skill; the MDX one renders as literal braces above
- * the "Not filled in" note that already says what it means. Only a marker on a
- * line of its own outside a fence goes — the guide shows it inside fenced
- * blocks, and that is the documentation of the mechanism, not an instance of it.
- */
-function stripMdxUnfilled(content: string): string {
-	let fenced = false
-
-	return content
-		.split('\n')
-		.filter((line) => {
-			if (/^\s*(```|~~~)/.test(line)) {
-				fenced = !fenced
-				return true
-			}
-			return fenced || line.trim() !== '{/* turystack:unfilled */}'
-		})
-		.join('\n')
 }
 
 function stripFrontmatter(content: string): string {
-	if (!content.startsWith('---')) {
+	const hasFrontmatter = content.startsWith('---')
+	if (!hasFrontmatter) {
 		return content
 	}
 	const end = content.indexOf('\n---', 3)
@@ -282,45 +250,12 @@ function fileSlug(path: string): string {
 	return (path.split('/').at(-1) ?? '').replace('.md', '')
 }
 
-/**
- * A nested skill: the slug is the path inside the skill, flattened to one URL
- * segment — `guide/task.md` → `guide-task`. The template's domain skeleton,
- * `domains/_domain/`, reads as `domain-` (`domain-rules`): the underscore marks
- * a folder that is never a real domain, which is noise in a URL.
- */
-function blueprintSlug(path: string): string {
-	return path
-		.slice(BLUEPRINT_ROOT.length)
-		.replace(/\.md$/, '')
-		.replace(/^domains\/_domain\//, 'domain/')
-		.replaceAll('/', '-')
-}
-
-/**
- * A skill page as this site renders it: no frontmatter, no start-here comments,
- * no MDX markers. Exported for pages that render a skill file outside a section
- * list — the blueprint's generated board — so they cannot drift from it.
- */
-export function prepareSkillMarkdown(content: string): string {
-	return stripMdxUnfilled(stripHowto(stripFrontmatter(content)))
-}
-
-/**
- * A Mintlify page takes its heading from the frontmatter `title`, so the
- * blueprint's pages — the domain skeleton above all — may have no `#` line of
- * their own, and once the frontmatter is stripped they rendered headless. The
- * site's title for the section stands in: the frontmatter one is written for a
- * filled project ("Domain name"), not for the template shown here.
- */
-function withHeading(content: string, title: string): string {
-	return /^# /m.test(content) ? content : `# ${title}\n\n${content}`
-}
+/** Files of a skill with no title in the maps above. */
+export const untitledSections: string[] = []
 
 function buildDocs(
 	modules: Record<string, string>,
 	titles: Record<string, string>,
-	slugOf: (path: string) => string = fileSlug,
-	headed = false,
 ): SkillDoc[] {
 	return (
 		Object.entries(modules)
@@ -329,25 +264,21 @@ function buildDocs(
 			// every skill exploded on a file that was never going to be rendered.
 			.filter(([path]) => !path.endsWith('/README.md'))
 			.map(([path, content]) => {
-				const slug = slugOf(path)
-				const title = titles[slug]
+				const slug = fileSlug(path)
+				const body = stripFrontmatter(content)
 
-				// A section shipped by a skill and missing from this map used to render
-				// with its raw slug as the heading — the site stayed up and quietly said
-				// "12-data-lifecycle" where a title belonged. Failing the build is what
-				// makes a new section impossible to publish half-way.
-				if (!title) {
-					throw new Error(
-						`skill-docs: no title for '${slug}' (${path}). Add it to the title map before shipping the section.`,
-					)
+				// A section missing from the map shows its own heading and is listed
+				// in `untitledSections`, which `check:skill-docs` refuses before any
+				// build. It used to throw here: a skill gaining a file took down every
+				// skill page of the site being served.
+				if (!titles[slug]) {
+					untitledSections.push(path)
 				}
 
 				return {
-					content: headed
-						? withHeading(prepareSkillMarkdown(content), title)
-						: prepareSkillMarkdown(content),
+					content: body,
 					slug,
-					title,
+					title: titles[slug] ?? /^# (.+)$/m.exec(body)?.[1] ?? slug,
 				}
 			})
 			.sort((a, b) => a.slug.localeCompare(b.slug))
@@ -381,21 +312,29 @@ export const proofModeDocs: SkillDoc[] = buildDocs(
 	DELIVERY_TITLES,
 )
 
-export const blueprintTemplateDocs: SkillDoc[] = buildDocs(
-	blueprintTemplateModules,
-	BLUEPRINT_TEMPLATE_TITLES,
-	blueprintSlug,
-	true,
+export const codeReviewDocs: SkillDoc[] = buildDocs(
+	codeReviewModules,
+	CODE_REVIEW_TITLES,
 )
 
-export const uiuxTemplateDocs: SkillDoc[] = buildDocs(
-	uiuxTemplateModules,
-	UIUX_TEMPLATE_TITLES,
+export const productDiscoveryDocs: SkillDoc[] = buildDocs(
+	productDiscoveryModules,
+	PRODUCT_DISCOVERY_TITLES,
 )
 
-export const modelingDocs: SkillDoc[] = buildDocs(
-	modelingModules,
-	MODELING_TITLES,
+export const blueprintDocs: SkillDoc[] = buildDocs(
+	blueprintModules,
+	BLUEPRINT_TITLES,
+)
+
+export const uxPatternDocs: SkillDoc[] = buildDocs(
+	uxPatternModules,
+	UX_PATTERN_TITLES,
+)
+
+export const modelingPatternDocs: SkillDoc[] = buildDocs(
+	modelingPatternModules,
+	MODELING_PATTERN_TITLES,
 )
 
 export const getHarnessDoc = (slug: string): SkillDoc | undefined =>
@@ -404,11 +343,14 @@ export const getHarnessDoc = (slug: string): SkillDoc | undefined =>
 export const getProofModeDoc = (slug: string): SkillDoc | undefined =>
 	proofModeDocs.find((doc) => doc.slug === slug)
 
-export const getBlueprintTemplateDoc = (slug: string): SkillDoc | undefined =>
-	blueprintTemplateDocs.find((doc) => doc.slug === slug)
+export const getCodeReviewDoc = (slug: string): SkillDoc | undefined =>
+	codeReviewDocs.find((doc) => doc.slug === slug)
 
-export const getUiuxTemplateDoc = (slug: string): SkillDoc | undefined =>
-	uiuxTemplateDocs.find((doc) => doc.slug === slug)
+export const getProductDiscoveryDoc = (slug: string): SkillDoc | undefined =>
+	productDiscoveryDocs.find((doc) => doc.slug === slug)
+
+export const getBlueprintDoc = (slug: string): SkillDoc | undefined =>
+	blueprintDocs.find((doc) => doc.slug === slug)
 
 export const getArchitecturePatternDoc = (slug: string): SkillDoc | undefined =>
 	architecturePatternDocs.find((doc) => doc.slug === slug)
@@ -424,5 +366,8 @@ export const getFrontendPrimitivesPatternDoc = (
 ): SkillDoc | undefined =>
 	frontendPrimitivesPatternDocs.find((doc) => doc.slug === slug)
 
-export const getModelingDoc = (slug: string): SkillDoc | undefined =>
-	modelingDocs.find((doc) => doc.slug === slug)
+export const getModelingPatternDoc = (slug: string): SkillDoc | undefined =>
+	modelingPatternDocs.find((doc) => doc.slug === slug)
+
+export const getUxPatternDoc = (slug: string): SkillDoc | undefined =>
+	uxPatternDocs.find((doc) => doc.slug === slug)

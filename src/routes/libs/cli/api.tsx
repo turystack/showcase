@@ -8,11 +8,11 @@ export const Route = createFileRoute('/libs/cli/api')({
 
 const LIBRARIES = [
 	{
-		description: 'bootstrap, CORS, Zod, OpenAPI + Scalar',
+		description: 'Server.create: CORS, OpenAPI, Scalar, the contract',
 		name: '@turystack/nestjs-server',
 	},
 	{
-		description: 'env validated at boot, read through a service',
+		description: 'the environment, validated at boot',
 		name: '@turystack/nestjs-config',
 	},
 	{
@@ -20,12 +20,16 @@ const LIBRARIES = [
 		name: '@turystack/nestjs-context',
 	},
 	{
-		description: 'Drizzle on Postgres, audit columns stamped',
+		description: 'CloudWatch logs, secrets redacted',
+		name: '@turystack/nestjs-logger',
+	},
+	{
+		description: 'Postgres through Drizzle, a repository per table',
 		name: '@turystack/nestjs-database',
 	},
 	{
-		description: 'session guard, profile and permission checks',
-		name: '@turystack/nestjs-iam',
+		description: 'the session guard and the permission checks',
+		name: '@turystack/nestjs-access',
 	},
 	{
 		description: 'the authorization server: code + PKCE',
@@ -36,12 +40,17 @@ const LIBRARIES = [
 		name: '@turystack/nestjs-social-auth',
 	},
 	{
-		description: 'shared field schemas: names, e-mail, ints',
-		name: '@turystack/fields',
+		description:
+			'inbox, e-mail, WhatsApp, push and realtime, translated by nestjs-i18n',
+		name: '@turystack/nestjs-notifications · nestjs-i18n',
 	},
 	{
-		description: 'entity, exceptions and query primitives',
-		name: '@turystack/entity · exceptions · query-dsl',
+		description: 'the test audience the E2E suite reaches',
+		name: '@turystack/nestjs-testing',
+	},
+	{
+		description: 'field schemas, entity, exceptions, query primitives',
+		name: '@turystack/fields · entity · exceptions · query-dsl',
 	},
 ]
 
@@ -61,7 +70,8 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Native libraries</h2>
 				<p className="text-muted-foreground">
-					These always come in — they are the stack, not options.
+					app.module.ts registers these from the first run — they are the stack,
+					not options.
 				</p>
 				<ul className="space-y-2 text-muted-foreground">
 					{LIBRARIES.map((library) => (
@@ -83,22 +93,31 @@ function Page() {
 				<h2 className="font-display font-semibold text-xl">Folder structure</h2>
 				<p className="text-muted-foreground">
 					Controllers are the HTTP surface. The rules live in domains/iam, and
-					the schema in libs/database — the API only wires them.
+					the schema in packages/database — the API only wires them.
 				</p>
 				<CodeBlock
 					code={`apps/api/
 ├── src/
 │   ├── controllers/
-│   │   ├── auth/            # sign-up, sign-in, codes, providers
-│   │   ├── console/         # one organization, from the session
-│   │   └── backoffice/      # the operator, across organizations
-│   ├── app.module.ts        # config, database, iam, oauth, social auth
-│   ├── iam-domain.module.ts # provides the @acme/iam use cases
-│   ├── config.schema.ts     # validates the environment at boot
-│   ├── seed.ts              # platform organization, roles, permissions
+│   │   ├── auth/iam/        # account, session, password, invitation…
+│   │   ├── console/iam/     # one organization, from the session
+│   │   └── backoffice/iam/  # the operator, across organizations
+│   ├── contract/            # contract.ts · openapi.ts · design.ts
+│   ├── modules/             # iam-domain.module.ts: the @acme/iam use cases
+│   ├── config/              # config.schema.ts: the environment at boot
+│   ├── database/            # seed.ts: platform organization, roles
+│   ├── testing/             # the test tenant and operator factories
+│   ├── i18n/                # what the API sends a person: emails
+│   ├── app.module.ts        # every module and controller
 │   └── main.ts              # Server.create — one document per audience
+├── e2e/                     # one file per controller per audience
+│   ├── console/iam/         # member.e2e.test.ts, role.e2e.test.ts…
+│   ├── test/                # test-audience.e2e.test.ts
+│   ├── support/             # harness, local target, serve
+│   └── scenarios.exempt.ts  # what no E2E can reproduce
 ├── vitest.config.ts
 ├── vitest.e2e.config.ts
+├── vitest.smoke.config.ts
 └── package.json`}
 					filename="apps/api"
 					language="bash"
@@ -109,43 +128,27 @@ function Page() {
 				<h2 className="font-display font-semibold text-xl">Scripts</h2>
 				<CodeBlock
 					code={`{
+  "dev": "PORTLESS_STATE_DIR=$HOME/.portless-1356 PORTLESS_PORT=1356 PORTLESS_HTTPS=0 portless",
+  "dev:app": "tsx watch --exclude '**/node_modules/**' src/main.ts",
   "build": "tsc -b tsconfig.build.json && tsc-alias -p tsconfig.build.json",
-  "db:seed": "tsx src/seed.ts",
-  "dev": "tsx watch src/main.ts",
+  "check": "biome check .",
+  "database:seed": "tsx src/database/seed.ts",
+  "design:app": "tsx watch --exclude '**/node_modules/**' src/contract/design.ts",
+  "openapi": "pnpm --filter '@acme/api^...' run build && tsx src/contract/openapi.ts",
   "start": "node dist/main.js",
-  "typecheck": "tsc --noEmit",
   "test": "vitest run",
   "test:e2e": "vitest run --config vitest.e2e.config.ts",
-  "check": "biome check ."
+  "test:smoke": "vitest run --config vitest.smoke.config.ts",
+  "typecheck": "tsc --noEmit"
 }`}
 					filename="apps/api/package.json"
 					language="json"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Migrations run from the root: pnpm db:generate and pnpm db:migrate
-					point at libs/database; pnpm db:seed runs this seed.
+					Migrations run from the root: pnpm database:generate and
+					database:migrate point at packages/database; database:seed runs
+					src/database/seed.ts.
 				</p>
-			</div>
-
-			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Local infra</h2>
-				<p className="text-muted-foreground">
-					The root docker-compose.yml brings up Postgres. User, password and
-					database are the project name, as in DATABASE_URL.
-				</p>
-				<CodeBlock
-					code={`services:
-  postgres:
-    image: postgres:16-alpine
-    ports:
-      - '\${DATABASE_PORT:-5432}:5432'
-    environment:
-      POSTGRES_USER: acme
-      POSTGRES_PASSWORD: acme
-      POSTGRES_DB: acme`}
-					filename="docker-compose.yml"
-					language="yaml"
-				/>
 			</div>
 
 			<div className="space-y-4">
@@ -153,20 +156,33 @@ function Page() {
 					API format: multi-audience
 				</h2>
 				<p className="text-muted-foreground">
-					One app, several API surfaces. Each project gets its own prefix,
+					One app, several API surfaces. Each audience gets its own prefix,
 					OpenAPI document and Scalar reference.
 				</p>
 				<CodeBlock
-					code={`src/controllers/
-├── auth/          # sign-in, sign-up, social
-│   └── auth.controller.ts
-├── console/       # one organization, from the session
-│   └── console.controller.ts
-└── backoffice/    # the operator, across organizations
-    └── backoffice.controller.ts`}
-					filename="src/controllers"
+					code={`src/controllers/console/iam/
+├── invitation/
+│   ├── invitation.controller.ts
+│   └── invitation.controller.contract.ts
+├── member/
+├── organization/
+├── password/
+├── permission/
+├── profile/
+├── role/
+├── session/
+├── verification/
+└── workspace/`}
+					filename="src/controllers/console/iam"
 					language="bash"
 				/>
+				<p className="text-muted-foreground text-sm">
+					Each controller has its route contract beside it; contract.ts
+					assembles them, and openapi.ts writes one document per audience.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					The E2E lives outside src: e2e/console/iam/invitation.e2e.test.ts.
+				</p>
 				<CodeBlock
 					code={`await Server.create(AppModule, (config) => ({
   cors: {
@@ -174,29 +190,39 @@ function Page() {
       config.get('AUTH_APP_URL'),
       config.get('CONSOLE_ORIGIN'),
       config.get('BACKOFFICE_ORIGIN'),
+      // turystack:audience-cors
     ],
   },
   description: 'Acme',
-  docs: { provider: 'scalar', theme: 'default' },
+  docs: {
+    provider: 'scalar',
+    theme: 'default',
+  },
   globalPrefix: 'api',
-  healthMessage: 'acme is healthy',
+  healthMessage: 'Acme is healthy',
   port: config.get('PORT'),
   projects: [
-    { name: 'auth', prefix: 'auth', title: 'Auth API' },
-    { name: 'console', prefix: 'console', title: 'Console API' },
-    { name: 'backoffice', prefix: 'backoffice', title: 'Backoffice API' },
+    {
+      name: 'auth',
+      prefix: 'auth',
+      title: 'Auth API',
+    },
+    // console · backoffice
+    // turystack:audience-projects
   ],
+  shutdownTimeoutMilliseconds: config.get('SHUTDOWN_TIMEOUT_MILLISECONDS'),
+  title: 'Acme',
 }))`}
-					filename="main.ts"
+					filename="src/main.ts"
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Each app points kubb at its own document — /api/v1/console/openapi —
-					and only sees its surface.
+					Each app points Kubb at its own document, apps/api/openapi/
+					{'<audience>'}.json, so generating needs no server.
 				</p>
 				<p className="text-muted-foreground text-sm">
-					turystack add audience partner adds a fourth: a controller, a project
-					here, an origin in CORS and apps/partner.
+					turystack add audience store adds another at the markers: its
+					controllers, a project, an origin in CORS and apps/store.
 				</p>
 			</div>
 
@@ -207,17 +233,35 @@ function Page() {
 					workspace_mode, is_default. Closed sets are lowercase: active, single.
 				</p>
 				<CodeBlock
-					code={`const profileResponse = z.object({
-  organization: z.object({
-    organization_id: z.string(),
-    workspace_mode: z.string(),
-  }),
-  user: z.object({
-    user_id: z.string(),
-    email_verified: z.boolean(),
-  }),
-})`}
-					filename="console.controller.ts"
+					code={`export const profileResponse = z
+  .object({
+    user: userSchema
+      .pick({
+        user_id: true,
+        name: true,
+        email: true,
+      })
+      .extend({
+        email_verified: z.boolean().meta({
+          description: 'Whether the address was verified',
+          example: true,
+        }),
+      }),
+    organization: organizationSchema
+      .pick({
+        organization_id: true,
+        workspace_mode: true,
+        status: true,
+      })
+      .nullable(),
+    workspaces: z.array(
+      workspaceSchema.pick({
+        workspace_id: true,
+        is_default: true,
+      }),
+    ),
+  })`}
+					filename="console/iam/profile/profile.controller.contract.ts"
 					language="ts"
 				/>
 			</div>

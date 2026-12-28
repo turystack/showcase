@@ -71,27 +71,21 @@ function Table({ head, rows }: { head: string[]; rows: Row[] }) {
 }
 
 function Code({ children }: { children: string }) {
-	return <code className="rounded bg-muted px-1 py-0.5">{children}</code>
+	return <code className="bg-muted px-1 py-0.5">{children}</code>
 }
 
 const ENTRY_POINTS: Row[] = [
 	{
 		cells: [
-			'Web build; the react-native condition picks the mobile one',
+			'Every icon and its types',
 		],
 		name: '@turystack/react-icons',
 	},
 	{
 		cells: [
-			'Web build, always',
+			'The same build, under an explicit name',
 		],
 		name: '@turystack/react-icons/web',
-	},
-	{
-		cells: [
-			'React Native build, always',
-		],
-		name: '@turystack/react-icons/mobile',
 	},
 	{
 		cells: [
@@ -106,25 +100,8 @@ const PEERS: Row[] = [
 		cells: [
 			'>= 19',
 			'Required',
-			'Both',
 		],
 		name: 'react',
-	},
-	{
-		cells: [
-			'>= 0.72',
-			'Optional',
-			'React Native',
-		],
-		name: 'react-native',
-	},
-	{
-		cells: [
-			'>= 13',
-			'Optional',
-			'React Native (required there)',
-		],
-		name: 'react-native-svg',
 	},
 ]
 
@@ -132,13 +109,11 @@ const DEFAULTS: Row[] = [
 	{
 		cells: [
 			'1em (Solar) · 24 (glyphs, brands)',
-			'24',
 		],
 		name: 'size',
 	},
 	{
 		cells: [
-			'currentColor',
 			'currentColor',
 		],
 		name: 'color',
@@ -146,14 +121,12 @@ const DEFAULTS: Row[] = [
 	{
 		cells: [
 			'false',
-			'false',
 		],
 		name: 'mirrored',
 	},
 	{
 		cells: [
 			'data-testid="icon-search"',
-			'testID="icon-search"',
 		],
 		name: 'test id',
 	},
@@ -162,7 +135,7 @@ const DEFAULTS: Row[] = [
 const SOURCES: Row[] = [
 	{
 		cells: [
-			'68',
+			'138',
 			'DeleteIcon, SearchIcon, LoadingIcon',
 			'Named for the job; artwork may change',
 		],
@@ -170,7 +143,7 @@ const SOURCES: Row[] = [
 	},
 	{
 		cells: [
-			'491',
+			'458',
 			'TrashIcon, Trash2Icon, XIcon',
 			'lucide-react name + Icon, drawn by Solar',
 		],
@@ -217,7 +190,7 @@ const MANIFEST_API: Row[] = [
 	{
 		cells: [
 			'IconManifestEntry[]',
-			'All 617 icons: name, source, category',
+			'All 654 icons: name, source, category',
 		],
 		name: 'iconManifest',
 	},
@@ -254,7 +227,7 @@ const MANIFEST_API: Row[] = [
 const TYPES: Row[] = [
 	{
 		cells: [
-			'Every prop an icon takes on that platform',
+			'Every prop an icon takes',
 		],
 		name: 'IconProps',
 	},
@@ -318,19 +291,12 @@ function Page() {
 					@turystack/react-icons
 				</h1>
 				<div className="mt-3 max-w-3xl space-y-2 text-lg text-muted-foreground">
-					<p>
-						617 icons backed by Solar, with one API for React on the web and
-						React Native.
-					</p>
-					<p>
-						Same names, same props and same defaults on both, except where the
-						tables below say otherwise.
-					</p>
+					<p>654 icons backed by Solar, with one API for React on the web.</p>
 				</div>
 			</div>
 
 			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Platforms</h2>
+				<h2 className="font-display font-semibold text-xl">Entry points</h2>
 				<Table
 					head={[
 						'Entry point',
@@ -339,9 +305,8 @@ function Page() {
 					rows={ENTRY_POINTS}
 				/>
 				<p className="max-w-3xl text-muted-foreground text-sm">
-					Solar comes from <Code>@solar-icons/react-perf</Code> on the web and{' '}
-					<Code>@solar-icons/react-native</Code> on mobile. Both ship as
-					dependencies.
+					Solar comes from <Code>@solar-icons/react-perf</Code>, shipped as a
+					dependency.
 				</p>
 				<p className="max-w-3xl text-muted-foreground text-sm">
 					Only what you import is bundled: about 1.6 kB gzipped for the first
@@ -352,45 +317,26 @@ function Page() {
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Installation</h2>
 				<CodeBlock
+					code="pnpm add @turystack/react-icons"
 					language="bash"
-					tabs={[
-						{
-							code: 'pnpm add @turystack/react-icons',
-							label: 'Web',
-						},
-						{
-							code: `npx expo install react-native-svg
-pnpm add @turystack/react-icons`,
-							label: 'React Native (Expo)',
-						},
-					]}
 				/>
 				<Table
 					head={[
 						'Peer',
 						'Version',
 						'Status',
-						'Needed on',
 					]}
 					rows={PEERS}
 				/>
 				<p className="max-w-3xl text-muted-foreground text-sm">
-					npm, yarn and bun work the same way: add the package, plus{' '}
-					<Code>react-native-svg</Code> on mobile.
-				</p>
-				<p className="max-w-3xl text-muted-foreground text-sm">
-					Every mobile icon imports <Code>react-native-svg</Code>. Without it,
-					the mobile build does not resolve.
+					npm, yarn and bun work the same way.
 				</p>
 			</section>
 
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
-					language="tsx"
-					tabs={[
-						{
-							code: `import { SearchIcon } from '@turystack/react-icons'
+					code={`import { SearchIcon } from '@turystack/react-icons'
 
 export function SearchButton() {
   return (
@@ -399,31 +345,10 @@ export function SearchButton() {
       Search
     </button>
   )
-}`,
-							label: 'Web',
-						},
-						{
-							code: `import { SearchIcon } from '@turystack/react-icons'
-import { Pressable, Text } from 'react-native'
-
-export function SearchButton() {
-  return (
-    <Pressable accessibilityRole="button">
-      <SearchIcon color="#18181b" size={20} />
-      <Text>Search</Text>
-    </Pressable>
-  )
-}`,
-							label: 'React Native',
-						},
-					]}
+}`}
+					language="tsx"
 				/>
-				<p className="max-w-3xl text-muted-foreground text-sm">
-					Metro picks the <Code>react-native</Code> condition with package
-					exports on (RN 0.79+). Before that, import{' '}
-					<Code>@turystack/react-icons/mobile</Code>.
-				</p>
-				<ComponentPreview title="Web build">
+				<ComponentPreview title="Search button">
 					<span className="flex items-center gap-2 text-lib">
 						<SearchIcon size={20} />
 						Search
@@ -434,7 +359,7 @@ export function SearchButton() {
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Props</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					Every icon, on both platforms, takes these four.
+					Every icon takes these four.
 				</p>
 				<PropsTable
 					props={[
@@ -463,7 +388,7 @@ export function SearchButton() {
 						},
 					]}
 				/>
-				<h3 className="font-display font-semibold text-lg">Web only</h3>
+				<h3 className="font-display font-semibold text-lg">SVG props</h3>
 				<PropsTable
 					props={[
 						{
@@ -479,21 +404,9 @@ export function SearchButton() {
 						},
 					]}
 				/>
-				<h3 className="font-display font-semibold text-lg">
-					React Native only
-				</h3>
-				<PropsTable
-					props={[
-						{
-							description: 'style, onPress and other react-native-svg props.',
-							name: '...rest',
-							type: 'SvgProps',
-						},
-					]}
-				/>
 				<p className="max-w-3xl text-muted-foreground text-sm">
-					Neither platform forwards <Code>ref</Code>, <Code>width</Code> or{' '}
-					<Code>height</Code>. On mobile, <Code>testID</Code> is fixed too.
+					No icon forwards <Code>ref</Code>, <Code>width</Code> or{' '}
+					<Code>height</Code>.
 				</p>
 			</section>
 
@@ -502,14 +415,13 @@ export function SearchButton() {
 				<Table
 					head={[
 						'Prop',
-						'Web',
-						'React Native',
+						'Default',
 					]}
 					rows={DEFAULTS}
 				/>
 				<p className="max-w-3xl text-muted-foreground text-sm">
-					On the web, Solar icons follow font size while glyphs and brands are
-					24px. Pass <Code>size</Code> when they sit side by side.
+					Solar icons follow font size while glyphs and brands are 24px. Pass{' '}
+					<Code>size</Code> when they sit side by side.
 				</p>
 				<ComponentPreview title="No size passed, text-2xl parent">
 					<span className="flex items-center gap-6 text-2xl">
@@ -528,27 +440,15 @@ export function SearchButton() {
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Colour</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					On the web, <Code>currentColor</Code> inherits the CSS text colour of
-					the parent.
+					<Code>currentColor</Code> inherits the CSS text colour of the parent.
 				</p>
-				<ComponentPreview title="Web build, color inherited">
+				<ComponentPreview title="Color inherited">
 					<span className="flex items-center gap-4 text-lib">
 						<SearchIcon size={28} />
 						<CheckIcon size={28} />
 						<GoogleIcon size={28} />
 					</span>
 				</ComponentPreview>
-				<p className="max-w-3xl text-muted-foreground">
-					React Native has no CSS cascade. Pass <Code>color</Code> from your
-					theme on every icon.
-				</p>
-				<CodeBlock
-					code={`import { SearchIcon } from '@turystack/react-icons'
-
-<SearchIcon color={theme.colors.text} size={24} />`}
-					filename="search.native.tsx"
-					language="tsx"
-				/>
 			</section>
 
 			<section className="space-y-4">
@@ -556,21 +456,18 @@ export function SearchButton() {
 				<Table
 					head={[
 						'',
-						'Web',
-						'React Native',
+						'Rendered as',
 					]}
 					rows={[
 						{
 							cells: [
 								'aria-hidden="true"',
-								'accessible={false}',
 							],
 							name: 'no label',
 						},
 						{
 							cells: [
 								'<title> (Solar) or aria-label + role="img"',
-								'accessibilityLabel + accessible',
 							],
 							name: 'with label',
 						},
@@ -611,7 +508,7 @@ export function SearchButton() {
 					rows={DRAWING}
 				/>
 				<p className="max-w-3xl text-muted-foreground text-sm">
-					31 lucide names re-export a semantic icon: <Code>CogIcon</Code> is{' '}
+					60 lucide names re-export a semantic icon: <Code>CogIcon</Code> is{' '}
 					<Code>SettingsIcon</Code>, <Code>XIcon</Code> is{' '}
 					<Code>CloseIcon</Code>.
 				</p>
@@ -624,7 +521,7 @@ export function SearchButton() {
 					<Code>color</Code>; <Code>GoogleColorIcon</Code> keeps the official
 					palette.
 				</p>
-				<ComponentPreview title="Web build, text-lib parent">
+				<ComponentPreview title="text-lib parent">
 					<span className="flex items-center gap-6 text-lib">
 						<GoogleIcon size={32} />
 						<GoogleColorIcon size={32} />
@@ -664,8 +561,8 @@ export function SearchButton() {
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Manifest</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					Lists every icon for pickers. A separate entry point, shared by both
-					platforms: rendering an icon never loads it.
+					Lists every icon for pickers. A separate entry point: rendering an
+					icon never loads it.
 				</p>
 				<Table
 					head={[

@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { CodeBlock } from '@/components/docs/CodeBlock'
 
@@ -9,7 +9,7 @@ export const Route = createFileRoute('/libs/openapi-sdk/')({
 const features = [
 	'Any OpenAPI 3.x or Swagger 2.0 document, from a file or a URL',
 	'One call shape: sdk.tag.operation({ body, path, query, headers })',
-	'Generated code runs on fetch alone, in the browser and in Node',
+	'Generated code runs on fetch alone, for e2e tests and tools',
 	'Return the body and throw, or return a result and never throw',
 	'Optional zod validation of requests and responses',
 	'Name collisions fail the build instead of being silently dropped',
@@ -23,8 +23,18 @@ function Page() {
 					@turystack/openapi-sdk
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Generates a typed SDK from an OpenAPI document. The tag names the
-					namespace and the operationId names the method.
+					Generates a typed SDK from an OpenAPI document, for e2e tests and
+					tools. The tag names the namespace and the operationId the method.
+				</p>
+				<p className="mt-3 text-muted-foreground">
+					A web app uses{' '}
+					<Link
+						className="text-lib hover:underline"
+						to="/libs/react-query-sdk"
+					>
+						@turystack/react-query-sdk
+					</Link>
+					: the same document, as React hooks.
 				</p>
 			</div>
 
@@ -80,7 +90,7 @@ export default defineSdk({
 				<CodeBlock
 					code={`import { createAcme } from '@/~sdk'
 
-const acme = createAcme({ baseURL: import.meta.env.VITE_API_URL })
+const acme = createAcme({ baseURL: process.env.API_BASE_URL! })
 
 const coupon = await acme.coupon.create({ body: { code: 'X10' } })
 const page = await acme.coupon.list({ query: { page: 1 } })

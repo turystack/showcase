@@ -1,15 +1,14 @@
 #!/usr/bin/env node
 
 /**
- * Publishes the skills' example pages so the site can embed them.
+ * Publishes the skills' and libs' example pages so the site can embed them.
  *
- * The examples are real files in the skill packages — the harness flow,
- * `uiux-template`'s theme and the delivery report `blueprint-template`'s example
- * board links from its finished task — and that is the point: what the site
- * shows is what a project materializes, not a mock of it. They cannot be
- * embedded or opened from where they live, because an iframe or a link needs a
- * URL, so they are copied under `public/` with their neighbours intact. (The
- * board itself is not here: its pages are markdown, rendered by the route.)
+ * The examples are real files in the packages — the harness flow and the
+ * invite `nestjs-notifications` renders (written by its `example.test.tsx`: `vitest run
+ * src/example.test.tsx --update`) — and that is the point: what the site shows
+ * is what a project materializes, not a mock of it. They cannot be embedded or
+ * opened from where they live, because an iframe or a link needs a URL, so they
+ * are copied under `public/` with their neighbours intact.
  *
  * `--check` re-derives and fails when a copy is stale, which is what stops the
  * site from showing a page the skill no longer ships.
@@ -39,19 +38,66 @@ const PUBLISHED = [
 		'examples/flow/index.html',
 	],
 	[
-		'blueprint-template-skill/example/board/reports/T-1/report.html',
-		'examples/board/reports/T-1/report.html',
+		'nestjs-notifications/example/invite.en.html',
+		'examples/nestjs-notifications/invite.en.html',
 	],
 	[
-		'uiux-template-skill/theme/example.html',
-		'examples/theme/index.html',
+		'nestjs-notifications/example/invite.pt-BR.html',
+		'examples/nestjs-notifications/invite.pt-BR.html',
+	],
+	// The ux-pattern sections embed their screenshots, so the whole folder ships.
+	[
+		'ux-pattern-skill/examples',
+		'examples/ux-pattern',
 	],
 ]
 
 /**
+ * A directory entry publishes every file under it, at the same relative path.
+ * Files are compared and written as bytes, so screenshots survive the copy.
+ */
+function expand(entries) {
+	const files = []
+
+	for (const [from, to] of entries) {
+		const source = resolve(ROOT, '..', from)
+
+		if (!statSync(source).isDirectory()) {
+			files.push([
+				from,
+				to,
+			])
+			continue
+		}
+
+		const walk = (directory, prefix) => {
+			for (const entry of readdirSync(directory).sort()) {
+				const path = join(directory, entry)
+
+				if (statSync(path).isDirectory()) {
+					walk(path, `${prefix}/${entry}`)
+					continue
+				}
+
+				files.push([
+					`${from}${prefix}/${entry}`,
+					`${to}${prefix}/${entry}`,
+				])
+			}
+		}
+
+		walk(source, '')
+	}
+
+	return files
+}
+
+const FILES = expand(PUBLISHED)
+
+/**
  * A directory URL is not the page.
  *
- * `vite preview` serves `public/examples/board/` from the static middleware and
+ * `vite preview` serves `public/examples/flow/` from the static middleware and
  * `vite dev` hands the same path to the SPA fallback, so the identical href
  * renders the example in one and the site's own 404 — inside the iframe — in
  * the other. It shipped that way once; the difference is invisible to `curl`,
@@ -96,20 +142,20 @@ function checkLinks(problems) {
 const check = process.argv.includes('--check')
 const stale = []
 
-for (const [from, to] of PUBLISHED) {
-	const source = readFileSync(resolve(ROOT, '..', from), 'utf8')
+for (const [from, to] of FILES) {
+	const source = readFileSync(resolve(ROOT, '..', from))
 	const target = resolve(ROOT, 'public', to)
 
 	if (check) {
 		const current = (() => {
 			try {
-				return readFileSync(target, 'utf8')
+				return readFileSync(target)
 			} catch {
-				return ''
+				return Buffer.alloc(0)
 			}
 		})()
 
-		if (current !== source) {
+		if (!current.equals(source)) {
 			stale.push(`public/${to} is not ${from}`)
 		}
 
@@ -119,16 +165,16 @@ for (const [from, to] of PUBLISHED) {
 	mkdirSync(dirname(target), {
 		recursive: true,
 	})
-	writeFileSync(target, source, 'utf8')
+	writeFileSync(target, source)
 }
 
 /**
  * A file under `public/examples/` that no entry publishes is a page the skills
- * stopped shipping — the retired `board/example.html` stayed served at its old
- * URL after the template that shipped it was gone, because writing only adds.
+ * stopped shipping — a retired page stayed served at its old URL after the
+ * template that shipped it was gone, because writing only adds.
  */
 function checkOrphans(problems) {
-	const published = new Set(PUBLISHED.map(([, to]) => to))
+	const published = new Set(FILES.map(([, to]) => to))
 	const base = resolve(ROOT, 'public')
 
 	const walk = (directory) => {
@@ -160,7 +206,7 @@ if (check) {
 
 if (!check) {
 	process.stdout.write(
-		`\n✓ published ${PUBLISHED.length} example file(s) under public/examples\n\n`,
+		`\n✓ published ${FILES.length} example file(s) under public/examples\n\n`,
 	)
 } else if (stale.length > 0) {
 	process.stdout.write(`\n✖ ${stale.length} example problem(s):\n`)
@@ -173,6 +219,6 @@ if (!check) {
 	process.exitCode = 1
 } else {
 	process.stdout.write(
-		`\n✓ ${PUBLISHED.length} example file(s) match the skills that ship them\n\n`,
+		`\n✓ ${FILES.length} example file(s) match the packages that ship them\n\n`,
 	)
 }

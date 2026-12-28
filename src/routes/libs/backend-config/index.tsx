@@ -61,9 +61,8 @@ function Page() {
 					]}
 				/>
 				<p className="text-muted-foreground text-sm">
-					paths and outDir stay in the app — TypeScript resolves path-like
-					options relative to the file that declares them, so they cannot live
-					in the shared package.
+					paths and outDir stay in the app: TypeScript resolves them relative to
+					the file that declares them.
 				</p>
 			</div>
 
@@ -74,23 +73,17 @@ function Page() {
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Formatter: spaces (2), line width 80, single quotes, semicolons
-							only when needed, trailing commas; parameter decorators enabled
-							for NestJS DI
+							Formatter: 2 spaces, width 80, single quotes, no needless
+							semicolons, trailing commas; parameter decorators on
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Organized imports in groups: node → packages →{' '}
+							Imports grouped: node → packages →{' '}
 							<code className="text-lib">@turystack/**</code> →{' '}
-							<code className="text-lib">@repo/**</code> →{' '}
-							<code className="text-lib">@/database</code> →{' '}
-							<code className="text-lib">@/support</code> →{' '}
-							<code className="text-lib">@/adapters</code> →{' '}
-							<code className="text-lib">@/domains</code> →{' '}
-							<code className="text-lib">@/controllers</code> → exceptions/env →
-							relative
+							<code className="text-lib">@repo/**</code> → the{' '}
+							<code className="text-lib">@/</code> layers → relative
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
@@ -136,10 +129,8 @@ function Page() {
 					TypeScript configs
 				</h2>
 				<p className="text-muted-foreground">
-					Both are ES2023 + nodenext and strict, with decorator metadata for
-					NestJS DI — strictPropertyInitialization stays off so DTO and entity
-					classes declare fields without initializers. The difference is what
-					happens at build time:
+					Both are ES2023 + nodenext, strict, with decorator metadata;
+					strictPropertyInitialization is off. They differ at build time:
 				</p>
 				<ul className="space-y-2 text-muted-foreground">
 					<li className="flex items-start gap-2">

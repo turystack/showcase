@@ -1,871 +1,831 @@
 import {
-	ArrowDownIcon,
+	ArrowRightIcon,
 	CircleAlertIcon,
-	CircleUserRoundIcon,
+	CircleCheckIcon,
 	CreditCardIcon,
+	InfoIcon,
 	LogInIcon,
 	PlusIcon,
-	QrCodeIcon,
-	ReceiptIcon,
 	TagIcon,
 	UserPlusIcon,
 } from '@turystack/react-icons'
 import {
-	Accordion,
 	Alert,
-	Badge,
+	Box,
 	Button,
 	Card,
-	Checkbox,
 	Collapsible,
+	CopyButton,
 	DateText,
-	DescriptionList,
 	DocumentInput,
 	Flex,
 	Form,
 	Grid,
 	Input,
-	Layout,
-	MaskInput,
 	MoneyText,
 	Radio,
-	SegmentedControl,
-	Select,
-	Separator,
+	Tag,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import { type ReactNode, useState } from 'react'
 
-import { AcmeLogo } from '@/components/audiences/acme-logo'
 import {
+	BoletoCondition,
 	BUYER,
-	CheckoutBack,
-	CheckoutFormat,
+	type CardFieldErrors,
+	CardFields,
 	CheckoutShell,
 	COUPON,
+	CompactQuote,
+	CompactSummary,
+	CompactSummarySkeleton,
+	Consent,
 	CUSTOMER,
-	formatCents,
-	IntervalCards,
-	type IntervalId,
-	intervalOf,
-	OrderSummary,
-	PlanFeatures,
-	PlanHeadline,
-	PRO_INTERVALS,
-	RecurringNote,
-	SectionTitle,
-	SummaryLine,
+	CYCLE_LOCKED,
+	type Cycle,
+	CycleSwitch,
+	FormError,
+	Identity,
+	LegalLinks,
+	LineItem,
+	type Method,
+	MethodTabs,
+	OfflineNotice,
+	PayButton,
+	PaymentSkeleton,
+	PaymentTitle,
+	PixCondition,
+	PixPanel,
+	type PixState,
+	PLAN,
+	QUOTES,
+	type Quote,
+	QuoteSummary,
+	ResultHeadline,
+	SummaryHeading,
+	SummarySkeleton,
 	Totals,
-	TrustFooter,
 } from '@/components/audiences/checkout/checkout-shared'
+import {
+	ERRORS,
+	NO_CONNECTION,
+	REASONS,
+	signInHref,
+} from '@/components/audiences/checkout/copy'
 
 /**
- * Checkout as one split page: the order on the left, the payment on the
- * right. It replaces the step-per-screen flow — plans, identification,
- * address, method and review are all slots of this page now.
+ * The subscription checkout (15-checkout): one page, the summary on the left
+ * and the payment on the right, one column on a phone with the compact
+ * summary first and the total repeated beside the pay button. Every state is
+ * a variant of that page, so the same slot is compared across them.
  *
- * Checkout never signs anyone in: it is a client of `auth`, like the console.
- * The plan and the quote are public; paying needs a session, so a person who
- * has none sees the quote and a step that sends them to `auth`, and comes back
- * signed in.
+ * Checkout never signs anyone in: it is a client of `apps/auth`. With no
+ * session the payment column hands the person to auth with the return path
+ * and the reason, and they come back to the same plan and cycle (PRM-3). With
+ * a session the identity is the e-mail and "Sair".
  *
- * The variants come in three families. First purchase: that hand-off, then a
- * signed-in person buying a first plan, in every state the right column can be
- * in. Existing customer: changing what they pay for (proration, a scheduled
- * downgrade, a new interval) or buying again with what is on file. Mobile: the
- * same page in one column, with the summary folded into a bar.
- *
- * The interval and the method are live state seeded from the variant, so
- * switching them reprices the summary the way the real page does.
+ * The cycle, the coupon and the method are live state seeded from the
+ * variant, so the switch reprices the summary — from the contract's quotes,
+ * never summed here — and the tabs retitle the payment column.
  */
 export type CheckoutVariant =
-	| 'sign-in-to-continue'
 	| 'card'
-	| 'pix-selected'
-	| 'boleto-selected'
+	| 'annual'
 	| 'coupon-applied'
-	| 'card-declined'
+	| 'pix'
+	| 'pix-monthly'
+	| 'boleto'
+	| 'sign-in-to-continue'
+	| 'loading'
+	| 'submitting'
 	| 'validation-errors'
+	| 'card-declined'
+	| 'too-many-attempts'
+	| 'offline'
+	| 'invalid-cycle'
+	| 'summary-expanded'
 	| 'upgrade-proration'
 	| 'downgrade-scheduled'
 	| 'interval-change'
 	| 'saved-method'
-	| 'new-method'
-	| 'saved-billing'
-	| 'mobile-summary-collapsed'
-	| 'mobile-summary-expanded'
 
-type Method = 'pix' | 'card' | 'boleto'
+/** The Pix and boleto states, after the code or the boleto exists. */
+export type PendingStage =
+	| {
+			kind: 'pix'
+			pix: PixState
+	  }
+	| {
+			kind: 'pix-paid'
+	  }
+	| {
+			kind: 'boleto-issued'
+	  }
 
-/* ------------------------------------------------------------------ */
-/* Payment methods                                                      */
-/* ------------------------------------------------------------------ */
-
-function CardFields({
-	errors,
-	filled,
-}: {
-	errors?: boolean
-	filled?: boolean
-}) {
-	return (
-		<Flex
-			direction="col"
-			gap="md"
-		>
-			<Form.Field
-				error={errors ? 'Número do cartão incompleto' : undefined}
-				label="Número do cartão"
-			>
-				<MaskInput
-					defaultValue={
-						errors ? '4111 1111 11' : filled ? '4000 0000 0000 0002' : undefined
-					}
-					inputMode="numeric"
-					mask="0000 0000 0000 0000"
-					placeholder="1234 1234 1234 1234"
-					rightSection={<CreditCardIcon size={16} />}
-				/>
-			</Form.Field>
-			<Grid
-				cols={2}
-				gap="md"
-			>
-				<Form.Field label="Validade">
-					<MaskInput
-						defaultValue={filled || errors ? '08/28' : undefined}
-						inputMode="numeric"
-						mask="00/00"
-						placeholder="MM/AA"
-					/>
-				</Form.Field>
-				<Form.Field label="CVC">
-					<MaskInput
-						defaultValue={filled || errors ? '123' : undefined}
-						inputMode="numeric"
-						mask="0000"
-						placeholder="123"
-					/>
-				</Form.Field>
-			</Grid>
-			<Form.Field label="Nome impresso no cartão">
-				<Input
-					defaultValue={filled || errors ? 'MARINA COSTA' : undefined}
-					placeholder="Como está no cartão"
-				/>
-			</Form.Field>
-			<Checkbox
-				defaultChecked
-				label="Salvar cartão para as renovações automáticas"
-			/>
-		</Flex>
-	)
-}
-
-function PixFields({ amount, every }: { amount: number; every: string }) {
-	return (
-		<Flex
-			direction="col"
-			gap="md"
-		>
-			<Typography
-				component="p"
-				size="sm"
-			>
-				Você autoriza uma vez no app do seu banco. A primeira cobrança sai hoje
-				e as próximas caem sozinhas, sem QR Code novo.
-			</Typography>
-			<DescriptionList
-				items={[
-					{
-						label: 'Valor por cobrança',
-						value: (
-							<MoneyText
-								size="inherit"
-								value={amount}
-							/>
-						),
-					},
-					{
-						label: 'Frequência',
-						value: every,
-					},
-					{
-						label: 'Validade',
-						value: 'Até você cancelar',
-					},
-				]}
-				layout="inline"
-			/>
-			<Typography
-				component="p"
-				size="xs"
-				variant="muted"
-			>
-				A autorização usa o CPF ou CNPJ dos dados de cobrança e pode ser
-				revogada no app do banco a qualquer momento.
-			</Typography>
-		</Flex>
-	)
-}
-
-function BoletoFields() {
-	return (
-		<Typography
-			component="p"
-			size="sm"
-		>
-			O boleto vence em 3 dias. A assinatura é ativada até 1 dia útil depois do
-			pagamento; nas renovações, o boleto chega por e-mail 10 dias antes do
-			vencimento. Boleto exige endereço — preencha em Dados de cobrança.
-		</Typography>
-	)
-}
-
-export function PaymentMethods({
-	amount,
-	errors,
-	every,
-	filled,
-	headingLevel,
-	method,
-	onChange,
-}: {
-	amount: number
-	errors?: boolean
-	every: string
-	filled?: boolean
-	/** The level of the methods' headings; 3 under a section's h2, 2 right under the page's h1. */
-	headingLevel?: 2 | 3
+/** What one variant of the first purchase starts as. */
+export type Scenario = {
+	cycle: Cycle
 	method: Method
-	onChange: (method: Method) => void
-}) {
-	return (
-		<Accordion
-			bordered
-			headingLevel={headingLevel}
-			indicator="radio"
-			onChange={(next) => {
-				if (next) {
-					onChange(next as Method)
-				}
-			}}
-			type="single"
-			value={method}
-		>
-			<Accordion.Item value="pix">
-				<Accordion.Trigger
-					description="Autorize no app do banco — cobrança automática"
-					rightSection={<QrCodeIcon size={18} />}
-				>
-					Pix Automático
-				</Accordion.Trigger>
-				<Accordion.Content>
-					<PixFields
-						amount={amount}
-						every={every}
-					/>
-				</Accordion.Content>
-			</Accordion.Item>
-			<Accordion.Item value="card">
-				<Accordion.Trigger
-					description="Crédito, renovação automática"
-					rightSection={<CreditCardIcon size={18} />}
-				>
-					Cartão
-				</Accordion.Trigger>
-				<Accordion.Content>
-					<CardFields
-						errors={errors}
-						filled={filled}
-					/>
-				</Accordion.Content>
-			</Accordion.Item>
-			<Accordion.Item value="boleto">
-				<Accordion.Trigger
-					description="Confirma até 1 dia útil após o pagamento"
-					rightSection={<ReceiptIcon size={18} />}
-				>
-					Boleto
-				</Accordion.Trigger>
-				<Accordion.Content>
-					<BoletoFields />
-				</Accordion.Content>
-			</Accordion.Item>
-		</Accordion>
-	)
-}
-
-/* ------------------------------------------------------------------ */
-/* Billing details                                                      */
-/* ------------------------------------------------------------------ */
-
-const DOCUMENT_TYPES = [
-	{
-		label: 'Pessoa física',
-		value: 'cpf',
-	},
-	{
-		label: 'Pessoa jurídica',
-		value: 'cnpj',
-	},
-]
-
-function AddressFields({ filled }: { filled?: boolean }) {
-	return (
-		<Flex
-			direction="col"
-			gap="md"
-		>
-			<Grid
-				cols={3}
-				gap="md"
-			>
-				<Form.Field label="CEP">
-					<MaskInput
-						defaultValue={filled ? '01310-300' : undefined}
-						inputMode="numeric"
-						mask="00000-000"
-						placeholder="00000-000"
-					/>
-				</Form.Field>
-				<Grid.Item span={2}>
-					<Form.Field label="Rua">
-						<Input
-							defaultValue={filled ? 'Rua Augusta' : undefined}
-							placeholder="Preenchida pelo CEP"
-						/>
-					</Form.Field>
-				</Grid.Item>
-			</Grid>
-			<Grid
-				cols={3}
-				gap="md"
-			>
-				<Form.Field label="Número">
-					<Input defaultValue={filled ? '1500' : undefined} />
-				</Form.Field>
-				<Grid.Item span={2}>
-					<Form.Field
-						label={{
-							content: 'Complemento',
-							optional: true,
-						}}
-					>
-						<Input defaultValue={filled ? 'Sala 4' : undefined} />
-					</Form.Field>
-				</Grid.Item>
-			</Grid>
-			<Grid
-				cols={3}
-				gap="md"
-			>
-				<Form.Field label="Bairro">
-					<Input defaultValue={filled ? 'Consolação' : undefined} />
-				</Form.Field>
-				<Form.Field label="Cidade">
-					<Input defaultValue={filled ? 'São Paulo' : undefined} />
-				</Form.Field>
-				<Form.Field label="UF">
-					<Input
-						defaultValue={filled ? 'SP' : undefined}
-						maxLength={2}
-					/>
-				</Form.Field>
-			</Grid>
-		</Flex>
-	)
-}
-
-export function BillingDetails({
-	company,
-	errors,
-	filled,
-	withAddress,
-}: {
-	/** Prefilled with the signed-in customer's company, CNPJ first. */
-	company?: boolean
-	errors?: boolean
+	/** No session: the payment column is the hand-off to auth. */
+	anonymous?: boolean
+	coupon?: boolean
+	/** The plan read is still in flight. */
+	loading?: boolean
+	submitting?: boolean
+	fieldErrors?: CardFieldErrors
+	/** Filled card fields, as the person left them. */
 	filled?: boolean
-	withAddress: boolean
-}) {
-	const [documentType, setDocumentType] = useState(company ? 'cnpj' : 'cpf')
-
-	return (
-		<Flex
-			direction="col"
-			gap="md"
-		>
-			<SegmentedControl
-				ariaLabel="Tipo de documento"
-				block
-				onChange={setDocumentType}
-				optionLabel="label"
-				options={DOCUMENT_TYPES}
-				optionValue="value"
-				size="sm"
-				value={documentType}
-			/>
-			{documentType === 'cpf' ? (
-				<Grid
-					cols={2}
-					gap="md"
-				>
-					<Form.Field label="Nome completo">
-						<Input
-							defaultValue={filled || errors ? 'Marina Costa' : undefined}
-						/>
-					</Form.Field>
-					<Form.Field
-						error={errors ? 'CPF inválido' : undefined}
-						label="CPF"
-					>
-						<DocumentInput
-							defaultValue={
-								errors
-									? {
-											number: '123.456.789-00',
-											type: 'cpf',
-										}
-									: filled
-										? {
-												number: '318.402.967-10',
-												type: 'cpf',
-											}
-										: undefined
-							}
-							variant="cpf"
-						/>
-					</Form.Field>
-				</Grid>
-			) : (
-				<Grid
-					cols={2}
-					gap="md"
-				>
-					<Form.Field label="Razão social">
-						<Input defaultValue={company ? CUSTOMER.company : undefined} />
-					</Form.Field>
-					<Form.Field label="CNPJ">
-						<DocumentInput
-							defaultValue={
-								company
-									? {
-											number: CUSTOMER.cnpj,
-											type: 'cnpj',
-										}
-									: undefined
-							}
-							variant="cnpj"
-						/>
-					</Form.Field>
-				</Grid>
-			)}
-			{withAddress && <AddressFields filled={company} />}
-			<Typography
-				component="p"
-				size="xs"
-				variant="muted"
-			>
-				Faturas e recibos saem com estes dados.
-				{withAddress || company ? '' : ' Endereço só é pedido para boleto.'}
-			</Typography>
-		</Flex>
-	)
+	declined?: boolean
+	rateLimited?: boolean
+	offline?: boolean
+	/** The link asked for a cycle the plan does not have. */
+	invalidCycle?: boolean
+	/** The phone's folded summary starts open. */
+	expanded?: boolean
+	/** After the code or the boleto was issued. */
+	pending?: PendingStage
 }
 
+const SCENARIOS: Partial<Record<CheckoutVariant, Scenario>> = {
+	annual: {
+		cycle: 'annual',
+		method: 'card',
+	},
+	boleto: {
+		cycle: 'annual',
+		method: 'boleto',
+	},
+	card: {
+		cycle: 'monthly',
+		method: 'card',
+	},
+	'card-declined': {
+		cycle: 'annual',
+		declined: true,
+		filled: true,
+		method: 'card',
+	},
+	'coupon-applied': {
+		coupon: true,
+		cycle: 'monthly',
+		method: 'card',
+	},
+	'invalid-cycle': {
+		cycle: 'monthly',
+		invalidCycle: true,
+		method: 'card',
+	},
+	loading: {
+		cycle: 'monthly',
+		loading: true,
+		method: 'card',
+	},
+	offline: {
+		cycle: 'monthly',
+		filled: true,
+		method: 'card',
+		offline: true,
+	},
+	pix: {
+		cycle: 'annual',
+		method: 'pix',
+	},
+	'pix-monthly': {
+		cycle: 'monthly',
+		method: 'card',
+	},
+	'sign-in-to-continue': {
+		anonymous: true,
+		cycle: 'annual',
+		method: 'card',
+	},
+	submitting: {
+		cycle: 'monthly',
+		filled: true,
+		method: 'card',
+		submitting: true,
+	},
+	'summary-expanded': {
+		cycle: 'annual',
+		expanded: true,
+		method: 'card',
+	},
+	'too-many-attempts': {
+		cycle: 'monthly',
+		filled: true,
+		method: 'card',
+		rateLimited: true,
+	},
+	'validation-errors': {
+		cycle: 'monthly',
+		fieldErrors: {
+			expiry: 'Este cartão venceu. Use um cartão dentro da validade.',
+			number: 'Confira o número do cartão: faltam dígitos.',
+		},
+		method: 'card',
+	},
+}
+
+/**
+ * A Pix "copia e cola" in the EMV BR Code layout — merchant account under
+ * br.gov.bcb.pix, BRL (986), txid ACMEPRO48213. The key is the RFC 4122
+ * example UUID, so it is well formed and pays no one.
+ */
+const PIX_CODE =
+	'00020126580014br.gov.bcb.pix0136123e4567-e89b-12d3-a456-4266141740005204000053039865406990.005802BR5920ACME TECNOLOGIA LTDA6009SAO PAULO62160512ACMEPRO4821363047E8D'
+
+const BOLETO_LINE = '34191.79001 01043.510047 91020.150008 1 10480000099000'
+
 /* ------------------------------------------------------------------ */
-/* Shared right-column parts                                            */
+/* Coupon                                                               */
 /* ------------------------------------------------------------------ */
 
 /**
- * The submit button. Its label mixes words and a MoneyText, and Button lays
- * its children out as flex items with a gap, so the label is one span — the
- * button's own size, colour and weight — to keep the sentence's spacing.
+ * "Adicionar cupom", folded: a link that opens a code field and Aplicar.
+ * Aplicar is inert with the reason until there is a code to send.
  */
-function PayButton({ children }: { children: ReactNode }) {
-	return (
-		<Button
-			block
-			size="lg"
-			type="submit"
-		>
-			<Typography
-				component="span"
-				size="inherit"
-				variant="inherit"
-				weight="inherit"
-			>
-				{children}
-			</Typography>
-		</Button>
-	)
-}
-
-/** An amount inside a button label, in the label's own size and colour. */
-function Price({ value }: { value: number }) {
-	return (
-		<MoneyText
-			inheritColor
-			size="inherit"
-			value={value}
-			weight="inherit"
-		/>
-	)
-}
-
-function payLabel(method: Method, amount: number): ReactNode {
-	if (method === 'boleto') {
-		return (
-			<>
-				Gerar boleto — <Price value={amount} />
-			</>
-		)
-	}
-	if (method === 'pix') {
-		return (
-			<>
-				Assinar com Pix — <Price value={amount} />
-			</>
-		)
-	}
-	return (
-		<>
-			Assinar — <Price value={amount} />
-		</>
-	)
-}
-
-/* ------------------------------------------------------------------ */
-/* Left column: the order                                               */
-/* ------------------------------------------------------------------ */
-
-function OrderColumn({
-	couponApplied,
-	interval,
-	notice,
-	onCoupon,
-	onInterval,
-	withCoupon = true,
+function CouponField({
+	applied,
+	onChange,
 }: {
-	couponApplied: boolean
-	interval: IntervalId
-	notice?: ReactNode
-	onCoupon: (applied: boolean) => void
-	onInterval: (interval: IntervalId) => void
-	withCoupon?: boolean
+	applied: boolean
+	onChange: (applied: boolean) => void
 }) {
-	const chosen = intervalOf(interval)
+	const [code, setCode] = useState('')
 
-	return (
-		<Flex
-			direction="col"
-			gap="lg"
-		>
-			<CheckoutBack />
-			{notice}
-			<PlanHeadline
-				interval={chosen}
-				titleAs="h1"
-			/>
-			<IntervalCards
-				onChange={onInterval}
-				value={interval}
-			/>
-			<PlanFeatures />
-			<Separator />
-			<Totals
-				coupon={couponApplied ? COUPON : null}
-				interval={chosen}
-				onApplyCoupon={withCoupon ? () => onCoupon(true) : undefined}
-				onRemoveCoupon={withCoupon ? () => onCoupon(false) : undefined}
-			/>
-		</Flex>
-	)
-}
-
-/* ------------------------------------------------------------------ */
-/* Signed in: who is buying                                            */
-/* ------------------------------------------------------------------ */
-
-/** Who is buying, read from the session; "Trocar conta" goes back to `auth`. */
-function SignedInIdentity({ email }: { email: string }) {
-	return (
-		<Flex
-			align="center"
-			gap="sm"
-			justify="between"
-		>
+	if (applied) {
+		return (
 			<Flex
 				align="center"
 				gap="sm"
+				wrap="wrap"
 			>
-				<CircleUserRoundIcon size={20} />
+				<Tag
+					icon={<TagIcon size={12} />}
+					onRemove={() => onChange(false)}
+					variant="success"
+				>
+					{COUPON.code}
+				</Tag>
 				<Typography
 					component="span"
 					size="sm"
 					variant="muted"
 				>
-					Conectado como{' '}
-					<Typography
-						component="span"
-						size="sm"
-						weight="medium"
-					>
-						{email}
-					</Typography>
+					20% de desconto na primeira cobrança
 				</Typography>
 			</Flex>
-			<Button
-				size="sm"
-				variant="link"
+		)
+	}
+
+	return (
+		<Collapsible>
+			<Collapsible.Trigger
+				indicator
+				leftSection={<TagIcon size={14} />}
 			>
-				Trocar conta
-			</Button>
+				Adicionar cupom
+			</Collapsible.Trigger>
+			<Collapsible.Panel>
+				<Box paddingY="sm">
+					<Flex
+						align="end"
+						gap="sm"
+					>
+						<Box grow>
+							<Form.Field label="Código do cupom">
+								<Input
+									autoComplete="off"
+									onChange={(value) => setCode(value ?? '')}
+									placeholder="BEMVINDO20"
+									value={code}
+								/>
+							</Form.Field>
+						</Box>
+						<Button
+							disabledReason={
+								code.trim()
+									? undefined
+									: 'Digite o código do cupom para aplicar.'
+							}
+							onClick={() => onChange(true)}
+							size="lg"
+							variant="outline"
+						>
+							Aplicar
+						</Button>
+					</Flex>
+				</Box>
+			</Collapsible.Panel>
+		</Collapsible>
+	)
+}
+
+/* ------------------------------------------------------------------ */
+/* The first purchase                                                   */
+/* ------------------------------------------------------------------ */
+
+/** Nome and CPF: what a boleto is registered under. */
+function BoletoFields() {
+	return (
+		<Flex
+			align="stretch"
+			direction="column"
+			gap="md"
+		>
+			<Grid
+				columns={{
+					base: 1,
+					sm: 2,
+				}}
+				gap="md"
+			>
+				<Form.Field label="Nome completo">
+					<Input
+						autoComplete="name"
+						defaultValue={BUYER.name}
+						placeholder="Melissa Campos"
+					/>
+				</Form.Field>
+				<Form.Field label="CPF">
+					<DocumentInput variant="cpf" />
+				</Form.Field>
+			</Grid>
+			<BoletoCondition />
 		</Flex>
 	)
 }
 
-/* ------------------------------------------------------------------ */
-/* Not signed in: the public quote                                      */
-/* ------------------------------------------------------------------ */
+/** What pressing the primary authorises, per method. */
+function consentOf(method: Method, quote: Quote): ReactNode {
+	const total = (
+		<MoneyText
+			inheritColor
+			size="inherit"
+			value={quote.total}
+		/>
+	)
 
-/** What comes after signing in, so the hand-off does not read as a dead end. */
-const NEXT_STEPS = [
-	{
-		icon: <TagIcon size={16} />,
-		label: 'Cupom, se tiver um',
-	},
-	{
-		icon: <CreditCardIcon size={16} />,
-		label: 'Forma de pagamento',
-	},
-	{
-		icon: <ReceiptIcon size={16} />,
-		label: 'Dados de cobrança',
-	},
-]
-
-/**
- * A person with no session: the plan, the interval and the quote are theirs to
- * change, and the right column hands them to `auth` to sign in or create an
- * account. The coupon waits for the session, like everything the order writes.
- */
-function SignInToContinue() {
-	const [interval, setIntervalId] = useState<IntervalId>('annual')
+	if (method === 'pix') {
+		return (
+			<>
+				Ao gerar o código, você concorda em pagar {total} por{' '}
+				{quote.cycle === 'annual' ? '12 meses' : '1 mês'} de acesso, sem
+				renovação automática.
+			</>
+		)
+	}
+	if (method === 'boleto') {
+		return (
+			<>
+				Ao gerar o boleto, você concorda em pagar {total} até o vencimento, sem
+				renovação automática.
+			</>
+		)
+	}
 
 	return (
-		<CheckoutShell
-			left={
-				<OrderColumn
-					couponApplied={false}
-					interval={interval}
-					onCoupon={() => undefined}
-					onInterval={setIntervalId}
-					withCoupon={false}
-				/>
-			}
-			right={
+		<>
+			Ao assinar, você autoriza a cobrança de {total} hoje e de{' '}
+			<MoneyText
+				inheritColor
+				size="inherit"
+				value={quote.renewal}
+			/>{' '}
+			{quote.cycle === 'annual' ? 'por ano' : 'todo mês'} no cartão informado,
+			até cancelar.
+		</>
+	)
+}
+
+const PRIMARY: Record<Method, string> = {
+	boleto: 'Gerar boleto',
+	card: 'Assinar',
+	pix: 'Gerar código Pix',
+}
+
+/** The hand-off to `apps/auth`: the reason, the way there and back. */
+function SignInToContinue({ cycle }: { cycle: Cycle }) {
+	return (
+		<Flex
+			align="stretch"
+			direction="column"
+			gap="lg"
+		>
+			<PaymentTitle>Entrar para continuar</PaymentTitle>
+			<Typography
+				component="p"
+				size="base"
+				variant="muted"
+			>
+				Identifique a sua conta para concluir a assinatura. Você volta para este
+				plano e este ciclo; nada é cobrado antes de você confirmar.
+			</Typography>
+			<Flex
+				align="stretch"
+				direction="column"
+				gap="sm"
+			>
+				<Button
+					block
+					href={signInHref(cycle)}
+					leftSection={<LogInIcon size={16} />}
+					size="lg"
+				>
+					Entrar para continuar
+				</Button>
+				<Button
+					block
+					href={`${signInHref(cycle)}&mode=sign-up`}
+					leftSection={<UserPlusIcon size={16} />}
+					size="lg"
+					variant="outline"
+				>
+					Criar conta
+				</Button>
+			</Flex>
+			<LegalLinks />
+		</Flex>
+	)
+}
+
+/** Paid by Pix: the screen moved on by itself. */
+function PixPaid() {
+	return (
+		<Card>
+			<Card.Content>
 				<Flex
-					direction="col"
+					align="stretch"
+					direction="column"
 					gap="lg"
 				>
-					<Flex
-						direction="col"
-						gap="sm"
+					<ResultHeadline
+						description={`Sua assinatura está ativa. Enviamos o recibo para ${BUYER.email}.`}
+						icon={<CircleCheckIcon size={40} />}
+						title="Pagamento recebido"
+					/>
+					<Button
+						block
+						rightSection={<ArrowRightIcon size={16} />}
+						size="lg"
 					>
-						<SectionTitle title="Entrar para continuar" />
-						<Typography
-							component="p"
-							size="sm"
-							variant="muted"
+						Ir para o app
+					</Button>
+				</Flex>
+			</Card.Content>
+		</Card>
+	)
+}
+
+/** The boleto issued: amount, due date, the line to copy and the PDF. */
+function BoletoIssued({ amount }: { amount: number }) {
+	return (
+		<Card>
+			<Card.Content>
+				<Flex
+					align="stretch"
+					direction="column"
+					gap="lg"
+				>
+					<Grid
+						columns={2}
+						gap="md"
+					>
+						<Flex
+							align="stretch"
+							direction="column"
+							gap="xs"
 						>
-							Para pagar, entre na sua conta ou crie uma. Você volta direto para
-							este pedido, com o plano e o intervalo que escolheu.
-						</Typography>
-					</Flex>
+							<Typography
+								component="span"
+								size="sm"
+								variant="muted"
+							>
+								Valor
+							</Typography>
+							<MoneyText
+								size="2xl"
+								value={amount}
+								weight="bold"
+							/>
+						</Flex>
+						<Flex
+							align="stretch"
+							direction="column"
+							gap="xs"
+						>
+							<Typography
+								component="span"
+								size="sm"
+								variant="muted"
+							>
+								Vencimento
+							</Typography>
+							<DateText
+								size="2xl"
+								value="2026-11-26T12:00:00-03:00"
+								weight="bold"
+							/>
+						</Flex>
+					</Grid>
+					<Form.Field label="Linha digitável">
+						<Input
+							readOnly
+							value={BOLETO_LINE}
+						/>
+					</Form.Field>
 					<Flex
-						direction="col"
+						align="stretch"
+						direction="column"
 						gap="sm"
 					>
+						<CopyLine value={BOLETO_LINE.replace(/\D/g, '')} />
 						<Button
 							block
-							leftSection={<LogInIcon size={16} />}
 							size="lg"
-						>
-							Entrar para continuar
-						</Button>
-						<Button
-							block
-							leftSection={<UserPlusIcon size={16} />}
 							variant="outline"
 						>
-							Criar conta
+							Baixar PDF
 						</Button>
 					</Flex>
-					<Separator />
-					<Flex
-						direction="col"
-						gap="sm"
+					<Typography
+						component="p"
+						size="sm"
+						variant="muted"
 					>
-						<Typography
-							component="p"
-							size="sm"
-							weight="medium"
-						>
-							Depois de entrar
-						</Typography>
-						{NEXT_STEPS.map((step) => (
-							<Flex
-								align="center"
-								gap="sm"
-								key={step.label}
-							>
-								{step.icon}
-								<Typography
-									component="span"
-									size="sm"
-									variant="muted"
-								>
-									{step.label}
-								</Typography>
-							</Flex>
-						))}
-						<Typography
-							component="p"
-							size="xs"
-							variant="muted"
-						>
-							Nada é cobrado antes de você confirmar o pagamento.
-						</Typography>
-					</Flex>
-					<TrustFooter />
+						O banco confirma em até 1 dia útil depois do pagamento. Avisamos por
+						e-mail, e esta tela avança sozinha.
+					</Typography>
 				</Flex>
-			}
+			</Card.Content>
+		</Card>
+	)
+}
+
+/** The primary of the boleto: copy its line; CopyButton says "Copiado". */
+function CopyLine({ value }: { value: string }) {
+	return (
+		<CopyButton
+			block
+			label="Copiar linha digitável"
+			size="lg"
+			value={value}
+			variant="default"
 		/>
 	)
 }
 
-/* ------------------------------------------------------------------ */
-/* First purchase                                                       */
-/* ------------------------------------------------------------------ */
+/**
+ * The first purchase, in every state its read and its write can be in.
+ * Exported for the Pending layout, which is this same page after the Pix code
+ * or the boleto was issued.
+ */
+export function FirstPurchase({ scenario }: { scenario: Scenario }) {
+	const [cycle, setCycle] = useState<Cycle>(scenario.cycle)
+	const [method, setMethod] = useState<Method>(
+		scenario.pending?.kind === 'boleto-issued'
+			? 'boleto'
+			: scenario.pending
+				? 'pix'
+				: scenario.method,
+	)
+	const [coupon, setCoupon] = useState(scenario.coupon ?? false)
+	const [pending, setPending] = useState(scenario.pending)
+	const [declined, setDeclined] = useState(scenario.declined ?? false)
+	// The card fields start as the scenario left them; a remount (back from
+	// another tab) starts them the same way again.
+	const [cardComplete, setCardComplete] = useState(scenario.filled ?? false)
+	const quote = QUOTES[cycle][coupon ? 'coupon' : 'none']
+	const pixReason = cycle === 'monthly' ? REASONS.pixAnnualOnly : undefined
 
-function initialMethod(variant: CheckoutVariant): Method {
-	if (variant === 'pix-selected') {
-		return 'pix'
+	const changeCycle = (next: Cycle) => {
+		setCycle(next)
+		// Pix is annual only: falling to the monthly leaves the card chosen.
+		if (next === 'monthly' && method === 'pix') {
+			setMethod('card')
+		}
 	}
-	if (variant === 'boleto-selected') {
-		return 'boleto'
+	const changeMethod = (next: Method) => {
+		setDeclined(false)
+		setPending(undefined)
+		setCardComplete(scenario.filled ?? false)
+		setMethod(next)
 	}
-	return 'card'
-}
 
-function FirstPurchaseCheckout({ variant }: { variant: CheckoutVariant }) {
-	const [interval, setIntervalId] = useState<IntervalId>('annual')
-	const [method, setMethod] = useState<Method>(initialMethod(variant))
-	const [coupon, setCoupon] = useState(variant === 'coupon-applied')
+	const cycleControl = (
+		<CycleSwitch
+			cycle={cycle}
+			disabledReason={pending ? CYCLE_LOCKED : undefined}
+			onChange={changeCycle}
+		/>
+	)
+	const couponControl =
+		scenario.anonymous || pending ? null : (
+			<CouponField
+				applied={coupon}
+				onChange={setCoupon}
+			/>
+		)
+	const notice = scenario.invalidCycle ? (
+		<Alert variant="info">
+			<Alert.Icon>
+				<InfoIcon size={16} />
+			</Alert.Icon>
+			<Alert.Title>{ERRORS['plan.invalid_cycle'].title}</Alert.Title>
+			<Alert.Description>
+				{ERRORS['plan.invalid_cycle'].description}
+			</Alert.Description>
+		</Alert>
+	) : undefined
 
-	const chosen = intervalOf(interval)
-	const discount = coupon
-		? Math.round((chosen.total * COUPON.percent_off) / 100)
-		: 0
-	const today = chosen.total - discount
-	const errors = variant === 'validation-errors'
-	const declined = variant === 'card-declined'
-	const filled = declined || variant === 'coupon-applied'
+	if (scenario.loading) {
+		return (
+			<CheckoutShell
+				compact={<CompactSummarySkeleton />}
+				payment={
+					<Flex
+						align="stretch"
+						direction="column"
+						gap="lg"
+					>
+						<PaymentTitle method="card" />
+						<Identity email={BUYER.email} />
+						<PaymentSkeleton />
+					</Flex>
+				}
+				summary={<SummarySkeleton />}
+			/>
+		)
+	}
 
-	return (
-		<CheckoutShell
-			left={
-				<OrderColumn
-					couponApplied={coupon}
-					interval={interval}
-					onCoupon={setCoupon}
-					onInterval={setIntervalId}
-				/>
-			}
-			right={
-				<Form
-					gap="lg"
-					onSubmit={(event) => {
-						event.preventDefault()
-					}}
+	const summary = (
+		<Flex
+			align="stretch"
+			direction="column"
+			gap="lg"
+		>
+			<QuoteSummary
+				cycleControl={cycleControl}
+				method={method}
+				quote={quote}
+			/>
+			{couponControl}
+		</Flex>
+	)
+	const compact = (
+		<Flex
+			align="stretch"
+			direction="column"
+			gap="md"
+		>
+			<CompactQuote
+				cycleControl={cycleControl}
+				defaultOpen={scenario.expanded}
+				method={method}
+				quote={quote}
+			/>
+			{couponControl}
+		</Flex>
+	)
+
+	let payment: ReactNode
+
+	if (scenario.anonymous) {
+		payment = <SignInToContinue cycle={cycle} />
+	} else if (pending?.kind === 'pix-paid') {
+		payment = (
+			<Flex
+				align="stretch"
+				direction="column"
+				gap="lg"
+			>
+				<PaymentTitle method="pix" />
+				<Identity email={BUYER.email} />
+				<PixPaid />
+			</Flex>
+		)
+	} else if (pending) {
+		payment = (
+			<Flex
+				align="stretch"
+				direction="column"
+				gap="lg"
+			>
+				<PaymentTitle method={method} />
+				<Identity email={BUYER.email} />
+				<MethodTabs
+					onChange={changeMethod}
+					pixReason={pixReason}
+					value={method}
 				>
-					<SignedInIdentity email={BUYER.email} />
-					<Separator />
-					<Flex
-						direction="col"
-						gap="md"
-					>
-						<SectionTitle
-							step={1}
-							title="Forma de pagamento"
+					{pending.kind === 'pix' ? (
+						<PixPanel
+							amount={quote.total}
+							code={PIX_CODE}
+							onOtherMethod={() => changeMethod('card')}
+							onRegenerate={() =>
+								setPending({
+									kind: 'pix',
+									pix: 'waiting',
+								})
+							}
+							state={pending.pix}
 						/>
-						<PaymentMethods
-							amount={chosen.total}
-							errors={errors}
-							every={chosen.label}
-							filled={filled}
-							method={method}
-							onChange={setMethod}
-						/>
-					</Flex>
-					<Separator />
-					<Flex
-						direction="col"
-						gap="md"
-					>
-						<SectionTitle
-							step={2}
-							title="Dados de cobrança"
-						/>
-						<BillingDetails
-							errors={errors}
-							filled={filled}
-							withAddress={method === 'boleto'}
-						/>
-					</Flex>
-					{declined && method === 'card' && (
-						<Alert variant="destructive">
-							<Alert.Icon>
-								<CircleAlertIcon />
-							</Alert.Icon>
-							<Alert.Title>Cartão recusado</Alert.Title>
-							<Alert.Description>
-								O banco emissor recusou a cobrança de{' '}
-								<MoneyText
-									inheritColor
-									size="inherit"
-									value={today}
-								/>
-								. Nada foi cobrado. Confira os dados ou use outro método.
-							</Alert.Description>
-							<Alert.Action>
+					) : (
+						<BoletoIssued amount={quote.total} />
+					)}
+				</MethodTabs>
+				<LegalLinks />
+			</Flex>
+		)
+	} else {
+		// A short form: until the card is typed, "Assinar" waits with what is
+		// missing (UST-8); sending is the one inert state with no sentence.
+		const blocked = scenario.offline
+			? NO_CONNECTION
+			: scenario.rateLimited
+				? REASONS.rateLimited
+				: method === 'card' && !cardComplete && !scenario.submitting
+					? REASONS.cardIncompleteSubscribe
+					: undefined
+
+		payment = (
+			<Form
+				gap="lg"
+				onSubmit={(event) => {
+					event.preventDefault()
+					if (method === 'pix') {
+						setPending({
+							kind: 'pix',
+							pix: 'waiting',
+						})
+					}
+					if (method === 'boleto') {
+						setPending({
+							kind: 'boleto-issued',
+						})
+					}
+				}}
+			>
+				<PaymentTitle method={method} />
+				{declined && method === 'card' ? (
+					<FormError
+						action={
+							<Flex
+								gap="sm"
+								wrap="wrap"
+							>
 								<Button
-									onClick={() => setMethod('pix')}
-									size="sm"
+									onClick={() => changeMethod('pix')}
+									size="lg"
 									variant="outline"
 								>
 									Pagar com Pix
 								</Button>
-							</Alert.Action>
-						</Alert>
+							</Flex>
+						}
+						code="payment.card_declined"
+					/>
+				) : null}
+				{scenario.rateLimited ? <FormError code="rate_limit.exceeded" /> : null}
+				{scenario.offline ? <OfflineNotice /> : null}
+				<Identity email={BUYER.email} />
+				<MethodTabs
+					onChange={changeMethod}
+					pixReason={pixReason}
+					value={method}
+				>
+					{method === 'card' ? (
+						<CardFields
+							errors={scenario.fieldErrors}
+							filled={scenario.filled}
+							onCompleteChange={setCardComplete}
+						/>
+					) : method === 'pix' ? (
+						<PixCondition />
+					) : (
+						<BoletoFields />
 					)}
-					{errors && (
-						<Alert variant="destructive">
-							<Alert.Icon>
-								<CircleAlertIcon />
-							</Alert.Icon>
-							<Alert.Title>Revise 2 campos</Alert.Title>
-							<Alert.Description>
-								O número do cartão e o CPF estão destacados acima.
-							</Alert.Description>
-						</Alert>
-					)}
-					<PayButton>{payLabel(method, today)}</PayButton>
-					<TrustFooter />
-				</Form>
-			}
+				</MethodTabs>
+				<Consent>{consentOf(method, quote)}</Consent>
+				<PayButton
+					disabledReason={blocked}
+					loading={scenario.submitting}
+					total={quote.total}
+				>
+					{PRIMARY[method]}
+				</PayButton>
+				<LegalLinks />
+			</Form>
+		)
+	}
+
+	return (
+		<CheckoutShell
+			compact={compact}
+			notice={notice}
+			payment={payment}
+			summary={summary}
 		/>
 	)
 }
@@ -874,884 +834,510 @@ function FirstPurchaseCheckout({ variant }: { variant: CheckoutVariant }) {
 /* Existing customer                                                    */
 /* ------------------------------------------------------------------ */
 
-function SavedMethodLine() {
-	return (
-		<Card size="sm">
-			<Card.Content>
-				<Flex
-					align="center"
-					gap="md"
-					justify="between"
-				>
-					<Flex
-						align="center"
-						gap="sm"
-					>
-						<CreditCardIcon size={18} />
-						<Flex direction="col">
-							<Typography
-								component="span"
-								size="sm"
-								weight="medium"
-							>
-								Cartão •••• 4242
-							</Typography>
-							<Typography
-								component="span"
-								size="xs"
-								variant="muted"
-							>
-								Vence 08/2028
-							</Typography>
-						</Flex>
-					</Flex>
-					<Badge
-						size="sm"
-						variant="secondary"
-					>
-						Padrão
-					</Badge>
-				</Flex>
-			</Card.Content>
-		</Card>
-	)
-}
+/** The end of the customer's current period: 14 of 30 days left. */
+const PERIOD_END = '2026-12-07T12:00:00-03:00'
 
-function SavedMethods() {
-	const [method, setMethod] = useState('card')
+/** The cards on file, the default first; renewals charge the default. */
+function SavedCards() {
+	const [card, setCard] = useState('4242')
 
 	return (
 		<Flex
-			direction="col"
+			align="stretch"
+			direction="column"
 			gap="sm"
 		>
 			<Radio.Group
-				ariaLabel="Forma de pagamento salva"
+				ariaLabel="Cartão salvo"
 				card
 				items={[
 					{
-						badge: (
-							<Badge
-								size="sm"
-								variant="secondary"
-							>
-								Padrão
-							</Badge>
-						),
-						description: 'Vence 08/2028',
-						label: 'Cartão •••• 4242',
+						description: 'Padrão · vence 08/2028',
+						label: 'Visa •••• 4242',
 						rightSection: <CreditCardIcon size={18} />,
-						value: 'card',
+						value: '4242',
 					},
 					{
-						description: (
-							<>
-								Seu banco · autorizado até{' '}
-								<MoneyText
-									inheritColor
-									size="inherit"
-									value={120000}
-								/>{' '}
-								por ano
-							</>
-						),
-						label: 'Pix Automático',
-						rightSection: <QrCodeIcon size={18} />,
-						value: 'pix',
+						description: 'Vence 03/2027',
+						label: 'Mastercard •••• 1881',
+						rightSection: <CreditCardIcon size={18} />,
+						value: '1881',
 					},
 				]}
-				onChange={setMethod}
-				value={method}
+				onChange={(value) => setCard(String(value))}
+				value={card}
 			/>
-			<Button
-				block
-				leftSection={<PlusIcon size={16} />}
-				variant="dashed"
-			>
-				Usar outro método
-			</Button>
+			<Box>
+				<Button
+					leftSection={<PlusIcon size={16} />}
+					size="lg"
+					variant="ghost"
+				>
+					Usar outro cartão
+				</Button>
+			</Box>
 		</Flex>
 	)
 }
 
-function SavedBillingFull() {
-	return (
-		<Card size="sm">
-			<Card.Content>
-				<DescriptionList
-					dividers
-					items={[
-						{
-							label: 'Razão social',
-							value: CUSTOMER.company,
-						},
-						{
-							label: 'CNPJ',
-							value: CUSTOMER.cnpj,
-						},
-						{
-							label: 'E-mail de cobrança',
-							value: 'financeiro@padariaestrela.example',
-						},
-						{
-							label: 'Endereço',
-							value: 'Rua Augusta, 1500, sala 4 · Consolação · São Paulo — SP',
-						},
-					]}
-					layout="inline"
-				/>
-			</Card.Content>
-		</Card>
-	)
-}
-
-type SignedInScenario = {
-	left: 'upgrade' | 'downgrade' | 'interval' | 'purchase'
-	payment: 'compact' | 'list' | 'new' | 'nothing-today'
-	billing: 'compact' | 'full'
-}
-
-const SIGNED_IN_SCENARIOS: Record<string, SignedInScenario> = {
-	'downgrade-scheduled': {
-		billing: 'compact',
-		left: 'downgrade',
-		payment: 'nothing-today',
-	},
-	'interval-change': {
-		billing: 'compact',
-		left: 'interval',
-		payment: 'compact',
-	},
-	'new-method': {
-		billing: 'compact',
-		left: 'purchase',
-		payment: 'new',
-	},
-	'saved-billing': {
-		billing: 'full',
-		left: 'purchase',
-		payment: 'compact',
-	},
-	'saved-method': {
-		billing: 'compact',
-		left: 'purchase',
-		payment: 'list',
-	},
-	'upgrade-proration': {
-		billing: 'compact',
-		left: 'upgrade',
-		payment: 'compact',
-	},
-}
-
-/** A plan in the "Plano atual → Novo plano" pair. */
-function PlanRow({
-	badge,
-	detail,
-	name,
-	price,
-	selected,
+/** The summary of a change, folded for a phone like the first purchase's. */
+function ChangeCompact({
+	children,
+	title,
+	total,
 }: {
-	badge: ReactNode
-	detail: string
-	name: string
-	price: number
-	/** The plan the customer is moving to. */
-	selected?: boolean
+	children: ReactNode
+	title: string
+	total: number
 }) {
 	return (
-		<Card
-			selected={selected}
-			size="sm"
+		<CompactSummary
+			title={title}
+			total={total}
 		>
-			<Card.Content>
-				<Flex
-					align="center"
-					gap="md"
-					justify="between"
-				>
-					<Flex direction="col">
-						<Flex
-							align="center"
-							gap="sm"
-						>
-							<Typography
-								component="span"
-								weight="semibold"
-							>
-								{name}
-							</Typography>
-							{badge}
-						</Flex>
-						<Typography
-							component="span"
-							size="xs"
-							variant="muted"
-						>
-							{detail}
-						</Typography>
-					</Flex>
-					<Typography
-						component="span"
-						noWrap
-						size="sm"
-						weight="medium"
-					>
-						<MoneyText
-							inheritColor
-							size="inherit"
-							value={price}
-							weight="inherit"
-						/>
-						/mês
-					</Typography>
-				</Flex>
-			</Card.Content>
-		</Card>
+			{children}
+		</CompactSummary>
 	)
 }
 
-function PlanChange({ from, to }: { from: ReactNode; to: ReactNode }) {
-	return (
+/** Starter → Pro: unused Starter days credited, the Pro days charged. */
+function UpgradeProration() {
+	const lines = [
+		{
+			amount: 4620,
+			key: 'charge',
+			label: 'Acme Pro de hoje até 07/12 (14 dias)',
+		},
+		{
+			amount: -2287,
+			key: 'credit',
+			label: 'Crédito do Acme Starter (14 dias não usados)',
+		},
+	]
+	const totals = (
 		<Flex
-			direction="col"
-			gap="xs"
+			align="stretch"
+			direction="column"
+			gap="md"
 		>
-			{from}
-			<Flex justify="center">
-				<ArrowDownIcon size={16} />
-			</Flex>
-			{to}
-		</Flex>
-	)
-}
-
-const CURRENT = (
-	<Badge
-		size="sm"
-		variant="outline"
-	>
-		Atual
-	</Badge>
-)
-
-/** Period end of the signed-in customer: 14 of 30 days left. */
-const PERIOD_END = '2026-10-10T12:00:00-03:00'
-
-function UpgradeColumn() {
-	return (
-		<Flex
-			direction="col"
-			gap="lg"
-		>
-			<CheckoutBack />
-			<Typography
-				component="h1"
-				size="2xl"
-				weight="bold"
-			>
-				Mudar de plano
-			</Typography>
-			<PlanChange
-				from={
-					<PlanRow
-						badge={CURRENT}
-						detail="Mensal · até 3 usuários"
-						name="Starter"
-						price={4900}
-					/>
-				}
-				to={
-					<PlanRow
-						badge={
-							<Badge
-								size="sm"
-								variant="success"
-							>
-								Upgrade
-							</Badge>
-						}
-						detail="Mensal · até 10 usuários"
-						name="Pro"
-						price={9900}
-						selected
-					/>
-				}
-			/>
-			<PlanFeatures />
-			<Separator />
-			<OrderSummary
-				lines={[
-					{
-						amount: -2287,
-						description: 'Crédito do Starter (14 dias não usados)',
-						key: 'credit',
-					},
-					{
-						amount: 4620,
-						description: 'Pro de hoje até 10/10 (14 dias)',
-						key: 'charge',
-					},
-				]}
-				renewal={{
-					amount: 9900,
-					date: PERIOD_END,
-					every: 'a cada mês',
-				}}
+			<Totals
+				lines={lines}
 				total={2333}
-				totalLabel="Cobrado hoje"
 			/>
-		</Flex>
-	)
-}
-
-function DowngradeColumn() {
-	return (
-		<Flex
-			direction="col"
-			gap="lg"
-		>
-			<CheckoutBack />
 			<Typography
-				component="h1"
-				size="2xl"
-				weight="bold"
+				component="p"
+				size="sm"
+				variant="muted"
 			>
-				Mudar de plano
+				Depois,{' '}
+				<MoneyText
+					inheritColor
+					size="inherit"
+					value={9900}
+				/>{' '}
+				todo mês a partir de{' '}
+				<DateText
+					inheritColor
+					size="inherit"
+					value={PERIOD_END}
+				/>
+				. Cancele quando quiser, onde assinou.
 			</Typography>
-			<PlanChange
-				from={
-					<PlanRow
-						badge={CURRENT}
-						detail="Mensal · até 10 usuários"
-						name="Pro"
-						price={9900}
-					/>
-				}
-				to={
-					<PlanRow
-						badge={
-							<Badge
-								size="sm"
-								variant="warning"
-							>
-								Downgrade
-							</Badge>
-						}
-						detail="Mensal · até 3 usuários"
-						name="Starter"
-						price={4900}
-						selected
-					/>
-				}
-			/>
-			<Alert variant="warning">
-				<Alert.Icon>
-					<CircleAlertIcon />
-				</Alert.Icon>
-				<Alert.Title>
-					O que muda em{' '}
-					<DateText
-						inheritColor
-						size="inherit"
-						value={PERIOD_END}
-					/>
-				</Alert.Title>
-				<Alert.Description>
-					O limite cai para 3 usuários — hoje há 5 ativos, e você escolhe quem
-					fica. Relatórios avançados e a integração com ERP deixam de funcionar.
-				</Alert.Description>
-			</Alert>
-			<Separator />
-			<Flex
-				direction="col"
-				gap="sm"
-			>
-				<SummaryLine
-					amount={
-						<DateText
-							size="sm"
-							value={PERIOD_END}
-						/>
-					}
-				>
-					Pro continua ativo até
-				</SummaryLine>
-				<Separator spacing="sm" />
-				<SummaryLine
-					amount={0}
-					strong
-				>
-					Cobrado hoje
-				</SummaryLine>
-				<RecurringNote
-					amount={4900}
-					date={PERIOD_END}
-					every="a cada mês"
-				/>
-			</Flex>
 		</Flex>
 	)
-}
-
-/** Unused days of the current Pro month, credited on an interval change. */
-const MONTHLY_CREDIT = 4620
-
-function IntervalColumn({
-	interval,
-	onInterval,
-}: {
-	interval: IntervalId
-	onInterval: (interval: IntervalId) => void
-}) {
-	const chosen = intervalOf(interval)
-	const same = interval === 'monthly'
-	const today = same ? 0 : chosen.total - MONTHLY_CREDIT
-
-	return (
-		<Flex
-			direction="col"
-			gap="lg"
-		>
-			<CheckoutBack />
-			<Flex
-				direction="col"
-				gap="xs"
-			>
-				<Typography
-					component="h1"
-					size="2xl"
-					weight="bold"
-				>
-					Mudar intervalo do Pro
-				</Typography>
-				<Typography
-					component="p"
-					size="sm"
-					variant="muted"
-				>
-					Mesmo plano, cobrado com menos frequência e mais barato por mês.
-				</Typography>
-			</Flex>
-			<IntervalCards
-				current="monthly"
-				onChange={onInterval}
-				value={interval}
-			/>
-			<Separator />
-			{same ? (
-				<Typography
-					component="p"
-					size="sm"
-					variant="muted"
-				>
-					Você já paga mensalmente. Escolha outro intervalo para ver a
-					diferença.
-				</Typography>
-			) : (
-				<OrderSummary
-					lines={[
-						{
-							amount: -MONTHLY_CREDIT,
-							description: 'Crédito do mês atual (14 dias não usados)',
-							key: 'credit',
-						},
-						{
-							amount: chosen.total,
-							description: `Pro ${chosen.label.toLowerCase()} a partir de hoje`,
-							key: 'charge',
-						},
-					]}
-					renewal={{
-						amount: chosen.total,
-						date: chosen.nextCharge,
-						every: chosen.every,
-					}}
-					taxIncluded={false}
-					total={today}
-					totalLabel="Cobrado hoje"
-				/>
-			)}
-		</Flex>
-	)
-}
-
-function SignedInCheckout({ variant }: { variant: CheckoutVariant }) {
-	const scenario =
-		SIGNED_IN_SCENARIOS[variant] ?? SIGNED_IN_SCENARIOS['upgrade-proration']
-	const [interval, setIntervalId] = useState<IntervalId>('annual')
-	const [method, setMethod] = useState<Method>('card')
-
-	const chosen = intervalOf(interval)
-
-	let left: ReactNode
-	let button: ReactNode
-
-	if (scenario.left === 'upgrade') {
-		left = <UpgradeColumn />
-		button = (
-			<>
-				Confirmar upgrade — <Price value={2333} /> hoje
-			</>
-		)
-	} else if (scenario.left === 'downgrade') {
-		left = <DowngradeColumn />
-		button = 'Agendar downgrade'
-	} else if (scenario.left === 'interval') {
-		left = (
-			<IntervalColumn
-				interval={interval}
-				onInterval={setIntervalId}
-			/>
-		)
-		button =
-			interval === 'monthly' ? (
-				'Nada a mudar'
-			) : (
-				<>
-					Mudar para {chosen.label.toLowerCase()} —{' '}
-					<Price value={chosen.total - MONTHLY_CREDIT} /> hoje
-				</>
-			)
-	} else {
-		left = (
-			<OrderColumn
-				couponApplied={false}
-				interval={interval}
-				notice={
-					<Alert variant="info">
-						<Alert.Title>Seu teste gratuito terminou em 20/09</Alert.Title>
-						<Alert.Description>
-							Seus dados continuam aqui. Assine para voltar a usar o Acme.
-						</Alert.Description>
-					</Alert>
-				}
-				onCoupon={() => undefined}
-				onInterval={setIntervalId}
-				withCoupon={false}
-			/>
-		)
-		button = (
-			<>
-				Assinar — <Price value={chosen.total} />
-			</>
-		)
-	}
 
 	return (
 		<CheckoutShell
-			left={left}
-			right={
+			backLabel="Voltar para a assinatura"
+			compact={
+				<ChangeCompact
+					title="Acme Starter → Acme Pro"
+					total={2333}
+				>
+					{totals}
+				</ChangeCompact>
+			}
+			payment={
 				<Form
 					gap="lg"
-					onSubmit={(event) => {
-						event.preventDefault()
-					}}
+					onSubmit={(event) => event.preventDefault()}
 				>
-					<SignedInIdentity email={CUSTOMER.email} />
-					<Separator />
-					<Flex
-						direction="col"
-						gap="md"
-					>
-						<SectionTitle
-							action={
-								scenario.payment === 'new' ? (
-									<Button
-										size="sm"
-										variant="link"
-									>
-										Usar método salvo
-									</Button>
-								) : scenario.payment === 'list' ? undefined : (
-									<Button
-										size="sm"
-										variant="link"
-									>
-										Trocar
-									</Button>
-								)
-							}
-							title="Forma de pagamento"
-						/>
-						{scenario.payment === 'compact' && <SavedMethodLine />}
-						{scenario.payment === 'list' && <SavedMethods />}
-						{scenario.payment === 'new' && (
-							<Flex
-								direction="col"
-								gap="md"
-							>
-								<PaymentMethods
-									amount={chosen.total}
-									every={chosen.label}
-									method={method}
-									onChange={setMethod}
-								/>
-								<Checkbox
-									defaultChecked
-									label="Tornar este o método padrão da conta"
-								/>
-							</Flex>
-						)}
-						{scenario.payment === 'nothing-today' && (
-							<Flex
-								direction="col"
-								gap="sm"
-							>
-								<Typography
-									component="p"
-									size="sm"
-								>
-									Nada a pagar hoje. A partir de{' '}
-									<DateText
-										inheritColor
-										size="inherit"
-										value={PERIOD_END}
-									/>
-									, o Starter será cobrado no método abaixo.
-								</Typography>
-								<SavedMethodLine />
-							</Flex>
-						)}
-					</Flex>
-					<Separator />
-					<Flex
-						direction="col"
-						gap="md"
-					>
-						<SectionTitle
-							action={
-								<Button
-									size="sm"
-									variant="link"
-								>
-									Editar
-								</Button>
-							}
-							title="Dados de cobrança"
-						/>
-						{scenario.billing === 'full' ? (
-							<>
-								<SavedBillingFull />
-								<Typography
-									component="p"
-									size="xs"
-									variant="muted"
-								>
-									Faturas e recibos saem com estes dados. Editar aqui atualiza a
-									conta inteira, não só este pedido.
-								</Typography>
-							</>
-						) : (
-							<Typography
-								component="p"
-								size="sm"
-								variant="muted"
-							>
-								{CUSTOMER.company} · CNPJ {CUSTOMER.cnpj}
-							</Typography>
-						)}
-					</Flex>
-					{scenario.left === 'downgrade' ? (
-						<Flex
-							direction="col"
-							gap="sm"
-						>
-							<Button
-								block
-								size="lg"
-								type="submit"
-							>
-								{button}
-							</Button>
-							<Button
-								block
-								variant="ghost"
-							>
-								Manter o Pro
-							</Button>
-						</Flex>
-					) : (
-						<PayButton>{button}</PayButton>
-					)}
-					<TrustFooter />
+					<PaymentTitle method="card" />
+					<Identity email={CUSTOMER.email} />
+					<SavedCards />
+					<Consent>
+						Ao confirmar, você autoriza a cobrança de{' '}
+						<MoneyText
+							inheritColor
+							size="inherit"
+							value={2333}
+						/>{' '}
+						hoje e de{' '}
+						<MoneyText
+							inheritColor
+							size="inherit"
+							value={9900}
+						/>{' '}
+						todo mês no cartão escolhido, até cancelar.
+					</Consent>
+					<PayButton total={2333}>Confirmar mudança</PayButton>
+					<LegalLinks />
 				</Form>
+			}
+			summary={
+				<Flex
+					align="stretch"
+					direction="column"
+					gap="xl"
+				>
+					<SummaryHeading
+						eyebrow="Mudança de plano"
+						period="por mês"
+						price={9900}
+					/>
+					<LineItem
+						amount={9900}
+						detail="Hoje no Acme Starter, R$ 49,00 por mês"
+						name="Acme Starter → Acme Pro"
+					/>
+					{totals}
+				</Flex>
 			}
 		/>
 	)
 }
 
-/* ------------------------------------------------------------------ */
-/* Mobile                                                               */
-/* ------------------------------------------------------------------ */
-
-/**
- * The page on a phone: one column, and the whole order folded into a bar
- * that always shows the total and the interval.
- *
- * The stage cannot shrink a viewport, and Layout stacks its panes by viewport
- * width, not by container width — so the phone is drawn as a 384px column
- * holding the composition a small screen gets, rather than the same page
- * reflowing.
- */
-function MobileCheckout({ expanded }: { expanded: boolean }) {
-	const [interval, setIntervalId] = useState<IntervalId>('annual')
-	const [method, setMethod] = useState<Method>('pix')
-	const chosen = intervalOf(interval)
+/** Pro → Starter: nothing today, the change lands at the period's end. */
+function DowngradeScheduled() {
+	const loss = (
+		<Alert variant="warning">
+			<Alert.Icon>
+				<CircleAlertIcon size={16} />
+			</Alert.Icon>
+			<Alert.Title>
+				O que muda em{' '}
+				<DateText
+					inheritColor
+					size="inherit"
+					value={PERIOD_END}
+				/>
+			</Alert.Title>
+			<Alert.Description>
+				O limite cai para 3 usuários — hoje há 5 ativos, e você escolhe quem
+				fica. Relatórios avançados deixam de funcionar.
+			</Alert.Description>
+		</Alert>
+	)
+	const totals = (
+		<Flex
+			align="stretch"
+			direction="column"
+			gap="md"
+		>
+			<Totals total={0} />
+			<Typography
+				component="p"
+				size="sm"
+				variant="muted"
+			>
+				A partir de{' '}
+				<DateText
+					inheritColor
+					size="inherit"
+					value={PERIOD_END}
+				/>
+				, cobrança de{' '}
+				<MoneyText
+					inheritColor
+					size="inherit"
+					value={4900}
+				/>{' '}
+				todo mês. Cancele quando quiser, onde assinou.
+			</Typography>
+		</Flex>
+	)
 
 	return (
-		<CheckoutFormat>
-			<Layout height="fill">
-				<Layout.Main>
-					<Layout.Content
-						bg="muted"
-						maxWidth="xs"
-						padding="md"
+		<CheckoutShell
+			backLabel="Voltar para a assinatura"
+			compact={
+				<Flex
+					align="stretch"
+					direction="column"
+					gap="md"
+				>
+					<ChangeCompact
+						title="Acme Pro → Acme Starter"
+						total={0}
 					>
-						<Flex
-							direction="col"
-							gap="md"
-						>
-							<Flex
-								align="center"
-								justify="between"
-							>
-								<AcmeLogo />
-								<Typography
-									component="h1"
-									size="sm"
-									variant="muted"
-								>
-									Assinar Acme Pro
-								</Typography>
-							</Flex>
-							<Card>
-								<Card.Header bordered>
-									<Collapsible defaultOpen={expanded}>
-										<Collapsible.Trigger
-											description={`Pro · ${chosen.every}`}
-											indicator
-											rightSection={
-												<MoneyText
-													value={chosen.total}
-													weight="semibold"
-												/>
-											}
-										>
-											Resumo do pedido
-										</Collapsible.Trigger>
-										<Collapsible.Panel>
-											<Flex
-												direction="col"
-												gap="md"
-											>
-												<Separator spacing="sm" />
-												<Select
-													ariaLabel="Intervalo de cobrança"
-													/* An interval is always chosen: nothing to clear. */
-													clearable={false}
-													mode="single"
-													onChange={(value) => {
-														if (value) {
-															setIntervalId(value as IntervalId)
-														}
-													}}
-													optionLabel={(option) =>
-														option.saving > 0
-															? `${option.label} · ${formatCents(option.perMonth)}/mês · −${option.saving}%`
-															: `${option.label} · ${formatCents(option.perMonth)}/mês`
-													}
-													options={PRO_INTERVALS}
-													optionValue="id"
-													value={interval}
-												/>
-												<Totals interval={chosen} />
-											</Flex>
-										</Collapsible.Panel>
-									</Collapsible>
-								</Card.Header>
-								<Card.Content>
-									<Flex
-										direction="col"
-										gap="lg"
-									>
-										<SignedInIdentity email={BUYER.email} />
-										<Flex
-											direction="col"
-											gap="md"
-										>
-											<SectionTitle
-												step={1}
-												title="Forma de pagamento"
-											/>
-											<PaymentMethods
-												amount={chosen.total}
-												every={chosen.label}
-												method={method}
-												onChange={setMethod}
-											/>
-										</Flex>
-										<Flex
-											direction="col"
-											gap="md"
-										>
-											<SectionTitle
-												step={2}
-												title="Dados de cobrança"
-											/>
-											<Form.Field label="CPF ou CNPJ">
-												<DocumentInput variant="any" />
-											</Form.Field>
-										</Flex>
-										<PayButton>{payLabel(method, chosen.total)}</PayButton>
-										<TrustFooter />
-									</Flex>
-								</Card.Content>
-							</Card>
-						</Flex>
-					</Layout.Content>
-				</Layout.Main>
-			</Layout>
-		</CheckoutFormat>
+						{totals}
+					</ChangeCompact>
+					{loss}
+				</Flex>
+			}
+			payment={
+				<Form
+					gap="lg"
+					onSubmit={(event) => event.preventDefault()}
+				>
+					<PaymentTitle>Confirmar mudança</PaymentTitle>
+					<Identity email={CUSTOMER.email} />
+					<Typography
+						component="p"
+						size="base"
+					>
+						Nada é cobrado hoje. Até{' '}
+						<DateText
+							inheritColor
+							size="inherit"
+							value={PERIOD_END}
+						/>{' '}
+						você continua com tudo o que o Acme Pro oferece; depois, o Acme
+						Starter é cobrado no Visa •••• 4242.
+					</Typography>
+					<PayButton total={0}>Agendar mudança</PayButton>
+					<Button
+						block
+						size="lg"
+						variant="ghost"
+					>
+						Manter o Acme Pro
+					</Button>
+					<LegalLinks />
+				</Form>
+			}
+			summary={
+				<Flex
+					align="stretch"
+					direction="column"
+					gap="xl"
+				>
+					<SummaryHeading
+						benefit="Até 3 usuários e relatórios básicos."
+						eyebrow="Mudança de plano"
+						name="Acme Starter"
+						period="por mês"
+						price={4900}
+					/>
+					{loss}
+					<LineItem
+						amount={4900}
+						detail="Hoje no Acme Pro, R$ 99,00 por mês"
+						name="Acme Pro → Acme Starter"
+					/>
+					{totals}
+				</Flex>
+			}
+		/>
 	)
 }
 
+/** The monthly credit when moving the same plan to the annual. */
+const MONTHLY_CREDIT = 4620
+
+/** Same plan, a longer cycle: the switch reprices, the month is credited. */
+function IntervalChange() {
+	const [cycle, setCycle] = useState<Cycle>('annual')
+	const annual = cycle === 'annual'
+	const quote = QUOTES[cycle].none
+	const total = annual ? 94380 : 0
+	const cycleControl = (
+		<CycleSwitch
+			cycle={cycle}
+			onChange={setCycle}
+		/>
+	)
+	const totals = annual ? (
+		<Flex
+			align="stretch"
+			direction="column"
+			gap="md"
+		>
+			<Totals
+				discounts={quote.discounts}
+				lines={[
+					{
+						amount: -MONTHLY_CREDIT,
+						key: 'credit',
+						label: 'Crédito do mês atual (14 dias não usados)',
+					},
+				]}
+				subtotal={quote.subtotal}
+				total={total}
+			/>
+			<Typography
+				component="p"
+				size="sm"
+				variant="muted"
+			>
+				Depois,{' '}
+				<MoneyText
+					inheritColor
+					size="inherit"
+					value={quote.renewal}
+				/>{' '}
+				por ano, renovada automaticamente. Cancele quando quiser, onde assinou.
+			</Typography>
+		</Flex>
+	) : (
+		<Typography
+			component="p"
+			size="sm"
+			variant="muted"
+		>
+			Você já paga mensalmente. Ligue o anual para ver a diferença.
+		</Typography>
+	)
+
+	return (
+		<CheckoutShell
+			backLabel="Voltar para a assinatura"
+			compact={
+				<ChangeCompact
+					title={`${PLAN.name} · ${annual ? 'Anual' : 'Mensal'}`}
+					total={total}
+				>
+					<Flex
+						align="stretch"
+						direction="column"
+						gap="md"
+					>
+						{cycleControl}
+						{totals}
+					</Flex>
+				</ChangeCompact>
+			}
+			payment={
+				<Form
+					gap="lg"
+					onSubmit={(event) => event.preventDefault()}
+				>
+					<PaymentTitle method="card" />
+					<Identity email={CUSTOMER.email} />
+					<SavedCards />
+					<PayButton
+						disabledReason={
+							annual
+								? undefined
+								: 'Você já está no ciclo mensal. Ligue o anual para mudar.'
+						}
+						total={total}
+					>
+						Mudar para anual
+					</PayButton>
+					<LegalLinks />
+				</Form>
+			}
+			summary={
+				<Flex
+					align="stretch"
+					direction="column"
+					gap="xl"
+				>
+					<SummaryHeading
+						eyebrow="Mudança de ciclo"
+						period={annual ? 'por ano' : 'por mês'}
+						price={quote.price}
+					/>
+					<LineItem
+						amount={quote.price}
+						detail={annual ? 'Cobrado anualmente' : 'Cobrado mensalmente'}
+						name={PLAN.name}
+					>
+						{cycleControl}
+					</LineItem>
+					{totals}
+				</Flex>
+			}
+		/>
+	)
+}
+
+/** A returning customer whose trial ended: the cards on file, ready. */
+function SavedMethod() {
+	const [cycle, setCycle] = useState<Cycle>('annual')
+	const quote = QUOTES[cycle].none
+	const cycleControl = (
+		<CycleSwitch
+			cycle={cycle}
+			onChange={setCycle}
+		/>
+	)
+	const trial = (
+		<Alert variant="info">
+			<Alert.Icon>
+				<InfoIcon size={16} />
+			</Alert.Icon>
+			<Alert.Title>Seu teste terminou em 20/11</Alert.Title>
+			<Alert.Description>
+				Seus dados continuam aqui. Assine para voltar a usar o Acme.
+			</Alert.Description>
+		</Alert>
+	)
+
+	return (
+		<CheckoutShell
+			compact={
+				<Flex
+					align="stretch"
+					direction="column"
+					gap="md"
+				>
+					{trial}
+					<CompactQuote
+						cycleControl={cycleControl}
+						method="card"
+						quote={quote}
+					/>
+				</Flex>
+			}
+			payment={
+				<Form
+					gap="lg"
+					onSubmit={(event) => event.preventDefault()}
+				>
+					<PaymentTitle method="card" />
+					<Identity email={CUSTOMER.email} />
+					<SavedCards />
+					<Consent>{consentOf('card', quote)}</Consent>
+					<PayButton total={quote.total}>Assinar</PayButton>
+					<LegalLinks />
+				</Form>
+			}
+			summary={
+				<QuoteSummary
+					cycleControl={cycleControl}
+					method="card"
+					notice={trial}
+					quote={quote}
+				/>
+			}
+		/>
+	)
+}
+
+const EXISTING: Partial<Record<CheckoutVariant, () => ReactNode>> = {
+	'downgrade-scheduled': DowngradeScheduled,
+	'interval-change': IntervalChange,
+	'saved-method': SavedMethod,
+	'upgrade-proration': UpgradeProration,
+}
+
 /**
- * Each variant mounts under its own key, so the live interval, method and
+ * Each variant mounts under its own key, so the live cycle, method and
  * coupon start from that variant's state instead of carrying the last one's.
  */
 export function Checkout({ variant }: { variant: CheckoutVariant }) {
-	if (variant === 'mobile-summary-collapsed') {
-		return (
-			<MobileCheckout
-				expanded={false}
-				key={variant}
-			/>
-		)
+	const Existing = EXISTING[variant]
+
+	if (Existing) {
+		return <Existing key={variant} />
 	}
-	if (variant === 'mobile-summary-expanded') {
-		return (
-			<MobileCheckout
-				expanded
-				key={variant}
-			/>
-		)
-	}
-	if (variant === 'sign-in-to-continue') {
-		return <SignInToContinue key={variant} />
-	}
-	if (variant in SIGNED_IN_SCENARIOS) {
-		return (
-			<SignedInCheckout
-				key={variant}
-				variant={variant}
-			/>
-		)
-	}
+
 	return (
-		<FirstPurchaseCheckout
+		<FirstPurchase
 			key={variant}
-			variant={variant}
+			scenario={SCENARIOS[variant] ?? (SCENARIOS.card as Scenario)}
 		/>
 	)
 }

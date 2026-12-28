@@ -24,8 +24,7 @@ const isolationLevels = [
 		type: 'IsolationLevel',
 	},
 	{
-		description:
-			'Strictest level. Transactions execute as if they were serial.',
+		description: 'Strictest. Runs as if transactions were serial.',
 		name: 'serializable',
 		type: 'IsolationLevel',
 	},
@@ -55,31 +54,45 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
-					filename="transfer.service.ts"
+					filename="transfer.ts"
 					language="ts"
 					tabs={[
 						{
 							code: `import { Injectable } from '@nestjs/common'
 import {
-  DatabaseService,
+  InjectRepository,
+  type Repository,
   Transactional,
 } from '@turystack/nestjs-database'
 
+export type TransferInput = {
+  amount_cents: number
+  from_id: Account['account_id']
+  organization_id: Account['organization_id']
+  to_id: Account['account_id']
+}
+
 @Injectable()
-export class TransferService {
-  constructor(private readonly db: DatabaseService) {}
+export class TransferUseCase {
+  constructor(
+    @InjectRepository('account')
+    private readonly accountRepository: Repository<'account'>,
+  ) {}
 
   @Transactional()
-  async transfer(fromId: string, toId: string, amount: number) {
-    const from = await this.db.accounts.findById(fromId)
-    const to = await this.db.accounts.findById(toId)
+  async execute(input: TransferInput) {
+    const from = await this.accountRepository.findByIdOrThrow(input.from_id, notFound)
+    const to = await this.accountRepository.findByIdOrThrow(input.to_id, notFound)
 
-    await this.db.accounts.updateById(fromId, {
-      balance: from.balance - amount,
+    from.checkIfBelongsToOrganization(input.organization_id)
+    to.checkIfBelongsToOrganization(input.organization_id)
+
+    await this.accountRepository.updateById(from.account_id, {
+      balance_cents: from.balance_cents - input.amount_cents,
     })
 
-    await this.db.accounts.updateById(toId, {
-      balance: to.balance + amount,
+    await this.accountRepository.updateById(to.account_id, {
+      balance_cents: to.balance_cents + input.amount_cents,
     })
   }
 }`,
@@ -88,20 +101,23 @@ export class TransferService {
 						{
 							code: `import { Injectable } from '@nestjs/common'
 import {
-  DatabaseService,
+  InjectRepository,
+  type Repository,
   Transactional,
 } from '@turystack/nestjs-database'
 
 @Injectable()
-export class LedgerService {
-  constructor(private readonly db: DatabaseService) {}
+export class RecordLedgerUseCase {
+  constructor(
+    @InjectRepository('ledger') private readonly ledgerRepository: Repository<'ledger'>,
+  ) {}
 
-  // The writes are buffered and sent as one TransactWriteItems before this
-  // returns. A throw before the flush sends nothing at all.
+  // Buffered and sent as one TransactWriteItems before this returns.
+  // A throw before the flush sends nothing at all.
   @Transactional()
-  async record(userId: string, entries: LedgerEntry[]) {
+  async execute(user_id: string, entries: LedgerEntry[]) {
     for (const entry of entries) {
-      await this.db.ledger.create({ user_id: userId, ...entry })
+      await this.ledgerRepository.insert({ user_id, ...entry })
     }
   }
 }`,
@@ -110,30 +126,32 @@ export class LedgerService {
 					]}
 				/>
 				<p className="text-muted-foreground text-sm">
-					The decorator is the same; what a transaction <em>is</em> belongs to
-					the engine. PostgreSQL holds a handle open and every call writes
-					through it. DynamoDB has no handle: the writes are collected and sent
-					as one atomic batch, so three things are refused rather than
-					approximated — a read inside the operation does not see the buffered
-					writes (updateById and deleteById throw there), over 100 writes fails
-					instead of splitting, and an isolation level throws because this
-					engine has none.
+					<code>organization_id</code> comes from the profile. A read by id
+					fetches the row; the entity refuses another tenant's.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					PostgreSQL holds a handle open; every repository call writes through
+					it.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					DynamoDB sends one atomic batch. Reads miss buffered writes, so{' '}
+					<code>updateById</code> and <code>deleteById</code> throw there.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">
 					With Isolation Level
-					<span className="ml-2 rounded bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
+					<span className="ml-2 bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
 						PostgreSQL only
 					</span>
 				</h2>
 				<CodeBlock
 					code={`@Transactional('serializable')
-async criticalUpdate(id: string, data: UpdateInput) {
-  await this.db.users.updateById(id, data)
+async execute({ user_id, ...data }: UpdateUserInput) {
+  await this.userRepository.updateById(user_id, data)
 }`}
-					filename="users.service.ts"
+					filename="update-user.ts"
 					language="ts"
 				/>
 			</div>
@@ -143,24 +161,28 @@ async criticalUpdate(id: string, data: UpdateInput) {
 					Nested Transactions
 				</h2>
 				<p className="text-muted-foreground">
-					If a <code className="text-lib">Transactional</code> method calls
-					another <code className="text-lib">Transactional</code> method, the
-					inner method reuses the existing transaction instead of creating a new
-					one.
+					A nested <code className="text-lib">@Transactional</code> call joins
+					the transaction already open.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					An orchestrator owns the transaction; the use-cases it composes join
+					it.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Transactions run on the engine of the provider's own app, bound at
+					init: a test suite or a worker beside an API never mixes them.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">
 					Isolation Levels
-					<span className="ml-2 rounded bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
+					<span className="ml-2 bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
 						PostgreSQL only
 					</span>
 				</h2>
 				<p className="text-muted-foreground text-sm">
-					DynamoDB has none, so passing one throws at the call rather than being
-					ignored. A silently different behaviour between two engines is the
-					failure nobody finds until production.
+					DynamoDB has none: passing one throws instead of being ignored.
 				</p>
 				<PropsTable props={isolationLevels} />
 			</div>

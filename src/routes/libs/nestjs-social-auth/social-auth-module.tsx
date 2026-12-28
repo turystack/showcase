@@ -11,29 +11,25 @@ export const Route = createFileRoute(
 
 const providerConfigProps = [
 	{
-		description:
-			'Google configuration. Requires clientId for JWT audience validation.',
+		description: 'Google; clientId required for audience validation.',
 		name: 'google',
 		required: false,
 		type: '{ clientId: string }',
 	},
 	{
-		description:
-			'Facebook configuration. No credentials needed — uses access token directly.',
+		description: 'Facebook; appId and appSecret check the token is yours.',
 		name: 'facebook',
 		required: false,
-		type: '{}',
+		type: '{ appId: string; appSecret: string }',
 	},
 	{
-		description:
-			'Microsoft configuration. Optional tenantId (defaults to "common" for multi-tenant).',
+		description: 'Microsoft; clientId for audience, tenantId default "common".',
 		name: 'microsoft',
 		required: false,
-		type: '{ tenantId?: string }',
+		type: '{ clientId: string; tenantId?: string }',
 	},
 	{
-		description:
-			'Apple configuration. Requires clientId (Services ID) for JWT audience validation.',
+		description: 'Apple; clientId (Services ID) for audience validation.',
 		name: 'apple',
 		required: false,
 		type: '{ clientId: string }',
@@ -65,9 +61,8 @@ SocialAuthModule.register(
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					The factory form injects the ConfigService from
-					@turystack/nestjs-config — requires ConfigModule.register({'{'} schema{' '}
-					{'}'}) in the app. register also accepts a plain options object.
+					The factory form injects the ConfigService (needs
+					ConfigModule.register). register also takes a plain options object.
 				</p>
 			</div>
 
@@ -75,25 +70,45 @@ SocialAuthModule.register(
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
 					code={`import { Module } from '@nestjs/common'
-import { ConfigModule, defineConfigSchema } from '@turystack/nestjs-config'
+import { ConfigModule, defineConfigSchema, envSchema } from '@turystack/nestjs-config'
 import { SocialAuthModule } from '@turystack/nestjs-social-auth'
-import { z } from 'zod'
 
+// all optional: an unset credential leaves its provider out
 const configSchema = defineConfigSchema({
-  GOOGLE_CLIENT_ID: z.string(),
-  AZURE_TENANT_ID: z.string().nullable().default(null),
-  APPLE_CLIENT_ID: z.string(),
+  ...envSchema(
+    'GOOGLE_CLIENT_ID',
+    'APPLE_CLIENT_ID',
+    'MICROSOFT_CLIENT_ID',
+    'MICROSOFT_TENANT_ID',
+    'FACEBOOK_APP_ID',
+    'FACEBOOK_APP_SECRET',
+  ),
 })
 
 @Module({
   imports: [
     ConfigModule.register({ schema: configSchema }),
-    SocialAuthModule.register((config) => ({
-      google: { clientId: config.get('GOOGLE_CLIENT_ID') },
-      facebook: {},
-      microsoft: { tenantId: config.get('AZURE_TENANT_ID') ?? undefined },
-      apple: { clientId: config.get('APPLE_CLIENT_ID') },
-    })),
+    SocialAuthModule.register((config) => {
+      const google = config.get('GOOGLE_CLIENT_ID')
+      const apple = config.get('APPLE_CLIENT_ID')
+      const microsoft = config.get('MICROSOFT_CLIENT_ID')
+      const appId = config.get('FACEBOOK_APP_ID')
+      const appSecret = config.get('FACEBOOK_APP_SECRET')
+
+      return {
+        ...(google ? { google: { clientId: google } } : {}),
+        ...(apple ? { apple: { clientId: apple } } : {}),
+        ...(microsoft
+          ? {
+              microsoft: {
+                clientId: microsoft,
+                tenantId: config.get('MICROSOFT_TENANT_ID'),
+              },
+            }
+          : {}),
+        ...(appId && appSecret ? { facebook: { appId, appSecret } } : {}),
+      }
+    }),
   ],
 })
 export class AppModule {}`}
@@ -107,7 +122,7 @@ export class AppModule {}`}
 					SocialAuthModuleOptions
 				</h2>
 				<p className="text-muted-foreground">
-					Each key enables a specific provider. Omit a key to disable it.
+					Each key enables a provider. An empty credential refuses every token.
 				</p>
 				<PropsTable props={providerConfigProps} />
 			</div>

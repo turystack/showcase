@@ -1,12 +1,41 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { CodeBlock } from '@/components/docs/CodeBlock'
+import { PropsTable } from '@/components/docs/PropsTable'
 
 export const Route = createFileRoute('/libs/nestjs-database/schema-definition')(
 	{
 		component: Page,
 	},
 )
+
+const helpers = [
+	{
+		description: 'Identity helper that keeps the inferred tables',
+		name: 'defineDatabaseSchema(resolver)',
+		type: '(schema: PgSchemaBuilder) => Tables',
+	},
+	{
+		description: 'The same helper for DynamoDB',
+		name: 'defineDynamoDatabaseSchema(resolver)',
+		type: '(t: DynamoSchemaBuilder) => Tables',
+	},
+	{
+		description: 'Relations typed by the schema; PostgreSQL only',
+		name: 'defineDatabaseRelations(schema, resolver)',
+		type: '(tables, helpers) => Relations',
+	},
+	{
+		description: 'Payload that augments DatabaseServiceRegistry',
+		name: 'InferDatabaseConfig<Schema, Relations?>',
+		type: 'type',
+	},
+	{
+		description: 'DynamoDB payload; carries only the schema',
+		name: 'InferDynamoDatabaseConfig<Schema>',
+		type: 'type',
+	},
+]
 
 function Page() {
 	return (
@@ -16,8 +45,8 @@ function Page() {
 					Schema Definition
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Tables, relations, and typing in one file — owned by the lib that owns
-					the database model.
+					Tables, relations and typing in one file, owned by the database
+					package.
 				</p>
 			</div>
 
@@ -26,9 +55,8 @@ function Page() {
 					database.schema.ts
 				</h2>
 				<p className="text-muted-foreground">
-					This file lives in the lib that owns the database model. It contains
-					your schema resolver, relations resolver, and the module augmentation
-					that provides full type safety across the monorepo.
+					The schema resolver, the relations and the registry augmentation that
+					types every repository.
 				</p>
 				<CodeBlock
 					filename="database.schema.ts"
@@ -43,13 +71,13 @@ function Page() {
 
 export const databaseSchema = defineDatabaseSchema((schema) => ({
   user: schema.table({
-    user_id: schema.uuid('user_id').primaryKey().notNull(),
+    user_id: schema.id('usr'),
     name: schema.text('name').notNull(),
     email: schema.text('email').notNull(),
   }),
   product: schema.table({
-    product_id: schema.uuid('product_id').primaryKey().notNull(),
-    user_id: schema.uuid('user_id').notNull(),
+    product_id: schema.id('prd'),
+    user_id: schema.idRef('usr').notNull(),
     name: schema.text('name').notNull(),
     price: schema.integer('price').notNull(),
   }),
@@ -86,12 +114,12 @@ declare module '@turystack/nestjs-database' {
 } from '@turystack/nestjs-database'
 
 // You declare attributes AND the paths a read may take. There is no query
-// planner to fall back on: a read walks a key that exists, or it scans.
+// planner to fall back on: only declared key paths are in the type.
 export const databaseSchema = defineDynamoDatabaseSchema((t) => ({
   product: t.table({
     attributes: {
       user_id: t.string(),
-      product_id: t.string(),
+      product_id: t.id('prd'),
       name: t.string(),
       price: t.number(),
       specs: t.map().optional(),
@@ -116,26 +144,148 @@ declare module '@turystack/nestjs-database' {
 					]}
 				/>
 				<p className="text-muted-foreground text-sm">
-					The two builders share the two-phase shape — declare, then materialize
-					under the object key that becomes the table name — and nothing else.
-					One hands out column types, the other attribute types plus the key
-					paths, and the repository each produces is derived from what was
-					declared.
+					The object key names the table, snake_cased on PostgreSQL. Entities
+					and soft delete are registered per domain, in{' '}
+					<code className="text-lib">defineDatabaseTables</code>.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Every table also gets <code className="text-lib">is_test</code> from
+					the builder. Declaring it by hand is refused — see Audit stamping.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">Ids</h2>
+				<p className="text-muted-foreground">
+					Every table keys on its own id, <code>{'<prefix>_<24 base62>'}</code>.
+					The prefix names the table; the repository makes the id on insert.
+				</p>
+				<CodeBlock
+					filename="database.schema.ts"
+					language="ts"
+					tabs={[
+						{
+							code: `export const databaseSchema = defineDatabaseSchema((schema) => ({
+  iam_organization: schema.table({
+    organization_id: schema.id('org'),
+    name: schema.text().notNull(),
+  }),
+  billing_invoice: schema.table(
+    {
+      invoice_id: schema.id('inv'),                    // the key: inv_…
+      organization_id: schema.idRef('org').notNull(),  // another table's id
+      total_cents: schema.integer().notNull(),
+    },
+    (table, tables) => [
+      schema.foreignKey({
+        columns: [table.organization_id],
+        foreignColumns: [tables.iam_organization.organization_id],
+        name: 'billing_invoice_organization_fk',
+      }),
+    ],
+  ),
+}))`,
+							label: 'PostgreSQL',
+						},
+						{
+							code: `export const databaseSchema = defineDynamoDatabaseSchema((t) => ({
+  iam_organization: t.table({
+    attributes: { organization_id: t.id('org'), name: t.string() },
+    key: { partition: 'organization_id' },
+  }),
+  billing_invoice: t.table({
+    attributes: {
+      organization_id: t.idRef('org'),
+      invoice_id: t.id('inv'),
+      total_cents: t.number(),
+    },
+    key: { partition: 'organization_id', sort: 'invoice_id' },
+  }),
+}))`,
+							label: 'DynamoDB',
+						},
+					]}
+				/>
+				<CodeBlock
+					code={`inv_00VcSw3dLl22WLbtStzBfjYI
+│   │        └─ 15 random base62 (~89 bits)
+│   └─ 9 base62: milliseconds since the epoch
+└─ prefix: 2 to 4 lowercase letters, one table`}
+					filename="anatomy"
+					language="text"
+				/>
+				<p className="text-muted-foreground text-sm">
+					Time comes first, so ids sort by creation as plain strings, byte by
+					byte. Two ids of the same millisecond order at random; both stay
+					unique.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					That is why the column is <code>text COLLATE "C"</code>: a default
+					collation folds case and would scramble the order.
+				</p>
+				<CodeBlock
+					code={`"invoice_id" text COLLATE "C" PRIMARY KEY NOT NULL,
+"organization_id" text COLLATE "C" NOT NULL`}
+					filename="drizzle/0001_billing.sql"
+					language="text"
+				/>
+				<p className="text-muted-foreground text-sm">
+					<code>schema.id</code> is primary key and not null by itself.{' '}
+					<code>schema.idRef</code> is nullable until <code>.notNull()</code>,
+					and the constraint stays in <code>schema.foreignKey</code>.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Both are typed <code>{"PrefixedId<'inv'>"}</code>, so another table's
+					id does not compile in their place.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					On DynamoDB, <code>t.id</code> is the partition or the sort key, one
+					per table. <code>t.idRef</code> takes <code>.optional()</code>.
+				</p>
+				<CodeBlock
+					code={`missing or invalid prefix   not 2 to 4 lowercase letters: schema.id('Inv')
+duplicate prefix            two tables declare 'inv'; the error names both
+reserved prefix             obx, tre, idk belong to a library's own table
+idRef to an unknown prefix  schema.idRef('xyz') and no table owns xyz
+uuid key with no default    a lone uuid primary key: declare schema.id('<prefix>')
+two own ids (DynamoDB)      a table has one t.id; the others are t.idRef
+id off the key (DynamoDB)   t.id is the partition or the sort key`}
+					filename="refused at boot"
+					language="bash"
+				/>
+				<p className="text-muted-foreground text-sm">
+					The reserved prefixes are exported as{' '}
+					<code className="text-lib">RESERVED_ID_PREFIXES</code>: an{' '}
+					<code>obx_…</code> is an outbox row in every project.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					A text key the caller writes (a natural key), a key with a database
+					default and a composite key are left as they are.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					The entity validates the same id with{' '}
+					<code className="text-lib">{"PrefixedIdSchema('inv')"}</code>, from{' '}
+					<a
+						className="text-lib underline"
+						href="/libs/fields/collections"
+					>
+						@turystack/fields
+					</a>
+					. <code>generateId</code> is for fixtures and tests; the project never
+					makes an id by hand.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">
 					database.migration.ts
-					<span className="ml-2 rounded bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
+					<span className="ml-2 bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
 						PostgreSQL only
 					</span>
 				</h2>
 				<p className="text-muted-foreground">
-					This file materializes the schema into actual Drizzle table objects.
-					It is used by <code className="text-lib">drizzle-kit</code> for
-					migrations and by <code className="text-lib">drizzle studio</code> for
-					database inspection.
+					Materializes the schema into Drizzle tables for{' '}
+					<code className="text-lib">drizzle-kit</code> and Drizzle Studio.
 				</p>
 				<CodeBlock
 					code={`import {
@@ -157,19 +307,20 @@ export const { user, product } = tables`}
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">
 					drizzle.config.ts
-					<span className="ml-2 rounded bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
+					<span className="ml-2 bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
 						PostgreSQL only
 					</span>
 				</h2>
 				<p className="text-muted-foreground">
-					Point <code className="text-lib">drizzle-kit</code> to the migration
-					file for generating and running migrations:
+					Point <code className="text-lib">drizzle-kit</code> at the migration
+					file:
 				</p>
 				<CodeBlock
 					code={`import { defineConfig } from 'drizzle-kit'
 
 export default defineConfig({
   dialect: 'postgresql',
+  casing: 'snake_case', // the same casing the runtime client uses
   schema: './src/database.migration.ts',
   out: './drizzle',
   dbCredentials: {
@@ -186,32 +337,28 @@ export default defineConfig({
 					Migrations, on the other engine
 				</h2>
 				<p className="text-muted-foreground text-sm">
-					There is no counterpart to the two files above on DynamoDB. Creating a
-					table and its indexes is infrastructure — CDK, Terraform, the console
-					— not a versioned migration this package runs, because the engine has
-					no DDL for an application to apply. What remains for the application
-					is data migration, which is a different problem with a different
-					shape.
+					DynamoDB has no DDL to migrate. Tables and indexes are infrastructure
+					(CDK, Terraform).
 				</p>
 				<p className="text-muted-foreground text-sm">
-					The schema you declare here is still the single source for the types
-					and the repositories; it just is not what creates the table.
+					The schema still types the repositories; it just does not create the
+					table.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">
 					Available Column Types
-					<span className="ml-2 rounded bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
+					<span className="ml-2 bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
 						PostgreSQL only
 					</span>
 				</h2>
 				<p className="text-muted-foreground">
-					The schema builder exposes all Drizzle PostgreSQL column types. Some
-					commonly used ones:
+					Every Drizzle PostgreSQL column type. Common ones:
 				</p>
 				<CodeBlock
-					code={`schema.uuid('column_name')
+					code={`schema.id('prefix')     // the table's own key
+schema.idRef('prefix')  // another table's id
 schema.text('column_name')
 schema.varchar('column_name', { length: 255 })
 schema.integer('column_name')
@@ -229,47 +376,17 @@ schema.numeric('column_name', { precision: 10, scale: 2 })`}
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">
-					Key Helpers
-					<span className="ml-2 rounded bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
-						PostgreSQL only
-					</span>
-				</h2>
+				<h2 className="font-display font-semibold text-xl">Helpers</h2>
 				<p className="text-muted-foreground text-sm">
-					On DynamoDB the attribute helpers are `t.string()`, `t.number()`,
-					`t.boolean()`, `t.binary()`, `t.list()` and `t.map()`, each with
-					`.optional()`. There is no `.primaryKey()`, because the key belongs to
-					the table rather than to a column — it is the `key` block, and every
-					other read path is an entry in `indexes`.
+					DynamoDB attributes: <code>t.string()</code>, <code>number</code>,{' '}
+					<code>boolean</code>, <code>binary</code>, <code>list</code>,{' '}
+					<code>map</code>, each with <code>.optional()</code>.
 				</p>
-				<p className="text-muted-foreground">
-					<code className="text-lib">defineDatabaseSchema(resolver)</code> —
-					identity helper that preserves the inferred table types. The resolver
-					receives a <code className="text-lib">PgSchemaBuilder</code> and
-					returns table definitions.
+				<p className="text-muted-foreground text-sm">
+					There is no <code>.primaryKey()</code> there: the key is the table's{' '}
+					<code>key</code> block, other paths go in <code>indexes</code>.
 				</p>
-				<p className="text-muted-foreground">
-					<code className="text-lib">defineDynamoDatabaseSchema(resolver)</code>{' '}
-					— the same identity helper for the other engine. Separate rather than
-					overloaded because the two builders share nothing: one hands out
-					column types, the other attribute types plus the key paths a read may
-					take.
-				</p>
-				<p className="text-muted-foreground">
-					<code className="text-lib">
-						defineDatabaseRelations(schema, resolver)
-					</code>{' '}
-					— types the <code className="text-lib">tables</code> parameter from
-					the schema resolver while preserving the inferred relations.
-				</p>
-				<p className="text-muted-foreground">
-					<code className="text-lib">
-						{'InferDatabaseConfig<TSchema, TRelations>'}
-					</code>{' '}
-					— convenience type for augmenting{' '}
-					<code className="text-lib">DatabaseServiceRegistry</code> with the
-					fully-typed database instance and schema.
-				</p>
+				<PropsTable props={helpers} />
 			</div>
 		</div>
 	)

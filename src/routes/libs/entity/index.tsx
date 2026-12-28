@@ -60,6 +60,12 @@ function Page() {
 						<span className="mt-1 text-lib">→</span>
 						<span>Survives the trip through EventBridge events and queues</span>
 					</li>
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>
+							TrackedEntity: isDirty, dirtyFields and changes since the load
+						</span>
+					</li>
 				</ul>
 			</div>
 
@@ -70,7 +76,7 @@ function Page() {
 
 @Entity('orders.order')
 class Order {
-  id: string
+  order_id: string
   created_at: Date
 }
 

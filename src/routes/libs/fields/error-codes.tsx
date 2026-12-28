@@ -25,19 +25,16 @@ function Page() {
 					Why the code is normalized
 				</h2>
 				<p className="text-muted-foreground">
-					Zod carries <code>params</code> only on <code>custom</code> issues. A
-					failed <code>.min()</code>, or a missing value, arrives with no code
-					at all. <code>issueCode</code> translates those back into the
-					taxonomy, so a field that is absent always reads <code>required</code>{' '}
-					— the distinction between "missing" and "wrong type" is meaningless to
-					whoever is filling the form.
+					Zod puts <code>params</code> only on <code>custom</code> issues.{' '}
+					<code>issueCode</code> maps the rest into the taxonomy; absent always
+					reads <code>required</code>.
 				</p>
 				<CodeBlock
 					code={`import { formatErrors, issueCode } from '@turystack/fields'
 
-issueCode({ code: 'custom', params: { code: 'invalidCpf' } })  // 'invalidCpf'
+issueCode({ code: 'custom', params: { code: 'invalid_cpf' } }) // 'invalid_cpf'
 issueCode({ code: 'invalid_type', input: undefined })          // 'required'
-issueCode({ code: 'too_big', origin: 'number' })               // 'outOfRange'`}
+issueCode({ code: 'too_big', origin: 'number' })               // 'out_of_range'`}
 					filename="issue-code.ts"
 					language="ts"
 				/>
@@ -53,16 +50,16 @@ issueCode({ code: 'too_big', origin: 'number' })               // 'outOfRange'`}
 					code={`import { formatErrors } from '@turystack/fields'
 
 const messages: Record<string, string> = {
-  invalidCpf: 'CPF inválido',
+  invalid_cpf: 'CPF inválido',
   required: 'Campo obrigatório',
-  tooShort: 'Muito curto',
+  too_short: 'Muito curto',
 }
 
 const errors = formatErrors(result.error, (error) => messages[error.code] ?? error.code)
 
 // {
 //   'profile.name': {
-//     code: 'tooShort', message: 'Muito curto',
+//     code: 'too_short', message: 'Muito curto',
 //     params: { min: 3 }, path: 'profile.name',
 //   },
 //   'tags.1': { code: 'required', ... },
@@ -73,26 +70,24 @@ const errors = formatErrors(result.error, (error) => messages[error.code] ?? err
 				<PropsTable
 					props={[
 						{
-							description:
-								'One entry per field, first failure wins. Use it to show a single message per input.',
+							description: 'First failure per field — one message per input.',
 							name: 'formatErrors',
 							type: '(error, resolve?) => Record<string, FieldError>',
 						},
 						{
 							description:
-								'Every failure of every field — a password field that lists all unmet rules at once.',
+								'Every failure of every field, e.g. all password rules.',
 							name: 'formatAllErrors',
 							type: '(error, resolve?) => Record<string, FieldError[]>',
 						},
 						{
-							description:
-								'Resolves one issue to a stable code, falling back from Zod native codes.',
+							description: 'Resolves one issue to a stable code.',
 							name: 'issueCode',
 							type: '(issue) => FieldIssueCode',
 						},
 						{
 							description:
-								'The union of every code this package raises. Type a translation table with it and a missing message becomes a type error.',
+								'Every code this package raises; types translation tables.',
 							name: 'FieldIssueCode',
 							type: 'type',
 						},
@@ -109,8 +104,8 @@ const errors = formatErrors(result.error, (error) => messages[error.code] ?? err
 
 // Missing a code is a compile error, not a blank message in production
 export const messages: Record<FieldIssueCode, string> = {
-  ageTooHigh: 'Data de nascimento improvável',
-  ageTooLow: 'Idade mínima não atingida',
+  age_too_high: 'Data de nascimento improvável',
+  age_too_low: 'Idade mínima não atingida',
   required: 'Campo obrigatório',
   // ...
 }`}
@@ -134,7 +129,7 @@ const BookingCode = z
   .string()
   .overwrite((value) => sanitize(value).toUpperCase())
   .refine((value) => !isBlank(value), { ...check('required'), abort: true })
-  .refine((value) => /^[A-Z]{2}\\d{6}$/.test(value), check('invalidValue'))`}
+  .refine((value) => /^[A-Z]{2}\\d{6}$/.test(value), check('invalid_value'))`}
 					filename="booking-code.ts"
 					language="ts"
 				/>

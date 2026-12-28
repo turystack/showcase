@@ -17,13 +17,14 @@ import {
 	Card,
 	Flex,
 	Grid,
+	MoneyText,
 	NumberText,
 	Separator,
 	Stat,
 	Table,
 	Timeline,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import type { ReactNode } from 'react'
 
 import {
@@ -97,7 +98,7 @@ function FeatureIcon({ children }: { children: ReactNode }) {
 function FeatureGrid() {
 	return (
 		<Flex
-			direction="col"
+			direction="column"
 			gap="xl"
 		>
 			<SectionHeading
@@ -106,7 +107,7 @@ function FeatureGrid() {
 				title="Everything the back office runs on"
 			/>
 			<Grid
-				cols={{
+				columns={{
 					base: 1,
 					lg: 3,
 					sm: 2,
@@ -115,7 +116,7 @@ function FeatureGrid() {
 			>
 				{FEATURES.map(({ description, icon: Icon, title }) => (
 					<Flex
-						direction="col"
+						direction="column"
 						gap="sm"
 						key={title}
 					>
@@ -146,7 +147,8 @@ type Order = {
 	customer: string
 	id: string
 	status: 'Paid' | 'Shipped' | 'Pending'
-	total: string
+	/** BRL cents, written by the formatter (TXT-8). */
+	total: number
 }
 
 const ORDERS: Order[] = [
@@ -154,25 +156,25 @@ const ORDERS: Order[] = [
 		customer: 'Mariana Souza',
 		id: '#4821',
 		status: 'Paid',
-		total: 'R$ 1.240,00',
+		total: 124_000,
 	},
 	{
-		customer: 'Rafael Lima',
+		customer: 'Renato Leal',
 		id: '#4820',
 		status: 'Shipped',
-		total: 'R$ 389,90',
+		total: 38_990,
 	},
 	{
 		customer: 'Beatriz Costa',
 		id: '#4819',
 		status: 'Pending',
-		total: 'R$ 2.715,50',
+		total: 271_550,
 	},
 	{
 		customer: 'Lucas Almeida',
 		id: '#4818',
 		status: 'Paid',
-		total: 'R$ 96,00',
+		total: 9600,
 	},
 ]
 
@@ -208,6 +210,14 @@ function OrdersFragment() {
 					align: 'right',
 					key: 'total',
 					label: 'Total',
+					selector: (row) => (
+						<MoneyText
+							inheritColor
+							size="inherit"
+							value={row.total}
+							weight="inherit"
+						/>
+					),
 					width: 3,
 				},
 			]}
@@ -220,21 +230,21 @@ function OrdersFragment() {
 
 const INVOICES = [
 	{
-		amount: 'R$ 1.240,00',
+		amount: 124_000,
 		customer: 'Mariana Souza',
 		status: 'Sent today',
 		variant: 'success',
 	},
 	{
-		amount: 'R$ 2.715,50',
+		amount: 271_550,
 		customer: 'Beatriz Costa',
 		status: 'Reminder in 2 days',
 		variant: 'warning',
 	},
 	{
-		amount: 'R$ 389,90',
-		customer: 'Rafael Lima',
-		status: 'Scheduled for 30/09',
+		amount: 38_990,
+		customer: 'Renato Leal',
+		status: 'Scheduled for Sep 30',
 		variant: 'info',
 	},
 ] as const
@@ -248,12 +258,12 @@ function InvoicesFragment() {
 			</Card.Header>
 			<Card.Content>
 				<Flex
-					direction="col"
+					direction="column"
 					gap="md"
 				>
 					{INVOICES.map((invoice, index) => (
 						<Flex
-							direction="col"
+							direction="column"
 							gap="md"
 							key={invoice.customer}
 						>
@@ -273,7 +283,7 @@ function InvoicesFragment() {
 											.map((part) => part[0])
 											.join('')}
 									</Avatar>
-									<Flex direction="col">
+									<Flex direction="column">
 										<Typography
 											size="sm"
 											weight="medium"
@@ -284,7 +294,12 @@ function InvoicesFragment() {
 											size="xs"
 											variant="muted"
 										>
-											{invoice.amount}
+											<MoneyText
+												inheritColor
+												size="inherit"
+												value={invoice.amount}
+												weight="inherit"
+											/>
 										</Typography>
 									</Flex>
 								</Flex>
@@ -339,7 +354,7 @@ function ReportsFragment({ withFigure = false }: { withFigure?: boolean }) {
 			</Card.Header>
 			<Card.Content>
 				<Flex
-					direction="col"
+					direction="column"
 					gap="lg"
 				>
 					{withFigure ? (
@@ -426,26 +441,32 @@ function StoryCopy({ story }: { story: (typeof STORIES)[number] }) {
 	return (
 		<Flex
 			align="start"
-			direction="col"
+			direction="column"
 			gap="md"
 		>
 			<Badge variant="outline">{story.eyebrow}</Badge>
 			<Typography
 				component="h2"
-				size="3xl"
+				size={{
+					base: '2xl',
+					md: '3xl',
+				}}
 				weight="bold"
 			>
 				{story.title}
 			</Typography>
 			<Typography
 				component="p"
-				size="lg"
+				size={{
+					base: 'base',
+					md: 'lg',
+				}}
 				variant="muted"
 			>
 				{story.description}
 			</Typography>
 			<Flex
-				direction="col"
+				direction="column"
 				gap="sm"
 			>
 				{story.bullets.map((bullet) => (
@@ -480,7 +501,7 @@ function StoryCopy({ story }: { story: (typeof STORIES)[number] }) {
 function Alternating() {
 	return (
 		<Flex
-			direction="col"
+			direction="column"
 			gap="xl"
 		>
 			{STORIES.map((story, index) => (
@@ -490,7 +511,7 @@ function Alternating() {
 				>
 					<Grid
 						align="center"
-						cols={{
+						columns={{
 							base: 1,
 							md: 2,
 						}}
@@ -546,7 +567,7 @@ const AUTOMATION_RUNS = [
 function Bento() {
 	return (
 		<Flex
-			direction="col"
+			direction="column"
 			gap="xl"
 		>
 			<SectionHeading
@@ -555,7 +576,7 @@ function Bento() {
 				title="Built for the way operations run"
 			/>
 			<Grid
-				cols={{
+				columns={{
 					base: 1,
 					lg: 3,
 				}}
@@ -575,7 +596,7 @@ function Bento() {
 					</Card.Header>
 					<Card.Content>
 						<Flex
-							direction="col"
+							direction="column"
 							gap="md"
 						>
 							<Typography
@@ -611,7 +632,7 @@ function Bento() {
 								<Timeline.Item
 									meta="Today, 14:32"
 									status="done"
-									title="Ana Ribeiro changed the Pro plan price to R$ 129"
+									title="Alice Ramos changed the Espresso kit price to R$129.00"
 								/>
 								<Timeline.Item
 									meta="Today, 11:05"
@@ -639,7 +660,7 @@ function Bento() {
 					</Card.Header>
 					<Card.Content>
 						<Flex
-							direction="col"
+							direction="column"
 							gap="md"
 						>
 							<Avatar.Group max={5}>

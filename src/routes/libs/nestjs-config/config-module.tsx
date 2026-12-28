@@ -9,16 +9,14 @@ export const Route = createFileRoute('/libs/nestjs-config/config-module')({
 
 const options = [
 	{
-		description:
-			'One zod validator per environment variable — the single source of truth.',
+		description: 'One zod validator per env var — the source of truth.',
 		name: 'schema',
 		required: true,
 		type: 'ConfigSchemaShape',
 	},
 	{
 		default: "'.env'",
-		description:
-			'Path of the env file merged under process.env (process.env wins). Pass false to read process.env only.',
+		description: 'Env file merged under process.env; false skips it.',
 		name: 'envFilePath',
 		required: false,
 		type: 'string | false',
@@ -57,13 +55,12 @@ ConfigModule.register(options: ConfigModuleOptions): DynamicModule`}
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
 					code={`import { Module } from '@nestjs/common'
-import { ConfigModule, defineConfigSchema } from '@turystack/nestjs-config'
+import { ConfigModule, defineConfigSchema, envSchema } from '@turystack/nestjs-config'
 import { z } from 'zod'
 
 const configSchema = defineConfigSchema({
-  DATABASE_URL: z.string(),
-  PORT: z.coerce.number().default(3000),
-  SENTRY_DSN: z.string().nullable().default(null),
+  ...envSchema('DATABASE_URL', 'PORT'),
+  SENTRY_DSN: z.string().nullable().default(null), // the project's own key
 })
 
 @Module({
@@ -76,10 +73,8 @@ export class AppModule {}`}
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					At boot the schema parses process.env with the .env file merged
-					underneath — a value set in the real environment always wins over the
-					same key in the file. Pass envFilePath: false to skip file loading and
-					read process.env only.
+					At boot the schema parses process.env over the .env file — the real
+					environment wins. envFilePath: false skips the file.
 				</p>
 			</div>
 
@@ -93,9 +88,8 @@ export class AppModule {}`}
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Boot Validation</h2>
 				<p className="text-muted-foreground">
-					Validation happens once, when the module is registered. On failure the
-					application throws before it starts serving, with every missing and
-					invalid variable aggregated into a single error:
+					Validation runs once, at registration. On failure the app throws
+					before serving, listing every bad variable:
 				</p>
 				<CodeBlock
 					code={`[ConfigModule] Invalid environment configuration — API_KEY: Invalid input: expected string, received undefined · PORT: Invalid input: expected number, received NaN`}

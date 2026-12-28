@@ -1,21 +1,25 @@
 import {
 	Button,
 	Card,
+	DateText,
+	Flex,
 	Grid,
 	Layout,
 	MoneyText,
 	NumberText,
 	Page,
 	Stat,
-} from '@turystack/react-web'
+	Typography,
+} from '@turystack/react-ui'
 
-import { PAYMENTS } from './data'
+import { day } from './copy'
+import { PAYMENT_STATUS_COUNTS, PAYMENTS } from './data'
 import { PaymentsTable } from './payments-table'
-import { BackofficeShell } from './shell'
+import { BackofficeShell, CreateMenu } from './shell'
 
 /**
- * - `sidebar`           — the rail expanded, the default for an internal tool
- * - `sidebar-collapsed` — the rail reduced to icons, more room for the table
+ * - `sidebar`           — the rail pinned open, the default for an internal tool
+ * - `sidebar-collapsed` — the rail unpinned: icons that open over the page on hover
  * - `topbar-nav`        — navigation in the header, only for a small tool
  */
 export type AppShellVariant = 'sidebar' | 'sidebar-collapsed' | 'topbar-nav'
@@ -26,46 +30,78 @@ const NAV = {
 	'topbar-nav': 'topbar',
 } as const
 
-/** The page the shell is shown around: today's figures and latest payments. */
+/** The moment the page's figures were read, and the day they describe. */
+const TODAY = new Date(2026, 8, 26, 10, 53)
+/** The last refresh, a minute before the page was opened. */
+const REFRESHED = new Date(Date.now() - 60_000)
+const NEXT_PAYOUT = new Date(2026, 8, 29)
+const DISPUTE_DEADLINE = new Date(2026, 9, 3)
+
+/**
+ * The page the shell is shown around: today's figures and latest payments.
+ * A top-level page reached from the rail, so its header has no breadcrumb
+ * and no back link — the title, the day, and one filled action.
+ */
 export function AppShellHome() {
 	return (
 		<Layout.Content maxWidth="lg">
-			<Page>
+			<Page width="full">
 				<Page.Header
 					action={
-						<Button
-							href="#payments"
-							size="sm"
-							variant="outline"
+						<Flex
+							align="center"
+							gap="sm"
 						>
-							View all payments
-						</Button>
+							<Button
+								href="#payments"
+								size="sm"
+								variant="outline"
+							>
+								View all payments
+							</Button>
+							<CreateMenu />
+						</Flex>
 					}
-					description={'Friday, 26 September\u00a0· updated a minute ago'}
+					description={
+						<Flex
+							align="center"
+							gap="xs"
+						>
+							<DateText
+								format="EEEE, d MMMM"
+								muted
+								size="sm"
+								value={TODAY}
+							/>
+							<Typography
+								size="sm"
+								variant="muted"
+							>
+								· updated
+							</Typography>
+							<DateText
+								muted
+								size="sm"
+								value={REFRESHED}
+								variant="relative"
+							/>
+						</Flex>
+					}
 					title="Today"
 				/>
 				<Page.Content>
 					<Grid
-						cols={3}
+						columns={3}
 						gap="md"
 					>
 						<Card size="sm">
 							<Card.Content>
 								<Stat
-									hint="Since midnight"
+									delta={0.084}
+									hint="Since midnight, vs. a week ago"
 									label="Gross volume"
-									trend={
-										<NumberText
-											colored
-											signDisplay="always"
-											size="inherit"
-											value={0.084}
-											variant="percent"
-										/>
-									}
 									value={
 										<MoneyText
-											currency="brl"
 											size="inherit"
 											value={4_218_390}
 											weight="inherit"
@@ -77,11 +113,10 @@ export function AppShellHome() {
 						<Card size="sm">
 							<Card.Content>
 								<Stat
-									hint="Arrives 29 Sep"
+									hint={`Arrives ${day(NEXT_PAYOUT)}`}
 									label="Next payout"
 									value={
 										<MoneyText
-											currency="brl"
 											size="inherit"
 											value={3_912_004}
 											weight="inherit"
@@ -93,12 +128,13 @@ export function AppShellHome() {
 						<Card size="sm">
 							<Card.Content>
 								<Stat
-									hint="Respond by 3 Oct"
+									hint={`Respond by ${day(DISPUTE_DEADLINE)}`}
 									label="Open disputes"
+									tone="warning"
 									value={
 										<NumberText
 											size="inherit"
-											value={2}
+											value={PAYMENT_STATUS_COUNTS.by.disputed}
 											weight="inherit"
 										/>
 									}
@@ -118,8 +154,9 @@ export function AppShellHome() {
  * the payments that just came in.
  *
  * All three variants carry the sandbox banner over the whole shell and the
- * same header — search first, then help, the bell, settings and create. What
- * changes is only where the navigation lives.
+ * same header — the ⌘K search and the bell. What changes is only where the
+ * navigation lives: a pinned rail, the hover rail, or across the header. The
+ * frame is desktop-only and fluid: it never morphs by width.
  */
 export function AppShell({ variant }: { variant: AppShellVariant }) {
 	return (

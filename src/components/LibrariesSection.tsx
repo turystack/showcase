@@ -2,7 +2,9 @@ import { Link } from '@tanstack/react-router'
 
 import { LibraryCard } from './docs/LibraryCard'
 
-import { categories, libraries } from '@/data/libraries'
+import { categories, libraries, libraryAccent } from '@/data/libraries'
+
+const shelves = categories.filter((category) => category !== 'CLI')
 
 export function LibrariesSection() {
 	return (
@@ -21,7 +23,8 @@ export function LibrariesSection() {
 					</p>
 				</div>
 
-				{categories.map((category) => (
+				{/* The CLI opens the page in the hero; it takes no shelf here. */}
+				{shelves.map((category) => (
 					<div
 						className="mt-14"
 						key={category}
@@ -39,19 +42,25 @@ export function LibrariesSection() {
 						<div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 							{libraries
 								.filter((lib) => lib.category === category)
-								.map((lib, i) => (
+								.map((lib, index) => (
 									<div
 										className="h-full animate-fade-in-up"
 										key={lib.name}
 										style={{
-											animationDelay: `${i * 100}ms`,
+											animationDelay: `${index * 100}ms`,
 										}}
 									>
 										<Link
 											className="block h-full"
 											to={lib.href}
 										>
-											<LibraryCard {...lib} />
+											<LibraryCard
+												accent={libraryAccent(lib)}
+												description={lib.description}
+												icon={lib.icon}
+												name={lib.name}
+												tagline={lib.tagline}
+											/>
 										</Link>
 									</div>
 								))}

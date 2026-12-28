@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { CodeBlock } from '@/components/docs/CodeBlock'
 import { PropsTable } from '@/components/docs/PropsTable'
+import { storageClockOption, storageOptions } from '@/data/storage-options'
 
 export const Route = createFileRoute(
 	'/libs/nestjs-rate-limit/rate-limit-module',
@@ -9,27 +10,9 @@ export const Route = createFileRoute(
 	component: Page,
 })
 
-const props = [
-	{
-		description: 'The cache adapter to use.',
-		name: 'adapter',
-		required: true,
-		type: "'redis'",
-	},
-	{
-		description: 'Redis connection URL.',
-		name: 'redis.url',
-		required: true,
-		type: 'string',
-	},
-	{
-		default: '"fail-open"',
-		description:
-			'Behaviour when the storage is unavailable, passed through to the CacheModule this registers. It does not affect enforcement: the counters behind consume always propagate a storage failure.',
-		name: 'onError',
-		required: false,
-		type: "'fail-open' | 'fail-closed'",
-	},
+const properties = [
+	...storageOptions('rate-limit'),
+	storageClockOption,
 ]
 
 function Page() {
@@ -40,35 +23,37 @@ function Page() {
 					RateLimitModule
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Dynamic module that registers the RateLimitService, using its own
-					Redis connection or the existing CacheModule.
+					Registers the limit once, for the whole application, on a storage of
+					its own: DynamoDB or Redis.
 				</p>
 			</div>
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
-					code={`import { CacheModule } from '@turystack/nestjs-cache'
-import { ConfigModule, defineConfigSchema } from '@turystack/nestjs-config'
+					tabs={[
+						{
+							code: `import { ConfigModule, defineConfigSchema, envSchema } from '@turystack/nestjs-config'
 import { RateLimitModule } from '@turystack/nestjs-rate-limit'
-import { z } from 'zod'
 
-// Preferred: reuse the app-wide connection from CacheModule
-// (registrations are global — one connection shared by cache, lock, and rate-limit)
+const configSchema = defineConfigSchema({ ...envSchema('DYNAMODB_TABLE_PREFIX') })
+
 @Module({
   imports: [
-    CacheModule.register({
-      adapter: 'redis',
-      redis: { url: 'redis://localhost:6379' },
-    }),
-    RateLimitModule.register(),
+    ConfigModule.register({ schema: configSchema }),
+    RateLimitModule.register((config) => ({
+      dynamodb: { tablePrefix: config.get('DYNAMODB_TABLE_PREFIX') }, // dev-acme- → dev-acme-rate-limit
+    })),
   ],
 })
-export class AppModule {}
+export class AppModule {}`,
+							label: 'DynamoDB',
+						},
+						{
+							code: `import { ConfigModule, defineConfigSchema, envSchema } from '@turystack/nestjs-config'
+import { RateLimitModule } from '@turystack/nestjs-rate-limit'
 
-// Standalone: dedicated connection (only when isolation is intentional)
-// register also accepts a plain options object
-const configSchema = defineConfigSchema({ REDIS_URL: z.string() })
+const configSchema = defineConfigSchema({ ...envSchema('REDIS_URL') })
 
 @Module({
   imports: [
@@ -79,21 +64,23 @@ const configSchema = defineConfigSchema({ REDIS_URL: z.string() })
     })),
   ],
 })
-export class AppModule {}`}
-					filename="app.module.ts"
-					language="ts"
+export class AppModule {}`,
+							label: 'Redis',
+						},
+					]}
 				/>
+				<p className="text-muted-foreground text-sm">
+					Once, in the app root: the registration is global. The application
+					does not start when the table is missing. register also accepts a
+					plain options object.
+				</p>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Options</h2>
-				<p className="text-muted-foreground">
-					The entire <code className="text-sm">options</code> object is
-					optional. When omitted, the module reuses the existing CacheModule
-					from DI. When provided, it mirrors CacheModuleOptions — adapter and
-					redis.url are required.
-				</p>
-				<PropsTable props={props} />
+				<h2 className="font-display font-semibold text-xl">
+					RateLimitModuleOptions
+				</h2>
+				<PropsTable props={properties} />
 			</div>
 		</div>
 	)

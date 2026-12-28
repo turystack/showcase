@@ -5,8 +5,10 @@ import {
 	LinkIcon,
 	MessageSquareIcon,
 } from '@turystack/react-icons'
-import { Avatar } from '@turystack/react-web'
+import { Avatar } from '@turystack/react-ui'
 import type { ReactNode } from 'react'
+
+import { money } from './copy'
 
 import {
 	daysAgo,
@@ -81,8 +83,7 @@ function entry(
 export const NOTIFICATIONS: InboxEntry[] = [
 	entry('dispute', {
 		at: minutesAgo(9),
-		description:
-			'Lucas Ferreira disputed R$ 749,90. Respond by 3 Oct with evidence.',
+		description: `Lucas Ferreira disputed ${money(74_990)}. Respond by 3 Oct with evidence.`,
 		id: 'ntf_1',
 		title: 'New dispute on Order #10479',
 		topic: 'dispute_opened',
@@ -97,7 +98,7 @@ export const NOTIFICATIONS: InboxEntry[] = [
 	}),
 	entry('payout', {
 		at: minutesAgo(170),
-		description: 'R$ 48.210,55 arrived in your bank account •••• 0932.',
+		description: `${money(4_821_055)} arrived in your bank account •••• 0932.`,
 		id: 'ntf_3',
 		title: 'Payout paid',
 		topic: 'payout_paid',
@@ -105,10 +106,10 @@ export const NOTIFICATIONS: InboxEntry[] = [
 	entry('mention', {
 		at: daysAgo(1, 17, 12),
 		description:
-			'Ana Ribeiro: “Can you check the refund on Order #10477 before Friday?”',
+			'Alice Ramos: “Can you check the refund on Order #10477 before Friday?”',
 		id: 'ntf_4',
 		read: true,
-		title: 'Ana Ribeiro mentioned you',
+		title: 'Alice Ramos mentioned you',
 		topic: 'mentioned',
 	}),
 	entry('report', {
@@ -133,7 +134,7 @@ export const NOTIFICATIONS: InboxEntry[] = [
 export const OLDER_NOTIFICATIONS: InboxEntry[] = [
 	entry('dispute', {
 		at: daysAgo(6, 11, 5),
-		description: 'The bank sided with you on Order #10412. R$ 312,00 returned.',
+		description: `The bank sided with you on Order #10412. ${money(31_200)} returned.`,
 		id: 'ntf_7',
 		read: true,
 		title: 'Dispute won',
@@ -157,7 +158,7 @@ export const OLDER_NOTIFICATIONS: InboxEntry[] = [
 	}),
 	entry('payout', {
 		at: daysAgo(10, 6, 30),
-		description: 'R$ 51.904,10 arrived in your bank account •••• 0932.',
+		description: `${money(5_190_410)} arrived in your bank account •••• 0932.`,
 		id: 'ntf_10',
 		read: true,
 		title: 'Payout paid',
@@ -173,7 +174,7 @@ export const OLDER_NOTIFICATIONS: InboxEntry[] = [
 	}),
 	entry('dispute', {
 		at: daysAgo(14, 15, 10),
-		description: 'Order #10388 · R$ 1.020,00. Evidence was due today.',
+		description: `Order #10388 · ${money(102_000)}. Evidence was due today.`,
 		id: 'ntf_12',
 		read: true,
 		title: 'Dispute closed as lost',

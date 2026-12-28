@@ -7,16 +7,18 @@ export const Route = createFileRoute('/libs/query-dsl/sort-schema')({
 	component: Page,
 })
 
-const sortProps = [
+const sortOptions = [
 	{
-		description: 'Field to sort by — constrained to the declared allow-list',
-		name: 'sortBy',
-		type: 'T[number]',
+		default: '[]',
+		description: 'Order applied when sort is absent',
+		name: 'default',
+		type: 'readonly SortTerm<F>[]',
 	},
 	{
-		description: "Sort direction — 'asc' | 'desc'",
-		name: 'sortOrder',
-		type: 'SortOrder',
+		default: '3',
+		description: 'Most terms one request may carry',
+		name: 'max',
+		type: 'number',
 	},
 ]
 
@@ -28,62 +30,96 @@ function Page() {
 					SortSchema
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					Query schema for sorting, constrained to an allow-list of fields with
-					explicit defaults — no endpoint ever sorts by an unindexed or
-					sensitive column.
+					The JSON:API <code>sort</code> param: comma-separated fields,{' '}
+					<code>-</code> for descending, limited to an allow-list.
 				</p>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Signature</h2>
+				<h2 className="font-display font-semibold text-xl">Options</h2>
 				<CodeBlock
-					code={`const SortSchema: <T extends readonly string[]>(
-  fields: T,
-  options: { defaultSortBy: T[number]; defaultSortOrder: SortOrder },
-) => z.ZodObject
-
-const SortOrderSchema: z.ZodEnum<{ asc: 'asc'; desc: 'desc' }>`}
+					code={`const SortSchema: <const F extends string>(
+  fields: readonly [F, ...F[]],
+  options?: { default?: readonly SortTerm<F>[]; max?: number },
+) => z.ZodPipe<z.ZodOptional<z.ZodString>, z.ZodTransform<Sort<F>, string | undefined>>`}
 					filename="sort.d.ts"
 					language="ts"
 				/>
+				<PropsTable props={sortOptions} />
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Usage</h2>
+				<h2 className="font-display font-semibold text-xl">URL grammar</h2>
 				<CodeBlock
-					code={`import { SortSchema, type Sort } from '@turystack/query-dsl'
+					code={`?sort=-total,created_at   total desc, then created_at asc
+(absent)                  options.default`}
+					filename="grammar"
+					language="text"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					URL → parsed output
+				</h2>
+				<CodeBlock
+					code={`import { SortSchema } from '@turystack/query-dsl'
 
 const OrderSortSchema = SortSchema(['created_at', 'total'], {
-  defaultSortBy: 'created_at',
-  defaultSortOrder: 'desc',
+  default: [{ direction: 'desc', field: 'created_at' }],
 })
 
-OrderSortSchema.parse({})                    // { sortBy: 'created_at', sortOrder: 'desc' }
-OrderSortSchema.parse({ sortBy: 'total' })   // { sortBy: 'total', sortOrder: 'desc' }
-OrderSortSchema.parse({ sortBy: 'password' }) // throws — outside the allow-list
+OrderSortSchema.parse(undefined)
+// [ { direction: 'desc', field: 'created_at' } ]
+OrderSortSchema.parse('-total,created_at')
+// [ { direction: 'desc', field: 'total' }, { direction: 'asc', field: 'created_at' } ]
+OrderSortSchema.parse('total,total')
+// [ { direction: 'asc', field: 'total' } ]
 
-type ListOrdersInput = { statuses?: List<OrderStatus> } & PagePagination &
-  Sort<readonly ['created_at', 'total']>`}
+SortSchema(['name']).parse(undefined) // []
+
+type SortDirection = 'asc' | 'desc'
+type Sort<F extends string> = { direction: SortDirection; field: F }[]`}
 					filename="example.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground">
+					The database layer appends the primary key as the last tie-breaker;
+					the lib does not.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">Error codes</h2>
+				<CodeBlock
+					code={`OrderSortSchema.parse('password')
+// params: { allowed: [ 'created_at', 'total' ], code: 'sort_invalid_field' }
+
+OrderSortSchema.parse('total,-total')
+// params: { code: 'sort_conflicting_direction' }
+
+SortSchema(['created_at', 'total'], { max: 1 }).parse('total,created_at')
+// params: { code: 'sort_too_many_fields', max: 1 }
+
+OrderSortSchema.parse('total,'.repeat(10))
+// params: { code: 'sort_too_long', max: 36 } — twice '-created_at,-total'`}
+					filename="errors.ts"
 					language="ts"
 				/>
 			</div>
 
 			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Parsed object</h2>
-				<PropsTable props={sortProps} />
-			</div>
+				<h2 className="font-display font-semibold text-xl">Helpers</h2>
+				<CodeBlock
+					code={`import { sortToQuery } from '@turystack/query-dsl'
 
-			<div className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">How it works</h2>
-				<p className="text-muted-foreground">
-					The field list becomes a zod enum, so anything outside it is rejected
-					at the route with a validation error. Defaults are mandatory in the
-					options — a request without sort params always resolves to a
-					deterministic order. The <code>Sort</code> type carries the same
-					allow-list into repository inputs, keeping route contract and query
-					typing in sync.
-				</p>
+sortToQuery([
+  { direction: 'desc', field: 'created_at' },
+  { direction: 'asc', field: 'total' },
+]) // '-created_at,total'`}
+					filename="helpers.ts"
+					language="ts"
+				/>
 			</div>
 		</div>
 	)

@@ -14,9 +14,8 @@ function Page() {
 					Biome preset
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
-					The backend lint + format ruleset — extend it from an app's biome.json
-					and every API and handler formats the same way, NestJS decorators
-					included.
+					The backend lint + format ruleset — extend it from an app's
+					biome.json; NestJS decorators included.
 				</p>
 			</div>
 
@@ -30,13 +29,11 @@ function Page() {
 					language="json"
 				/>
 				<p className="text-muted-foreground text-sm">
-					The package exports ./biome straight to its biome.json. The preset
-					also sets{' '}
+					The package exports ./biome to its biome.json and enables{' '}
 					<code className="text-lib">
 						"unsafeParameterDecoratorsEnabled": true
 					</code>{' '}
-					in the javascript parser — NestJS constructor injection parses without
-					it erroring.
+					so NestJS injection parses.
 				</p>
 			</div>
 
@@ -81,17 +78,10 @@ function Page() {
 					language="json"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Node builtins, external packages (with{' '}
+					Node builtins, then packages, with{' '}
 					<code className="text-lib">!@turystack/**</code> and{' '}
-					<code className="text-lib">!@repo/**</code> carved out into their own
-					groups), then the internal layers:{' '}
-					<code className="text-lib">@/database</code> →{' '}
-					<code className="text-lib">@/support</code> →{' '}
-					<code className="text-lib">@/adapters</code> →{' '}
-					<code className="text-lib">@/domains</code> →{' '}
-					<code className="text-lib">@/controllers</code> →{' '}
-					<code className="text-lib">@/exceptions</code> +{' '}
-					<code className="text-lib">@/env.schema</code>, and relative paths
+					<code className="text-lib">!@repo/**</code> in their own groups, then
+					the <code className="text-lib">@/</code> layers in order, relative
 					last.
 				</p>
 			</div>
@@ -140,9 +130,8 @@ function Page() {
 					language="json"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Drizzle schemas mirror column order, entities mirror table shape, and
-					type files read top-down — alphabetizing those would destroy
-					information. Everywhere else, sorted keys kill diff noise.
+					Schemas, entities and type files keep declaration order — it carries
+					meaning. Everywhere else, sorted keys kill diff noise.
 				</p>
 			</div>
 
@@ -215,15 +204,14 @@ function Page() {
 					language="json"
 				/>
 				<p className="text-muted-foreground text-sm">
-					src/, scripts/, the vitest configs, and drizzle.config.ts are checked;
-					build output (<code className="text-lib">dist</code>), coverage
-					reports, and generated drizzle migrations (
-					<code className="text-lib">drizzle/</code>) are excluded. Formatting
-					matches the frontend preset: 2-space indent,{' '}
-					<code className="text-lib">"lineWidth": 80</code>,{' '}
-					<code className="text-lib">"quoteStyle": "single"</code>,{' '}
+					Checks src/, scripts/ and the configs; skips{' '}
+					<code className="text-lib">dist</code>, coverage and generated{' '}
+					<code className="text-lib">drizzle/</code> migrations.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					As the frontend preset: 2 spaces, width 80, single quotes,{' '}
 					<code className="text-lib">"semicolons": "asNeeded"</code>,{' '}
-					<code className="text-lib">"trailingCommas": "all"</code>, and{' '}
+					<code className="text-lib">"trailingCommas": "all"</code>,{' '}
 					<code className="text-lib">"expand": "always"</code>.
 				</p>
 			</div>

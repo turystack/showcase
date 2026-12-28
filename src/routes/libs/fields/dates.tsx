@@ -25,9 +25,8 @@ function Page() {
 					The day that moves
 				</h2>
 				<p className="text-muted-foreground">
-					<code>z.coerce.date()</code> turns <code>'2026-01-01'</code> into
-					midnight UTC, which is 31 December in São Paulo. The birth date the
-					user typed comes back a day earlier the moment it is formatted.
+					<code>z.coerce.date()</code> reads <code>'2026-01-01'</code> as
+					midnight UTC — 31 December in São Paulo. The birth date shifts a day.
 				</p>
 				<CodeBlock
 					code={`import { DateOnlySchema } from '@turystack/fields'
@@ -38,7 +37,7 @@ new Date('2026-01-01').toLocaleDateString('en-CA', {
 
 DateOnlySchema().parse('2026-01-01')      // '2026-01-01'
 DateOnlySchema().parse('28/02/2026')      // '2026-02-28'
-DateOnlySchema().safeParse('2026-02-30')  // invalidDate`}
+DateOnlySchema().safeParse('2026-02-30')  // invalid_date`}
 					filename="date-only.ts"
 					language="ts"
 				/>
@@ -54,25 +53,22 @@ DateOnlySchema().safeParse('2026-02-30')  // invalidDate`}
 					props={[
 						{
 							description:
-								'Calendar date held as YYYY-MM-DD, never as a Date. Accepts ISO, DD/MM/YYYY and Date, and rejects dates the calendar does not have.',
+								'Date as a YYYY-MM-DD string; impossible days rejected.',
 							name: 'DateOnlySchema',
 							type: '(options?: DateOnlyOptions) => ZodType<string>',
 						},
 						{
-							description:
-								'Birth date with an age range measured in full years, so a birthday later this year does not count.',
+							description: 'Birth date with an age range in full years.',
 							name: 'BirthDateSchema',
 							type: '(options?: BirthDateOptions) => ZodType<string>',
 						},
 						{
-							description:
-								'Instant returned as a Date. Refuses an ISO string with no offset, which means a different moment in every zone.',
+							description: 'Instant as a Date; ISO strings need an offset.',
 							name: 'DateTimeSchema',
 							type: '(options?: DateTimeOptions) => ZodType<Date>',
 						},
 						{
-							description:
-								'Time of day as HH:mm with real hour and minute ranges — a loose regex accepts 25:99.',
+							description: 'HH:mm time with real hour and minute ranges.',
 							name: 'TimeSchema',
 							type: '(options?: TimeOptions) => ZodType<string>',
 						},
@@ -94,10 +90,10 @@ DateOnlySchema().safeParse('2026-02-30')  // invalidDate`}
 
 const now = () => new Date('2026-08-18T12:00:00Z')
 
-BirthDateSchema({ minAge: 18, now }).safeParse('2008-08-19')  // ageTooLow
+BirthDateSchema({ minAge: 18, now }).safeParse('2008-08-19')  // age_too_low
 BirthDateSchema({ minAge: 18, now }).parse('2008-08-18')      // exactly 18 today
 
-DateTimeSchema().safeParse('2026-01-01T10:00:00')       // missingTimezone
+DateTimeSchema().safeParse('2026-01-01T10:00:00')       // missing_timezone
 DateTimeSchema().parse('2026-01-01T10:00:00-03:00')     // Date`}
 					filename="clock.ts"
 					language="ts"

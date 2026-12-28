@@ -42,9 +42,9 @@ WithContext(seed?: ContextSeed): MethodDecorator
 					code={`import { Handler } from '@turystack/nestjs-events/workers'
 import { WithContext } from '@turystack/nestjs-context'
 
-@Handler('EVENTBRIDGE-SQS', { event: PaymentRequested })
+@Handler('eventbridge-sqs', { event: PaymentRequested })
 export class ProcessPaymentHandler {
-  @WithContext((event: PaymentRequested) => ({ correlationId: event.correlationId }))
+  @WithContext((event: PaymentRequested) => ({ correlationId: event.correlation_id }))
   async execute(event: PaymentRequested) {
     return this.processPaymentUseCase.execute(event)
   }
@@ -64,7 +64,7 @@ export class ProcessPaymentHandler {
 					code={`import { WithContext } from '@turystack/nestjs-context'
 import { Handler } from '@turystack/nestjs-events/workers'
 
-@Handler('SCHEDULE', {}, {
+@Handler('schedule', {}, {
   trigger: { schedule: 'rate(15 minutes)' },
 })
 export class ExpireReservationsHandler {

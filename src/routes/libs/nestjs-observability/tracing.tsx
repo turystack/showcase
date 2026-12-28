@@ -9,8 +9,7 @@ export const Route = createFileRoute('/libs/nestjs-observability/tracing')({
 
 const methods = [
 	{
-		description:
-			'Runs the operation inside a span. Closes it on both paths and rethrows a failure untouched.',
+		description: 'Runs the operation in a span; rethrows failures untouched.',
 		name: 'span',
 		required: false,
 		type: '(name, operation, attributes?) => Promise<T>',
@@ -28,8 +27,7 @@ const methods = [
 		type: '(key: string, value: string) => void',
 	},
 	{
-		description:
-			'Trace id of the operation in flight, for stitching a log line to a trace in the backend.',
+		description: 'Trace id in flight, to join a log line to its trace.',
 		name: 'traceId',
 		required: false,
 		type: '() => string | undefined',
@@ -54,9 +52,8 @@ function Page() {
 					API only, never the SDK
 				</h2>
 				<p className="text-muted-foreground">
-					This library depends on <code>@opentelemetry/api</code> and nothing
-					else. That is the contract for an instrumenting library: the
-					application installs and configures the SDK and picks the exporter.
+					Depends only on <code>@opentelemetry/api</code>: the application
+					installs the SDK and picks the exporter.
 				</p>
 				<CodeBlock
 					code={`no SDK configured   → every call is a no-op, costs nothing
@@ -91,8 +88,7 @@ export class PaymentGatewayAdapter {
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Mirrors <code>@Measure</code>: the service is resolved from the module
-					singleton, so decorated classes need no injection — only{' '}
+					Like <code>@Measure</code>, no injection needed — only{' '}
 					<code>ObservabilityModule.register()</code> in the app root.
 				</p>
 			</div>
@@ -103,10 +99,10 @@ export class PaymentGatewayAdapter {
 				<CodeBlock
 					code={`@Injectable()
 export class ChargePaymentUseCase {
-  constructor(private readonly tracing: TracingService) {}
+  constructor(private readonly tracingService: TracingService) {}
 
   async execute(input: ChargeInput) {
-    return this.tracing.span('charge-payment', async (span) => {
+    return this.tracingService.span('charge-payment', async (span) => {
       span.setAttribute('gateway', 'stripe')
 
       return this.gateway.charge(input)
@@ -123,9 +119,8 @@ export class ChargePaymentUseCase {
 					The context rides along
 				</h2>
 				<p className="text-muted-foreground">
-					When @turystack/nestjs-context is registered, every span opened here
-					carries the operation's identity. Without it a trace and its log lines
-					cannot be joined in the backend.
+					With @turystack/nestjs-context, every span carries the operation's
+					identity, so traces and log lines can be joined.
 				</p>
 				<CodeBlock
 					code={`turystack.correlation_id   the same id every log line of this operation carries
@@ -145,9 +140,8 @@ turystack.tenant_id        the tenant boundary, when there is one`}
 					Tracing never changes behaviour
 				</h2>
 				<p className="text-muted-foreground">
-					A failure is recorded on the span, its status set to error, and then
-					rethrown untouched. The span is closed on the success path and the
-					failure path alike — same principle as <code>@Measure</code>.
+					A failure is recorded on the span, marked error and rethrown. The span
+					closes on both paths, like <code>@Measure</code>.
 				</p>
 			</div>
 

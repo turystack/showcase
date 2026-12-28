@@ -1,16 +1,13 @@
 import {
-	CHART_MOBILE_SLOTS,
 	CHART_SLOTS,
-	CHART_WEB_SLOTS,
-	type ChartMobileSlot,
-	type ChartWebSlot,
+	type ChartSlot,
 	SPARKLINE_SLOTS,
 	type SparklineSlot,
 	slotClass,
 } from '@turystack/react-charts'
 
 /**
- * The slots react-charts paints, on each platform.
+ * The slots react-charts paints.
  *
  * The names are the package's own exports — `CHART_SLOTS` and friends — so a
  * slot it grows or drops reaches this table, the Theme lab's scaffold and the
@@ -19,118 +16,98 @@ import {
  * a slot without a description a type error rather than a silent gap.
  */
 
-export type PlatformSlot = {
-	/** The class a theme targets on the web, or null when mobile-only. */
-	className: string | null
+export type ChartSlotRow = {
+	/** The class a theme targets. */
+	className: string
 	description: string
-	/** What it is on the web and on mobile. */
-	element: {
-		mobile: string | null
-		web: string | null
-	}
-	/** The key ChartThemeProvider takes a style under. */
-	key: string
+	/** The element the slot lands on. */
+	element: string
 }
 
 type Detail = {
 	description: string
-	mobile: string | null
-	web: string | null
+	element: string
 }
 
-const CHART: Record<ChartMobileSlot | ChartWebSlot, Detail> = {
+const CHART: Record<ChartSlot, Detail> = {
 	caption: {
 		description: 'The visually hidden title and summary of the figure.',
-		mobile: null,
-		web: 'figcaption',
+		element: 'figcaption',
+	},
+	centerLabel: {
+		description: 'Donut only: the centerLabel laid over the hole.',
+		element: 'div',
 	},
 	empty: {
 		description: 'The dashed frame shown instead of the plot when empty.',
-		mobile: 'View',
-		web: 'div',
-	},
-	emptyText: {
-		description: 'The words inside the empty frame.',
-		mobile: 'Text',
-		web: null,
+		element: 'div',
 	},
 	frame: {
 		description: 'The plot ECharts draws into; its height is the plot’s.',
-		mobile: 'View',
-		web: 'div',
+		element: 'div',
 	},
 	legend: {
 		description: 'The row of series under the plot.',
-		mobile: 'View',
-		web: 'ul',
+		element: 'ul',
 	},
 	legendItem: {
 		description: 'One series in the legend: swatch and name.',
-		mobile: 'View',
-		web: 'li',
-	},
-	legendText: {
-		description: 'The name of a series in the legend.',
-		mobile: 'Text',
-		web: null,
+		element: 'li',
 	},
 	loadingText: {
 		description: 'The visually hidden status read while loading.',
-		mobile: null,
-		web: 'span',
+		element: 'span',
+	},
+	plot: {
+		description: 'Donut with centerLabel: holds the frame and the label.',
+		element: 'div',
 	},
 	root: {
-		description: 'The figure. Carries data-height on the web.',
-		mobile: 'View',
-		web: 'figure',
+		description: 'The figure: data-height, data-type, data-orientation.',
+		element: 'figure',
 	},
 	skeleton: {
 		description: 'The pulsing placeholder the size of the plot.',
-		mobile: 'Animated.View',
-		web: 'div',
+		element: 'div',
 	},
 	swatch: {
-		description: 'The colour square of a series: legend; tooltip on web.',
-		mobile: 'View',
-		web: 'span',
+		description: 'The colour square of a series, in legend and tooltip.',
+		element: 'span',
 	},
 	swatchCompare: {
 		description: 'The dashed mark of the previous period.',
-		mobile: 'View',
-		web: 'span',
+		element: 'span',
 	},
 	tooltip: {
 		description: 'The box that follows the pointer or the arrow keys.',
-		mobile: null,
-		web: 'div',
+		element: 'div',
 	},
 	tooltipLabel: {
-		description: 'The X value at the top of the tooltip.',
-		mobile: null,
-		web: 'span',
+		description: 'The row or slice name at the top of the tooltip.',
+		element: 'span',
 	},
 	tooltipName: {
 		description: 'A series name inside the tooltip.',
-		mobile: null,
-		web: 'span',
+		element: 'span',
 	},
 	tooltipRow: {
 		description: 'One series in the tooltip: swatch, name and value.',
-		mobile: null,
-		web: 'div',
+		element: 'div',
+	},
+	tooltipShare: {
+		description: 'Donut only: the slice’s share of the whole, e.g. 42%.',
+		element: 'span',
 	},
 	tooltipValue: {
 		description: 'A formatted value inside the tooltip.',
-		mobile: null,
-		web: 'span',
+		element: 'span',
 	},
 }
 
 const SPARKLINE: Record<SparklineSlot, Detail> = {
 	root: {
-		description: 'The trend. Carries data-height and data-trend on the web.',
-		mobile: 'View',
-		web: 'div',
+		description: 'The trend. Carries data-height and data-trend.',
+		element: 'div',
 	},
 }
 
@@ -138,61 +115,33 @@ function rows<Slot extends string>(
 	component: string,
 	slots: readonly Slot[],
 	details: Record<Slot, Detail>,
-): PlatformSlot[] {
-	return slots.map((slot) => {
-		const detail = details[slot]
-
-		return {
-			className: detail.web ? slotClass(component, slot) : null,
-			description: detail.description,
-			element: {
-				mobile: detail.mobile,
-				web: detail.web,
-			},
-			key: slot,
-		}
-	})
+): ChartSlotRow[] {
+	return slots.map((slot) => ({
+		className: slotClass(component, slot),
+		description: details[slot].description,
+		element: details[slot].element,
+	}))
 }
 
-export const chartSlots: PlatformSlot[] = rows(
-	'chart',
-	[
-		...CHART_SLOTS,
-		...CHART_WEB_SLOTS,
-		...CHART_MOBILE_SLOTS,
-	],
-	CHART,
-)
+export const chartSlots: ChartSlotRow[] = rows('chart', CHART_SLOTS, CHART)
 
-export const sparklineSlots: PlatformSlot[] = rows(
+export const sparklineSlots: ChartSlotRow[] = rows(
 	'sparkline',
 	SPARKLINE_SLOTS,
 	SPARKLINE,
 )
 
-/** Every class a web theme can target, by component, for the Theme lab. */
-export const reactChartsWebClasses: {
+/** Every class a theme can target, by component, for the Theme lab. */
+export const reactChartsClasses: {
 	slots: string[]
 	slug: string
 }[] = [
 	{
-		slots: chartSlots.flatMap((slot) =>
-			slot.className
-				? [
-						slot.className,
-					]
-				: [],
-		),
+		slots: chartSlots.map((slot) => slot.className),
 		slug: 'chart',
 	},
 	{
-		slots: sparklineSlots.flatMap((slot) =>
-			slot.className
-				? [
-						slot.className,
-					]
-				: [],
-		),
+		slots: sparklineSlots.map((slot) => slot.className),
 		slug: 'sparkline',
 	},
 ]

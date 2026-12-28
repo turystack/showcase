@@ -9,17 +9,17 @@ export const Route = createFileRoute('/libs/nestjs-cache/cache-get')({
 
 const params = [
 	{
-		description:
-			'A static string or a function that receives the method arguments array and returns the cache key.',
+		description: 'Static key or (args) => key.',
 		name: 'key',
 		required: true,
-		type: 'CacheKeyResolver',
+		type: 'CacheKeyResolver<T>',
 	},
 	{
-		description: 'Optional cache options (ttl in seconds, mode).',
+		description:
+			'timeToLiveSeconds, mode, and groups: a name, a list or (args) => name(s).',
 		name: 'options',
 		required: false,
-		type: 'CacheOptions',
+		type: 'CacheGetOptions<T>',
 	},
 ]
 
@@ -39,7 +39,10 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Signature</h2>
 				<CodeBlock
-					code="Cache.Get(key: string | ((args: unknown[]) => string | Promise<string>), options?: CacheOptions): MethodDecorator"
+					code={`Cache.Get<T extends unknown[]>(key: CacheKeyResolver<T>, options?: CacheGetOptions<T>): MethodDecorator
+
+// CacheKeyResolver<T>
+// a static string, or (args: T) => string | Promise<string>`}
 					filename="cache.decorator.d.ts"
 					language="ts"
 				/>
@@ -49,24 +52,30 @@ function Page() {
 				<h2 className="font-display font-semibold text-xl">Usage</h2>
 				<CodeBlock
 					code={`import { Cache } from '@turystack/nestjs-cache'
+import { InjectRepository, type Repository } from '@turystack/nestjs-database'
 
 @Injectable()
-export class UserService {
-  constructor(private readonly repository: UserRepository) {}
+export class GetUserUseCase {
+  constructor(
+    @InjectRepository('user') private readonly userRepository: Repository<'user'>,
+  ) {}
 
-  @Cache.Get((args) => \`user:\${args[0]}\`, { ttl: 60 })
-  async findById(id: string) {
-    return this.repository.findById(id)
-  }
-
-  @Cache.Get('users:all', { ttl: 300 })
-  async findAll() {
-    return this.repository.findAll()
+  @Cache.Get<[{ user_id: string }]>(([input]) => \`user:\${input.user_id}\`, {
+    groups: ([input]) => \`user:\${input.user_id}\`,
+    timeToLiveSeconds: 60,
+  })
+  async execute(input: { user_id: string }) {
+    return this.userRepository.findByIdOrThrow(input.user_id, notFound)
   }
 }`}
-					filename="user.service.ts"
+					filename="get-user.ts"
 					language="ts"
 				/>
+				<p className="text-muted-foreground text-sm">
+					<code>null</code> and <code>undefined</code> are not cached: the next
+					call runs the method again. <code>groups</code> is what{' '}
+					<code>@Cache.DeleteGroups</code> drops the entry by.
+				</p>
 			</div>
 
 			<div className="space-y-4">

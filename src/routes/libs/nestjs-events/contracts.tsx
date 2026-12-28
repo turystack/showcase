@@ -20,6 +20,12 @@ const defineEventArgs = [
 		required: true,
 		type: 'z.ZodType',
 	},
+	{
+		description: 'The parts that make the fact unique.',
+		name: 'options.identifier',
+		required: false,
+		type: '(fact) => [id, ...parts]',
+	},
 ]
 
 function Page() {
@@ -38,16 +44,19 @@ function Page() {
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">defineEvent</h2>
 				<CodeBlock
-					code={`import { defineEvent, type EventPayload } from '@turystack/nestjs-events'
+					code={`import { defineEvent, type EventPayload, eventIdentifierSchema } from '@turystack/nestjs-events'
+import { PrefixedIdSchema } from '@turystack/fields'
 import { z } from 'zod'
 
 export const OrderCreated = defineEvent(
   'order.created', // → EventBridge DetailType
   z.object({
-    identifier: z.string(),
+    identifier: eventIdentifierSchema,
+    order_id: PrefixedIdSchema('ord'),
     total: z.number(),
     currency: z.string().default('BRL'),
   }),
+  { identifier: (fact) => [fact.order_id] }, // no publish repeats it
 )
 
 export type OrderCreated = EventPayload<typeof OrderCreated>`}
@@ -68,7 +77,11 @@ export type OrderCreated = EventPayload<typeof OrderCreated>`}
 type EventContract<N extends string, S extends ZodType> = Readonly<{
   name: N
   schema: S
+  identifier?: (fact) => [EventIdentifierPart, ...EventIdentifierPart[]]
 }>
+
+// what publish takes: actor, occurred_at and a declared identifier may be left out
+type PublishInput<E extends EventContract>
 
 // what a handler receives: the schema's output
 type EventPayload<E extends EventContract> = z.infer<E['schema']>`}
@@ -91,8 +104,8 @@ type EventPayload<E extends EventContract> = z.infer<E['schema']>`}
 				</p>
 				<CodeBlock
 					code={`{
-  "turystack": { "v": 1, "correlationId": "req-abc" },
-  "data": { "identifier": "123", "total": 10 }
+  "turystack": { "version": 2, "correlation_id": "req-abc" },
+  "data": { "identifier": "ord_00VdDB0dsNuiU88V9GujVcrb", "order_id": "ord_00VdDB0dsNuiU88V9GujVcrb", "total": 10 }
 }`}
 					filename="message body"
 					language="json"
@@ -117,6 +130,13 @@ type EventPayload<E extends EventContract> = z.infer<E['schema']>`}
 						<span>
 							The workers unwrap both layers before <code>execute</code>. A
 							schedule's payload passes untouched.
+						</span>
+					</li>
+					<li className="flex items-start gap-2">
+						<span className="mt-1 text-lib">→</span>
+						<span>
+							A worker reads only its own <code>v</code>. A test builds a
+							delivery with <code>encodePayload</code>, never a literal.
 						</span>
 					</li>
 				</ul>

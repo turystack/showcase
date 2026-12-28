@@ -10,11 +10,11 @@ export default defineConfig({
 	/**
 	 * Always re-optimise on start, never serve yesterday's copy.
 	 *
-	 * A `file:` dependency reaches the site as a copy — `src → dist →
-	 * node_modules` — and the optimiser fingerprints the manifest, not the
-	 * bundle. Rebuilding react-web and reinstalling changes neither the version
-	 * nor the lockfile, so the cache stayed valid and the site kept serving a
-	 * build from before `Export` existed: "does not provide an export named
+	 * A linked package reaches the site as `src → dist → node_modules` (a
+	 * symlink to its source), and the optimiser fingerprints the manifest, not
+	 * the bundle. Rebuilding react-ui changes neither the version nor the
+	 * lockfile, so the cache stayed valid and the site kept serving a build
+	 * from before `Export` existed: "does not provide an export named
 	 * 'Export'", which reads like a build problem and is a cache problem.
 	 *
 	 * `exclude` was the first attempt and it was the wrong lever: it also stops
@@ -25,6 +25,13 @@ export default defineConfig({
 	 */
 	optimizeDeps: {
 		force: true,
+		// Docs load mermaid with a dynamic import, so Vite only finds it on the
+		// first diagram page, re-optimises, and the open page keeps asking for
+		// the old hash (504 "Outdated Optimize Dep") — the diagram never draws.
+		// Bundling it up front keeps one hash for the whole session.
+		include: [
+			'mermaid',
+		],
 	},
 	plugins: [
 		tailwindcss(),
@@ -42,17 +49,21 @@ export default defineConfig({
 			'@': path.resolve(__dirname, './src'),
 		},
 		/**
-		 * One React, whatever the importer's real path.
+		 * One copy of each shared dependency, whatever the importer's real path.
 		 *
-		 * `@turystack/react-charts` is linked by hand-made symlink, so its
-		 * imports (`react`, `echarts`) resolve from `react-charts/node_modules`
-		 * — where React sits as a devDependency. Without dedupe the charts get
-		 * a second React and every hook inside one throws "Invalid hook call".
-		 * ECharts holds no React, so it is left to resolve beside the charts.
+		 * Every `@turystack/*` package is linked by hand-made symlink to its
+		 * source, so its imports resolve from `<package>/node_modules` — where
+		 * React, Zod and SuperJSON sit as devDependencies. Without dedupe a
+		 * package gets a second React and every hook inside it throws "Invalid
+		 * hook call"; a second Zod or SuperJSON splits schemas and registered
+		 * types. ECharts holds no React, so it is left to resolve beside the
+		 * charts.
 		 */
 		dedupe: [
 			'react',
 			'react-dom',
+			'superjson',
+			'zod',
 		],
 	},
 	server: {

@@ -8,6 +8,8 @@ const highlighterPromise = createHighlighter({
 		'jsx',
 		'bash',
 		'json',
+		'swift',
+		'kotlin',
 	],
 	themes: [
 		'github-dark',
@@ -21,6 +23,8 @@ const validLangs = [
 	'jsx',
 	'bash',
 	'json',
+	'swift',
+	'kotlin',
 ]
 
 /** Whether `lang` gets real highlighting; anything else (`text`, `sql`) is plain. */
@@ -30,7 +34,8 @@ export function canHighlight(lang: string): boolean {
 
 export async function highlight(code: string, lang: string): Promise<string> {
 	const highlighter = await highlighterPromise
-	const language = validLangs.includes(lang) ? lang : 'tsx'
+	const known = validLangs.includes(lang)
+	const language = known ? lang : 'tsx'
 	return highlighter.codeToHtml(code, {
 		lang: language,
 		theme: 'github-dark',

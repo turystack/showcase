@@ -8,10 +8,12 @@ import {
 	Layout,
 	Switch,
 	toast,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import { useEffect } from 'react'
 
 import { AppShellHome } from './app-shell'
+import { money, plural } from './copy'
+import { OPEN_PAYMENT } from './data'
 import {
 	NOTIFICATION_CATEGORIES,
 	NOTIFICATIONS,
@@ -33,7 +35,7 @@ import {
  * - `banner`        — the two other channels: a banner for what needs action,
  *   a toast for what just happened
  *
- * Everything but the banner is react-web's NotificationCenter,
+ * Everything but the banner is react-ui's NotificationCenter,
  * NotificationFilter and NotificationList over one inbox held in local state:
  * clicking a notification or its "…" menu marks it read or unread, mutes its
  * topic or deletes it, and the bell's count follows.
@@ -58,7 +60,7 @@ function DeliveryCard() {
 			<Card.Content>
 				<Flex
 					align="stretch"
-					direction="col"
+					direction="column"
 					gap="md"
 				>
 					<Switch
@@ -151,8 +153,12 @@ function ActionBanner() {
 			</Alert.Icon>
 			<Alert.Title>Webhook endpoint failing</Alert.Title>
 			<Alert.Description>
-				12 deliveries to api.acme.example/hooks failed in the last hour. Events
-				are retried for 3 days.
+				{plural(12, {
+					one: '# delivery',
+					other: '# deliveries',
+				})}{' '}
+				to api.acme.example/hooks failed in the last hour. Events are retried
+				for 3 days.
 			</Alert.Description>
 			<Alert.Action>
 				<Button
@@ -171,7 +177,7 @@ function ActionBanner() {
 function ConfirmationToast() {
 	useEffect(() => {
 		toast.success('Refund issued', {
-			description: 'R$ 749,90 to Lucas Ferreira',
+			description: `${money(OPEN_PAYMENT.amount)} to ${OPEN_PAYMENT.customer}`,
 		})
 	}, [])
 
@@ -191,7 +197,7 @@ export function Notifications({ variant }: { variant: NotificationsVariant }) {
 				banner={
 					<Flex
 						align="stretch"
-						direction="col"
+						direction="column"
 						gap="none"
 					>
 						<SandboxBanner />

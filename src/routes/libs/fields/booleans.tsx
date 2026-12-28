@@ -25,9 +25,9 @@ function Page() {
 					An unchecked box is absent
 				</h2>
 				<p className="text-muted-foreground">
-					An unchecked checkbox is not submitted, so <code>z.boolean()</code>{' '}
-					raises <code>required</code> for every box the user left alone.{' '}
-					<code>CheckboxSchema</code> reads that absence as <code>false</code>.
+					An unchecked box is not submitted, so <code>z.boolean()</code> says{' '}
+					<code>required</code>. <code>CheckboxSchema</code> reads it as{' '}
+					<code>false</code>.
 				</p>
 				<CodeBlock
 					code={`import {
@@ -40,10 +40,10 @@ function Page() {
 Boolean('false')                          // true — the coercion to avoid
 BooleanInputSchema().parse('false')       // false
 BooleanInputSchema().parse('Sim')         // true
-BooleanInputSchema().safeParse('yep')     // invalidValue
+BooleanInputSchema().safeParse('yep')     // invalid_value
 
 CheckboxSchema().parse(undefined)         // false
-MustAcceptSchema().safeParse(false)       // mustAccept
+MustAcceptSchema().safeParse(false)       // must_accept
 TriStateSchema().parse('')                // null`}
 					filename="boolean.ts"
 					language="ts"
@@ -56,25 +56,23 @@ TriStateSchema().parse('')                // null`}
 					props={[
 						{
 							description:
-								"Reads the spellings a browser sends — 'on', '1', 'sim', 'true' — and rejects anything else instead of coercing it.",
+								"Reads 'on', '1', 'sim', 'true'; rejects anything else.",
 							name: 'BooleanInputSchema',
 							type: '() => ZodType<boolean>',
 						},
 						{
 							description:
-								'Missing or blank means false, which is what an unchecked box means.',
+								'Missing or blank means false, as an unchecked box does.',
 							name: 'CheckboxSchema',
 							type: '() => ZodType<boolean>',
 						},
 						{
-							description:
-								'Consent that must be granted. Reports mustAccept rather than the invalid_literal of z.literal(true), so the message under the terms checkbox can say what to do.',
+							description: 'Consent that must be granted; reports must_accept.',
 							name: 'MustAcceptSchema',
 							type: '() => ZodType<true>',
 						},
 						{
-							description:
-								'Yes, no, or unanswered. Keeps "unanswered" apart from "no", which a default of false quietly destroys.',
+							description: 'Yes, no, or unanswered — unanswered is not no.',
 							name: 'TriStateSchema',
 							type: '() => ZodType<boolean | null>',
 						},

@@ -31,9 +31,8 @@ defineConfigSchema<T extends ConfigSchemaShape>(schema: T): T`}
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					An identity helper: it returns the schema unchanged but preserves its
-					exact type, which is what the registry augmentation needs.
-					ConfigSchemaShape is one zod validator per environment variable.
+					An identity helper: returns the schema unchanged, keeping the exact
+					type the registry augmentation needs.
 				</p>
 			</div>
 
@@ -42,18 +41,17 @@ defineConfigSchema<T extends ConfigSchemaShape>(schema: T): T`}
 					ConfigSchemaRegistry
 				</h2>
 				<p className="text-muted-foreground">
-					ConfigSchemaRegistry is an empty interface the consumer augments via
-					declare module — the same global-typing pattern as the database and
-					publisher registries. Define the schema once, augment once, and get()
-					is typed everywhere without imports:
+					ConfigSchemaRegistry is an empty interface augmented via declare
+					module. Augment it once and get() is typed everywhere:
 				</p>
 				<CodeBlock
-					code={`import { defineConfigSchema } from '@turystack/nestjs-config'
+					code={`import { defineConfigSchema, envSchema } from '@turystack/nestjs-config'
 import { z } from 'zod'
 
 export const configSchema = defineConfigSchema({
-  DATABASE_URL: z.string(),
-  PORT: z.coerce.number().default(3000),
+  // catalogued keys: spelling and validator come from the catalog
+  ...envSchema('DATABASE_URL', 'PORT'),
+  // a key the project owns keeps its own validator
   SENTRY_DSN: z.string().nullable().default(null),
 })
 
@@ -66,10 +64,9 @@ declare module '@turystack/nestjs-config' {
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Without the augmentation, ConfigValues falls back to Record&lt;string,
-					unknown&gt; — with it, config.get('PORT') is number,
-					config.get('SENTRY_DSN') is string | null, and config.get('TYPO') is a
-					compile error.
+					With the augmentation, config.get('PORT') is number,
+					config.get('SENTRY_DSN') is string | null, and a typo fails to
+					compile.
 				</p>
 			</div>
 
@@ -80,9 +77,9 @@ declare module '@turystack/nestjs-config' {
 					real types:
 				</p>
 				<CodeBlock
-					code={`PORT: z.coerce.number().default(3000) // '8080' -> 8080
+					code={`MAX_UPLOAD_MB: z.coerce.number().default(10) // '25' -> 25
 
-NODE_ENV: z.enum(['development', 'production', 'test']).default('development')
+REPORT_FORMAT: z.enum(['csv', 'pdf']).default('csv')
 
 CACHE_ENABLED: z.stringbool().default(false) // 'true'/'1'/'yes'/'on' -> true
 
@@ -94,10 +91,8 @@ SENTRY_DSN: z.string().nullable().default(null) // optional-as-null convention`}
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Booleans: use z.stringbool() (zod v4) — it parses env-style
-							strings like 'true'/'false', '1'/'0', 'yes'/'no', 'on'/'off' and
-							rejects anything else. Avoid z.coerce.boolean(): it is
-							Boolean(input), so the string 'false' coerces to true
+							Booleans: z.stringbool() parses 'true'/'false', '1'/'0',
+							'yes'/'no', 'on'/'off'. Not z.coerce.boolean(): 'false' is true
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
@@ -122,15 +117,14 @@ SENTRY_DSN: z.string().nullable().default(null) // optional-as-null convention`}
 					.env.example Discipline
 				</h2>
 				<p className="text-muted-foreground">
-					Every variable the schema declares is documented in .env.example — the
-					schema is the source of truth for validation, the example file is the
-					source of truth for humans setting up the project:
+					Every schema variable is documented in .env.example — the schema
+					validates, the example guides humans:
 				</p>
 				<CodeBlock
 					code={`# required
 DATABASE_URL=postgres://localhost:5432/app
 
-# optional — defaults to 3000
+# required
 PORT=3000
 
 # optional — defaults to development

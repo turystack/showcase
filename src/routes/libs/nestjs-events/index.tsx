@@ -10,7 +10,7 @@ export const Route = createFileRoute('/libs/nestjs-events/')({
 const entryPoints = [
 	{
 		default: 'both sides',
-		description: 'defineEvent, EventContract, EventPayload.',
+		description: 'defineEvent, EventContract, EventPayload, encodePayload.',
 		name: '@turystack/nestjs-events',
 		required: false,
 		type: 'contract',
@@ -35,6 +35,13 @@ const entryPoints = [
 		name: '/infra',
 		required: false,
 		type: 'deploy',
+	},
+	{
+		default: 'E2E suites',
+		description: 'createHandlerInvoker: invokes a handler; never prd.',
+		name: '/testing',
+		required: false,
+		type: 'test',
 	},
 ]
 
@@ -136,12 +143,13 @@ function Page() {
 					tabs={[
 						{
 							code: `// packages/events/src/order-created.ts — imported by both sides
-import { defineEvent } from '@turystack/nestjs-events'
+import { defineEvent, eventIdentifierSchema } from '@turystack/nestjs-events'
+import { PrefixedIdSchema } from '@turystack/fields'
 import { z } from 'zod'
 
 export const OrderCreated = defineEvent(
   'order.created',
-  z.object({ identifier: z.string(), total: z.number() }),
+  z.object({ identifier: eventIdentifierSchema, order_id: PrefixedIdSchema('ord'), total: z.number() }),
 )`,
 							label: 'Contract',
 						},
@@ -154,8 +162,12 @@ import { PublisherModule } from '@turystack/nestjs-events/publisher'
 })
 export class AppModule {}
 
-// in a use case, after the commit
-this.publisher.publish(OrderCreated, { identifier: order.order_id, total })`,
+// in a use case, after the commit — identifier derived from the fact (EVT-7)
+this.publisherService.publish(OrderCreated, {
+  identifier: eventIdentifier(order.order_id),
+  order_id: order.order_id,
+  total,
+})`,
 							label: 'API',
 						},
 						{
@@ -170,7 +182,7 @@ export const AcmeWorkersModule = WorkersModule.register({
 import type { EventPayload } from '@turystack/nestjs-events'
 import { Handler, Serverless } from '@turystack/nestjs-events/workers'
 
-@Handler('EVENTBRIDGE-SQS', { event: OrderCreated }, { queue: { maxConcurrency: 5 } })
+@Handler('eventbridge-sqs', { event: OrderCreated }, { queue: { maxConcurrency: 5 } })
 class ReserveStockHandler {
   async execute(event: EventPayload<typeof OrderCreated>) {}
 }

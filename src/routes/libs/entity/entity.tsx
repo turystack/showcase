@@ -33,22 +33,24 @@ function Page() {
 					Creating a domain entity
 				</h2>
 				<CodeBlock
-					code={`import { Entity } from '@turystack/entity'
+					code={`import { Entity, EntityOf } from '@turystack/entity'
 import { OrderExceptions } from './order.exceptions'
+import { orderSchema } from './order.schema'
 
+// Every column of orderSchema is a typed field. nestjs-database hydrates
+// with new Order(row).
 @Entity('orders.order')
-class Order {
-  constructor(
-    readonly id: string,
-    readonly customer_id: string,
-    readonly total: number,
-    readonly created_at: Date,
-    private status: 'pending' | 'paid' = 'pending',
-  ) {}
+class Order extends EntityOf(orderSchema) {
+  // A read by id is not scoped: the entity refuses another tenant's row.
+  checkIfBelongsToOrganization(organization_id: string) {
+    if (this.organization_id !== organization_id) {
+      throw new OrderExceptions.order.notFound({ order_id: this.order_id })
+    }
+  }
 
   markAsPaid() {
     if (this.status === 'paid') {
-      throw new OrderExceptions.order.alreadyPaid({ orderId: this.id })
+      throw new OrderExceptions.order.alreadyPaid({ order_id: this.order_id })
     }
 
     this.status = 'paid'
@@ -66,9 +68,8 @@ class Order {
 					language="ts"
 				/>
 				<p className="text-muted-foreground">
-					The decorator registers the class, while the entity remains a regular
-					TypeScript class with constructors, invariants, private state, and
-					domain methods.
+					The decorator registers the class. <code>EntityOf</code> brings the
+					fields; the class holds only invariants and domain methods.
 				</p>
 			</div>
 
@@ -78,7 +79,11 @@ class Order {
 				</h2>
 				<CodeBlock
 					code={`import { Injectable } from '@nestjs/common'
-import { onAfterCommit, Transactional } from '@turystack/nestjs-database'
+import {
+  InjectRepository,
+  type Repository,
+  Transactional,
+} from '@turystack/nestjs-database'
 import { defineEvent } from '@turystack/nestjs-events'
 import { PublisherService } from '@turystack/nestjs-events/publisher'
 import { z } from 'zod'
@@ -87,50 +92,142 @@ import { z } from 'zod'
 export const OrderPaid = defineEvent('order.paid', z.instanceof(Order))
 
 export type PayOrderInput = {
-  orderId: Order['id']
+  order_id: Order['order_id']
+  organization_id: Order['organization_id']
 }
 
 @Injectable()
 export class PayOrderUseCase {
   constructor(
-    private readonly orderRepository: OrderRepository,
-    private readonly publisher: PublisherService,
+    @InjectRepository('order') private readonly orderRepository: Repository<'order'>,
+    private readonly publisherService: PublisherService,
   ) {}
 
   @Transactional()
   async execute(input: PayOrderInput) {
-    const order = await this.orderRepository.findById(input.orderId)
+    // Rows hydrate into Order: the table registered it as its entity.
+    const order = await this.orderRepository.findByIdOrThrow(input.order_id, () =>
+      new OrderExceptions.order.notFound({ order_id: input.order_id }),
+    )
 
     // The invariant lives in the entity, never here.
+    order.checkIfBelongsToOrganization(input.organization_id)
     order.markAsPaid()
 
-    const updated = await this.orderRepository.updateById(order.id, order)
+    // Writes only the fields the entity changed, and stamps updated_at.
+    const saved = await this.orderRepository.update(order)
 
-    // After the commit, never inside the transaction: a consumer must not
-    // react to a payment a rollback can still erase. No await.
-    onAfterCommit(() => this.publisher.publish(OrderPaid, updated))
+    // Inside the transaction: the publisher writes the outbox row on it and
+    // sends after the commit. A rollback drops both. No await.
+    this.publisherService.publish(OrderPaid, saved)
 
-    return updated
+    return saved
   }
 }`}
 					filename="pay-order.use-case.ts"
 					language="ts"
 				/>
 				<p className="text-muted-foreground">
-					The use case only works with the domain object — the invariant stays
-					in <code className="text-lib">markAsPaid()</code>, not in the caller.
-					The publisher owns serialization; application code never calls
-					SuperJSON directly. Load the entity module in producer and consumer
-					processes so the transport layer knows the same stable identifier on
-					both sides.
+					The invariant stays in <code className="text-lib">markAsPaid()</code>,
+					not in the caller. The publisher owns serialization.
 				</p>
 				<p className="text-muted-foreground text-sm">
-					Two rules the example follows on purpose:{' '}
-					<code className="text-lib">publish()</code> returns{' '}
-					<code className="text-lib">void</code> and is fire-and-forget, so
-					awaiting it buys nothing and suggests a delivery guarantee that does
-					not exist; and the event leaves only after the write has committed —
-					publishing first announces a fact that a rollback can still erase.
+					Load the entity module in producer and consumer, so both know the same
+					identifier.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					<code className="text-lib">publish()</code> is fire-and-forget, so no
+					await. The event leaves only after the commit.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">Change tracking</h2>
+				<p className="text-muted-foreground">
+					An entity from <code className="text-lib">EntityOf</code>, or one that
+					extends <code className="text-lib">TrackedEntity</code>, knows what
+					changed since the repository loaded it. Edit methods only assign
+					fields.
+				</p>
+				<CodeBlock
+					code={`role.rename(input.name)
+
+const dirty = role.isDirty()
+
+if (!dirty) {
+  return role
+}
+
+const changes = role.changes() // { name: { before: 'Admin', after: 'Owner' } }
+const saved = await this.roleRepository.update(role)
+
+this.publisherService.publish(RoleUpdated, {
+  ...roleEventDataSchema.parse(saved),
+  changes,
+  identifier: eventIdentifier(saved.role_id, saved.updated_at),
+})`}
+					filename="update-role.use-case.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground">
+					<code className="text-lib">isDirty()</code>,{' '}
+					<code className="text-lib">dirtyFields()</code> and{' '}
+					<code className="text-lib">changes()</code> compare each field with
+					the loaded value. <code className="text-lib">update(entity)</code>{' '}
+					writes only those fields; nothing dirty, nothing written.
+				</p>
+				<p className="text-muted-foreground">
+					Whether an <code>*_updated</code> event goes out is the use-case's
+					call, made on <code className="text-lib">isDirty()</code>. The
+					publisher never refuses empty changes.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					A Date compares by instant, a list or object by content.{' '}
+					<code>null</code> and <code>undefined</code> are the same empty value.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					The snapshot lives beside the instance: spreads, JSON, zod and
+					superjson carry none of it. An entity built with <code>new</code> is
+					untracked and the three methods throw{' '}
+					<code className="text-lib">UntrackedEntityError</code>. A test marks a
+					mock as loaded with{' '}
+					<code className="text-lib">trackEntity(mock)</code>.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					Publishing verdicts
+				</h2>
+				<CodeBlock
+					code={`import { Entity, verdicts } from '@turystack/entity'
+
+@Entity('orders.order')
+class Order {
+  checkIfCanCancel() {
+    if (this.status === 'shipped') {
+      throw new OrderExceptions.order.alreadyShipped({ order_id: this.order_id })
+    }
+  }
+
+  // The item read returns this as can: CanSchema(['cancel']) in the contract.
+  get can() {
+    return verdicts({ cancel: () => this.checkIfCanCancel() })
+  }
+}
+
+order.can
+// { cancel: { allowed: false, reason: 'order.already_shipped' } }`}
+					filename="order.entity.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground">
+					A guard that returns is allowed. A catalogue exception becomes its
+					code as the reason.
+				</p>
+				<p className="text-muted-foreground text-sm">
+					Any other error is rethrown. A guard needing outside data takes it as
+					an argument.
 				</p>
 			</div>
 

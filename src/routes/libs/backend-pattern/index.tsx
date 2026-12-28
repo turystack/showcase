@@ -18,7 +18,7 @@ function Page() {
 				</h1>
 				<p className="mt-3 text-lg text-muted-foreground">
 					Backend application decisions and invariants, without repeating the
-					library APIs. 14 focused sections, browsable below.
+					library APIs.
 				</p>
 			</div>
 

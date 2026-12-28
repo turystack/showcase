@@ -6,7 +6,47 @@ import remarkGfm from 'remark-gfm'
 import { canHighlight, highlight } from '@/lib/highlight'
 
 type MarkdownDocProps = {
+	/**
+	 * Where the skill's `examples/` folder is published under `public/`. Skill
+	 * files reference their screenshots relative to themselves
+	 * (`examples/web/x.webp`), which only resolves once it is rebased here.
+	 */
+	assetBase?: string
 	content: string
+}
+
+type MarkdownComponents = NonNullable<
+	ComponentProps<typeof ReactMarkdown>['components']
+>
+
+function skillImage(assetBase: string): MarkdownComponents['img'] {
+	return ({ alt, src }) => {
+		const relative = typeof src === 'string' && !/^(https?:)?\//.test(src)
+		const resolved = relative
+			? `${assetBase}/${src.replace(/^examples\//, '')}`
+			: src
+
+		return (
+			<a
+				className="my-4 block"
+				href={typeof resolved === 'string' ? resolved : undefined}
+				rel="noreferrer"
+				target="_blank"
+			>
+				<img
+					alt={alt ?? ''}
+					className="h-auto max-w-full rounded-lg border border-border"
+					loading="lazy"
+					src={typeof resolved === 'string' ? resolved : undefined}
+				/>
+				{alt && (
+					<span className="mt-1.5 block font-mono text-muted-foreground text-xs">
+						{alt}
+					</span>
+				)}
+			</a>
+		)
+	}
 }
 
 function HighlightedBlock({
@@ -58,9 +98,34 @@ function HighlightedBlock({
 	)
 }
 
+function readColorScheme() {
+	return document.documentElement.dataset.colorScheme === 'dark'
+		? 'dark'
+		: 'light'
+}
+
+/** The resolved scheme the ColorSchemeProvider writes on <html>. */
+function useResolvedColorScheme() {
+	const [scheme, setScheme] = useState(readColorScheme)
+
+	useEffect(() => {
+		const observer = new MutationObserver(() => setScheme(readColorScheme()))
+		observer.observe(document.documentElement, {
+			attributeFilter: [
+				'data-color-scheme',
+			],
+		})
+
+		return () => observer.disconnect()
+	}, [])
+
+	return scheme
+}
+
 function MermaidDiagram({ code }: { code: string }) {
 	const [svg, setSvg] = useState('')
 	const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+	const scheme = useResolvedColorScheme()
 
 	useEffect(() => {
 		let active = true
@@ -69,6 +134,12 @@ function MermaidDiagram({ code }: { code: string }) {
 			try {
 				const { default: mermaid } = await import('mermaid')
 				mermaid.initialize({
+					flowchart: {
+						curve: 'basis',
+						htmlLabels: true,
+						padding: 12,
+					},
+					fontFamily: 'inherit',
 					securityLevel: 'loose',
 					startOnLoad: false,
 					// On a failed render mermaid otherwise appends its own "Syntax
@@ -76,7 +147,7 @@ function MermaidDiagram({ code }: { code: string }) {
 					// stays until the page reloads. The fallback below is the error
 					// display: the diagram's source, in place.
 					suppressErrorRendering: true,
-					theme: 'dark',
+					theme: scheme === 'dark' ? 'dark' : 'neutral',
 				})
 				const rendered = await mermaid.render(`mmd${id}`, code)
 				if (active) {
@@ -101,6 +172,7 @@ function MermaidDiagram({ code }: { code: string }) {
 	}, [
 		code,
 		id,
+		scheme,
 	])
 
 	if (!svg) {
@@ -128,12 +200,11 @@ function extractCodeBlock(children: ReactNode): {
 } | null {
 	try {
 		const child = Children.only(children)
-		if (
-			isValidElement<{
-				children?: ReactNode
-				className?: string
-			}>(child)
-		) {
+		const element = isValidElement<{
+			children?: ReactNode
+			className?: string
+		}>(child)
+		if (element) {
 			const language =
 				child.props.className?.match(/language-([\w-]+)/)?.[1] ?? ''
 			return {
@@ -162,7 +233,8 @@ const components: ComponentProps<typeof ReactMarkdown>['components'] = {
 		</blockquote>
 	),
 	code: ({ children, className }) => {
-		if (className?.includes('language-')) {
+		const fenced = className?.includes('language-')
+		if (fenced) {
 			return <code className={className}>{children}</code>
 		}
 		return (
@@ -192,9 +264,30 @@ const components: ComponentProps<typeof ReactMarkdown>['components'] = {
 			{children}
 		</ol>
 	),
-	p: ({ children }) => (
-		<p className="my-3 text-muted-foreground leading-relaxed">{children}</p>
-	),
+	p: ({ children, node }) => {
+		// Two or more screenshots on one line are variants of the same state
+		// (iOS and Android), so they sit side by side instead of stacking.
+		const images = node?.children.filter(
+			(child) => child.type === 'element' && child.tagName === 'img',
+		)
+		const onlyImages = node?.children.every(
+			(child) =>
+				(child.type === 'element' && child.tagName === 'img') ||
+				(child.type === 'text' && child.value.trim() === ''),
+		)
+
+		if (onlyImages && images && images.length > 1) {
+			return (
+				<div className="my-4 flex flex-wrap items-start gap-6 [&>a]:my-0">
+					{children}
+				</div>
+			)
+		}
+
+		return (
+			<p className="my-3 text-muted-foreground leading-relaxed">{children}</p>
+		)
+	},
 	pre: ({ children }) => {
 		const block = extractCodeBlock(children)
 
@@ -244,11 +337,18 @@ const components: ComponentProps<typeof ReactMarkdown>['components'] = {
 }
 
 /** Renders a skill .md file with the docs visual language. */
-export function MarkdownDoc({ content }: MarkdownDocProps) {
+export function MarkdownDoc({ assetBase, content }: MarkdownDocProps) {
 	return (
 		<div className="max-w-none">
 			<ReactMarkdown
-				components={components}
+				components={
+					assetBase
+						? {
+								...components,
+								img: skillImage(assetBase),
+							}
+						: components
+				}
 				remarkPlugins={[
 					remarkGfm,
 				]}

@@ -56,9 +56,8 @@ export class CheckoutService {
 					language="ts"
 				/>
 				<p className="text-muted-foreground text-sm">
-					Every call to run emits Checkout as a duration (elapsed ms) and as a
-					count of 1, both with dimensions {'{'} domain: 'orders', status:
-					'success' | 'error' {'}'}.
+					Each run emits Checkout as a duration and a count, with {'{'} domain:
+					'orders', status: 'success' | 'error' {'}'}.
 				</p>
 			</div>
 
@@ -68,27 +67,22 @@ export class CheckoutService {
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							On completion it emits two metrics under the given name: a
-							duration (elapsed milliseconds) and a count (1), with a status
-							dimension of 'success' or 'error' merged into the given dimensions
+							Emits a duration (ms) and a count (1) under the name, with status
+							'success' or 'error' merged into the dimensions
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							Errors are RETHROWN untouched — measuring never changes behavior.
-							Works for async and sync methods: a returned Promise is observed
-							and the metrics are emitted when it settles
+							Errors are RETHROWN untouched. Works on sync and async methods;
+							metrics emit when the Promise settles
 						</span>
 					</li>
 					<li className="flex items-start gap-2">
 						<span className="mt-1 text-lib">→</span>
 						<span>
-							The MetricsService is resolved lazily on each call from the module
-							singleton (getMetrics()), so decorated classes need no injection —
-							only ObservabilityModule.register() in the app root. Before
-							registration, a decorated call throws '[ObservabilityModule]
-							metrics not initialized'
+							MetricsService resolves lazily from the module, so no injection;
+							before register() a call throws "metrics not initialized"
 						</span>
 					</li>
 				</ul>

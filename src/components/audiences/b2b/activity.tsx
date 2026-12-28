@@ -6,12 +6,14 @@ import {
 	MailIcon,
 	NotebookIcon,
 	PhoneIcon,
+	SearchIcon,
 } from '@turystack/react-icons'
 import {
 	Button,
 	Card,
 	Checkbox,
 	DateText,
+	EmptyState,
 	FilterBar,
 	FilterChip,
 	Flex,
@@ -19,39 +21,63 @@ import {
 	Page,
 	Select,
 	Table,
+	type TableColumns,
 	Tabs,
 	Textarea,
 	Timeline,
 	Typography,
-} from '@turystack/react-web'
+} from '@turystack/react-ui'
 import { useState } from 'react'
 
+import { TaskDue } from './app-shell'
+import { plural } from './copy'
 import {
 	ACTIVITIES,
+	ACTIVITY_KIND_LABEL,
+	ACTIVITY_PAGING,
 	type Activity,
+	DEAL_COLLECTION_COUNTS,
 	DEAL_HISTORY,
 	FOCUS_DEAL,
+	isTaskOverdue,
 	TASKS,
 } from './crm-data'
 import { CrmShell } from './crm-shell'
-import { KIND_ICON } from './dashboard'
-import { Owner } from './main-page'
+import { KIND_ICON, Owner } from './deals'
 
 /**
  * Who did what, and when — twice.
  *
- * `timeline` is the activity of one record, the CRM way: a composer across the
- * top (log a call, write an email, create a task, leave a note), then what is
- * still to do — upcoming and overdue — and then the history, grouped by month
- * so a long record stays scannable. `feed` is the workspace's compact log, one
- * line per event, filtered by chips.
+ * - `timeline`        — the activity of one record, the CRM way: a composer
+ *   across the top, then what is still to do — overdue and upcoming — and
+ *   then the history, grouped by month so a long record stays scannable. A
+ *   child page of the deal, so its header carries the link back to it
+ * - `feed`            — the workspace's activity log: one event per row, the
+ *   event pinned on the left, filter chips, a cursor pager with no total
+ * - `feed-no-results` — the same log with filters that match nothing: the
+ *   columns stay, and the way out is Clear filters
  */
-export type ActivityVariant = 'timeline' | 'feed'
+export type ActivityVariant = 'timeline' | 'feed' | 'feed-no-results'
+
+const PLACEHOLDER: Record<string, string> = {
+	call: 'What was said, and what happens next?',
+	email: `Write an email to ${FOCUS_DEAL.contact}`,
+	note: 'What should the team know about this deal?',
+	task: 'What needs to be done?',
+}
+
+const SUBMIT: Record<string, string> = {
+	call: 'Log call',
+	email: 'Send email',
+	note: 'Save note',
+	task: 'Create task',
+}
 
 /**
- * Log a call, write an email, create a task, leave a note — one strip.
- * `compact` is the same strip in a side column: the follow-up option goes,
- * because at that width it wraps into three lines beside the button.
+ * Log a call, write an email, create a task, leave a note — one strip, its
+ * own context with its own single filled action. `compact` is the same strip
+ * in a side column: the follow-up option goes, because at that width it
+ * wraps into three lines beside the button.
  */
 export function Composer({ compact = false }: { compact?: boolean }) {
 	const [tab, setTab] = useState('call')
@@ -71,7 +97,7 @@ export function Composer({ compact = false }: { compact?: boolean }) {
 						icon={<PhoneIcon size={14} />}
 						value="call"
 					>
-						Log a call
+						Call
 					</Tabs.Trigger>
 					<Tabs.Trigger
 						icon={<MailIcon size={14} />}
@@ -95,18 +121,12 @@ export function Composer({ compact = false }: { compact?: boolean }) {
 				<Card.Content>
 					<Flex
 						align="stretch"
-						direction="col"
+						direction="column"
 						gap="sm"
 					>
 						<Textarea
 							ariaLabel="What happened"
-							placeholder={
-								tab === 'task'
-									? 'What needs to be done?'
-									: tab === 'email'
-										? 'Write an email to Rafael Menezes…'
-										: 'What was said, and what happens next?'
-							}
+							placeholder={PLACEHOLDER[tab]}
 							rows={2}
 						/>
 						{!compact && <Checkbox label="Create a follow-up task" />}
@@ -115,47 +135,63 @@ export function Composer({ compact = false }: { compact?: boolean }) {
 							gap="sm"
 							justify="between"
 						>
-							<Flex
-								align="center"
-								gap="sm"
-							>
-								{tab === 'call' && (
-									<Select
-										ariaLabel="Call outcome"
-										defaultValue="connected"
-										mode="single"
-										optionLabel="label"
-										options={[
-											{
-												id: 'connected',
-												label: 'Connected',
-											},
-											{
-												id: 'voicemail',
-												label: 'Left voicemail',
-											},
-											{
-												id: 'no-answer',
-												label: 'No answer',
-											},
-										]}
-										optionValue="id"
-										size="sm"
-									/>
-								)}
-							</Flex>
-							<Button size="sm">
-								{tab === 'email'
-									? 'Send'
-									: tab === 'task'
-										? 'Create task'
-										: 'Save'}
-							</Button>
+							{tab === 'call' ? (
+								<Select
+									ariaLabel="Call outcome"
+									clearable={false}
+									defaultValue="connected"
+									mode="single"
+									optionLabel="label"
+									options={[
+										{
+											id: 'connected',
+											label: 'Connected',
+										},
+										{
+											id: 'voicemail',
+											label: 'Left voicemail',
+										},
+										{
+											id: 'no-answer',
+											label: 'No answer',
+										},
+									]}
+									optionValue="id"
+									size="sm"
+									width="auto"
+								/>
+							) : (
+								<Flex />
+							)}
+							<Button size="sm">{SUBMIT[tab]}</Button>
 						</Flex>
 					</Flex>
 				</Card.Content>
 			</Tabs>
 		</Card>
+	)
+}
+
+/** When an entry happened, written by the formatter, and who did it. */
+function Meta({ at, by }: { at: Date; by: string }) {
+	return (
+		<Flex
+			align="center"
+			gap="xs"
+		>
+			<DateText
+				format="d MMM yyyy, HH:mm"
+				muted
+				size="xs"
+				value={at}
+			/>
+			<Typography
+				size="xs"
+				variant="muted"
+			>
+				· {by}
+			</Typography>
+		</Flex>
 	)
 }
 
@@ -165,15 +201,10 @@ function historyItems(items: Activity[]) {
 			icon={KIND_ICON[item.kind]}
 			key={item.id}
 			meta={
-				<>
-					<DateText
-						inheritColor
-						size="inherit"
-						value={item.at}
-						variant="dateTime"
-					/>{' '}
-					· {item.by}
-				</>
+				<Meta
+					at={item.at}
+					by={item.by}
+				/>
 			}
 			status="done"
 			title={item.title}
@@ -188,199 +219,289 @@ function historyItems(items: Activity[]) {
 	))
 }
 
+const monthFormat = new Intl.DateTimeFormat('en-GB', {
+	month: 'long',
+	year: 'numeric',
+})
+
+/** The history in month groups, newest month first, labelled by the formatter. */
+function byMonth(items: Activity[]): {
+	items: Activity[]
+	key: string
+	label: string
+}[] {
+	const groups = new Map<string, Activity[]>()
+	for (const item of items) {
+		const key = `${item.at.getFullYear()}-${item.at.getMonth()}`
+		groups.set(key, [
+			...(groups.get(key) ?? []),
+			item,
+		])
+	}
+
+	return [
+		...groups,
+	].map(([key, group]) => ({
+		items: group,
+		key,
+		label: monthFormat.format(group[0]?.at ?? new Date()),
+	}))
+}
+
 /** One record's activity: composer, what is next, then the history by month. */
 export function RecordTimeline() {
-	const september = DEAL_HISTORY.filter((item) => item.at.startsWith('2026-09'))
-	const august = DEAL_HISTORY.filter((item) => item.at.startsWith('2026-08'))
+	const tasks = TASKS.filter((task) => task.record === FOCUS_DEAL.name)
 
 	return (
 		<Flex
 			align="stretch"
-			direction="col"
+			direction="column"
 			gap="md"
 		>
 			<Composer />
-			<Flex
-				align="center"
-				gap="sm"
-				justify="between"
-			>
-				<Typography
-					size="xs"
-					variant="muted"
-				>
-					Filters: All time · All activities · All types
-				</Typography>
-				<Flex
-					align="center"
-					gap="sm"
-				>
-					<Button
-						size="sm"
-						variant="link"
-					>
-						Refresh
-					</Button>
-					<Button
-						size="sm"
-						variant="link"
-					>
-						Expand all
-					</Button>
-				</Flex>
-			</Flex>
 			<Timeline>
 				<Timeline.Group
 					headingLevel={2}
-					label="Upcoming & overdue"
+					label="Overdue and upcoming"
 				>
-					{TASKS.filter((task) => task.record === FOCUS_DEAL.name).map(
-						(task) => (
-							<Timeline.Item
-								icon={
-									task.overdue ? (
-										<CircleAlertIcon size={14} />
-									) : (
-										<CalendarIcon size={14} />
-									)
-								}
-								key={task.id}
-								meta={
-									task.overdue ? 'Overdue · due yesterday' : `Due ${task.due}`
-								}
-								status={task.overdue ? 'error' : 'pending'}
-								title={task.title}
-							/>
-						),
-					)}
+					{tasks.map((task) => (
+						<Timeline.Item
+							icon={
+								isTaskOverdue(task) ? (
+									<CircleAlertIcon size={14} />
+								) : (
+									<CalendarIcon size={14} />
+								)
+							}
+							key={task.id}
+							meta={<TaskDue task={task} />}
+							status={isTaskOverdue(task) ? 'error' : 'pending'}
+							title={task.title}
+						/>
+					))}
 				</Timeline.Group>
-				<Timeline.Group
-					headingLevel={2}
-					label="September 2026"
-				>
-					{historyItems(september)}
-				</Timeline.Group>
-				<Timeline.Group
-					headingLevel={2}
-					label="August 2026"
-				>
-					{historyItems(august)}
-				</Timeline.Group>
+				{byMonth(DEAL_HISTORY).map((group) => (
+					<Timeline.Group
+						headingLevel={2}
+						key={group.key}
+						label={group.label}
+					>
+						{historyItems(group.items)}
+					</Timeline.Group>
+				))}
 			</Timeline>
 		</Flex>
 	)
 }
 
-const KIND_LABEL = {
-	call: 'Call',
-	email: 'Email',
-	meeting: 'Meeting',
-	note: 'Note',
-	stage: 'Stage change',
-	task: 'Task',
+/* ─── The log ───────────────────────────────────────────────────────────── */
+
+/** The event and the record it happened on: the identity, pinned left. */
+function EventCell({ item }: { item: Activity }) {
+	return (
+		<Flex
+			align="center"
+			gap="sm"
+		>
+			{KIND_ICON[item.kind]}
+			<Flex
+				align="stretch"
+				direction="column"
+				gap="none"
+			>
+				<Typography
+					size="sm"
+					truncate
+					weight="medium"
+				>
+					{item.title}
+				</Typography>
+				<Typography
+					size="xs"
+					truncate
+					variant="muted"
+				>
+					{item.record}
+				</Typography>
+			</Flex>
+		</Flex>
+	)
 }
 
-function Feed() {
-	const [type, setType] = useState<string | undefined>('Calls, emails')
+const LOG_COLUMNS: TableColumns<Activity> = [
+	{
+		key: 'what',
+		label: 'Event',
+		selector: (item) => <EventCell item={item} />,
+		// What happened stays in view while the other columns scroll.
+		sticky: 'left',
+		width: 320,
+	},
+	{
+		key: 'kind',
+		label: 'Type',
+		selector: (item) => (
+			<Typography
+				noWrap
+				size="sm"
+			>
+				{ACTIVITY_KIND_LABEL[item.kind]}
+			</Typography>
+		),
+		width: 130,
+	},
+	{
+		key: 'by',
+		label: 'Who',
+		selector: (item) => <Owner name={item.by} />,
+		width: 170,
+	},
+	{
+		key: 'at',
+		label: 'When',
+		selector: (item) => (
+			<DateText
+				format="d MMM yyyy, HH:mm"
+				muted
+				size="sm"
+				value={item.at}
+			/>
+		),
+		sorter: true,
+		width: 170,
+	},
+]
+
+const LOG_LAYOUT_WIDTH = LOG_COLUMNS.reduce(
+	(sum, column) => sum + (column.width ?? 100),
+	0,
+)
+
+type LogFilters = {
+	date?: string
+	object?: string
+	owner?: string
+	type?: string
+}
+
+const LOG_FILTERS: LogFilters = {
+	date: 'Last 30 days',
+}
+
+const NO_MATCH_LOG_FILTERS: LogFilters = {
+	date: 'Today',
+	owner: 'Paula Moraes',
+	type: 'Meetings',
+}
+
+/**
+ * The workspace's log: one event per row, filter chips that carry their
+ * values with Clear filters on the bar, and a cursor pager — a feed does not
+ * promise a total, so none is shown.
+ */
+function Feed({ empty }: { empty: boolean }) {
+	const [filters, setFilters] = useState<LogFilters>(
+		empty ? NO_MATCH_LOG_FILTERS : LOG_FILTERS,
+	)
+	const [rowsPerPage, setRowsPerPage] = useState(ACTIVITY_PAGING.defaultLimit)
+	const set = (patch: LogFilters) =>
+		setFilters((current) => ({
+			...current,
+			...patch,
+		}))
 
 	return (
-		<Page>
+		<Page width="full">
 			<Page.Header
 				action={
 					<Button
-						leftSection={<DownloadIcon size={16} />}
+						leftSection={<DownloadIcon size={14} />}
+						size="sm"
 						variant="outline"
 					>
 						Export log
 					</Button>
 				}
-				description="Everything logged in Acme Logistics, newest first"
+				description="Everything logged in Acme Logistics, newest first."
 				title="Activity log"
 			/>
 			<Page.Toolbar>
-				<FilterBar onClear={() => setType(undefined)}>
+				<FilterBar onClear={() => setFilters({})}>
 					<FilterChip
 						label="Type"
-						onRemove={() => setType(undefined)}
-						value={type}
+						onRemove={() =>
+							set({
+								type: undefined,
+							})
+						}
+						value={filters.type}
 					/>
-					<FilterChip label="Owner" />
-					<FilterChip label="Object" />
-					<FilterChip label="Date" />
+					<FilterChip
+						label="Who"
+						onRemove={() =>
+							set({
+								owner: undefined,
+							})
+						}
+						value={filters.owner}
+					/>
+					<FilterChip
+						label="Record"
+						onRemove={() =>
+							set({
+								object: undefined,
+							})
+						}
+						value={filters.object}
+					/>
+					<FilterChip
+						label="Date"
+						onRemove={() =>
+							set({
+								date: undefined,
+							})
+						}
+						value={filters.date}
+					/>
 				</FilterBar>
 			</Page.Toolbar>
 			<Page.Content>
 				<Table
-					columns={[
-						{
-							key: 'at',
-							label: 'When',
-							selector: (item) => (
-								<Typography
-									noWrap
-									size="sm"
-									variant="muted"
-								>
-									<DateText
-										inheritColor
-										size="inherit"
-										value={item.at}
-										variant="dateTime"
-									/>
-								</Typography>
-							),
-							width: 200,
-						},
-						{
-							key: 'by',
-							label: 'Who',
-							selector: (item) => <Owner name={item.by} />,
-							width: 200,
-						},
-						{
-							key: 'kind',
-							label: 'Type',
-							selector: (item) => (
-								<Flex
-									align="center"
-									gap="xs"
-								>
-									{KIND_ICON[item.kind]}
-									<Typography size="sm">{KIND_LABEL[item.kind]}</Typography>
-								</Flex>
-							),
-							width: 200,
-						},
-						{
-							key: 'title',
-							label: 'What',
-							selector: (item) => (
-								<Typography
-									size="sm"
-									truncate
-								>
-									{item.title}
-								</Typography>
-							),
-							width: 400,
-						},
-						{
-							key: 'record',
-							label: 'Record',
-							selector: (item) => (
-								<Button
-									size="sm"
-									variant="link"
-								>
-									{item.record}
-								</Button>
-							),
-							width: 400,
-						},
-					]}
+					columns={LOG_COLUMNS}
 					density="compact"
+					emptySection={
+						<EmptyState
+							action={
+								<Button
+									onClick={() => setFilters({})}
+									size="sm"
+									variant="outline"
+								>
+									Clear filters
+								</Button>
+							}
+							description="No activity matches these filters. Clear them to see the whole log."
+							icon={<SearchIcon size={24} />}
+							title="No activity found"
+						/>
+					}
 					itemKey="id"
-					items={ACTIVITIES}
+					items={empty ? [] : ACTIVITIES}
+					layoutWidth={LOG_LAYOUT_WIDTH}
+					pagination={
+						empty
+							? undefined
+							: {
+									hasNextPage: true,
+									mode: 'cursor',
+									onNextPage: () => undefined,
+									onRowsPerPageChange: setRowsPerPage,
+									rowsPerPage,
+									rowsPerPageOptions: ACTIVITY_PAGING.limits,
+								}
+					}
+					rowName={(item) => `${item.title}, ${item.record}`}
+					sort="-at"
 				/>
 			</Page.Content>
 		</Page>
@@ -388,35 +509,38 @@ function Feed() {
 }
 
 export function ActivityPage({ variant }: { variant: ActivityVariant }) {
+	if (variant !== 'timeline') {
+		return (
+			<CrmShell active="reports">
+				<Layout.Content maxWidth="lg">
+					<Feed empty={variant === 'feed-no-results'} />
+				</Layout.Content>
+			</CrmShell>
+		)
+	}
+
 	return (
-		<CrmShell active={variant === 'feed' ? 'reports' : 'deals'}>
-			<Layout.Content>
-				{variant === 'feed' ? (
-					<Feed />
-				) : (
-					<Page>
-						<Page.Header
-							breadcrumbs={[
-								{
-									href: '#deals',
-									label: 'Deals',
-								},
-								{
-									href: `#${FOCUS_DEAL.id}`,
-									label: FOCUS_DEAL.name,
-								},
-								{
-									label: 'Activity',
-								},
-							]}
-							description={`${FOCUS_DEAL.account} · ${DEAL_HISTORY.length} activities`}
-							title="Activity"
-						/>
-						<Page.Content>
-							<RecordTimeline />
-						</Page.Content>
-					</Page>
-				)}
+		<CrmShell active="deals">
+			<Layout.Content maxWidth="lg">
+				<Page width="detail">
+					<Page.Header
+						back={{
+							href: `#deals/${FOCUS_DEAL.id}`,
+							label: FOCUS_DEAL.name,
+						}}
+						description={`${FOCUS_DEAL.account} · ${plural(
+							DEAL_COLLECTION_COUNTS.activities,
+							{
+								one: '# activity',
+								other: '# activities',
+							},
+						)}`}
+						title="Activity"
+					/>
+					<Page.Content>
+						<RecordTimeline />
+					</Page.Content>
+				</Page>
 			</Layout.Content>
 		</CrmShell>
 	)

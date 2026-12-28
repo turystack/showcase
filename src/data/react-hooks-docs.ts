@@ -24,7 +24,7 @@ export const reactHookDocs: ReactHookDoc[] = [
 		slug: 'use-boolean',
 		usage: `const enabled = useBoolean()
 
-<Button onPress={enabled.toggle}>
+<Button onClick={enabled.toggle}>
   {enabled.value ? 'Disable' : 'Enable'}
 </Button>`,
 	},
@@ -44,7 +44,7 @@ export const reactHookDocs: ReactHookDoc[] = [
   value: openProp,
 })
 
-return <Modal open={open} onOpenChange={setOpen} />`,
+return <Modal open={open} onChange={setOpen} />`,
 	},
 	{
 		category: 'State',
@@ -56,9 +56,9 @@ return <Modal open={open} onOpenChange={setOpen} />`,
 		slug: 'use-counter',
 		usage: `const counter = useCounter(1)
 
-<Button onPress={counter.decrement}>-</Button>
+<Button onClick={counter.decrement}>-</Button>
 <Text>{counter.count}</Text>
-<Button onPress={counter.increment}>+</Button>`,
+<Button onClick={counter.increment}>+</Button>`,
 	},
 	{
 		category: 'State',
@@ -70,9 +70,9 @@ return <Modal open={open} onOpenChange={setOpen} />`,
 		slug: 'use-disclosure',
 		usage: `const disclosure = useDisclosure()
 
-<Button onPress={disclosure.on}>Open</Button>
-<Sheet open={disclosure.value} onOpenChange={disclosure.toggle}>
-  <Button onPress={disclosure.off}>Close</Button>
+<Button onClick={disclosure.on}>Open</Button>
+<Sheet open={disclosure.value} onChange={disclosure.toggle}>
+  <Button onClick={disclosure.off}>Close</Button>
 </Sheet>`,
 	},
 	{
@@ -114,11 +114,11 @@ useEffect(() => {
 		slug: 'use-step',
 		usage: `const [step, actions] = useStep(4)
 
-<Button disabled={!actions.canGoToPrevStep} onPress={actions.goToPrevStep}>
+<Button disabled={!actions.canGoToPrevStep} onClick={actions.goToPrevStep}>
   Previous
 </Button>
 <Text>{step} / 4</Text>
-<Button disabled={!actions.canGoToNextStep} onPress={actions.goToNextStep}>
+<Button disabled={!actions.canGoToNextStep} onClick={actions.goToNextStep}>
   Next
 </Button>`,
 	},
@@ -132,16 +132,17 @@ useEffect(() => {
 		slug: 'use-toggle',
 		usage: `const [expanded, toggleExpanded, setExpanded] = useToggle()
 
-<Button onPress={toggleExpanded}>Toggle details</Button>
+<Button onClick={toggleExpanded}>Toggle details</Button>
 {expanded && <Details />}
-<Button onPress={() => setExpanded(false)}>Collapse</Button>`,
+<Button onClick={() => setExpanded(false)}>Collapse</Button>`,
 	},
 	{
 		category: 'Async and debounce',
 		description:
 			'Runs an abortable async factory when its dependencies change.',
 		name: 'useAsync',
-		returns: 'Async status and data or error, plus cancel and retry actions.',
+		returns:
+			'Async status and data or error, plus cancel and retry. A cancelled run goes back to the data it had.',
 		signature:
 			'<T, E>(factory: AsyncFactory<T>, dependencies: readonly unknown[]) => UseAsyncReturn<T, E>',
 		slug: 'use-async',
@@ -151,7 +152,7 @@ useEffect(() => {
 )
 
 if (users.status === 'loading') return <Loader />
-if (users.status === 'error') return <Retry onPress={users.retry} />
+if (users.status === 'error') return <Retry onClick={users.retry} />
 return <UserList data={users.data} />`,
 	},
 	{
@@ -160,7 +161,7 @@ return <UserList data={users.data} />`,
 			'Runs abortable async actions imperatively, such as form submissions.',
 		name: 'useAsyncCallback',
 		returns:
-			'Async status and data or error, plus execute, cancel, and reset actions.',
+			'Async status and data or error, plus execute, cancel, and reset. A cancelled run goes back to the data it had.',
 		signature:
 			'<Args, T, E>(callback: AsyncCallback<Args, T>) => UseAsyncCallbackReturn<Args, T, E>',
 		slug: 'use-async-callback',
@@ -175,11 +176,12 @@ await saveOrder.execute(values)
 	{
 		category: 'Async and debounce',
 		description:
-			'Turns a query result into the five outcomes of a remote read, decided in the canonical order.',
+			'Turns a query result into the outcomes of a remote read, decided in the canonical order.',
 		name: 'useDataOutcome',
 		returns:
-			'A discriminated union on status: pending, denied, error, empty or success, plus retry.',
-		signature: '({ query, select?, empty?, denied? }) => DataOutcome<TData>',
+			'A union on status: pending, denied, not_found, error, empty or success, plus retry.',
+		signature:
+			'({ query, select?, empty?, denied?, notFound? }) => DataOutcome<TData>',
 		slug: 'use-data-outcome',
 		usage: `const outcome = useDataOutcome({
   query: useListInvoices(params),
@@ -199,7 +201,7 @@ await saveOrder.execute(values)
 		returns:
 			'{ outcome, hasMore, loadingMore, onLoadMore } — a failed further page keeps the rows on screen.',
 		signature:
-			'({ query, select, empty?, denied? }) => InfiniteDataOutcome<TItem>',
+			'({ query, select, empty?, denied?, notFound? }) => InfiniteDataOutcome<TItem>',
 		slug: 'use-infinite-data-outcome',
 		usage: `const { outcome, hasMore, loadingMore, onLoadMore } = useInfiniteDataOutcome({
   query: useListNotificationsInfinite(params),
@@ -226,8 +228,8 @@ await saveOrder.execute(values)
   300,
 )
 
-<Input onChangeText={search} />
-<Button onPress={search.flush}>Search now</Button>`,
+<Input onChange={search} />
+<Button onClick={search.flush}>Search now</Button>`,
 	},
 	{
 		category: 'Async and debounce',
@@ -239,7 +241,7 @@ await saveOrder.execute(values)
 		slug: 'use-debounce-value',
 		usage: `const [query, setQuery] = useDebounceValue('', 300)
 
-<Input onChangeText={setQuery} />
+<Input onChange={setQuery} />
 <ResultList query={query} />`,
 	},
 	{
@@ -253,12 +255,28 @@ await saveOrder.execute(values)
 		usage: `const [seconds, controls] = useCountdown({
   countStart: 60,
   countStop: 0,
-  intervalMs: 1000,
+  intervalMilliseconds: 1000,
 })
 
 <Text>{seconds}s</Text>
-<Button onPress={controls.startCountdown}>Start</Button>
-<Button onPress={controls.resetCountdown}>Reset</Button>`,
+<Button onClick={controls.startCountdown}>Start</Button>
+<Button onClick={controls.resetCountdown}>Reset</Button>`,
+	},
+	{
+		category: 'Lifecycle and timing',
+		description:
+			'Counts down to the resend_available_at of a code dispatch, once a second, and starts over on a new send.',
+		name: 'useResendCountdown',
+		returns:
+			'An object with seconds (whole seconds left, rounded up) and canResend (false before the first send).',
+		signature:
+			'(dispatch: ResendCountdownDispatch | null | undefined, options?: ResendCountdownOptions) => UseResendCountdownReturn',
+		slug: 'use-resend-countdown',
+		usage: `const { canResend, seconds } = useResendCountdown(dispatch)
+
+<Button disabledReason={canResend ? undefined : \`Resend in \${seconds}s\`} onClick={resend}>
+  Resend code
+</Button>`,
 	},
 	{
 		category: 'Lifecycle and timing',

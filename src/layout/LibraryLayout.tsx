@@ -1,10 +1,11 @@
+import { useRouterState } from '@tanstack/react-router'
 import type { CSSProperties, PropsWithChildren } from 'react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { DocsHeader } from '@/components/docs/DocsHeader'
 import type { SidebarSection } from '@/components/docs/DocsSidebar'
 import { DocsSidebar } from '@/components/docs/DocsSidebar'
-import { libraries } from '@/data/libraries'
+import { libraries, libraryAccent } from '@/data/libraries'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { cn } from '@/lib/utils'
 
@@ -32,10 +33,35 @@ export function LibraryLayout({
 	const isMobile = useIsMobile()
 	const [sidebarOpen, setSidebarOpen] = useState(!isMobile)
 
+	// Turning a tablet crosses the breakpoint with the page open: the menu
+	// follows the side it lands on, instead of covering the content.
+	useEffect(() => {
+		setSidebarOpen(!isMobile)
+	}, [
+		isMobile,
+	])
+
+	const mainRef = useRef<HTMLElement>(null)
+	const pathname = useRouterState({
+		select: (state) => state.location.pathname,
+	})
+
+	// The layout outlives its pages, so `<main>` — not the window — is what
+	// scrolls, and it would keep the previous page's offset. A hash-only change
+	// keeps the pathname, so in-page anchors still land where they point.
+	useEffect(() => {
+		mainRef.current?.scrollTo({
+			top: 0,
+		})
+	}, [
+		pathname,
+	])
+
 	const handleToggleSidebar = () => setSidebarOpen((prev) => !prev)
 	const handleCloseSidebar = () => setSidebarOpen(false)
 
-	const accent = libraries.find((lib) => lib.name === libraryName)?.color
+	const library = libraries.find((lib) => lib.name === libraryName)
+	const accent = library ? libraryAccent(library) : undefined
 
 	return (
 		<div
@@ -43,7 +69,7 @@ export function LibraryLayout({
 			style={
 				accent
 					? ({
-							'--lib-accent': `var(--tury-${accent})`,
+							'--lib-accent': accent,
 						} as CSSProperties)
 					: undefined
 			}
@@ -67,6 +93,7 @@ export function LibraryLayout({
 					fillViewport ? 'overflow-hidden' : 'overflow-y-auto',
 					sidebarOpen && !isMobile ? 'left-64' : 'left-0',
 				)}
+				ref={mainRef}
 			>
 				<div
 					className={cn(

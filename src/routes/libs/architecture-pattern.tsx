@@ -7,7 +7,7 @@ import { architecturePatternSections } from '@/data/search-items'
 function Page() {
 	return (
 		<LibraryLayout
-			githubUrl="https://github.com/turystack/architecture-pattern"
+			githubUrl="https://github.com/turystack/architecture-pattern-skill"
 			libraryName="@turystack/architecture-pattern"
 			sections={architecturePatternSections}
 		>
