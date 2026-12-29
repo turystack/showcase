@@ -52,9 +52,6 @@ function Page() {
 						},
 					]}
 				/>
-				<p className="text-muted-foreground text-sm">
-					Version 0.1.0, not published yet.
-				</p>
 			</div>
 
 			<div className="space-y-3">

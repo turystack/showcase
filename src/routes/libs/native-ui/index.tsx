@@ -140,14 +140,14 @@ function Page() {
 			<section className="space-y-3">
 				<h2 className="font-display font-semibold text-xl">Installation</h2>
 				<p className="max-w-prose text-muted-foreground text-sm">
-					Not published yet: apps consume the package from the monorepo path.
+					One npm package: Xcode and Gradle read it from node_modules.
 				</p>
 				<CodeBlock
 					tabs={[
 						{
 							code: `// Package.swift
-.package(path: "../native-ui/ios"),
-.product(name: "NativeUI", package: "ios")`,
+.package(name: "NativeUI", path: "node_modules/@turystack/native-ui/ios"),
+.product(name: "NativeUI", package: "NativeUI")`,
 							label: 'iOS · Swift Package',
 							language: 'swift',
 						},
@@ -161,14 +161,14 @@ dependencyResolutionManagement {
     // native-ui's modules name their plugins and libraries from this catalogue.
     versionCatalogs {
         create("libs") {
-            from(files("../native-ui/android/gradle/libs.versions.toml"))
+            from(files("node_modules/@turystack/native-ui/android/gradle/libs.versions.toml"))
         }
     }
 }
 
 include(":nativeui", ":nativei18n")
-project(":nativeui").projectDir = file("../native-ui/android/nativeui")
-project(":nativei18n").projectDir = file("../native-i18n/android/nativei18n")
+project(":nativeui").projectDir = file("node_modules/@turystack/native-ui/android/nativeui")
+project(":nativei18n").projectDir = file("node_modules/@turystack/native-i18n/android/nativei18n")
 
 // build.gradle.kts (root)
 plugins {
@@ -185,8 +185,8 @@ implementation(libs.firebase.messaging)`,
 							language: 'kotlin',
 						},
 						{
-							code: 'pnpm add @turystack/native-ui',
-							label: 'Contract · npm',
+							code: 'pnpm add -D @turystack/native-ui @turystack/native-i18n',
+							label: 'npm',
 							language: 'bash',
 						},
 					]}
@@ -209,6 +209,16 @@ implementation(libs.firebase.messaging)`,
 						@turystack/native-i18n
 					</Link>
 					, re-exported.
+				</p>
+				<p className="max-w-prose text-muted-foreground text-sm">
+					Reviewing screens in the running app:{' '}
+					<Link
+						className="text-lib hover:underline"
+						to="/libs/native-reviewer"
+					>
+						@turystack/native-reviewer
+					</Link>
+					.
 				</p>
 			</section>
 

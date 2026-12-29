@@ -1,0 +1,1 @@
+import{j as t,cI as e}from"./index-DLPMOQAV.js";import{A as i}from"./AudienceStage-C27_HvX-.js";import"./minimize2-icon-DYr_p39J.js";import"./CodeBlock-CsJ9h26p.js";import"./highlight-3bmFfEEO.js";import"./copy-kggszb7z.js";const o=e("backoffice");function s(){return o?t.jsx(i,{audience:o}):null}export{s as component};
