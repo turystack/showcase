@@ -21,8 +21,7 @@ const helpers = [
 		type: 'E2eSdkConfig',
 	},
 	{
-		description:
-			"fetch with the run's headers on product routes and the production edge",
+		description: "fetch with the run's headers on product routes",
 		name: 'testFetch(input, init?)',
 		type: 'Promise<Response>',
 	},
@@ -248,13 +247,17 @@ it('proves the phone of a sign-up', async () => {
 				</p>
 				<CodeBlock
 					code={`smoke('signs the owner in and reads who they are', async () => { … })
-smoke.runIf(outsideProduction())('creates a role and reads it back', async () => { … })`}
+smoke('creates a role and reads it back', async () => { … })
+
+// a charged card is no row: no test mark holds it
+smoke.runIf(outsideProduction())('charges the card of the order', async () => { … })`}
 					filename="e2e/console/iam/role.e2e.test.ts"
 					language="ts"
 				/>
 				<p className="max-w-3xl text-muted-foreground">
-					In prd the client refuses every write outside productionWriteRoutes
-					before it is sent: ProductionEdgeRefusal.
+					The suite writes in prd too: what it writes is is_test, and does not
+					exist outside the run. A write that names no run never leaves:
+					ProductionEdgeRefusal.
 				</p>
 			</section>
 
@@ -262,8 +265,7 @@ smoke.runIf(outsideProduction())('creates a role and reads it back', async () =>
 				<h2 className="font-display font-semibold text-xl">A generated SDK</h2>
 				<p className="max-w-3xl text-muted-foreground">
 					An SDK from @turystack/openapi-sdk speaks to the target as apiClient()
-					does: the run's headers on product routes, the production edge, every
-					status as a result.
+					does: the run's headers on product routes, every status as a result.
 				</p>
 				<CodeBlock
 					code={`const member = createMember(e2eSdk(owner))

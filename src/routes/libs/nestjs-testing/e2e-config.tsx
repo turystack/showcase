@@ -22,12 +22,6 @@ const options = [
 		type: "'smoke' | 'full'",
 	},
 	{
-		description: 'METHOD /path/{param}: the only writes a prd smoke sends',
-		name: 'productionWriteRoutes',
-		required: true,
-		type: 'readonly string[]',
-	},
-	{
 		description: 'The folder of the config: e2e/ and the report',
 		name: 'root',
 		required: true,
@@ -110,7 +104,6 @@ function Page() {
 export default e2eConfig({
   contract: './src/contract.ts',
   localSetup: './vitest.e2e.local.ts',
-  productionWriteRoutes: ['POST /api/v1/auth/sign-in', 'POST /api/v1/auth/token'],
   root: import.meta.dirname,
   suite: 'full',
   target: 'local',
@@ -123,7 +116,6 @@ export default e2eConfig({
   contract: './src/contract.ts',
   environmentFile: '../../.env',
   exclude: ['e2e/backoffice/**'],
-  productionWriteRoutes: […],
   root: import.meta.dirname,
   suite: 'smoke', // or 'full'
   target: 'stage',
@@ -144,7 +136,6 @@ export default e2eConfig({
 					code={`export default e2eConfig({
   emulatorOnly: true, // local endpoint, the keys test/test, no profile
   localSetup: './vitest.e2e.local.ts',
-  productionWriteRoutes: [],
   root: import.meta.dirname,
   suite: 'full',
   target: 'local',

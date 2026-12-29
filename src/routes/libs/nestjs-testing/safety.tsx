@@ -79,7 +79,7 @@ const rules = [
 	{
 		description: 'Run header without the key, or of a closed run',
 		name: 'Product route',
-		type: 'ignored: not marked',
+		type: '403 run_not_proven',
 	},
 	{
 		description: 'No tenant and no person is removed',

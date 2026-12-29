@@ -56,12 +56,6 @@ const options = [
 		type: '{ api, sites }',
 	},
 	{
-		description: 'The only writes the browser may send in prd',
-		name: 'productionWriteRoutes',
-		required: true,
-		type: 'readonly string[]',
-	},
-	{
 		description: "The app's folder, or the config's import.meta.url",
 		name: 'root',
 		required: true,
@@ -94,8 +88,6 @@ function Page() {
 					code={`// playwright.config.ts
 import { playwrightE2eConfig } from '@turystack/react-testing/e2e/config'
 
-import { PRODUCTION_WRITE_ROUTES } from '@acme/oauth-clients/e2e'
-
 export default playwrightE2eConfig({
   app: 'console',                 // the site the browser opens: CONSOLE_ORIGIN (AUTH_APP_URL for auth)
   environmentFiles: ['../../.env'],
@@ -104,7 +96,6 @@ export default playwrightE2eConfig({
     api: { folder: '../api', script: 'e2e:serve' },   // the API's own local target
     sites: { auth: '../auth', console: '.' },          // each built dist/, behind vite preview
   },
-  productionWriteRoutes: PRODUCTION_WRITE_ROUTES,
   root: import.meta.url,
 })`}
 					filename="playwright.config.ts"
@@ -142,8 +133,9 @@ test('saves a new name', async ({ page, tenant }) => { /* … */ })`}
 					language="ts"
 				/>
 				<p className="max-w-3xl text-muted-foreground">
-					tenant is the file's own organization and owner, named by its path. In
-					prd a case that writes is runIf(outsideProduction()).
+					tenant is the file's own organization and owner, named by its path.
+					Cases write in prd too: the rows are is_test. Only an effect no mark
+					holds, a charged card, is runIf(outsideProduction()).
 				</p>
 			</section>
 

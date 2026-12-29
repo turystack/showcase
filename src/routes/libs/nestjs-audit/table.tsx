@@ -57,7 +57,7 @@ changes              jsonb         no    { field: { before, after } }, {} by def
 fact_reference      text          no    <action>:<fact identifier>, unique
 occurred_at          timestamptz   no    when it happened, by the producer's clock
 created_at           timestamptz   no    when the trail wrote it (the database's clock)
-is_test              boolean       no    added by the schema builder; true inside runInTestContext`}
+is_test              boolean       no    added by the schema builder; true inside a test`}
 					filename="audit_event"
 					language="bash"
 				/>

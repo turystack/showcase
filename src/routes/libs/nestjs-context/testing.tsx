@@ -42,6 +42,28 @@ expect(session.createdAt).toEqual(now) // toEqual: now() returns a copy`}
 					An invalid date throws a RangeError.
 				</p>
 			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">runInTest</h2>
+				<p className="text-muted-foreground">
+					Marks an operation as part of a test. It comes from the root entry:
+					the app itself opens it for a proven request.
+				</p>
+				<CodeBlock
+					code={`import { currentTest, isInTest, runInTest } from '@turystack/nestjs-context'
+
+await runInTest({ runId }, async () => {
+  isInTest()     // true
+  currentTest()  // { runId }
+})`}
+					filename="test-run.ts"
+					language="ts"
+				/>
+				<p className="text-muted-foreground">
+					Rows written inside it are is_test, unseen outside. An event carries
+					the mark to the worker.
+				</p>
+			</div>
 		</div>
 	)
 }

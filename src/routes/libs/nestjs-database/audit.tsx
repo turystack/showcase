@@ -197,11 +197,11 @@ currentAuditActor() // the id stamped right now, or undefined`}
 					</li>
 				</ul>
 				<CodeBlock
-					code={`import { runInTestContext } from '@turystack/nestjs-database'
+					code={`import { runInTest } from '@turystack/nestjs-context'
 
 await orderRepository.insert({ status: 'new' })  // is_test = false
 
-await runInTestContext(() =>
+await runInTest({ runId }, () =>
   orderRepository.insert({ status: 'new' }),     // is_test = true
 )
 
@@ -237,21 +237,25 @@ await orderRepository.insert({ status: 'new', is_test: true })
 					DynamoDB insertMany is a batch put. It overwrites the item, the mark
 					included.
 				</p>
+				<p className="text-muted-foreground">
+					Outside a test, a test row does not exist: no read answers it, no
+					write lands on it, on every environment.
+				</p>
 				<CodeBlock
-					code={`import {
-  IS_TEST_COLUMN,             // 'is_test'
-  isInTestContext,
-  registerTestContextReader,
-  runInTestContext,
-  type TestContextReader,
-} from '@turystack/nestjs-database'
+					code={`// a provider's webhook arrives with no mark: ask the row it names
+const isTest = await orderRepository.isTestRow({
+  where: (order, { eq }) => eq(order.payment_id, paymentId),
+})
 
-runInTestContext(() => next())       // a middleware that validated the run
-isInTestContext()                    // what the repository reads
-registerTestContextReader(reader)    // a second source; undefined removes it`}
-					filename="test-context.ts"
+// only SQL written by hand filters by itself
+sql\`select count(*) from "order" where not is_test\``}
+					filename="settle-payment.ts"
 					language="ts"
 				/>
+				<p className="text-muted-foreground text-sm">
+					The database reads the mark from ContextModule of
+					@turystack/nestjs-context: the API and the workers import it.
+				</p>
 			</div>
 		</div>
 	)

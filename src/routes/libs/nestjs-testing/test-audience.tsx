@@ -237,8 +237,12 @@ TestAudienceModule.register((config) => ({
 					x-api-key runs inside the run: what it writes is is_test.
 				</p>
 				<p className="max-w-3xl text-muted-foreground">
-					Without both, the headers are ignored: a real person never marks
-					anything. A stage's CORS and edge must let both through.
+					One that names a run without proving it is refused: 403
+					testing.run_not_proven. Let through, a test would write real data.
+				</p>
+				<p className="max-w-3xl text-muted-foreground">
+					A stage's CORS and edge must let both headers through. The suite
+					checks it before its first test, and stops if they do not.
 				</p>
 			</section>
 

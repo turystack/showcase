@@ -17,7 +17,7 @@ const entries = [
 	},
 	{
 		description:
-			"Playwright's test with the run, tenant and stage fixtures, signInOperator, the production edge",
+			"Playwright's test with the run, tenant and stage fixtures, signInOperator",
 		name: '@turystack/react-testing/e2e',
 		type: 'e2e',
 	},
