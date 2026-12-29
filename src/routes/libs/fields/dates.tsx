@@ -124,6 +124,23 @@ civilOf(new Date('2026-01-01T00:00:00Z'), 'America/Sao_Paulo')
 					language="ts"
 				/>
 			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					PlannedDateTimeSchema
+				</h2>
+				<p className="text-muted-foreground">
+					The date and time of a plan. More than yearsAhead ahead (5 by default)
+					is refused; the recent past passes.
+				</p>
+				<CodeBlock
+					code={`import { PlannedDateTimeSchema } from '@turystack/fields'
+
+PlannedDateTimeSchema({ yearsAhead: 2 }) // a mistyped 2126 → out_of_range`}
+					filename="schedule.ts"
+					language="ts"
+				/>
+			</div>
 		</div>
 	)
 }

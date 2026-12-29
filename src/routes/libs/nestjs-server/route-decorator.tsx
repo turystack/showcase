@@ -337,6 +337,69 @@ defineRoute({ access: 'public', audience: 'console', path: 'session:sign-out', /
 					</li>
 				</ul>
 			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">Optional sign-in</h2>
+				<p className="text-muted-foreground">
+					A route under @OptionalAuth() publishes x-access: optional and a
+					security that admits no credential. The contract declares it too.
+				</p>
+				<CodeBlock
+					code={`defineRoute({
+  audience: 'member',
+  method: 'GET',
+  operationId: 'getEvent',
+  optionalAuth: true,
+  path: 'events/{event_id}',
+  // …
+})`}
+					filename="event.controller.contract.ts"
+					language="ts"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					Extending the document
+				</h2>
+				<p className="text-muted-foreground">
+					document has the last word on each audience’s OpenAPI document, for
+					what the routes cannot say.
+				</p>
+				<CodeBlock
+					code={`defineContract({
+  document: (document, audience) =>
+    audience === 'console' ? { ...document, 'x-topics': TOPICS } : document,
+  routes,
+  title: 'Acme',
+})`}
+					filename="contract.ts"
+					language="ts"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					Closed action impacts
+				</h2>
+				<p className="text-muted-foreground">
+					defineActionImpact closes the kinds an action reaches and gives every
+					notice a stable code.
+				</p>
+				<CodeBlock
+					code={`export const actionImpact = defineActionImpact({
+  kinds: ['invoice', 'membership'],
+  notices: {
+    getOrderImpact: { cancel: { notice: 'order.cancel_without_refund' } },
+  },
+})
+
+defineContract({ routes: routes.map(actionImpact.route), title: 'Acme' })
+// a controller answers with actionImpact.answer`}
+					filename="action-impact.ts"
+					language="ts"
+				/>
+			</div>
 		</div>
 	)
 }

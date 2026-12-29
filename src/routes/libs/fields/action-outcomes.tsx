@@ -206,6 +206,29 @@ const saveOrderResponse = orderResponse.extend({ warnings: WarningsSchema() })
 					language="ts"
 				/>
 			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">Availability</h2>
+				<p className="text-muted-foreground">
+					Whether a value is free, and why not: one query and one response for
+					every “is it taken” read.
+				</p>
+				<CodeBlock
+					code={`import {
+  AvailabilityQuerySchema,
+  AvailabilityResponseSchema,
+  availabilityOf,
+} from '@turystack/fields'
+
+const query = AvailabilityQuerySchema(['slug'])
+const response = AvailabilityResponseSchema(['slug'], ['organization.slug_taken'])
+
+// in the use-case, with the exception the write would throw
+return availabilityOf(input, taken ? SlugTakenException : undefined)`}
+					filename="organization.controller.contract.ts"
+					language="ts"
+				/>
+			</div>
 		</div>
 	)
 }

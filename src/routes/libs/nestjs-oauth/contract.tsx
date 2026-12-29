@@ -184,6 +184,58 @@ redirectOrigins()
 					shows an error.
 				</p>
 			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">Native routes</h2>
+				<p className="text-muted-foreground">
+					OAuthModule serves the two routes an app signs in with. Spread them
+					into the contract, and the generated clients carry them.
+				</p>
+				<CodeBlock
+					code={`import { oauthNativeRoutes } from '@turystack/nestjs-oauth/routes'
+
+export const routes = [...oauthNativeRoutes, ...accountRoutes]
+// POST auth/transactions · POST auth/session:refresh`}
+					filename="apps/api/src/contract/contract.ts"
+					language="ts"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					A page never ends an app’s sign-in
+				</h2>
+				<p className="text-muted-foreground">
+					OAuthModule refuses, on every route, a request with an Origin that
+					names a transaction an app started. allowNativeTransactionInBrowser
+					turns it off.
+				</p>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					The nonce of a social sign-in
+				</h2>
+				<p className="text-muted-foreground">
+					It ties the provider’s token to the sign-in that asked for it. The
+					page and the API derive the same value.
+				</p>
+				<CodeBlock
+					code={`// apps/auth — asks the provider for it
+import { transactionNonceOf } from '@turystack/nestjs-oauth/contract'
+
+const nonce = await transactionNonceOf(transactionId)
+
+// apps/api — demands it back
+import { providerNonceOf } from '@turystack/nestjs-oauth'
+
+await socialAuth.resolveIdentity('google', idToken, {
+  nonce: await providerNonceOf(transaction), // undefined for an app's sign-in
+})`}
+					filename="nonce.ts"
+					language="ts"
+				/>
+			</div>
 		</div>
 	)
 }

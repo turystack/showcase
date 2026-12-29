@@ -22,6 +22,16 @@ const inputProps = [
 		required: true,
 		type: 'string',
 	},
+	{
+		description: 'The nonce the sign-in started with; Google and Apple.',
+		name: 'options.nonce',
+		type: 'string',
+	},
+	{
+		description: 'The error thrown when the token is refused.',
+		name: 'options.refusal',
+		type: '(error: SocialAuthUnauthorizedException) => Error',
+	},
 ]
 
 const profileProps = [
@@ -75,7 +85,11 @@ function Page() {
 				<CodeBlock
 					code={`import { SocialAuthService, type SocialAuthProvider } from '@turystack/nestjs-social-auth'
 
-resolveIdentity<P extends SocialAuthProvider>(provider: P, token: string): Promise<SocialAuthProfileOf<P>>
+resolveIdentity<P extends SocialAuthProvider>(
+  provider: P,
+  token: string,
+  options?: SocialAuthResolveOptionsOf<P>,
+): Promise<SocialAuthProfileOf<P>>
 
 // The return type narrows per provider:
 // resolveIdentity('apple', token)  → { provider: 'apple'; name: null; avatar: null; ... }
@@ -146,7 +160,7 @@ function describe(profile: SocialAuthProfile) {
 					resolveIdentity parameters
 				</h2>
 				<p className="text-muted-foreground">
-					Two positional arguments — there is no options object.
+					Two positional arguments, and the options as a third.
 				</p>
 				<PropsTable props={inputProps} />
 			</div>
@@ -226,6 +240,23 @@ try {
   }
 }`}
 					filename="auth.controller.ts"
+					language="ts"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					Linking an identity
+				</h2>
+				<p className="text-muted-foreground">
+					Where the person is already signed in, a 401 reads as a session that
+					ended. The caller picks the error instead.
+				</p>
+				<CodeBlock
+					code={`await this.socialAuthService.resolveIdentity(provider, token, {
+  refusal: () => new accountExceptions.verificationFailed(),
+})`}
+					filename="link-identity.use-case.ts"
 					language="ts"
 				/>
 			</div>

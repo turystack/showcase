@@ -303,6 +303,54 @@ NotificationsSenderModule.forRoot({ topics: [...shippingTopics, ...chatTopics] }
 					takes one of the two modules, never both.
 				</p>
 			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					defineNotifications
+				</h2>
+				<p className="text-muted-foreground">
+					The domains that notify and what each app serves, in one declaration.
+					The permission of each route follows from the app’s namespace.
+				</p>
+				<CodeBlock
+					code={`import { defineNotifications } from '@turystack/nestjs-notifications/contract'
+
+export const notifications = defineNotifications({
+  audiences: {
+    backoffice: ['inbox'],
+    console: { organization: 'session', serves: ['inbox', 'preferences', 'alerts'] },
+    management: { like: 'console', push: true },
+    member: { namespace: 'customer', organization: 'query', serves: ['inbox', 'push'] },
+  },
+  domains: [iamNotifications, billingNotifications], // { topics, alertSources }
+  permissions: PERMISSION_KEYS, // a missing key does not compile
+})`}
+					filename="notifications.ts"
+					language="ts"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					What an app hears, in the document
+				</h2>
+				<p className="text-muted-foreground">
+					notificationDocument lists the keys of each topic, alert and realtime
+					event, for a native app to read.
+				</p>
+				<CodeBlock
+					code={`defineContract({
+  document: notificationDocument(notifications, {
+    audiences: ['member'],
+    realtime: { events: [{ channel: CONVERSATION, schema: messageCreated }] },
+  }),
+  routes: notificationRoutes(notifications),
+  title: 'Acme',
+})`}
+					filename="contract.ts"
+					language="ts"
+				/>
+			</div>
 		</div>
 	)
 }

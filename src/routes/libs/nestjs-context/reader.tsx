@@ -112,6 +112,25 @@ await this.markOverdue.execute(input, { reader: systemReader() })`}
 					writes. Both need zod.
 				</p>
 			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
+					openReaderFromContext
+				</h2>
+				<p className="text-muted-foreground">
+					For a route anyone may open: the person when there is a profile,
+					public when there is none. A profile with no actor throws.
+				</p>
+				<CodeBlock
+					code={`import { openReaderFromContext } from '@turystack/nestjs-context'
+
+const reader = openReaderFromContext(this.context.get(), profile)
+
+return this.getProduct.execute(input, { reader })`}
+					filename="get-product.controller.ts"
+					language="ts"
+				/>
+			</div>
 		</div>
 	)
 }
