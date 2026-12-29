@@ -1,1 +1,0 @@
-import{j as o,cI as e}from"./index-DLPMOQAV.js";import{A as r}from"./AudienceStage-C27_HvX-.js";import"./minimize2-icon-DYr_p39J.js";import"./CodeBlock-CsJ9h26p.js";import"./highlight-3bmFfEEO.js";import"./copy-kggszb7z.js";const t=e("checkout");function s(){return t?o.jsx(r,{audience:t}):null}export{s as component};

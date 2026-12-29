@@ -28,72 +28,6 @@ const options = [
 	},
 ]
 
-const steps = [
-	{
-		description: 'The screen stands still, dialogs included',
-		name: 'Review',
-		type: 'button',
-	},
-	{
-		description:
-			'Slide a finger: what is under it lights up with its name. Let go to choose',
-		name: 'Element',
-		type: 'touch',
-	},
-	{
-		description: 'Go to what is around the element and back',
-		name: 'Larger, Smaller',
-		type: 'buttons',
-	},
-	{
-		description: 'Drag an area, or take the screen as it is',
-		name: 'Area, Whole page',
-		type: 'buttons',
-	},
-	{
-		description: 'Only here, or everywhere that component is used',
-		name: 'Comment',
-		type: 'text',
-	},
-	{
-		description: 'Note, List, Test cases and Done, as on the web',
-		name: 'More',
-		type: 'menu',
-	},
-]
-
-const fields = [
-	{
-		description: 'The app, the platform and the screen: shop://ios/orders',
-		name: 'url',
-		type: 'string',
-	},
-	{
-		description:
-			'By testId and position: [testId="orders"] > Item:nth-of-type(2)',
-		name: 'element.selector',
-		type: 'string',
-	},
-	{
-		description:
-			'The file that declares the component. Missing when it cannot be told',
-		name: 'component_files',
-		type: 'string[]',
-	},
-	{
-		description: 'Always empty',
-		name: 'scroll',
-		type: 'object',
-	},
-]
-
-const limits = [
-	'SwiftUI does not name what is inside a ForEach. A row of a List is named.',
-	'It reads SwiftUI through debug APIs: a new iOS may need a fix here.',
-	'A map or a video may come out blank in the screenshot.',
-	'What a password field holds is never read.',
-]
-
 function Page() {
 	return (
 		<div className="space-y-10">
@@ -127,32 +61,26 @@ function Page() {
 			</section>
 
 			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">iOS</h2>
+				<h2 className="font-display font-semibold text-xl">
+					Start it in the app
+				</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					iOS 18 or later. The Swift package is ios/NativeReviewer, and
-					Info.plist needs NSAllowsLocalNetworking.
+					One line in each app:{' '}
+					<Link
+						className="text-lib underline underline-offset-4"
+						to="/libs/native-reviewer/ios"
+					>
+						iOS
+					</Link>{' '}
+					and{' '}
+					<Link
+						className="text-lib underline underline-offset-4"
+						to="/libs/native-reviewer/android"
+					>
+						Android
+					</Link>
+					. Nothing to add to a screen.
 				</p>
-				<CodeBlock
-					code={`import NativeReviewer
-
-init() {
-    NativeReviewer.start(app: "shop")
-}`}
-					language="swift"
-				/>
-			</section>
-
-			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Android</h2>
-				<p className="max-w-3xl text-muted-foreground">
-					Android 10 or later. The module is android/nativereviewer, from
-					debugImplementation. A debug build needs usesCleartextTraffic.
-				</p>
-				<CodeBlock
-					code={`// before setContent, in the debug source set
-NativeReviewer.start(application, app = "shop")`}
-					language="kotlin"
-				/>
 			</section>
 
 			<section className="space-y-4">
@@ -167,31 +95,6 @@ NativeReviewer.start(application, app = "shop")`}
 					emulators and an Android phone on the cable, not an iPhone.
 				</p>
 				<PropsTable props={options} />
-			</section>
-
-			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Use</h2>
-				<PropsTable props={steps} />
-			</section>
-
-			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">
-					What changes in a record
-				</h2>
-				<PropsTable props={fields} />
-				<p className="max-w-3xl text-muted-foreground">
-					The path comes from the screen's name in the code: OrderDetailsPage is
-					/order-details on both platforms, so one test case serves both.
-				</p>
-			</section>
-
-			<section className="space-y-4">
-				<h2 className="font-display font-semibold text-xl">Limits</h2>
-				<ul className="list-disc space-y-2 pl-5 text-muted-foreground">
-					{limits.map((limit) => (
-						<li key={limit}>{limit}</li>
-					))}
-				</ul>
 			</section>
 		</div>
 	)

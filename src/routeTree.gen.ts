@@ -338,6 +338,11 @@ import { Route as LibsNestjsAccessAccessModuleRouteImport } from './routes/libs/
 import { Route as LibsNativeUiTokensRouteImport } from './routes/libs/native-ui/tokens'
 import { Route as LibsNativeUiIconsRouteImport } from './routes/libs/native-ui/icons'
 import { Route as LibsNativeTestingE2eRouteImport } from './routes/libs/native-testing/e2e'
+import { Route as LibsNativeReviewerRecordsRouteImport } from './routes/libs/native-reviewer/records'
+import { Route as LibsNativeReviewerMarkingRouteImport } from './routes/libs/native-reviewer/marking'
+import { Route as LibsNativeReviewerLimitsRouteImport } from './routes/libs/native-reviewer/limits'
+import { Route as LibsNativeReviewerIosRouteImport } from './routes/libs/native-reviewer/ios'
+import { Route as LibsNativeReviewerAndroidRouteImport } from './routes/libs/native-reviewer/android'
 import { Route as LibsNativeMoldaValidationRouteImport } from './routes/libs/native-molda/validation'
 import { Route as LibsNativeMoldaStatusRouteImport } from './routes/libs/native-molda/status'
 import { Route as LibsNativeMoldaLoggingRouteImport } from './routes/libs/native-molda/logging'
@@ -2341,6 +2346,35 @@ const LibsNativeTestingE2eRoute = LibsNativeTestingE2eRouteImport.update({
   path: '/e2e',
   getParentRoute: () => LibsNativeTestingRoute,
 } as any)
+const LibsNativeReviewerRecordsRoute =
+  LibsNativeReviewerRecordsRouteImport.update({
+    id: '/records',
+    path: '/records',
+    getParentRoute: () => LibsNativeReviewerRoute,
+  } as any)
+const LibsNativeReviewerMarkingRoute =
+  LibsNativeReviewerMarkingRouteImport.update({
+    id: '/marking',
+    path: '/marking',
+    getParentRoute: () => LibsNativeReviewerRoute,
+  } as any)
+const LibsNativeReviewerLimitsRoute =
+  LibsNativeReviewerLimitsRouteImport.update({
+    id: '/limits',
+    path: '/limits',
+    getParentRoute: () => LibsNativeReviewerRoute,
+  } as any)
+const LibsNativeReviewerIosRoute = LibsNativeReviewerIosRouteImport.update({
+  id: '/ios',
+  path: '/ios',
+  getParentRoute: () => LibsNativeReviewerRoute,
+} as any)
+const LibsNativeReviewerAndroidRoute =
+  LibsNativeReviewerAndroidRouteImport.update({
+    id: '/android',
+    path: '/android',
+    getParentRoute: () => LibsNativeReviewerRoute,
+  } as any)
 const LibsNativeMoldaValidationRoute =
   LibsNativeMoldaValidationRouteImport.update({
     id: '/validation',
@@ -3645,6 +3679,11 @@ export interface FileRoutesByFullPath {
   '/libs/native-molda/logging': typeof LibsNativeMoldaLoggingRoute
   '/libs/native-molda/status': typeof LibsNativeMoldaStatusRoute
   '/libs/native-molda/validation': typeof LibsNativeMoldaValidationRoute
+  '/libs/native-reviewer/android': typeof LibsNativeReviewerAndroidRoute
+  '/libs/native-reviewer/ios': typeof LibsNativeReviewerIosRoute
+  '/libs/native-reviewer/limits': typeof LibsNativeReviewerLimitsRoute
+  '/libs/native-reviewer/marking': typeof LibsNativeReviewerMarkingRoute
+  '/libs/native-reviewer/records': typeof LibsNativeReviewerRecordsRoute
   '/libs/native-testing/e2e': typeof LibsNativeTestingE2eRoute
   '/libs/native-ui/icons': typeof LibsNativeUiIconsRoute
   '/libs/native-ui/tokens': typeof LibsNativeUiTokensRoute
@@ -4112,6 +4151,11 @@ export interface FileRoutesByTo {
   '/libs/native-molda/logging': typeof LibsNativeMoldaLoggingRoute
   '/libs/native-molda/status': typeof LibsNativeMoldaStatusRoute
   '/libs/native-molda/validation': typeof LibsNativeMoldaValidationRoute
+  '/libs/native-reviewer/android': typeof LibsNativeReviewerAndroidRoute
+  '/libs/native-reviewer/ios': typeof LibsNativeReviewerIosRoute
+  '/libs/native-reviewer/limits': typeof LibsNativeReviewerLimitsRoute
+  '/libs/native-reviewer/marking': typeof LibsNativeReviewerMarkingRoute
+  '/libs/native-reviewer/records': typeof LibsNativeReviewerRecordsRoute
   '/libs/native-testing/e2e': typeof LibsNativeTestingE2eRoute
   '/libs/native-ui/icons': typeof LibsNativeUiIconsRoute
   '/libs/native-ui/tokens': typeof LibsNativeUiTokensRoute
@@ -4647,6 +4691,11 @@ export interface FileRoutesById {
   '/libs/native-molda/logging': typeof LibsNativeMoldaLoggingRoute
   '/libs/native-molda/status': typeof LibsNativeMoldaStatusRoute
   '/libs/native-molda/validation': typeof LibsNativeMoldaValidationRoute
+  '/libs/native-reviewer/android': typeof LibsNativeReviewerAndroidRoute
+  '/libs/native-reviewer/ios': typeof LibsNativeReviewerIosRoute
+  '/libs/native-reviewer/limits': typeof LibsNativeReviewerLimitsRoute
+  '/libs/native-reviewer/marking': typeof LibsNativeReviewerMarkingRoute
+  '/libs/native-reviewer/records': typeof LibsNativeReviewerRecordsRoute
   '/libs/native-testing/e2e': typeof LibsNativeTestingE2eRoute
   '/libs/native-ui/icons': typeof LibsNativeUiIconsRoute
   '/libs/native-ui/tokens': typeof LibsNativeUiTokensRoute
@@ -5182,6 +5231,11 @@ export interface FileRouteTypes {
     | '/libs/native-molda/logging'
     | '/libs/native-molda/status'
     | '/libs/native-molda/validation'
+    | '/libs/native-reviewer/android'
+    | '/libs/native-reviewer/ios'
+    | '/libs/native-reviewer/limits'
+    | '/libs/native-reviewer/marking'
+    | '/libs/native-reviewer/records'
     | '/libs/native-testing/e2e'
     | '/libs/native-ui/icons'
     | '/libs/native-ui/tokens'
@@ -5649,6 +5703,11 @@ export interface FileRouteTypes {
     | '/libs/native-molda/logging'
     | '/libs/native-molda/status'
     | '/libs/native-molda/validation'
+    | '/libs/native-reviewer/android'
+    | '/libs/native-reviewer/ios'
+    | '/libs/native-reviewer/limits'
+    | '/libs/native-reviewer/marking'
+    | '/libs/native-reviewer/records'
     | '/libs/native-testing/e2e'
     | '/libs/native-ui/icons'
     | '/libs/native-ui/tokens'
@@ -6183,6 +6242,11 @@ export interface FileRouteTypes {
     | '/libs/native-molda/logging'
     | '/libs/native-molda/status'
     | '/libs/native-molda/validation'
+    | '/libs/native-reviewer/android'
+    | '/libs/native-reviewer/ios'
+    | '/libs/native-reviewer/limits'
+    | '/libs/native-reviewer/marking'
+    | '/libs/native-reviewer/records'
     | '/libs/native-testing/e2e'
     | '/libs/native-ui/icons'
     | '/libs/native-ui/tokens'
@@ -8967,6 +9031,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNativeTestingE2eRouteImport
       parentRoute: typeof LibsNativeTestingRoute
     }
+    '/libs/native-reviewer/records': {
+      id: '/libs/native-reviewer/records'
+      path: '/records'
+      fullPath: '/libs/native-reviewer/records'
+      preLoaderRoute: typeof LibsNativeReviewerRecordsRouteImport
+      parentRoute: typeof LibsNativeReviewerRoute
+    }
+    '/libs/native-reviewer/marking': {
+      id: '/libs/native-reviewer/marking'
+      path: '/marking'
+      fullPath: '/libs/native-reviewer/marking'
+      preLoaderRoute: typeof LibsNativeReviewerMarkingRouteImport
+      parentRoute: typeof LibsNativeReviewerRoute
+    }
+    '/libs/native-reviewer/limits': {
+      id: '/libs/native-reviewer/limits'
+      path: '/limits'
+      fullPath: '/libs/native-reviewer/limits'
+      preLoaderRoute: typeof LibsNativeReviewerLimitsRouteImport
+      parentRoute: typeof LibsNativeReviewerRoute
+    }
+    '/libs/native-reviewer/ios': {
+      id: '/libs/native-reviewer/ios'
+      path: '/ios'
+      fullPath: '/libs/native-reviewer/ios'
+      preLoaderRoute: typeof LibsNativeReviewerIosRouteImport
+      parentRoute: typeof LibsNativeReviewerRoute
+    }
+    '/libs/native-reviewer/android': {
+      id: '/libs/native-reviewer/android'
+      path: '/android'
+      fullPath: '/libs/native-reviewer/android'
+      preLoaderRoute: typeof LibsNativeReviewerAndroidRouteImport
+      parentRoute: typeof LibsNativeReviewerRoute
+    }
     '/libs/native-molda/validation': {
       id: '/libs/native-molda/validation'
       path: '/validation'
@@ -10768,10 +10867,20 @@ const LibsNativeMoldaRouteWithChildren = LibsNativeMoldaRoute._addFileChildren(
 )
 
 interface LibsNativeReviewerRouteChildren {
+  LibsNativeReviewerAndroidRoute: typeof LibsNativeReviewerAndroidRoute
+  LibsNativeReviewerIosRoute: typeof LibsNativeReviewerIosRoute
+  LibsNativeReviewerLimitsRoute: typeof LibsNativeReviewerLimitsRoute
+  LibsNativeReviewerMarkingRoute: typeof LibsNativeReviewerMarkingRoute
+  LibsNativeReviewerRecordsRoute: typeof LibsNativeReviewerRecordsRoute
   LibsNativeReviewerIndexRoute: typeof LibsNativeReviewerIndexRoute
 }
 
 const LibsNativeReviewerRouteChildren: LibsNativeReviewerRouteChildren = {
+  LibsNativeReviewerAndroidRoute: LibsNativeReviewerAndroidRoute,
+  LibsNativeReviewerIosRoute: LibsNativeReviewerIosRoute,
+  LibsNativeReviewerLimitsRoute: LibsNativeReviewerLimitsRoute,
+  LibsNativeReviewerMarkingRoute: LibsNativeReviewerMarkingRoute,
+  LibsNativeReviewerRecordsRoute: LibsNativeReviewerRecordsRoute,
   LibsNativeReviewerIndexRoute: LibsNativeReviewerIndexRoute,
 }
 

@@ -2952,8 +2952,38 @@ export const nativeReviewerSections: SidebarSection[] = [
 				label: 'Introduction',
 				to: '/libs/native-reviewer',
 			},
+			{
+				label: 'iOS',
+				to: '/libs/native-reviewer/ios',
+			},
+			{
+				label: 'Android',
+				to: '/libs/native-reviewer/android',
+			},
 		],
 		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Marking a screen',
+				to: '/libs/native-reviewer/marking',
+			},
+			{
+				label: 'Records',
+				to: '/libs/native-reviewer/records',
+			},
+		],
+		title: 'Working with marks',
+	},
+	{
+		items: [
+			{
+				label: 'Limits',
+				to: '/libs/native-reviewer/limits',
+			},
+		],
+		title: 'Reference',
 	},
 ]
 

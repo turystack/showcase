@@ -1,0 +1,9 @@
+import{j as e}from"./index-CTlDq7Xf.js";import{C as t}from"./CodeBlock-Bf8lfgvL.js";import"./highlight-BZrWT31x.js";import"./copy-DwgYZN3K.js";function l(){return e.jsxs("div",{className:"space-y-10",children:[e.jsxs("div",{children:[e.jsx("h1",{className:"font-bold font-display text-3xl tracking-tight",children:"iOS"}),e.jsx("p",{className:"mt-3 text-lg text-muted-foreground",children:"iOS 18 or later. A Swift package and one line in the app."})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Add the package"}),e.jsx("p",{className:"max-w-3xl text-muted-foreground",children:"The package is in node_modules/@turystack/native-reviewer/ios/NativeReviewer. Add it to the app as a local package."})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Start"}),e.jsx("p",{className:"max-w-3xl text-muted-foreground",children:"In the init of the app, before any view is made."}),e.jsx(t,{code:`import NativeReviewer
+
+init() {
+    NativeReviewer.start(app: "shop")
+}`,language:"swift"})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Allow the local server"}),e.jsx("p",{className:"max-w-3xl text-muted-foreground",children:"The button talks to this computer over HTTP, so Info.plist needs this key."}),e.jsx(t,{code:`<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+</dict>`,language:"xml"})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Turn it off for a launch"}),e.jsx("p",{className:"max-w-3xl text-muted-foreground",children:"Set it in the environment of the scheme."}),e.jsx(t,{code:"NATIVE_REVIEWER=off",language:"bash"})]})]})}export{l as component};
