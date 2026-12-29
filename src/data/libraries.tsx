@@ -136,6 +136,15 @@ export const libraries = [
 	{
 		category: 'Native' as const,
 		description:
+			'One config file for the iPhone and Android apps: projects, icons, clients, texts, builds and a gateway for real devices.',
+		href: '/libs/native-config' as const,
+		icon: <Settings2 size={20} />,
+		name: '@turystack/native-config',
+		tagline: 'Native Config',
+	},
+	{
+		category: 'Native' as const,
+		description:
 			'The review bar for iPhone and Android apps in development: mark a screen on the device, leave a comment for an agent to resolve.',
 		href: '/libs/native-reviewer' as const,
 		icon: <MessageSquarePlus size={20} />,

@@ -105,7 +105,7 @@ function Page() {
 				/>
 				<p className="max-w-3xl text-muted-foreground">
 					Here it reads apps/api/openapi/customer.json, one audience's document.
-					A second audience is a second config.
+					For several audiences, give defineConfig a list.
 				</p>
 				<PropsTable props={configProps} />
 			</section>

@@ -128,7 +128,7 @@ function Page() {
 					suite's code.
 				</p>
 				<CodeBlock
-					code={`reads     API_URL, TEST_API_KEY, every site's address (dev: DISCORD_WEBHOOK_URL)
+					code={`reads     API_URL, TEST_API_KEY, every site's address
 invokes   the stage's functions, with workers()
 never     an artifact, an image, the state, a role, another secret`}
 					filename="testRolePolicy"

@@ -1375,6 +1375,10 @@ export const infraSections: SidebarSection[] = [
 				label: 'Test inbox',
 				to: '/libs/infra/test-inbox',
 			},
+			{
+				label: 'Alarms and budget',
+				to: '/libs/infra/discord',
+			},
 		],
 		title: 'Stage',
 	},
@@ -2040,6 +2044,10 @@ export const nativeI18nSections: SidebarSection[] = [
 			{
 				label: 'Generator and divergence',
 				to: '/libs/native-i18n/generator',
+			},
+			{
+				label: "The app's own texts",
+				to: '/libs/native-i18n/texts',
 			},
 		],
 		title: 'Reference',
@@ -2912,6 +2920,31 @@ export const reactReviewerSections: SidebarSection[] = [
 	},
 ]
 
+export const nativeConfigSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: 'Introduction',
+				to: '/libs/native-config',
+			},
+		],
+		title: 'Getting Started',
+	},
+	{
+		items: [
+			{
+				label: 'Environment and gateway',
+				to: '/libs/native-config/environment',
+			},
+			{
+				label: 'Generated files',
+				to: '/libs/native-config/generated-files',
+			},
+		],
+		title: 'Reference',
+	},
+]
+
 export const nativeReviewerSections: SidebarSection[] = [
 	{
 		items: [
@@ -3066,6 +3099,7 @@ const searchItems: SearchItem[] = [
 	...flattenSections(frontendConfigSections, '@turystack/frontend-config'),
 	...flattenSections(reactTestingSections, '@turystack/react-testing'),
 	...flattenSections(reactReviewerSections, '@turystack/react-reviewer'),
+	...flattenSections(nativeConfigSections, '@turystack/native-config'),
 	...flattenSections(nativeReviewerSections, '@turystack/native-reviewer'),
 	...flattenSections(nativeTestingSections, '@turystack/native-testing'),
 	...flattenSections(backendConfigSections, '@turystack/backend-config'),

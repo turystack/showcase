@@ -1,1 +1,0 @@
-import{b2 as e,j as n}from"./index-F7w5fGnK.js";import{d as s,M as r}from"./skill-docs-CH0-aDxQ.js";import"./highlight-WdFwvY8B.js";function i(){const{section:o}=e.useParams(),t=s(o);return t?n.jsx(r,{content:t.content}):n.jsxs("p",{className:"text-muted-foreground",children:["Section not found: ",o]})}export{i as component};

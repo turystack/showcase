@@ -1,0 +1,38 @@
+import{j as e,F as c,a_ as l,cA as u}from"./index-Bf8pBqTW.js";import{C as d}from"./CodeBlock-YmrWK1Ye.js";import{C as p}from"./ComponentPreview-OdAfiIKY.js";import{P as h}from"./PropsTable-FJozHD2d.js";import{S as f}from"./SlotsTable-DyHto7JK.js";import"./highlight-NryM24wW.js";import"./copy-DjfnNrqL.js";const g=[{description:"Controlled visibility; renders nothing while false.",name:"open",type:"boolean"},{description:"The question. Names the dialog.",name:"title",required:!0,type:"string"},{description:"One line on what confirming does.",name:"description",required:!0,type:"string"},{description:"The impact read, from useDataOutcome.",name:"impact",required:!0,type:"DataOutcome<ActionImpactData>"},{description:"The verb asked; a read for another verb blocks.",name:"action",type:"string"},{default:"the raw kind",description:"Noun for a kind at that count; blank reads the kind.",name:"kindLabel",type:"(kind: string, count: number) => string | undefined"},{default:"messages.actionImpact.blockerFallback",description:"Sentence for a blocker code; blank reads the default.",name:"blockingLabel",type:"(code: string, count: number) => string | undefined"},{default:"messages.confirm.confirm",description:"Confirm button label.",name:"confirmText",type:"string"},{default:"messages.confirm.cancel",description:"Cancel button label.",name:"cancelText",type:"string"},{description:"Confirm Button style; the reason is the impact’s.",name:"confirmProps",type:"Omit<ButtonProps, 'disabledReason' | 'loading' | 'onClick'>"},{description:"Runs on confirm; a rejection keeps the dialog open.",name:"onConfirm",type:"() => void"},{description:"Runs on cancel.",name:"onCancel",type:"() => void"},{description:"Fires on every close; set open to false here.",name:"onClose",type:"() => void"}],x=`// GET /{resources}/{id}/impact?action=<verb>
+// zod: ActionImpactSchema() from @turystack/fields
+type ActionImpactData = {
+  action: string            // 'delete', 'cancel'…
+  reversible: boolean       // false → acknowledge mode
+  notice: string | null     // one line when nothing else is reached
+  impacted: {
+    kind: string            // 'organization'
+    count: number           // the true total, e.g. 150
+    sample: { id: string; label: string }[]  // at most 20
+  }[]
+  blocking: { code: string; count: number }[]  // 'billing.open_invoice'
+}`,b=`import { useDataOutcome, useDisclosure } from '@turystack/react-hooks'
+import { ActionImpact, Button } from '@turystack/react-ui'
+
+const confirm = useDisclosure()
+const errorText = useErrorText() // src/i18n/use-error-text
+// a read of the authority, fired when the dialog opens — never counted here
+const impact = useDataOutcome({
+  query: useGetUserImpact(
+    { action: 'delete', user_id: user.user_id },
+    { query: { enabled: confirm.value } },
+  ),
+})
+
+<ActionImpact
+  action="delete"
+  blockingLabel={(code) => errorText.reasonOf({ allowed: false, reason: code })}
+  confirmProps={{ variant: 'destructive' }}
+  confirmText="Delete user"
+  description="Their access ends now."
+  impact={impact}
+  kindLabel={kindLabel} // switch over the kinds this screen knows
+  onClose={confirm.off}
+  onConfirm={() => remove({ user_id: user.user_id })}
+  open={confirm.value}
+  title={\`Delete \${user.name}?\`}
+/>`,y=["pending","error","denied","not_found","blocked","refreshing","radius","notice","irreversible"],o=["Atlas Group","Beacon Labs","Cinder & Co","Delta Freight","Ember Studio","Fjord Travel","Granite Bank","Harbor Health","Iris Media","Juniper Retail","Kestrel Air","Lumen Energy","Maple Foods","Nimbus Cloud","Orchid Hotels","Pioneer Rail","Quartz Legal","Raven Games","Summit Tours","Tidal Water"].map((t,n)=>({id:`org_${n}`,label:t})),m={action:"delete",blocking:[],impacted:[],notice:null,reversible:!0};function r(t){return{data:{...m,...t},refreshing:!1,retry:()=>{},status:"success"}}function v(t){switch(t){case"pending":return{retry:()=>{},status:"pending"};case"error":return{error:new Error("the network went away"),retry:()=>{},status:"error"};case"denied":return{reason:"Only owners can see what this reaches",retry:()=>{},status:"denied"};case"not_found":return{reason:"This user no longer exists",retry:()=>{},status:"not_found"};case"blocked":return r({blocking:[{code:"billing.open_invoice",count:1}],impacted:[{count:3,kind:"project",sample:[]}]});case"refreshing":return{data:{...m,impacted:[{count:3,kind:"project",sample:o.slice(0,3)}]},refreshing:!0,retry:()=>{},status:"success"};case"radius":return r({impacted:[{count:150,kind:"organization",sample:o},{count:12,kind:"invite",sample:[]}]});case"notice":return r({notice:"Invoices already issued stay in the billing history."});case"irreversible":return r({impacted:[{count:2,kind:"project",sample:o.slice(0,2)}],reversible:!1})}}const k={invite:["pending invite","pending invites"],organization:["organization","organizations"],project:["project","projects"]};function j(t,n){const s=k[t];return s?s[n===1?0:1]:t}function w(t,n){return t==="billing.open_invoice"?`${n} open invoice must be settled first`:`${n} ${t}`}function C(){const[t,n]=c.useState("radius"),[s,a]=c.useState(!1);return e.jsxs("div",{className:"flex flex-col items-center gap-3",children:[e.jsx("div",{className:"flex flex-wrap justify-center gap-2",children:y.map(i=>e.jsx(l,{onClick:()=>n(i),size:"sm",variant:i===t?"default":"outline",children:i},i))}),e.jsx(l,{onClick:()=>a(!0),variant:"destructive",children:"Delete Atlas Group"}),e.jsx(u,{action:"delete",blockingLabel:w,confirmProps:{variant:"destructive"},confirmText:"Delete",description:"Everything below goes with it.",impact:v(t),kindLabel:j,onClose:()=>a(!1),onConfirm:()=>{},open:s,title:"Delete Atlas Group?"})]})}function P(){return e.jsxs("div",{className:"space-y-10",children:[e.jsxs("header",{children:[e.jsx("p",{className:"font-medium text-lib text-xs uppercase tracking-wider",children:"Feedback"}),e.jsx("h1",{className:"mt-2 font-bold font-display text-3xl tracking-tight",children:"ActionImpact"}),e.jsx("p",{className:"mt-3 max-w-prose text-lg text-muted-foreground",children:"A Confirm that reads what an action reaches before it can be confirmed."})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Props"}),e.jsx(h,{props:g})]}),e.jsx(f,{slug:"action-impact"}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"The impact read"}),e.jsx("p",{className:"max-w-prose text-muted-foreground text-sm",children:"Each product counts its own radius in its use-case. The shape is shared, so every confirmation reads it the same way."}),e.jsx(d,{code:x,filename:"action-impact.ts",language:"ts"})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Every state"}),e.jsx("p",{className:"max-w-prose text-muted-foreground text-sm",children:"Confirm stays visible in every state. While the read is pending, failed, refreshing or blocked, it is inert and says why."}),e.jsx("p",{className:"max-w-prose text-muted-foreground text-sm",children:"Twenty sampled names scroll in a fixed height; the true total heads them and a line counts the rest."}),e.jsx(p,{title:"Pick a state, then open the dialog",children:e.jsx(C,{})})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Usage"}),e.jsx("p",{className:"max-w-prose text-muted-foreground text-sm",children:"An action that never reaches other records uses plain Confirm instead."}),e.jsx(d,{code:b,filename:"user-delete.tsx",language:"tsx"})]})]})}export{P as component};

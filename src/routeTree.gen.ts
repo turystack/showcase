@@ -60,6 +60,7 @@ import { Route as LibsNativeTestingRouteImport } from './routes/libs/native-test
 import { Route as LibsNativeReviewerRouteImport } from './routes/libs/native-reviewer'
 import { Route as LibsNativeMoldaRouteImport } from './routes/libs/native-molda'
 import { Route as LibsNativeI18nRouteImport } from './routes/libs/native-i18n'
+import { Route as LibsNativeConfigRouteImport } from './routes/libs/native-config'
 import { Route as LibsModelingPatternRouteImport } from './routes/libs/modeling-pattern'
 import { Route as LibsInfraRouteImport } from './routes/libs/infra'
 import { Route as LibsI18nRouteImport } from './routes/libs/i18n'
@@ -125,6 +126,7 @@ import { Route as LibsNativeTestingIndexRouteImport } from './routes/libs/native
 import { Route as LibsNativeReviewerIndexRouteImport } from './routes/libs/native-reviewer/index'
 import { Route as LibsNativeMoldaIndexRouteImport } from './routes/libs/native-molda/index'
 import { Route as LibsNativeI18nIndexRouteImport } from './routes/libs/native-i18n/index'
+import { Route as LibsNativeConfigIndexRouteImport } from './routes/libs/native-config/index'
 import { Route as LibsModelingPatternIndexRouteImport } from './routes/libs/modeling-pattern/index'
 import { Route as LibsInfraIndexRouteImport } from './routes/libs/infra/index'
 import { Route as LibsI18nIndexRouteImport } from './routes/libs/i18n/index'
@@ -341,13 +343,17 @@ import { Route as LibsNativeMoldaStatusRouteImport } from './routes/libs/native-
 import { Route as LibsNativeMoldaLoggingRouteImport } from './routes/libs/native-molda/logging'
 import { Route as LibsNativeMoldaConfigurationRouteImport } from './routes/libs/native-molda/configuration'
 import { Route as LibsNativeMoldaClientRouteImport } from './routes/libs/native-molda/client'
+import { Route as LibsNativeI18nTextsRouteImport } from './routes/libs/native-i18n/texts'
 import { Route as LibsNativeI18nLabelsRouteImport } from './routes/libs/native-i18n/labels'
 import { Route as LibsNativeI18nKeysRouteImport } from './routes/libs/native-i18n/keys'
 import { Route as LibsNativeI18nGeneratorRouteImport } from './routes/libs/native-i18n/generator'
 import { Route as LibsNativeI18nErrorTextRouteImport } from './routes/libs/native-i18n/error-text'
+import { Route as LibsNativeConfigGeneratedFilesRouteImport } from './routes/libs/native-config/generated-files'
+import { Route as LibsNativeConfigEnvironmentRouteImport } from './routes/libs/native-config/environment'
 import { Route as LibsModelingPatternSectionRouteImport } from './routes/libs/modeling-pattern/$section'
 import { Route as LibsInfraTestInboxRouteImport } from './routes/libs/infra/test-inbox'
 import { Route as LibsInfraRolesRouteImport } from './routes/libs/infra/roles'
+import { Route as LibsInfraDiscordRouteImport } from './routes/libs/infra/discord'
 import { Route as LibsInfraCommandsRouteImport } from './routes/libs/infra/commands'
 import { Route as LibsInfraBlueprintRouteImport } from './routes/libs/infra/blueprint'
 import { Route as LibsInfraArtifactsRouteImport } from './routes/libs/infra/artifacts'
@@ -790,6 +796,11 @@ const LibsNativeI18nRoute = LibsNativeI18nRouteImport.update({
   path: '/libs/native-i18n',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibsNativeConfigRoute = LibsNativeConfigRouteImport.update({
+  id: '/libs/native-config',
+  path: '/libs/native-config',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibsModelingPatternRoute = LibsModelingPatternRouteImport.update({
   id: '/libs/modeling-pattern',
   path: '/libs/modeling-pattern',
@@ -1126,6 +1137,11 @@ const LibsNativeI18nIndexRoute = LibsNativeI18nIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => LibsNativeI18nRoute,
+} as any)
+const LibsNativeConfigIndexRoute = LibsNativeConfigIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibsNativeConfigRoute,
 } as any)
 const LibsModelingPatternIndexRoute =
   LibsModelingPatternIndexRouteImport.update({
@@ -2352,6 +2368,11 @@ const LibsNativeMoldaClientRoute = LibsNativeMoldaClientRouteImport.update({
   path: '/client',
   getParentRoute: () => LibsNativeMoldaRoute,
 } as any)
+const LibsNativeI18nTextsRoute = LibsNativeI18nTextsRouteImport.update({
+  id: '/texts',
+  path: '/texts',
+  getParentRoute: () => LibsNativeI18nRoute,
+} as any)
 const LibsNativeI18nLabelsRoute = LibsNativeI18nLabelsRouteImport.update({
   id: '/labels',
   path: '/labels',
@@ -2372,6 +2393,18 @@ const LibsNativeI18nErrorTextRoute = LibsNativeI18nErrorTextRouteImport.update({
   path: '/error-text',
   getParentRoute: () => LibsNativeI18nRoute,
 } as any)
+const LibsNativeConfigGeneratedFilesRoute =
+  LibsNativeConfigGeneratedFilesRouteImport.update({
+    id: '/generated-files',
+    path: '/generated-files',
+    getParentRoute: () => LibsNativeConfigRoute,
+  } as any)
+const LibsNativeConfigEnvironmentRoute =
+  LibsNativeConfigEnvironmentRouteImport.update({
+    id: '/environment',
+    path: '/environment',
+    getParentRoute: () => LibsNativeConfigRoute,
+  } as any)
 const LibsModelingPatternSectionRoute =
   LibsModelingPatternSectionRouteImport.update({
     id: '/$section',
@@ -2386,6 +2419,11 @@ const LibsInfraTestInboxRoute = LibsInfraTestInboxRouteImport.update({
 const LibsInfraRolesRoute = LibsInfraRolesRouteImport.update({
   id: '/roles',
   path: '/roles',
+  getParentRoute: () => LibsInfraRoute,
+} as any)
+const LibsInfraDiscordRoute = LibsInfraDiscordRouteImport.update({
+  id: '/discord',
+  path: '/discord',
   getParentRoute: () => LibsInfraRoute,
 } as any)
 const LibsInfraCommandsRoute = LibsInfraCommandsRouteImport.update({
@@ -3498,6 +3536,7 @@ export interface FileRoutesByFullPath {
   '/libs/i18n': typeof LibsI18nRouteWithChildren
   '/libs/infra': typeof LibsInfraRouteWithChildren
   '/libs/modeling-pattern': typeof LibsModelingPatternRouteWithChildren
+  '/libs/native-config': typeof LibsNativeConfigRouteWithChildren
   '/libs/native-i18n': typeof LibsNativeI18nRouteWithChildren
   '/libs/native-molda': typeof LibsNativeMoldaRouteWithChildren
   '/libs/native-reviewer': typeof LibsNativeReviewerRouteWithChildren
@@ -3590,13 +3629,17 @@ export interface FileRoutesByFullPath {
   '/libs/infra/artifacts': typeof LibsInfraArtifactsRoute
   '/libs/infra/blueprint': typeof LibsInfraBlueprintRoute
   '/libs/infra/commands': typeof LibsInfraCommandsRoute
+  '/libs/infra/discord': typeof LibsInfraDiscordRoute
   '/libs/infra/roles': typeof LibsInfraRolesRoute
   '/libs/infra/test-inbox': typeof LibsInfraTestInboxRoute
   '/libs/modeling-pattern/$section': typeof LibsModelingPatternSectionRoute
+  '/libs/native-config/environment': typeof LibsNativeConfigEnvironmentRoute
+  '/libs/native-config/generated-files': typeof LibsNativeConfigGeneratedFilesRoute
   '/libs/native-i18n/error-text': typeof LibsNativeI18nErrorTextRoute
   '/libs/native-i18n/generator': typeof LibsNativeI18nGeneratorRoute
   '/libs/native-i18n/keys': typeof LibsNativeI18nKeysRoute
   '/libs/native-i18n/labels': typeof LibsNativeI18nLabelsRoute
+  '/libs/native-i18n/texts': typeof LibsNativeI18nTextsRoute
   '/libs/native-molda/client': typeof LibsNativeMoldaClientRoute
   '/libs/native-molda/configuration': typeof LibsNativeMoldaConfigurationRoute
   '/libs/native-molda/logging': typeof LibsNativeMoldaLoggingRoute
@@ -3813,6 +3856,7 @@ export interface FileRoutesByFullPath {
   '/libs/i18n/': typeof LibsI18nIndexRoute
   '/libs/infra/': typeof LibsInfraIndexRoute
   '/libs/modeling-pattern/': typeof LibsModelingPatternIndexRoute
+  '/libs/native-config/': typeof LibsNativeConfigIndexRoute
   '/libs/native-i18n/': typeof LibsNativeI18nIndexRoute
   '/libs/native-molda/': typeof LibsNativeMoldaIndexRoute
   '/libs/native-reviewer/': typeof LibsNativeReviewerIndexRoute
@@ -4052,13 +4096,17 @@ export interface FileRoutesByTo {
   '/libs/infra/artifacts': typeof LibsInfraArtifactsRoute
   '/libs/infra/blueprint': typeof LibsInfraBlueprintRoute
   '/libs/infra/commands': typeof LibsInfraCommandsRoute
+  '/libs/infra/discord': typeof LibsInfraDiscordRoute
   '/libs/infra/roles': typeof LibsInfraRolesRoute
   '/libs/infra/test-inbox': typeof LibsInfraTestInboxRoute
   '/libs/modeling-pattern/$section': typeof LibsModelingPatternSectionRoute
+  '/libs/native-config/environment': typeof LibsNativeConfigEnvironmentRoute
+  '/libs/native-config/generated-files': typeof LibsNativeConfigGeneratedFilesRoute
   '/libs/native-i18n/error-text': typeof LibsNativeI18nErrorTextRoute
   '/libs/native-i18n/generator': typeof LibsNativeI18nGeneratorRoute
   '/libs/native-i18n/keys': typeof LibsNativeI18nKeysRoute
   '/libs/native-i18n/labels': typeof LibsNativeI18nLabelsRoute
+  '/libs/native-i18n/texts': typeof LibsNativeI18nTextsRoute
   '/libs/native-molda/client': typeof LibsNativeMoldaClientRoute
   '/libs/native-molda/configuration': typeof LibsNativeMoldaConfigurationRoute
   '/libs/native-molda/logging': typeof LibsNativeMoldaLoggingRoute
@@ -4275,6 +4323,7 @@ export interface FileRoutesByTo {
   '/libs/i18n': typeof LibsI18nIndexRoute
   '/libs/infra': typeof LibsInfraIndexRoute
   '/libs/modeling-pattern': typeof LibsModelingPatternIndexRoute
+  '/libs/native-config': typeof LibsNativeConfigIndexRoute
   '/libs/native-i18n': typeof LibsNativeI18nIndexRoute
   '/libs/native-molda': typeof LibsNativeMoldaIndexRoute
   '/libs/native-reviewer': typeof LibsNativeReviewerIndexRoute
@@ -4489,6 +4538,7 @@ export interface FileRoutesById {
   '/libs/i18n': typeof LibsI18nRouteWithChildren
   '/libs/infra': typeof LibsInfraRouteWithChildren
   '/libs/modeling-pattern': typeof LibsModelingPatternRouteWithChildren
+  '/libs/native-config': typeof LibsNativeConfigRouteWithChildren
   '/libs/native-i18n': typeof LibsNativeI18nRouteWithChildren
   '/libs/native-molda': typeof LibsNativeMoldaRouteWithChildren
   '/libs/native-reviewer': typeof LibsNativeReviewerRouteWithChildren
@@ -4581,13 +4631,17 @@ export interface FileRoutesById {
   '/libs/infra/artifacts': typeof LibsInfraArtifactsRoute
   '/libs/infra/blueprint': typeof LibsInfraBlueprintRoute
   '/libs/infra/commands': typeof LibsInfraCommandsRoute
+  '/libs/infra/discord': typeof LibsInfraDiscordRoute
   '/libs/infra/roles': typeof LibsInfraRolesRoute
   '/libs/infra/test-inbox': typeof LibsInfraTestInboxRoute
   '/libs/modeling-pattern/$section': typeof LibsModelingPatternSectionRoute
+  '/libs/native-config/environment': typeof LibsNativeConfigEnvironmentRoute
+  '/libs/native-config/generated-files': typeof LibsNativeConfigGeneratedFilesRoute
   '/libs/native-i18n/error-text': typeof LibsNativeI18nErrorTextRoute
   '/libs/native-i18n/generator': typeof LibsNativeI18nGeneratorRoute
   '/libs/native-i18n/keys': typeof LibsNativeI18nKeysRoute
   '/libs/native-i18n/labels': typeof LibsNativeI18nLabelsRoute
+  '/libs/native-i18n/texts': typeof LibsNativeI18nTextsRoute
   '/libs/native-molda/client': typeof LibsNativeMoldaClientRoute
   '/libs/native-molda/configuration': typeof LibsNativeMoldaConfigurationRoute
   '/libs/native-molda/logging': typeof LibsNativeMoldaLoggingRoute
@@ -4804,6 +4858,7 @@ export interface FileRoutesById {
   '/libs/i18n/': typeof LibsI18nIndexRoute
   '/libs/infra/': typeof LibsInfraIndexRoute
   '/libs/modeling-pattern/': typeof LibsModelingPatternIndexRoute
+  '/libs/native-config/': typeof LibsNativeConfigIndexRoute
   '/libs/native-i18n/': typeof LibsNativeI18nIndexRoute
   '/libs/native-molda/': typeof LibsNativeMoldaIndexRoute
   '/libs/native-reviewer/': typeof LibsNativeReviewerIndexRoute
@@ -5018,6 +5073,7 @@ export interface FileRouteTypes {
     | '/libs/i18n'
     | '/libs/infra'
     | '/libs/modeling-pattern'
+    | '/libs/native-config'
     | '/libs/native-i18n'
     | '/libs/native-molda'
     | '/libs/native-reviewer'
@@ -5110,13 +5166,17 @@ export interface FileRouteTypes {
     | '/libs/infra/artifacts'
     | '/libs/infra/blueprint'
     | '/libs/infra/commands'
+    | '/libs/infra/discord'
     | '/libs/infra/roles'
     | '/libs/infra/test-inbox'
     | '/libs/modeling-pattern/$section'
+    | '/libs/native-config/environment'
+    | '/libs/native-config/generated-files'
     | '/libs/native-i18n/error-text'
     | '/libs/native-i18n/generator'
     | '/libs/native-i18n/keys'
     | '/libs/native-i18n/labels'
+    | '/libs/native-i18n/texts'
     | '/libs/native-molda/client'
     | '/libs/native-molda/configuration'
     | '/libs/native-molda/logging'
@@ -5333,6 +5393,7 @@ export interface FileRouteTypes {
     | '/libs/i18n/'
     | '/libs/infra/'
     | '/libs/modeling-pattern/'
+    | '/libs/native-config/'
     | '/libs/native-i18n/'
     | '/libs/native-molda/'
     | '/libs/native-reviewer/'
@@ -5572,13 +5633,17 @@ export interface FileRouteTypes {
     | '/libs/infra/artifacts'
     | '/libs/infra/blueprint'
     | '/libs/infra/commands'
+    | '/libs/infra/discord'
     | '/libs/infra/roles'
     | '/libs/infra/test-inbox'
     | '/libs/modeling-pattern/$section'
+    | '/libs/native-config/environment'
+    | '/libs/native-config/generated-files'
     | '/libs/native-i18n/error-text'
     | '/libs/native-i18n/generator'
     | '/libs/native-i18n/keys'
     | '/libs/native-i18n/labels'
+    | '/libs/native-i18n/texts'
     | '/libs/native-molda/client'
     | '/libs/native-molda/configuration'
     | '/libs/native-molda/logging'
@@ -5795,6 +5860,7 @@ export interface FileRouteTypes {
     | '/libs/i18n'
     | '/libs/infra'
     | '/libs/modeling-pattern'
+    | '/libs/native-config'
     | '/libs/native-i18n'
     | '/libs/native-molda'
     | '/libs/native-reviewer'
@@ -6008,6 +6074,7 @@ export interface FileRouteTypes {
     | '/libs/i18n'
     | '/libs/infra'
     | '/libs/modeling-pattern'
+    | '/libs/native-config'
     | '/libs/native-i18n'
     | '/libs/native-molda'
     | '/libs/native-reviewer'
@@ -6100,13 +6167,17 @@ export interface FileRouteTypes {
     | '/libs/infra/artifacts'
     | '/libs/infra/blueprint'
     | '/libs/infra/commands'
+    | '/libs/infra/discord'
     | '/libs/infra/roles'
     | '/libs/infra/test-inbox'
     | '/libs/modeling-pattern/$section'
+    | '/libs/native-config/environment'
+    | '/libs/native-config/generated-files'
     | '/libs/native-i18n/error-text'
     | '/libs/native-i18n/generator'
     | '/libs/native-i18n/keys'
     | '/libs/native-i18n/labels'
+    | '/libs/native-i18n/texts'
     | '/libs/native-molda/client'
     | '/libs/native-molda/configuration'
     | '/libs/native-molda/logging'
@@ -6323,6 +6394,7 @@ export interface FileRouteTypes {
     | '/libs/i18n/'
     | '/libs/infra/'
     | '/libs/modeling-pattern/'
+    | '/libs/native-config/'
     | '/libs/native-i18n/'
     | '/libs/native-molda/'
     | '/libs/native-reviewer/'
@@ -6537,6 +6609,7 @@ export interface RootRouteChildren {
   LibsI18nRoute: typeof LibsI18nRouteWithChildren
   LibsInfraRoute: typeof LibsInfraRouteWithChildren
   LibsModelingPatternRoute: typeof LibsModelingPatternRouteWithChildren
+  LibsNativeConfigRoute: typeof LibsNativeConfigRouteWithChildren
   LibsNativeI18nRoute: typeof LibsNativeI18nRouteWithChildren
   LibsNativeMoldaRoute: typeof LibsNativeMoldaRouteWithChildren
   LibsNativeReviewerRoute: typeof LibsNativeReviewerRouteWithChildren
@@ -6946,6 +7019,13 @@ declare module '@tanstack/react-router' {
       path: '/libs/native-i18n'
       fullPath: '/libs/native-i18n'
       preLoaderRoute: typeof LibsNativeI18nRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/libs/native-config': {
+      id: '/libs/native-config'
+      path: '/libs/native-config'
+      fullPath: '/libs/native-config'
+      preLoaderRoute: typeof LibsNativeConfigRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libs/modeling-pattern': {
@@ -7402,6 +7482,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/libs/native-i18n/'
       preLoaderRoute: typeof LibsNativeI18nIndexRouteImport
       parentRoute: typeof LibsNativeI18nRoute
+    }
+    '/libs/native-config/': {
+      id: '/libs/native-config/'
+      path: '/'
+      fullPath: '/libs/native-config/'
+      preLoaderRoute: typeof LibsNativeConfigIndexRouteImport
+      parentRoute: typeof LibsNativeConfigRoute
     }
     '/libs/modeling-pattern/': {
       id: '/libs/modeling-pattern/'
@@ -8915,6 +9002,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNativeMoldaClientRouteImport
       parentRoute: typeof LibsNativeMoldaRoute
     }
+    '/libs/native-i18n/texts': {
+      id: '/libs/native-i18n/texts'
+      path: '/texts'
+      fullPath: '/libs/native-i18n/texts'
+      preLoaderRoute: typeof LibsNativeI18nTextsRouteImport
+      parentRoute: typeof LibsNativeI18nRoute
+    }
     '/libs/native-i18n/labels': {
       id: '/libs/native-i18n/labels'
       path: '/labels'
@@ -8943,6 +9037,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibsNativeI18nErrorTextRouteImport
       parentRoute: typeof LibsNativeI18nRoute
     }
+    '/libs/native-config/generated-files': {
+      id: '/libs/native-config/generated-files'
+      path: '/generated-files'
+      fullPath: '/libs/native-config/generated-files'
+      preLoaderRoute: typeof LibsNativeConfigGeneratedFilesRouteImport
+      parentRoute: typeof LibsNativeConfigRoute
+    }
+    '/libs/native-config/environment': {
+      id: '/libs/native-config/environment'
+      path: '/environment'
+      fullPath: '/libs/native-config/environment'
+      preLoaderRoute: typeof LibsNativeConfigEnvironmentRouteImport
+      parentRoute: typeof LibsNativeConfigRoute
+    }
     '/libs/modeling-pattern/$section': {
       id: '/libs/modeling-pattern/$section'
       path: '/$section'
@@ -8962,6 +9070,13 @@ declare module '@tanstack/react-router' {
       path: '/roles'
       fullPath: '/libs/infra/roles'
       preLoaderRoute: typeof LibsInfraRolesRouteImport
+      parentRoute: typeof LibsInfraRoute
+    }
+    '/libs/infra/discord': {
+      id: '/libs/infra/discord'
+      path: '/discord'
+      fullPath: '/libs/infra/discord'
+      preLoaderRoute: typeof LibsInfraDiscordRouteImport
       parentRoute: typeof LibsInfraRoute
     }
     '/libs/infra/commands': {
@@ -10559,6 +10674,7 @@ interface LibsInfraRouteChildren {
   LibsInfraArtifactsRoute: typeof LibsInfraArtifactsRoute
   LibsInfraBlueprintRoute: typeof LibsInfraBlueprintRoute
   LibsInfraCommandsRoute: typeof LibsInfraCommandsRoute
+  LibsInfraDiscordRoute: typeof LibsInfraDiscordRoute
   LibsInfraRolesRoute: typeof LibsInfraRolesRoute
   LibsInfraTestInboxRoute: typeof LibsInfraTestInboxRoute
   LibsInfraIndexRoute: typeof LibsInfraIndexRoute
@@ -10569,6 +10685,7 @@ const LibsInfraRouteChildren: LibsInfraRouteChildren = {
   LibsInfraArtifactsRoute: LibsInfraArtifactsRoute,
   LibsInfraBlueprintRoute: LibsInfraBlueprintRoute,
   LibsInfraCommandsRoute: LibsInfraCommandsRoute,
+  LibsInfraDiscordRoute: LibsInfraDiscordRoute,
   LibsInfraRolesRoute: LibsInfraRolesRoute,
   LibsInfraTestInboxRoute: LibsInfraTestInboxRoute,
   LibsInfraIndexRoute: LibsInfraIndexRoute,
@@ -10591,11 +10708,27 @@ const LibsModelingPatternRouteChildren: LibsModelingPatternRouteChildren = {
 const LibsModelingPatternRouteWithChildren =
   LibsModelingPatternRoute._addFileChildren(LibsModelingPatternRouteChildren)
 
+interface LibsNativeConfigRouteChildren {
+  LibsNativeConfigEnvironmentRoute: typeof LibsNativeConfigEnvironmentRoute
+  LibsNativeConfigGeneratedFilesRoute: typeof LibsNativeConfigGeneratedFilesRoute
+  LibsNativeConfigIndexRoute: typeof LibsNativeConfigIndexRoute
+}
+
+const LibsNativeConfigRouteChildren: LibsNativeConfigRouteChildren = {
+  LibsNativeConfigEnvironmentRoute: LibsNativeConfigEnvironmentRoute,
+  LibsNativeConfigGeneratedFilesRoute: LibsNativeConfigGeneratedFilesRoute,
+  LibsNativeConfigIndexRoute: LibsNativeConfigIndexRoute,
+}
+
+const LibsNativeConfigRouteWithChildren =
+  LibsNativeConfigRoute._addFileChildren(LibsNativeConfigRouteChildren)
+
 interface LibsNativeI18nRouteChildren {
   LibsNativeI18nErrorTextRoute: typeof LibsNativeI18nErrorTextRoute
   LibsNativeI18nGeneratorRoute: typeof LibsNativeI18nGeneratorRoute
   LibsNativeI18nKeysRoute: typeof LibsNativeI18nKeysRoute
   LibsNativeI18nLabelsRoute: typeof LibsNativeI18nLabelsRoute
+  LibsNativeI18nTextsRoute: typeof LibsNativeI18nTextsRoute
   LibsNativeI18nIndexRoute: typeof LibsNativeI18nIndexRoute
 }
 
@@ -10604,6 +10737,7 @@ const LibsNativeI18nRouteChildren: LibsNativeI18nRouteChildren = {
   LibsNativeI18nGeneratorRoute: LibsNativeI18nGeneratorRoute,
   LibsNativeI18nKeysRoute: LibsNativeI18nKeysRoute,
   LibsNativeI18nLabelsRoute: LibsNativeI18nLabelsRoute,
+  LibsNativeI18nTextsRoute: LibsNativeI18nTextsRoute,
   LibsNativeI18nIndexRoute: LibsNativeI18nIndexRoute,
 }
 
@@ -11931,6 +12065,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibsI18nRoute: LibsI18nRouteWithChildren,
   LibsInfraRoute: LibsInfraRouteWithChildren,
   LibsModelingPatternRoute: LibsModelingPatternRouteWithChildren,
+  LibsNativeConfigRoute: LibsNativeConfigRouteWithChildren,
   LibsNativeI18nRoute: LibsNativeI18nRouteWithChildren,
   LibsNativeMoldaRoute: LibsNativeMoldaRouteWithChildren,
   LibsNativeReviewerRoute: LibsNativeReviewerRouteWithChildren,

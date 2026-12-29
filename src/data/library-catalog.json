@@ -109,6 +109,16 @@
 			]
 		},
 		{
+			"library": "native-config",
+			"level": "when-needed",
+			"area": "iPhone and Android",
+			"purpose": "Generates, checks, builds and runs the native apps from one config file",
+			"useWhen": "The product has an app for iPhone or Android",
+			"instead": "Scripts of the project's own for Xcode, icons and environments",
+			"requires": "native-molda and native-i18n; Xcode for iOS, the Android SDK for Android",
+			"approvals": []
+		},
+		{
 			"library": "native-i18n",
 			"level": "when-needed",
 			"area": "iPhone and Android",

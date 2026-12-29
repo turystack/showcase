@@ -1,0 +1,6 @@
+import{j as e}from"./index-Bf8pBqTW.js";import{C as t}from"./CodeBlock-YmrWK1Ye.js";import"./highlight-NryM24wW.js";import"./copy-DjfnNrqL.js";function r(){return e.jsxs("div",{className:"space-y-10",children:[e.jsxs("div",{children:[e.jsx("p",{className:"font-medium text-lib text-sm",children:"@turystack/nestjs-context/testing"}),e.jsx("h1",{className:"mt-2 font-bold font-display text-3xl tracking-tight",children:"Testing"}),e.jsx("p",{className:"mt-3 text-lg text-muted-foreground",children:"Helpers for a spec. The root entry carries none of them."})]}),e.jsxs("div",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"fixedClock"}),e.jsx("p",{className:"text-muted-foreground",children:"A ClockService stopped at one instant: now(), timestamp() and in() all read it, on every call."}),e.jsx(t,{code:`import { fixedClock } from '@turystack/nestjs-context/testing'
+
+const now = new Date('2026-09-07T09:41:33.000Z')
+const signIn = new SignIn(userRepository, fixedClock(now))
+
+expect(session.createdAt).toEqual(now) // toEqual: now() returns a copy`,filename:"sign-in.use-case.test.ts",language:"ts"}),e.jsx("p",{className:"text-muted-foreground",children:"A subclass of the real clock, so a method added later is answered too. An invalid date throws a RangeError."})]})]})}export{r as component};

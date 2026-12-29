@@ -4,7 +4,8 @@
  */
 export const moldaSamples = {
 	commands: `pnpm native-molda generate                     # reads ./native-molda.config.ts
-pnpm native-molda generate --config other.ts   # or the file given`,
+pnpm native-molda generate --config other.ts   # or the file given
+pnpm native-molda check                        # exits 1 when a generated file is out of date; writes nothing`,
 	configuration: `// native-molda.config.ts
 import { defineConfig } from '@turystack/native-molda'
 import { pluginKotlin } from '@turystack/native-molda/kotlin'

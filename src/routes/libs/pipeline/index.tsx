@@ -102,6 +102,24 @@ const e2eScripts = [
 ]
 
 /** Read from `pipeline/README.md`, "Notices on Discord". */
+const channels = [
+	{
+		description: 'A release, rollback or smoke that failed',
+		name: '#production',
+		type: 'DISCORD_WEBHOOK_PRODUCTION',
+	},
+	{
+		description: 'Waiting for approval, published, rolled back',
+		name: '#deploys',
+		type: 'DISCORD_WEBHOOK_DEPLOYS',
+	},
+	{
+		description: 'Pull requests, main and the night',
+		name: '#pipeline',
+		type: 'DISCORD_WEBHOOK_PIPELINE',
+	},
+]
+
 const notices = [
 	{
 		description: 'The jobs, the step each stopped at and the author',
@@ -255,9 +273,10 @@ export default definePipeline({
 					Notices on Discord
 				</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					Every workflow ends in Notify Discord. The channel's webhook is the
-					repository secret DISCORD_WEBHOOK_URL.
+					Every workflow ends in Notify Discord. Each channel's webhook is a
+					repository secret.
 				</p>
+				<PropsTable props={channels} />
 				<CodeBlock
 					code={`definePipeline({
   // …
@@ -268,8 +287,8 @@ export default definePipeline({
 				/>
 				<PropsTable props={notices} />
 				<p className="max-w-3xl text-muted-foreground text-sm">
-					Without the secret, or when Discord answers an error, the job says so
-					and ends well: a notice never fails a run.
+					Without a channel's secret, or when Discord answers an error, the job
+					says so and ends well: a notice never fails a run.
 				</p>
 			</section>
 
