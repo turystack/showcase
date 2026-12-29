@@ -16,13 +16,12 @@ const roles = [
 	{
 		environment: 'stg',
 		name: 'stg-<project>-deploy',
-		workflows:
-			'release.yml @ refs/tags/v*; nightly.yml, rollback.yml @ the base branch',
+		workflows: 'release.yml, nightly.yml, rollback.yml @ the base branch',
 	},
 	{
 		environment: 'prd',
 		name: 'prd-<project>-deploy',
-		workflows: 'release.yml @ refs/tags/v*; rollback.yml @ the base branch',
+		workflows: 'release.yml, rollback.yml @ the base branch',
 	},
 	{
 		environment: 'dev-tests',
@@ -32,12 +31,12 @@ const roles = [
 	{
 		environment: 'stg-tests',
 		name: 'stg-<project>-tests',
-		workflows: 'release.yml @ refs/tags/v*; nightly.yml @ the base branch',
+		workflows: 'release.yml, nightly.yml @ the base branch',
 	},
 	{
 		environment: 'prd-tests',
 		name: 'prd-<project>-tests',
-		workflows: 'release.yml @ refs/tags/v*',
+		workflows: 'release.yml, nightly.yml @ the base branch',
 	},
 	{
 		environment: '— (pull request)',
@@ -48,10 +47,9 @@ const roles = [
 
 /** Read from `infra/README.md`, "The repository's side". */
 const repositorySide = [
-	'Environments: deployment branch policies equal to the refs each role trusts',
-	'prd-approval: v* tags, with the release approvers as required reviewers',
+	'Environments: limited to the base branch, with no required reviewer',
 	'Base Branch ruleset: no deletion, no force push, one approving review',
-	'Release Tags ruleset: refs/tags/v* created, moved or deleted by nobody',
+	'Release Tags ruleset: refs/tags/v* moved or deleted by nobody',
 ]
 
 function Page() {

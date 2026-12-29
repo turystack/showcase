@@ -24,7 +24,7 @@ const workflows = [
 		file: 'release.yml',
 		name: 'Release',
 		projects: 'Every',
-		trigger: 'A v* tag: stg, an approval, then prd; the artifact built once',
+		trigger: 'By hand, with a version: stg, then prd; built once',
 	},
 	{
 		file: 'nightly.yml',
@@ -265,12 +265,16 @@ Rollback · api`}
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">Release</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					The deploy into stg, then Promote in prd-approval: one approval, after
-					every staging smoke passed. Then prd.
+					Run workflow, with a version. That click is the decision: stg, its
+					smokes, then prd.
 				</p>
 				<p className="max-w-3xl text-muted-foreground">
-					Nothing is built: the tag's commit artifacts are promoted. Amplify
-					builds the blueprint from the tag's commit.
+					Resolve Version tags the commit, or finds its tag. It runs from the
+					base branch only, on a commit Main passed.
+				</p>
+				<p className="max-w-3xl text-muted-foreground">
+					Nothing is built: the commit's artifacts are promoted. Amplify builds
+					the blueprint from the same commit.
 				</p>
 			</section>
 
@@ -287,8 +291,8 @@ Rollback · api`}
 				<h2 className="font-display font-semibold text-xl">Rollback</h2>
 				<JobList jobs={rollbackJobs} />
 				<p className="max-w-3xl text-muted-foreground">
-					Rollback reaches prd without the approval, by design, but only as
-					rollback.yml read at the base branch.
+					The prd role trusts Release and Rollback, both read at the base
+					branch, and nothing else.
 				</p>
 			</section>
 

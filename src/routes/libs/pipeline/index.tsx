@@ -109,7 +109,7 @@ const channels = [
 		type: 'DISCORD_WEBHOOK_PRODUCTION',
 	},
 	{
-		description: 'Waiting for approval, published, rolled back',
+		description: 'Main ready for production, published, rolled back',
 		name: '#deploys',
 		type: 'DISCORD_WEBHOOK_DEPLOYS',
 	},
@@ -137,12 +137,12 @@ const notices = [
 		type: 'on failure',
 	},
 	{
-		description: 'What broke main, then the first push that passes',
+		description: 'What broke main, its recovery, or ready for production',
 		name: 'Main',
-		type: 'on failure and recovery',
+		type: 'always, with prd',
 	},
 	{
-		description: 'Waiting for approval, in production, or what failed',
+		description: 'In production, or what failed',
 		name: 'Release',
 		type: 'always',
 	},

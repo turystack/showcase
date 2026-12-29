@@ -1,1 +1,0 @@
-import{aQ as n,j as e}from"./index-BESOQmC5.js";import{g as s,M as r}from"./skill-docs-B0vnllvp.js";import"./highlight-18-_-ir4.js";function u(){const{section:t}=n.useParams(),o=s(t);return o?e.jsx(r,{assetBase:"/examples/ux-pattern",content:o.content}):e.jsxs("p",{className:"text-muted-foreground",children:["Section not found: ",t]})}export{u as component};

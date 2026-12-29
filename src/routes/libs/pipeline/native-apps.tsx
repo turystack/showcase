@@ -41,12 +41,12 @@ const nativeJobs = [
 	},
 	{
 		job: 'Staging App Build · <app>',
-		runs: 'The stg release, stored, not published; Promote waits for it',
+		runs: 'The stg release, stored, not published; prd waits for it',
 		workflow: 'Release',
 	},
 	{
 		job: 'Production App Build · <app>',
-		runs: 'After Promote, the prd release: App Store review, Play draft',
+		runs: 'After staging, the prd release: App Store review, Play draft',
 		workflow: 'Release',
 	},
 ]
@@ -352,8 +352,8 @@ function Page() {
 					identifier. So each stage builds its own, from the same commit.
 				</p>
 				<p className="max-w-3xl text-muted-foreground">
-					Main builds dev; the Release builds stg and prd from the tag's commit.
-					The web, the API and the workers are built once and promoted.
+					Main builds dev; the Release, stg and prd from the version's. The web,
+					the API and the workers are built once and promoted.
 				</p>
 			</section>
 
@@ -422,7 +422,7 @@ function Page() {
 					users installed stays installed.
 				</p>
 				<p className="max-w-3xl text-muted-foreground text-sm">
-					The fix of a native release is a new tag.
+					The fix of a native release is a new version.
 				</p>
 			</section>
 

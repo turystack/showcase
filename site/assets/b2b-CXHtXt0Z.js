@@ -1,0 +1,1 @@
+import{j as o,cI as r}from"./index-DDdT-VUl.js";import{A as e}from"./AudienceStage-DVDKVIBJ.js";import"./minimize2-icon-Dx9U6rwv.js";import"./CodeBlock-Dj0zvIU3.js";import"./highlight-CnlyHl-5.js";import"./copy-Cbqw__Y5.js";const t=r("b2b");function a(){return t?o.jsx(e,{audience:t}):null}export{a as component};

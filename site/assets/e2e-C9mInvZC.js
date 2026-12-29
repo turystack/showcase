@@ -1,0 +1,15 @@
+import{j as e}from"./index-DDdT-VUl.js";import{C as t}from"./CodeBlock-Dj0zvIU3.js";import{P as s}from"./PropsTable-BdQzxnXR.js";import"./highlight-CnlyHl-5.js";import"./copy-Cbqw__Y5.js";const a=[{description:"One per labelled step, named NN-<label>, in order",name:"takeScreenshot/*.png",type:"screenshot"},{description:"The whole flow, kept when it fails",name:"startRecording/flow.mp4",type:"video"},{description:"Maestro's JUnit report of the flow",name:"report.xml",type:"report"},{description:"Every scenario of the execution, failures included",name:"<out>/evidence.json",type:"manifest"}];function c(){return e.jsxs("div",{className:"space-y-10",children:[e.jsxs("div",{children:[e.jsx("p",{className:"font-medium text-lib text-sm",children:"Testing"}),e.jsx("h1",{className:"mt-2 font-bold font-display text-3xl tracking-tight",children:"E2E over Maestro"}),e.jsx("p",{className:"mt-3 max-w-3xl text-lg text-muted-foreground",children:"A scenario is a Maestro flow and the setup that creates its people through the test audience. One run per execution, cleaned up at the end."})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"A scenario"}),e.jsx(t,{tabs:[{code:`import { scenario } from '@turystack/native-testing'
+
+export default scenario('Cadastra um endereço', {
+  flow: './create.yaml',
+  async setup({ tenant }) {
+    const person = await tenant()
+    return { PHONE: String(person.phone) }
+  },
+})`,label:"create.scenario.ts"},{code:`appId: br.com.acme.customer
+---
+- launchApp
+- tapOn: { id: address-add, label: Abre o cadastro }
+- inputText: \${PHONE}
+- tapOn: { text: Salvar, label: Salva o endereço }`,label:"create.yaml"}]}),e.jsx("p",{className:"max-w-3xl text-muted-foreground",children:"A step is a command with a label: the flow's own test.step."})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Running"}),e.jsx(t,{code:`turystack-native-e2e --platform ios --device <simulator UDID> e2e/**/*.scenario.js
+turystack-native-e2e --platform android --device emulator-5554 e2e/**/*.scenario.js`,language:"bash"}),e.jsx("p",{className:"max-w-3xl text-muted-foreground",children:"API_URL, TEST_API_KEY and STAGE come from the environment, as the web suite reads them."})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Evidence"}),e.jsx("p",{className:"max-w-3xl text-muted-foreground",children:"The recording starts in onFlowStart and stops in onFlowComplete, which Maestro runs pass or fail."}),e.jsx(s,{props:a})]}),e.jsxs("section",{className:"space-y-4",children:[e.jsx("h2",{className:"font-display font-semibold text-xl",children:"Not yet"}),e.jsx("p",{className:"max-w-3xl text-muted-foreground",children:"The HTML gallery, booting the simulator or emulator, reading a code from the run's mailbox inside a flow, and an Appium driver."})]})]})}export{c as component};
