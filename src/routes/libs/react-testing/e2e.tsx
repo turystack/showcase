@@ -11,6 +11,12 @@ export const Route = createFileRoute('/libs/react-testing/e2e')({
 const projects = [
 	{
 		default: '0',
+		description: 'test:e2e:smoke: the local target, every pull request',
+		name: 'local-smoke',
+		type: 'the @smoke cases',
+	},
+	{
+		default: '0',
 		description: "test:e2e: the API's local target and the built sites",
 		name: 'local',
 		type: 'every case',
@@ -123,8 +129,8 @@ export default playwrightE2eConfig({
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">@smoke</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					A critical case carries the Playwright tag @smoke on the case itself.
-					stage-smoke runs only those.
+					Only the most critical cases carry the Playwright tag @smoke, on the
+					case itself. local-smoke and stage-smoke run only those.
 				</p>
 				<CodeBlock
 					code={`// e2e/settings/profile.e2e.test.ts, for routes/_app/settings/profile.tsx

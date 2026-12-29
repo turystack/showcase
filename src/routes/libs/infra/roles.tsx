@@ -124,8 +124,8 @@ function Page() {
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">The test role</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					What E2E Smoke, E2E Full, the Test Sweeper and the Nightly's failure
-					notice assume: they run the suite's code.
+					What E2E Smoke, E2E Full and the Test Sweeper assume: they run the
+					suite's code.
 				</p>
 				<CodeBlock
 					code={`reads     API_URL, TEST_API_KEY, every site's address (dev: DISCORD_WEBHOOK_URL)

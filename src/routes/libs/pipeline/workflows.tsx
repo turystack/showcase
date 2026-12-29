@@ -70,6 +70,10 @@ const mainJobs = [
 		job: 'E2E Smoke · <app>',
 		runs: 'test:smoke of every deployed app with an E2E suite, in dev',
 	},
+	{
+		job: 'Notify Discord',
+		runs: 'Posts what broke main, and the first push that passes after it',
+	},
 ]
 
 /** Read from `pipeline/src/workflows/nightly.ts`. */
@@ -83,6 +87,10 @@ const nightlyJobs = [
 		runs: 'Every project, changed or not',
 	},
 	{
+		job: 'E2E Tests · <app>',
+		runs: 'test:e2e, every case, of the API and each site, on the local target',
+	},
+	{
 		job: 'E2E Full · <app>',
 		runs: 'test:e2e:full of every app with an E2E suite, against dev',
 	},
@@ -92,11 +100,15 @@ const nightlyJobs = [
 	},
 	{
 		job: 'Test Sweeper · dev',
-		runs: 'POST /api/v1/test/sweeps, under the test role; stg too',
+		runs: 'POST /api/v1/test/sweeps, under the test role; stg and prd too',
 	},
 	{
 		job: 'Nightly Result',
-		runs: 'Posts to Discord when any job failed',
+		runs: 'Fails when any job failed',
+	},
+	{
+		job: 'Notify Discord',
+		runs: 'Posts a failure, or test data a sweep left behind',
 	},
 ]
 
@@ -113,6 +125,10 @@ const rollbackJobs = [
 	{
 		job: 'Record Deployment',
 		runs: 'turystack-infra record --rollback',
+	},
+	{
+		job: 'Notify Discord',
+		runs: 'From which version to which, and who asked',
 	},
 ]
 
@@ -284,7 +300,7 @@ Rollback · api`}
 				</p>
 				<CodeBlock
 					code={`<stage>-<project>-deploy   a deploy job      environment dev · stg · prd
-<stage>-<project>-tests    E2E Smoke, E2E Full, Test Sweeper, Nightly Result
+<stage>-<project>-tests    E2E Smoke, E2E Full, Test Sweeper
 <project>-preview          Infra Preview, read-only`}
 					filename="roles"
 					language="bash"

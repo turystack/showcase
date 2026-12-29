@@ -34,11 +34,11 @@ const stages = [
 	},
 	{
 		job: 'E2E Tests · <api>',
-		runs: 'test:e2e: every case, against the API its setup starts in the job, on a disposable <api>_e2e database',
+		runs: 'test:e2e:smoke: the critical cases, against the API its setup starts in the job, on a disposable <api>_e2e database',
 	},
 	{
 		job: 'E2E Tests · <spa>',
-		runs: "test:e2e: the Playwright suite, project local, against the API's local target and every site built",
+		runs: "test:e2e:smoke: the @smoke cases, project local-smoke, against the API's local target and every site built",
 	},
 	{
 		job: 'App Build · <app>',

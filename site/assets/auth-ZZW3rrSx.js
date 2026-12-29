@@ -1,0 +1,1 @@
+import{j as o,cH as r}from"./index-F7w5fGnK.js";import{A as e}from"./AudienceStage-BGs5V3e6.js";import"./minimize2-icon-DannNb8b.js";import"./CodeBlock-D9zHDkNF.js";import"./highlight-WdFwvY8B.js";import"./copy-DM0vVnEF.js";const t=r("auth");function s(){return t?o.jsx(e,{audience:t}):null}export{s as component};

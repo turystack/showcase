@@ -55,8 +55,13 @@ const helpers = [
 		type: 'TestTenant',
 	},
 	{
-		description: 'A critical case: an it tagged smoke',
+		description: 'One of the most critical cases: an it tagged smoke',
 		name: 'smoke(name, test)',
+		type: 'void',
+	},
+	{
+		description: 'A case only the local database can prove',
+		name: 'localOnly(name, test)',
 		type: 'void',
 	},
 	{
@@ -238,8 +243,8 @@ it('proves the phone of a sign-up', async () => {
 			<section className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">smoke</h2>
 				<p className="max-w-3xl text-muted-foreground">
-					An it tagged smoke. Pull Request and Nightly run it with the rest; E2E
-					Smoke runs only these after every deploy, prd included.
+					An it tagged smoke: the only cases of a pull request and of E2E Smoke,
+					after every deploy. Keep it to the most critical.
 				</p>
 				<CodeBlock
 					code={`smoke('signs the owner in and reads who they are', async () => { … })

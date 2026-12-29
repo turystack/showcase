@@ -80,7 +80,12 @@ const switches = [
 /** Read from `pipeline/README.md`, the E2E paragraph. */
 const e2eScripts = [
 	{
-		description: 'E2E Tests, every pull request and push; api and spa',
+		description: 'E2E Tests, every pull request and push: the critical cases',
+		name: 'test:e2e:smoke',
+		type: 'local target',
+	},
+	{
+		description: 'E2E Tests of the Nightly: every case',
 		name: 'test:e2e',
 		type: 'local target',
 	},
@@ -93,6 +98,35 @@ const e2eScripts = [
 		description: 'E2E Full, every night',
 		name: 'test:e2e:full',
 		type: 'a stage',
+	},
+]
+
+/** Read from `pipeline/README.md`, "Notices on Discord". */
+const notices = [
+	{
+		description: 'The jobs, the step each stopped at and the author',
+		name: 'Pull Request',
+		type: 'on failure',
+	},
+	{
+		description: 'What broke main, then the first push that passes',
+		name: 'Main',
+		type: 'on failure and recovery',
+	},
+	{
+		description: 'Waiting for approval, in production, or what failed',
+		name: 'Release',
+		type: 'always',
+	},
+	{
+		description: 'Tests, drift, audit, or test data left behind',
+		name: 'Nightly',
+		type: 'on failure',
+	},
+	{
+		description: 'From which version to which, and who asked',
+		name: 'Rollback',
+		type: 'always',
 	},
 ]
 
@@ -213,6 +247,29 @@ export default definePipeline({
 				<p className="max-w-3xl text-muted-foreground text-sm">
 					The suite lives in &lt;app&gt;/e2e/, never under src, for the API and
 					every site; the report goes to &lt;app&gt;/e2e-results/.
+				</p>
+			</section>
+
+			<section className="space-y-3">
+				<h2 className="font-display font-semibold text-xl">
+					Notices on Discord
+				</h2>
+				<p className="max-w-3xl text-muted-foreground">
+					Every workflow ends in Notify Discord. The channel's webhook is the
+					repository secret DISCORD_WEBHOOK_URL.
+				</p>
+				<CodeBlock
+					code={`definePipeline({
+  // …
+  notifications: { locale: 'pt-BR' }, // 'en' by default
+})`}
+					filename="pipeline/pipeline.ts"
+					language="ts"
+				/>
+				<PropsTable props={notices} />
+				<p className="max-w-3xl text-muted-foreground text-sm">
+					Without the secret, or when Discord answers an error, the job says so
+					and ends well: a notice never fails a run.
 				</p>
 			</section>
 

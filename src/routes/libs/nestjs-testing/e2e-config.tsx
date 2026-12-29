@@ -64,7 +64,13 @@ const options = [
 const scripts = [
 	{
 		default: '0',
-		description: 'Every case, against the app started locally',
+		description: 'The cases tagged smoke, in every pull request',
+		name: 'test:e2e:smoke',
+		type: 'local',
+	},
+	{
+		default: '0',
+		description: 'Every case, against the app started locally, every night',
 		name: 'test:e2e',
 		type: 'local',
 	},
@@ -109,6 +115,8 @@ export default e2eConfig({
   suite: 'full',
   target: 'local',
 })
+
+// vitest.e2e.smoke.config.ts — the same, with suite: 'smoke'
 
 // vitest.smoke.config.ts / vitest.e2e.full.config.ts — a stage
 export default e2eConfig({
@@ -165,8 +173,8 @@ export default e2eConfig({
 					API publishes differs from it.
 				</p>
 				<p className="max-w-3xl text-muted-foreground text-sm">
-					The report: e2e-results/&lt;local|smoke|full&gt;.junit.xml and
-					e2e-results/flaky.json, which the pipeline uploads.
+					The report: e2e-results/&lt;local|local-smoke|smoke|full&gt;.junit.xml
+					and e2e-results/flaky.json, which the pipeline uploads.
 				</p>
 			</section>
 		</div>
