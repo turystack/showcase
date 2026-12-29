@@ -278,6 +278,27 @@ id off the key (DynamoDB)   t.id is the partition or the sort key`}
 
 			<div className="space-y-4">
 				<h2 className="font-display font-semibold text-xl">
+					One file per domain
+				</h2>
+				<p className="max-w-3xl text-muted-foreground">
+					Each domain defines its tables beside its enums. schema/database.ts
+					joins them all, relations included.
+				</p>
+				<CodeBlock
+					code={`import { billingTables } from './billing.js'
+import { iamTables } from './iam.js'
+
+export const databaseSchema = defineDatabaseSchema((schema) => ({
+  ...iamTables(schema),
+  ...billingTables(schema),
+}))`}
+					filename="schema/database.ts"
+					language="ts"
+				/>
+			</div>
+
+			<div className="space-y-4">
+				<h2 className="font-display font-semibold text-xl">
 					database.migration.ts
 					<span className="ml-2 bg-muted px-2 py-0.5 align-middle font-medium font-normal text-muted-foreground text-xs">
 						PostgreSQL only

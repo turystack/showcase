@@ -118,6 +118,16 @@ const channels = [
 		name: '#pipeline',
 		type: 'DISCORD_WEBHOOK_PIPELINE',
 	},
+	{
+		description: 'The alarms of AWS. Written to SSM by the deploy',
+		name: '#alerts',
+		type: 'DISCORD_WEBHOOK_ALERTS',
+	},
+	{
+		description: 'What the account spends. Only with budget()',
+		name: '#budget',
+		type: 'DISCORD_WEBHOOK_BUDGET',
+	},
 ]
 
 const notices = [

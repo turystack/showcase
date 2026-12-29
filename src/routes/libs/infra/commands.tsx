@@ -80,6 +80,11 @@ const commands = [
 		type: '--stage --keys',
 	},
 	{
+		description: 'The addresses of #alerts and #budget into SSM',
+		name: 'discord',
+		type: '--stage',
+	},
+	{
 		description: "A commit's artifact, written once",
 		name: 'artifact upload|download',
 		type: '--app --sha',
@@ -138,6 +143,7 @@ turystack-infra deploy-blueprint --stage dev --sha <sha>  # Amplify builds that 
 turystack-infra record --stage dev --sha <sha> [--rollback]
 turystack-infra previous --stage prd
 turystack-infra env --stage dev --keys API_URL,TEST_API_KEY
+turystack-infra discord --stage dev
 turystack-infra artifact upload|download --app <name> --sha <sha> …
 turystack-infra image --sha <sha>                  # the API's image, built once
 turystack-infra mobile signing --stage dev --app <name> --platform ios|android

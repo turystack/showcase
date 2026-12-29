@@ -116,13 +116,16 @@ function Page() {
 				<h2 className="font-display font-semibold text-xl">Alarms</h2>
 				<p className="max-w-3xl text-muted-foreground">
 					Every stage posts its alarms when they open and when they are back to
-					normal. The address is a person’s to put.
+					normal. The address is the GitHub secret DISCORD_WEBHOOK_ALERTS.
 				</p>
 				<CodeBlock
-					code={`aws ssm put-parameter --type SecureString \\
-  --name /prd/acme/DISCORD_WEBHOOK_ALERTS --value "<the channel's webhook>"`}
+					code={`turystack-infra discord --stage prd   # the pipeline runs it before up`}
 					language="bash"
 				/>
+				<p className="max-w-3xl text-muted-foreground">
+					It writes the address to SSM, in no argument and no log. A missing
+					secret leaves what SSM has.
+				</p>
 				<PropsTable props={alarms} />
 				<p className="max-w-3xl text-muted-foreground">
 					Without the address nothing fails: the log says so. Run bootstrap once
@@ -158,8 +161,8 @@ function Page() {
 				/>
 				<PropsTable props={budget} />
 				<p className="max-w-3xl text-muted-foreground">
-					Its address is /&lt;project&gt;/DISCORD_WEBHOOK_BUDGET, outside every
-					stage.
+					Its address is the GitHub secret DISCORD_WEBHOOK_BUDGET, written by
+					the same command.
 				</p>
 			</section>
 
@@ -171,8 +174,8 @@ function Page() {
 					one before yesterday, in UTC.
 				</p>
 				<p className="max-w-3xl text-muted-foreground">
-					The project's own part needs its tag turystack:project active in
-					Billing, Cost allocation tags.
+					The project's own part comes within 24 hours: the Lambda turns its
+					cost tag on. In an organization, the management account does.
 				</p>
 				<p className="max-w-3xl text-muted-foreground">
 					Cost Explorer charges US$ 0.01 a page: about US$ 0.60 a month.
